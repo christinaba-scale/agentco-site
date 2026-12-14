@@ -1,0 +1,142 @@
+# Benchmark launch microsite + PY9 universe viewer
+
+Launch microsite for Scale's Enterprise Atlas commercial benchmark (the page now reads "Enterprise Atlas / Agentic Co.", as Figma does; the name is still open). The benchmark page (`index.html`) leads with the claim and results; the PY9 universe viewer (`universe/`) is the "explore the universe" page it links to. Owner: Christina.
+
+Static site, no build step: plain HTML, CSS and vanilla JS. Preview by opening `index.html`, or run `python3 -m http.server 8000` here and open http://localhost:8000.
+
+## Design source (redesigned 2026-12-13)
+
+Christina redesigned the page on 2026-12-13. Two sources, in this order:
+
+1. **The Figma frame "Desktop"** (file `Z8NmkZyeA615COq6UnBkTN`, node `1:88`, 1280 px wide) is the visual target: colours, fonts, sizes, spacing, copy. The page should match it. Re-read it with the Figma connector before changing layout.
+2. **The HTML prototype** `~/Downloads/ent-atlas-homepage-1.html` supplies the scroll behaviour of the pinned video panel only (letters lighting up, the video growing to full screen). Its look (navy, Inter, Playfair, the HUD, the bar links, the date line) was dropped where Figma differs.
+
+On 2026-12-13 the frame had designed the top bar, hero, video panel and welcome section. Christina redrew the video panel late on 2026-12-13 and the top bar, the hero's name and the welcome section on 2026-12-14; the page follows all of them. Everything below (results to footer) was still the template's filler (law-firm text, library photos), so those sections hold this project's content in Figma's patterns. **When Figma gets real designs for them, rebuild them to match.**
+
+The design before this one is in `_archive/old-design/` (page, styles, script, the "wild" variant, and the old CLAUDE.md and MEDIA.md). Delete that folder before hand-off.
+
+## Layout
+
+```
+index.html                 benchmark page: every section, slot and placeholder in place
+universe/index.html        the viewer (copied from the original; see "Viewer" below). New fonts and top bar; the original viewer's colours.
+universe/*.js              the viewer's data and scripts, extracted 2026-12-14 from ~/Downloads/py9-universe-landing.html
+assets/css/scale.css       tokens, type, buttons, top bar, slots, reveal
+assets/css/site.css        benchmark-page layout: hero, pinned panel, sections, footer
+assets/js/site.js          leaderboard render, reveal on scroll, reduced motion, pinned video panel
+assets/data/leaderboard.js leaderboard data; empty on purpose
+assets/{fonts,brand,img,video}/  media; MEDIA.md lists every file and spec
+MEDIA.md                   where each image and animation goes
+_archive/old-design/       the design before 2026-12-13, including the viewer as it was; delete before hand-off
+_share/                    a one-file preview for the team (top bar, hero, pinned panel, welcome, plus the universe viewer) and the script that builds it; delete before hand-off
+```
+
+`index.html` loads its CSS and JS with a version tag (`?v=20261214-7`). After changing any of those files, bump the tag on all four links, or browsers keep showing the old copy (the local server sends no cache headers).
+
+Page order: top bar, hero, pinned video panel (`#pin`), welcome (`#welcome`), leaderboard (`#results`), what it tests (`#tests`), universe band, universe numbers (`#universe`), example task (`#task`), method (`#method`), findings (`#findings`), footer. After the welcome section (light blue-grey `#F1F5F9`), sections alternate slate and cream; `.panel.cream` flips the ink colour through `--fg`. The top bar is fixed, on a white fade with slate ink, so it reads the same over every section.
+
+## Status
+
+- **Benchmark page:** rebuilt to the Figma frame; top bar, hero and welcome section re-read and rebuilt 2026-12-14. Checked at 1280 px and 375 px and with reduced motion. Copy from Figma is in; everything else is placeholder or draft.
+- **Pinned video panel:** the clip is in (`assets/video/enterprise.mp4`, with its first frame as `enterprise-poster.jpg`). Rebuilt on 2026-12-13 to Figma's redrawn "Offering section" (node `1:97`, 1280 × 811): at rest the video nearly fills the panel with feathered edges, the headline lies on it, and the source line sits in its bottom-right corner. The video is at 70% opacity and 80% brightness (Christina's request, not in Figma). The first sentence is always lit; only the second, "They’re tested in fake ones.", lights up, in step with the video growing to full screen. The darkening shade the full-screen video used to get is gone. Figma's "Edge feather" layer only covers the top and left edges, because its gradient was drawn for a larger box; the page feathers all four. Checked at 1280 px and 375 px and with reduced motion.
+- **Leaderboard:** renders from `leaderboard.js`. With no rows it shows "Results publish at launch." It handles several metrics (adds tabs) and intervals (a thin line under each bar).
+- **Viewer:** copied from the original viewer. Its font and logo paths point to `../assets/` and its nav has a "← Benchmark" link (checked, it works). Its scripts (`data.js`, `ridgeline.js`, `trail.js`, `app.js`) came on 2026-12-14 from Christina's self-contained copy, `~/Downloads/py9-universe-landing.html`, whose page body is identical to the original viewer's; the four inline scripts were split out unchanged. It renders (667,028 records, the ridgeline, the network) with no console errors. On 2026-12-13 its styles were moved to the new design: IBM Plex Sans and Geist, one weight, no caps labels, square corners except pills, the same footer logo as the benchmark page; on 2026-12-14 its top bar became the benchmark page's (the 64 px white fade, the 27 px mark, Geist 18 text links: ← Benchmark, its eight section links, the "Now" date). **Colours:** Christina asked on 2026-12-14 to keep the original viewer's palette for now, so the viewer has every colour the original had (grey `#F3F3F3` ground, white panels, black ink, Evergreen `#193A29` World band and buttons, navy `#273252` Scenarios band, the chart colours in its scripts), including in the parts restyled since. The top bar's ink is black. Its fonts copy `scale.css` rather than linking it, because the class names (`.wrap`, `.btn`, `.chip`, `.h2`) collide. Copy and markup are unchanged. On 2026-12-14 three phone overflows were fixed in its CSS (the timeline's cut label pins right under 640 px, the "Calendar, Notion, Contacts" heading wraps, the "Show all" buttons wrap under 640 px, and the timeline axis clips the end labels `app.js` hides); it now fits 320, 375 and 700 px with every timeline cut. The Network legend's two swatches (`#E27553`, `#65C2B9`) must change together with `app.js` if the palette ever changes.
+- **Hero load-in video:** Christina's `ent_atlas_video.mp4` (2026-12-14) is `assets/video/hero-intro.mp4`: sound track removed, upscaled from 1280×720 to 1920×1080 and sharpened (Christina asked for it crisper; a higher-resolution master would be better still). It plays once over the hero photo on every load, under the same 40% black, and holds its last frame. The title and lines stay hidden until the video brightens to the photo (3.05 s), then fade in over 0.6 s, as the photo does. With reduced motion, a load error or autoplay refused, the Figma photo and the text show at once; if the video hasn't started within 4 s, the text shows anyway (`site.js` section 6). Checked at 1280 px and 375 px, with reduced motion and with the file missing.
+- **Media:** the hero photo, the Scale logo and the Scale mark came from the Figma frame; the enterprise clip and the hero load-in video came from Christina. Every other slot shows its labelled placeholder.
+- **Top bar links:** Leaderboard goes to `#results`, Results to `#findings` and Tasks to `#task` (a best guess: Figma only names them). Blog and Paper point to `#` and are hidden in the phone bar (they're in the footer). A sixth link, Universe, goes to `universe/index.html` (Christina, 2026-12-14; not in Figma).
+- **Scale logos:** every Scale mark and wordmark on both pages (top bars, the hero's "Real enterprise RL from", footers) links to https://labs.scale.com/ (Christina, 2026-12-14). The marks no longer go back to the top.
+- **Team preview:** `_share/enterprise-atlas-preview.html` (2026-12-14, 22.6 MB) is the top bar and the first three sections in one file, with the CSS, script, images and both videos inside, so it opens from disk with no server; only the fonts load from Google Fonts. The universe viewer is inside it too: the Universe link opens it full screen over the page (`#universe`, in an iframe), and its "← Benchmark" link or the browser's Back button closes it. The other top-bar section links are inert. The viewer's backstory copy still needs the data/legal review (hard rule 3), so the preview is for the internal team only. Rebuild it after any change with `python3 _share/build-preview.py`.
+- **Dead links:** "Paper" and "Blog" (top bar and footer) point to `#`; "Contact" is `mailto:[contact]`. Figma's welcome section dropped the "Schedule a Consult" button, so the page did too.
+
+## Hard rules
+
+1. **Never invent results, scores, model names or counts.** Anything unconfirmed stays in [brackets] and/or carries `class="draft"`.
+2. **The leaderboard stays empty until the results owner locks results.** No placeholder models, not even in a branch that might ship.
+3. **No hint at the real company's identity.** The viewer's own copy (the startup's product, its April 2024 shutdown, the rebuild) needs a data/legal review before it goes public. Don't add identifying detail to the benchmark page.
+4. **The example task uses cleared, de-identified records only.**
+5. **No new dependencies or build tooling** unless the user asks. Keep it a folder anyone can host.
+
+## Design rules (from the Figma frame)
+
+- **Colours:** slate `#455666` and cream `#F7F4EB` carry the page, alternating by section. Hero text `#F2F2F2` on the photo under 40% black. On the video panel the headline is `#e2e8f0`; the second sentence starts at `#948d8d` and lights up to it. The panel's video plays at 70% opacity and 80% brightness on the slate. The welcome section (redrawn 2026-12-14) uses Tailwind slate 100 `#F1F5F9` for its ground and slate 500 `#64748B` for its headline. Footer text is black. No other colours. The universe viewer is exempt for now: it keeps the original viewer's palette (Christina, 2026-12-14).
+- **Type:** IBM Plex Sans Regular and Italic for the hero and section headlines and the italic lines; Geist Regular for body, buttons, top-bar links, the big video-panel headline and the welcome headline; Inter Semi Bold for the video panel's source line only. One weight each. Sizes at 1280 px: hero 120 / "Agentic Co." 80, video and welcome headlines 76 (Geist, -6%), section headline 64, welcome body 20, body and top-bar links 18, small 14. Headlines scale down with the viewport (`clamp()` in the CSS).
+- **Layout:** content column 976 px wide (152 px side margins at 1280). A section is headline, hairline rule, then a 206 px side column beside the content. Top bar: 64 px tall, on a white fade (Christina, 2026-12-14; Figma has no fill): white at 70% at the top (30% see-through), 55% at the bar's foot, clear 32 px below it, with a 14 px backdrop blur that fades the same way; no hairline. Solid white for people who ask for reduced transparency. The Scale mark 27 × 27, 40 px in, and the links (Leaderboard, Blog, Results, Paper, Tasks, Universe) on the right, 30 px apart, 35 px from the edge, all centred in the band, in slate. Fixed over every panel. The welcome section: #F1F5F9 ground, headline in #64748B, two 472 px columns 32 px apart.
+- **Buttons:** pills (radius 500 px), padding 18 / 24, slate on cream or cream on slate.
+- **Corners:** square everywhere except buttons.
+- **Charts** use tints or opacity of one or two colours. No coloured winning row, no wall of model logos, no gradients.
+- **Headlines** are short and declarative, in sentence case with a full stop.
+- **Logo:** official files only. The two in `assets/brand/` are Figma exports standing in for them.
+- **Never:** neural-net visuals, glowing data streams, holograms, particles, node graphs standing in for agents, generic tech stock, 3D device mockups, coloured text on a coloured field.
+
+### Where this departs from the brand doc
+
+The earlier rules came from `~/Downloads/scale-visual-rules.md` (an AI reading of brand.scale.com, not Brand sign-off). The Figma frame departs from them, and Christina's design wins until #brand-aid says otherwise:
+
+- Fonts are IBM Plex Sans, Geist and Inter, not Aeonik.
+- The palette is slate and cream, not black and white plus one accent.
+- The hero uses a stock-style office photo.
+- The top bar sits on a white fade with plain text links (Figma drew it with no fill).
+- The enterprise clip is stock-style footage (hands on a laptop) under a HUD overlay of outlined boxes joined by lines, which the "Never" rule above and the brand doc rule out.
+
+Raise these five at brand sign-off.
+
+## Motion rules
+
+- **Hero load-in** (`site.js` section 6, `.hero-intro` in `site.css`): the video plays once, muted, on every load and stops on its last frame. No loop, no replay on scroll. Before it paints, its ground is `#0D1415` (its first frame's colour), so the photo never flashes first. The title and lines fade in (opacity, 600 ms ease-out) when the video reaches `TEXT_AT` = 3.05 s, the moment it brightens to the photo; the top bar is there from the start. Re-time `TEXT_AT` if the video changes.
+
+- **Pinned video panel** (`site.js` section 4, `.pin*` in `site.css`): a 250vh section with a sticky view. At scroll progress 0 the screen equals the Figma frame. The first sentence never animates. From 0 to 0.75 the video grows to full screen, its feathered edge closing, and the second sentence lights up letter by letter, on one shared clock (`END` in `site.js`), so both start and finish together. The source line fades from 0 to 0.15; 0.75 to 1 holds. It trails the scroll by about 0.25 s. No library: plain `requestAnimationFrame`.
+- `class="reveal"` fades an element up once as it scrolls in (`site.js`).
+- Use `--dur` (300 ms) and `--ease` from `scale.css`; both are judgment calls.
+- No count-up tickers, no animated weight or letter-spacing, no wordmark drawn on as a stroke.
+- Respect `prefers-reduced-motion`: `scale.css` stops transitions, and `site.js` pauses loops and turns the pinned panel into one still screen with every letter lit. Keep it that way for anything new.
+
+## TODO, in order
+
+1. **Enterprise clip.** The file in place is 1280×720 (soft when full screen on large displays) and carries an audio track the page mutes but still downloads. Swap in a 1920×1080 master if one exists, and strip the audio (see MEDIA.md).
+2. **Figma, lower sections.** Design results, what it tests, universe, example task, method, findings and footer in the Figma frame, then rebuild them here to match.
+3. **Copy.** Replace every [bracket] and `draft` with text from the content page in Notion: metric line, links, authors, BibTeX. Confirm the name, the "41% of real companies" figure and its source line ("From a Dec 2026 EY Survey", marked `draft`).
+4. **Links.** Real URLs for "Paper", "Blog" and the contact address; confirm where the top bar's Leaderboard, Results and Tasks should land.
+5. **Viewer source.** The scripts in `universe/` are split out of `~/Downloads/py9-universe-landing.html`. If Christina sends a newer copy, split its four inline `<script>` blocks into `data.js`, `ridgeline.js`, `trail.js` and `app.js` again, in that order, and check the page body hasn't changed.
+6. **Viewer palette.** On hold: Christina wants the original viewer palette kept for now (2026-12-14). If she later asks for slate and cream, the colours to move are the page's tokens in `universe/index.html` (`--ground`, `--paper`, `--ink`, `--evergreen`, `--atlas` and the rest) and the scripts' hard-coded ones: the ridgeline's Evergreen floor (`#193A29`), the Network's `#E27553` / `#65C2B9`, `#598DD2`, and eight category colours for the apps (`#E39CAB`, `#E09A3B`, `#E072AF`, `#D1B745`, `#A37CAD`, `#8D86E8`, `#79C96E`, `#6FCBEF`), plus the Network legend's two swatches. Raise the viewer's palette at brand sign-off too.
+7. **Universe stats** on the benchmark page: fill the records and apps counts from `universe/data.js` (`app.js` computes `figRecords`). Better: load `data.js` on the benchmark page and compute them, so the numbers can't drift.
+8. **Example task (#task).** Replace the three `.todo` blocks with HTML record cards, reusing the `.msg` / `.rec` styles from `universe/index.html` and the rendering helpers in `universe/trail.js`.
+9. **Method figures**, as SVG or canvas in tints of one colour.
+10. **Leaderboard:** fill `leaderboard.js` once results are locked.
+11. **Fonts and logos.** Self-host the three font families in `assets/fonts/` and drop the Google Fonts link; replace the Figma logo exports with the brand team's official files; add a favicon.
+12. **Share card and meta tags:** set an absolute `og:image` URL on the launch domain.
+13. **QA:**
+    - check at 375 px wide and with reduced motion on
+    - run Lighthouse in Chrome DevTools
+    - give every image alt text and click every link
+    - load both pages straight from disk and through the local server
+14. **Sign-off:**
+    - brand (#brand-aid): the four departures listed above, and logo use
+    - data/legal: de-identification, the viewer's backstory copy, the example task's records, and the rights to the hero photo
+    - technical: Alina
+    - comms: Michelle
+15. **Hosting:** delete `_archive/` and `_share/`, then hand the folder to Scale's web team. It's static, so it needs no server.
+
+## Before launch
+
+Each of these must return nothing:
+
+```
+grep -n 'draft' index.html
+grep -n '\[' index.html
+grep -n 'class="todo"' index.html
+grep -n 'href="#"' index.html
+grep -n 'fonts.googleapis' index.html
+grep -rn 'slot-l' index.html   # only if every slot is filled; otherwise remove unused slots
+ls _archive _share             # both folders should be gone
+```
+
+## Open questions
+
+- **Name:** the Figma frame now says "Enterprise Atlas / Agentic Co." (it said "Agent Co" on 2026-12-13). Earlier candidates were "Enterprise Atlas: Commercial" and the suite rename "Enterprise Atlas: Agentic Co" from the Enterprise Atlas Commercial Sync notes in Notion.
+- **The headline figure:** "deployed in 41% of real companies" and "From a Dec 2026 EY Survey" come from the design, unverified. It now appears once, on the video panel, ending "They’re tested in fake ones."; the welcome section opens with "Real work. Real failures." instead.
+- **Brand:** whether the Figma look (fonts, palette, hero photo, mark alone) is approved; see "Where this departs from the brand doc".
+- **Hero photo:** its source and licence.
+- **Button hover:** Figma's hover variant couldn't be read; the page darkens the slate to `#384654`.
+- **Numbers:** which are locked. The drafts are 83 tasks, 11 apps and about 284 tools.
+- **Metrics:** which ones are shown (pass@1, pass@3, pass^3), and whether to show intervals.
+- **Launch:** the date (Figma's hero has none; the prototype said December 15, 2026), the hosting location and final URL.

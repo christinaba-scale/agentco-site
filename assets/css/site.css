@@ -1,0 +1,185 @@
+/* site.css: layout for the benchmark page only. Shared tokens live in scale.css.
+   Order down the page, with the Figma frame's section names where one exists:
+     top bar, hero ("Header section"), pinned video panel ("Offering section"), welcome ("Welcome section"): these follow Figma node for node.
+     results, what it tests, the universe still as a full-width band ("Image breaker section"), universe, example task, method, findings,
+     footer ("Footer section"): Figma still holds its template's filler there, so these carry the project's content in Figma's patterns
+     (headline, rule, a narrow intro column beside the content, pill button). Re-check them when the Figma frame is finished.
+   Pixel values in comments are Figma's, at 1280 px wide. */
+
+/* HERO. Figma: 800 px tall, the photo under 40% black, content 67 px in from the left and 53 px up from the foot.
+   Title 120 / .95 / -3% with "Agentic Co." at 80 / 1.2, then 78 px, then two italic lines at 32; the credit sits right, 116 px in. */
+.hero { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100vh; min-height: max(100svh, 600px); padding: calc(var(--head) + 40px) 5.3% 53px 5.23%; overflow: hidden; background: #20262d; color: #F2F2F2; }
+.hero-bg { position: absolute; inset: 0; pointer-events: none; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+/* Load-in video: on top of the photo, played once. Its ground is the colour of its first frame, so the photo never flashes before it starts.
+   site.js adds .off (reduced motion, or the video can't play), which shows the photo instead. */
+.hero-intro { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #0D1415; }
+.hero-intro.off { display: none; }
+/* The title and lines wait for the photo: hidden until site.js adds .text-in as the video brightens (3.05 s), then fade in over the same 0.6 s. */
+.hero-title, .hero-foot { transition: opacity 600ms ease-out; }
+.js .hero:not(.text-in) .hero-title, .js .hero:not(.text-in) .hero-foot { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-intro { display: none; }
+  .js .hero:not(.text-in) .hero-title, .js .hero:not(.text-in) .hero-foot { opacity: 1; }
+}
+.hero-bg::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / .4); }
+.hero-title { position: relative; font: 400 clamp(52px, 9.375vw, 120px)/.95 var(--display); letter-spacing: -.03em; }
+.hero-title span { display: block; font-size: .6667em; line-height: 1.2; }
+.hero-foot { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; margin-top: clamp(32px, 6.1vw, 78px); }
+.hero-from { display: flex; align-items: center; gap: 8px; margin: 0 48px -7px 0; white-space: nowrap; }
+.hero-from img { width: 77px; height: 15px; }
+
+/* PINNED PANEL (Figma 1:97 "Offering section", 1280 × 811, redrawn on 2026-12-13).
+   At rest the video nearly fills the panel: 41 px in from the left, 20 px from the right, 38 px from the top and 48 px from the
+   bottom of the 811 px section. On the page the panel is the screen below the fixed top bar, so those insets are shares of it.
+   The video is at 70% opacity on the slate and 80% brightness (Christina, 2026-12-13). Its edges fade into the slate over about
+   17 px, as Figma's "Edge feather" layer intends (that layer's gradient was drawn for a larger box, so in Figma it only shows
+   on the top and left edges, as a band).
+   The headline lies on the video, 55 px in and 68 px down from its top-left corner, in Geist 76 / .95 / -6%.
+   The first sentence is lit (#e2e8f0) and stays that way; the second starts grey (#948d8d).
+   site.js ties the rest to scroll: from the moment the view pins, the video grows to fill the screen while the second sentence
+   lights up letter by letter. The section is two and a half screens tall.
+   Without scripts, or with reduced motion, it is one screen, at rest, with every letter lit.
+   --f is the headline size; the headline's offsets scale with it. */
+.pin { position: relative; background: var(--slate); }
+.js .pin { height: 250vh; }
+.js .pin.still { height: auto; }
+.pin-view { --f: clamp(40px, 5.94vw, 96px); position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: var(--slate); }
+.js .pin-view { position: sticky; top: 0; }
+/* The stage is the video's box at rest. --below is the height of the screen under the top bar. */
+.pin-stage { --below: calc(100% - var(--head)); position: absolute; left: 3.2%; right: 1.56%; top: calc(var(--head) + var(--below) * .0469); bottom: calc(var(--below) * .0592); }
+.pin-slot { position: absolute; inset: 0; z-index: 1; }
+/* --g runs from 0 to 1 as the card grows (site.js). The feather (--fe) closes as it does, so the full-screen video has hard edges.
+   The mask's stops follow Figma's feather: 0, 13%, 52%, 88%, then fully shown at 17 px. No corner radius, hairline or shadow. */
+.pin-card {
+  --fe: calc(1.33vw * (1 - var(--g, 0)));
+  --feather: transparent, rgb(0 0 0 / .13) calc(var(--fe) * .22), rgb(0 0 0 / .52) calc(var(--fe) * .52), rgb(0 0 0 / .88) calc(var(--fe) * .8), #000 var(--fe),
+             #000 calc(100% - var(--fe)), rgb(0 0 0 / .88) calc(100% - var(--fe) * .8), rgb(0 0 0 / .52) calc(100% - var(--fe) * .52), rgb(0 0 0 / .13) calc(100% - var(--fe) * .22), transparent;
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden;
+  -webkit-mask: linear-gradient(to right, var(--feather)), linear-gradient(to bottom, var(--feather));
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(to right, var(--feather)), linear-gradient(to bottom, var(--feather));
+  mask-composite: intersect;
+}
+.pin-card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .7; filter: brightness(.8); }
+.pin-copy { position: absolute; left: calc(var(--f) * .72); right: calc(var(--f) * .72); top: calc(var(--f) * .895); z-index: 2; }
+.typed { font: 400 var(--f)/.95 var(--body); letter-spacing: -.06em; color: #e2e8f0; white-space: nowrap; -webkit-user-select: none; user-select: none; }
+.typed .line { display: block; }
+.typed .l3 { margin-top: calc(var(--f) * .118); }
+.word { white-space: nowrap; }
+.char { color: #948d8d; transition: color 120ms linear; }
+.char.on { color: inherit; }
+/* Figma: Inter Semi Bold 20 / 28, white, 34 px in from the video's right edge and 18 px up from its bottom. */
+.pin-src { position: absolute; right: 2.79%; bottom: 2.48%; z-index: 3; font: 600 20px/28px 'Inter', var(--body); letter-spacing: 0; color: #fff; }
+
+/* WELCOME (Figma 1:103, redrawn 2026-12-14). Ground #F1F5F9 (Tailwind slate 100). The headline is Geist 76 / .95 / -6% in #64748B
+   (slate 500), 104 px down; the rule 12 px under it; 31 px on, two 472 px columns 32 px apart in Geist 20 / 1.35 / -2%, slate,
+   with a blank line between paragraphs. The text ends about 127 px above the section's foot. No button. */
+.welcome { --fg: 69 86 102; --rule: .28; padding-bottom: clamp(80px, 9.92vw, 127px); background: #F1F5F9; }
+.welcome-h { font: 400 clamp(40px, 5.94vw, 76px)/.95 var(--body); letter-spacing: -.06em; color: #64748B; text-wrap: balance; }
+.welcome .rule { margin: 12px 0 31px; }
+.welcome-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 27px 32px; font-size: 20px; line-height: 1.35; letter-spacing: -.02em; color: var(--slate); }
+.welcome-cols p + p { margin-top: 1.35em; }
+
+/* RESULTS: the leaderboard, on slate. One ink for every bar: no coloured winning row. */
+.lb-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.lb-hd, .lb-row { display: grid; grid-template-columns: 2.5rem minmax(0, 1.1fr) minmax(0, 1.5fr) 4.5rem; gap: 20px; align-items: center; }
+.lb-hd { padding-bottom: 12px; border-bottom: 1px solid rgb(var(--fg) / var(--rule)); font-size: 14px; line-height: 1.4; letter-spacing: 0; color: rgb(var(--fg) / .7); }
+.lb-hd span:last-child { text-align: right; }
+.lb-row { padding: 18px 0; border-bottom: 1px solid rgb(var(--fg) / .18); }
+.lb-rank { font-size: 14px; letter-spacing: 0; font-variant-numeric: tabular-nums; color: rgb(var(--fg) / .7); }
+.lb-model { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.lb-model span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.lb-model small { flex: none; font-size: 14px; letter-spacing: 0; color: rgb(var(--fg) / .7); }
+.lb-bar { position: relative; height: 18px; }
+.lb-bar::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: rgb(var(--fg) / .16); }
+.lb-bar i { position: absolute; left: 0; top: 0; width: 0; height: 8px; background: rgb(var(--fg)); transition: width 700ms var(--ease); }
+.lb.in .lb-bar i, html:not(.js) .lb-bar i { width: var(--w); }
+.lb-bar em { position: absolute; top: 13px; left: var(--lo); width: calc(var(--hi) - var(--lo)); height: 1px; background: rgb(var(--fg) / .7); }
+.lb-bar em::before, .lb-bar em::after { content: ''; position: absolute; top: -2px; width: 1px; height: 5px; background: rgb(var(--fg) / .7); }
+.lb-bar em::before { left: 0; }
+.lb-bar em::after { right: 0; }
+.lb-v { text-align: right; font-variant-numeric: tabular-nums; }
+/* Empty state: Figma's cream card on slate (the template's quote card), with the line in the italic voice. */
+.lb-empty { display: grid; gap: 18px; place-content: center; justify-items: center; min-height: 320px; padding: 30px 50px; background: var(--cream); color: #000; text-align: center; }
+.lb-empty b { font: italic 400 clamp(24px, 2.5vw, 32px)/1.09 var(--display); letter-spacing: -.05em; }
+.lb-empty p { color: var(--slate); }
+.lb-note { margin-top: 16px; }
+
+/* WHAT IT TESTS: the diagram, a ruled line of draft counts, three columns */
+.facts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 32px; padding: 16px 0; border-block: 1px solid rgb(var(--fg) / var(--rule)); font-size: 14px; line-height: 1.4; letter-spacing: 0; }
+.points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 48px; }
+.points > div { display: grid; gap: 12px; align-content: start; }
+.points .h3 { font-size: 24px; }
+
+/* THE BAND. Figma's "image breaker": a full-width picture, 1280 by 625, between two sections. Here it is the universe still, and it links to the viewer. */
+.band { width: 100%; aspect-ratio: 1280 / 625; }
+
+/* UNIVERSE: four counts, then the freeze date and the way in */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.stats b { display: block; width: fit-content; font: 400 clamp(40px, 5vw, 64px)/1 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.stats small { display: block; margin-top: 12px; font-size: 14px; line-height: 1.4; letter-spacing: 0; }
+.uni-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgb(var(--fg) / var(--rule)); }
+
+/* EXAMPLE TASK: three blocks, stacked */
+.task { display: grid; gap: 28px; }
+.task-col { display: grid; gap: 10px; }
+
+/* METHOD: three parts, ruled apart */
+.m + .m { margin-top: 40px; padding-top: 40px; border-top: 1px solid rgb(var(--fg) / var(--rule)); }
+.m-h { display: flex; align-items: baseline; gap: 16px; margin-bottom: 20px; }
+.m-b { display: grid; gap: 28px; }
+.fig-cap { margin-top: 12px; }
+
+/* FINDINGS: three rows, each with room for a short loop */
+.finds li { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 24px 32px; align-items: start; }
+.finds li + li { margin-top: 32px; padding-top: 32px; border-top: 1px solid rgb(var(--fg) / var(--rule)); }
+.finds .idx { display: block; margin-bottom: 12px; }
+.finds li p { margin-top: 14px; }
+
+/* FOOTER. Figma: cream, 68 px above and below, 84 px between its blocks: the logo row, an italic line (34 / 1.09 / -4%),
+   three columns of 14 px text 255 px wide and 45 px apart, a rule, the small print. Small text is black. */
+.foot { --fg: 69 86 102; --rule: .28; padding: 68px 0; background: var(--cream); color: #000; }
+.ft-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+/* The Scale logo from the Figma file, shown black on cream by using it as a mask, the way Figma colours the mark. */
+.ft-logo { display: block; width: 144px; height: 28px; background: #000; -webkit-mask: url('../brand/scale-logo-white.svg') left center / contain no-repeat; mask: url('../brand/scale-logo-white.svg') left center / contain no-repeat; }
+.ft-name { font: 400 clamp(24px, 3.3vw, 42px)/1 var(--display); letter-spacing: -.03em; text-align: right; }
+.ft-sub { margin-top: 84px; font: italic 400 clamp(24px, 2.66vw, 34px)/1.09 var(--display); letter-spacing: -.04em; color: var(--slate); }
+.ft-cols { display: grid; grid-template-columns: 255px 255px minmax(0, 1fr); gap: 45px; margin-top: 84px; font-size: 14px; line-height: 1.4; letter-spacing: 0; }
+.ft-h { display: block; margin-bottom: 8px; color: var(--slate); }
+.ft-links { display: grid; gap: 2px; justify-items: start; }
+.ft-links a { text-decoration: none; }
+.ft-links a:hover { text-decoration: underline; }
+.ft-cols p { width: fit-content; }
+.cite { padding: 14px 16px; background: rgb(var(--fg) / .08); font: 400 13px/1.5 var(--mono); letter-spacing: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.foot .rule { margin: 42px 0; }
+.ft-bot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 14px; line-height: 1.4; letter-spacing: 0; }
+
+@media (max-width: 1023px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+  .ft-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ft-cols > :last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 767px) {
+  /* The Figma frame is desktop only. On phones the headline still lies on the video, wrapping inside it; columns stack. */
+  .hero { padding: calc(var(--head) + 32px) 24px 40px; }
+  .hero-foot { flex-direction: column; align-items: flex-start; }
+  .hero-from { margin: 0; }
+  .pin-view { --f: clamp(34px, 9.6vw, 56px); }
+  .pin-stage { left: 16px; right: 16px; }
+  .pin-copy { left: 20px; right: 20px; top: 24px; }
+  .typed { white-space: normal; }
+  .pin-src { right: 20px; bottom: 16px; font-size: 16px; line-height: 24px; }
+  .welcome-cols, .points { grid-template-columns: minmax(0, 1fr); }
+  .welcome-cols { font-size: 18px; }
+  .lb-empty { min-height: 260px; padding: 30px 24px; }
+  .lb-hd, .lb-row { grid-template-columns: 2rem minmax(0, 1fr) 4rem; gap: 12px; }
+  .lb-bar { grid-column: 2 / -1; grid-row: 2; }
+  .lb-hd span:nth-child(3) { display: none; }
+  .facts { justify-content: flex-start; }
+  .finds li { grid-template-columns: minmax(0, 1fr); }
+  .ft-top { flex-direction: column; align-items: flex-start; }
+  .ft-name { text-align: left; }
+  .ft-sub, .ft-cols { margin-top: 56px; }
+  .ft-cols { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
