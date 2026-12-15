@@ -76,16 +76,4 @@
   new MutationObserver(sync).observe(el.querySelector('#tlSlice'), { attributes: true, subtree: true, attributeFilter: ['aria-pressed'] })
   sync()
 
-  // the people list is reference, not story: one toggle opens it
-  const people = el.querySelector('#time-people')
-  const btn = document.createElement('button')
-  btn.type = 'button'; btn.className = 'btn tls-people'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'time-people')
-  btn.textContent = 'Who was there'
-  people.before(btn)
-  el.classList.add('people-off')
-  btn.addEventListener('click', () => {
-    const open = el.classList.toggle('people-off') === false
-    btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? 'Hide the people' : 'Who was there'
-    window.dispatchEvent(new Event('resize'))
-  })
 })()
