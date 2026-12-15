@@ -29,7 +29,7 @@
     mount(el, t, opts) {
       const task = t || {}, L = C.life(), cites = task.cites || []
       const sample = !!(opts.sample || task.sample)
-      C.theme(opts, el)
+      C.themeFor(opts, el)
       const citeBtn = (c, i) => {
         const r = record(opts.set, c)
         return '<button type="button" class="tq-cite" data-c="' + i + '"><span class="tq-n">' + (i + 1) + '</span>' +

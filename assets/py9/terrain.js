@@ -29,7 +29,7 @@
     mount(el, D, opts) {
       const M = C.model(D), { months, PID, DATED, P } = M, L = C.life(), m = C.mount(el, HTML), { $, $$ } = m
       // the band's ink is the floor colour here, so a one-colour palette tints toward the band
-      const T = C.theme(opts, el), COL = C.colors(M, T, T.band), inkA = (a) => C.rgba(T.bandInk, a)
+      const T = C.themeFor(opts, el), COL = C.colors(M, T, T.band), inkA = (a) => C.rgba(T.bandInk, a)
       const ridgeCv = $('#ridge'), ridgeTip = $('#ridgeTip'), ridgeKey = $('#ridgeKey'), pauseBtn = $('#ridgePause')
       const activeMonths = (v) => v.filter((x) => x > 0).length
       const peopleRows = P.filter((p) => p.top12 && p.monthly).sort((a, b) => a.first.localeCompare(b.first))

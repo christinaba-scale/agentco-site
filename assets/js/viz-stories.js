@@ -19,5 +19,5 @@
   const keys = Object.keys(slices)
   if (!keys.length) return
 
-  C.stories.render(el, window.PY9, { featured: { version: F.version, slices }, slices: keys })
+  C.stories.render(el, window.PY9, { featured: { version: F.version, slices }, slices: keys, hideResults: true })
 })()

@@ -67,7 +67,7 @@
     mount(el, D, opts) {
       const M = C.model(D), L = C.life(), mt = C.mount(el, HTML, 'tl'), { $, $$ } = mt
       const { months, NM, P, PID, APP, APPS, DATED, total, SM, SN, at, nowX, seenEnd, activeIn, tenureIn, SLICES, SL } = M
-      const T = C.theme(opts, el), COL = C.colors(M, T)
+      const T = C.themeFor(opts, el), COL = C.colors(M, T)
       // without onPerson the people rows are plain rows: no button, pointer or "Open" label
       const onPerson = opts.onPerson || (() => {}), rowTag = opts.onPerson ? 'button' : 'div'
       const reduce = C.reduce

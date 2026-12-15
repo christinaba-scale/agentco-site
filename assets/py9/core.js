@@ -34,7 +34,7 @@
   const CSS_VAR = { ink: '--ink', ink80: '--ink-80', inkSoft: '--ink-soft', grey60: '--grey-60', grey80: '--grey-80', line: '--line', ground: '--ground', paper: '--paper', data: '--data' }
   const hexMix = (a, b, t) => '#' + [1, 3, 5].map((i) => { const x = parseInt(a.slice(i, i + 2), 16), y = parseInt(b.slice(i, i + 2), 16); return Math.round(x + (y - x) * t).toString(16).padStart(2, '0') }).join('').toUpperCase()
   // the theme for one mount; with an el, keys that differ from the defaults go onto it as CSS vars
-  function theme(opts, el) {
+  function themeFor(opts, el) {
     const t = Object.assign({}, THEME_DEFAULT, C.theme, opts && opts.theme)
     if (el) {
       const mine = new Set((el.dataset.py9Vars || '').split(' ').filter(Boolean))
@@ -163,5 +163,5 @@
     return m
   }
 
-  Object.assign(C, { MON, fmt, kfmt, mLabel, dLabel, esc, rgba, initials, tipRow, reduce, NOW, NOW_M, tenureEnd, tenureLabel, BRAND, PALETTE, THEME_DEFAULT, theme, colors, hexMix, NAME, STATUS, TEAM_L, status, ARROW, showTip, hideTip, prep, life, mount, component, model })
+  Object.assign(C, { MON, fmt, kfmt, mLabel, dLabel, esc, rgba, initials, tipRow, reduce, NOW, NOW_M, tenureEnd, tenureLabel, BRAND, PALETTE, THEME_DEFAULT, themeFor, colors, hexMix, NAME, STATUS, TEAM_L, status, ARROW, showTip, hideTip, prep, life, mount, component, model })
 })()

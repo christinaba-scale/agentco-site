@@ -21,7 +21,7 @@
     mount(el, D, opts) {
       const F = opts.featured || window.PY9_FEATURED || { slices: {} }
       const SL = C.model(D).SL, L = C.life(), m = C.mount(el, HTML), { $, $$ } = m
-      C.theme(opts, el)
+      C.themeFor(opts, el)
       const itemsOf = (ks) => ks.flatMap((k) => ((F.slices[k] || {}).sets || []).map((set) => ({ k, set, tasks: ((F.slices[k] || {}).tasks || []).filter((t) => t.set === set.id) })))
       let keys = opts.slices || ['s1', 's2'], items = itemsOf(keys)
       if (opts.only) {
