@@ -11,9 +11,11 @@
   --slate-hover: #384654;   /* not in Figma: hover on slate buttons */
   --slate-well: #3B4A58;    /* not in Figma: the video frame's fill while its file is missing */
 
-  /* Type (Figma) */
-  --display: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;   /* headlines and the italic lines */
-  --body: 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;   /* running text, buttons, the video headline */
+  /* Type. Every font is Inter (Christina, 2026-12-15). Figma set IBM Plex Sans for --display and Geist for --body; the comments
+     below that name them give Figma's sizes and spacing, which still apply. The two roles keep their own sizes and letter-spacing. */
+  --display: 'Inter', 'Helvetica Neue', Arial, sans-serif;   /* headlines and the italic lines */
+  --body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;   /* running text, buttons, the video headline */
+  --display-inter: var(--display); --body-inter: var(--body);   /* the same two, under names the Cam's own tokens don't shadow (site.css #tests) */
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;   /* the citation block only; a system font, nothing is loaded */
 
   --head: 64px;     /* the fixed top bar: a white fade, the mark and links centred in its top 64 px (Christina, 2026-12-14) */
