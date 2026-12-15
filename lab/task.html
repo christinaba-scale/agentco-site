@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="../assets/css/scale.css?v=20261215-12"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
 <link rel="stylesheet" href="../assets/css/site.css?v=20261215-12">
 <link rel="stylesheet" href="../assets/css/viz.css?v=20261215-12"><!-- shared layer for the PY9 components in assets/py9/ -->
-<!-- VIZ: stories (CSS) -->
-<link rel="stylesheet" href="../assets/css/viz-stories.css?v=20261215-12">
+<!-- VIZ: task brief (CSS) -->
+<link rel="stylesheet" href="../assets/css/viz-task.css?v=20261215-13">
 <script>
   document.documentElement.classList.add('js');
   // Media slots call this from onerror when their file is missing, so the slot shows its label instead.
@@ -26,47 +26,25 @@
 <!-- ============================================================ EXAMPLE TASK -->
 <section class="panel" id="task">
   <div class="wrap">
-    <h2 class="h2 reveal">One task, start to finish.</h2>
+    <h2 class="h2 reveal">Two tasks, start to finish.</h2>
     <hr class="rule">
     <div class="row">
-      <p class="aside"><span class="draft">[Task title].</span> What the agent was asked, what it did across apps, and how it was graded.</p>
-      <div class="tk-intro reveal">
-        <p class="tk-lead">Three storylines from the company’s records, each with the task built on it. Pick one to read the conversation, then the prompt the agent gets and what the grader checks.</p>
-        <p class="small dim">Numbered markers show the records each task rests on, not records an agent touched.</p>
+      <p class="aside">What the agent was asked, what it found across apps, how it was graded and what it did.</p>
+      <div class="tt-intro reveal">
+        <p class="tt-lead">Two tasks built on the company’s records: one asked in a single message, one over a conversation. Each shows the context the agent found, the rubric, and two runs side by side.</p>
+        <p class="small dim">Runs are labelled A and B; which models ran them is held until results are published.</p>
         <p class="small draft tk-note">[Sample records; data/legal clearance pending]</p>
       </div>
     </div>
-    <!-- storylines and their sample tasks (assets/js/viz-stories.js mounts PY9C.stories here) -->
-    <div class="viz tk-stories reveal" id="tkStories"></div>
-    <div class="task reveal">
-      <div class="task-col">
-        <span class="small dim"><span class="tk-n">1</span>Prompt</span>
-        <p class="tk-state small">Shown above, in each task card, with what the grader checks.</p>
-        <div class="todo"><b>Task prompt</b>Build as an HTML card: who asks, in which app, at what moment. Reuse the .msg styles from universe/index.html.</div>
-      </div>
-      <div class="task-col">
-        <span class="small dim"><span class="tk-n">2</span>What the agent did</span>
-        <p class="tk-state small">Coming at launch.</p>
-        <div class="todo"><b>Trajectory</b>Step list of tool calls and the records they touched, each record as a card (reuse .rec / .msg and trail.js helpers). Cleared, de-identified records only.</div>
-      </div>
-      <div class="task-col">
-        <span class="small dim"><span class="tk-n">3</span>Grading</span>
-        <p class="tk-state small">Coming at launch.</p>
-        <div class="todo"><b>Rubric and result</b>Each check with pass/fail shown by text and position, never red/green. No model names until results are locked.</div>
-      </div>
-    </div>
+    <!-- tabs and task briefs (assets/js/viz-task.js mounts window.PY9_TASKRUNS here) -->
+    <div class="viz tt reveal" id="ttMount"></div>
   </div>
 </section>
 
 </main>
-<script src="../assets/py9/data.js?v=20261215-12"></script>
-<script src="../assets/py9/core.js?v=20261215-12"></script>
 <script src="../assets/py9/app-icons.js?v=20261215-12"></script>
-<script src="../assets/py9/featured.js?v=20261215-12"></script>
-<script src="../assets/py9/records.js?v=20261215-12"></script>
-<script src="../assets/py9/task.js?v=20261215-12"></script>
-<script src="../assets/py9/stories.js?v=20261215-12"></script>
-<script src="../assets/js/viz-stories.js?v=20261215-12"></script>
+<script src="task-runs-stub.js?v=20261215-13"></script><!-- swap for ../assets/data/task-runs.js once task-data lands it -->
+<script src="../assets/js/viz-task.js?v=20261215-13"></script>
 <script src="../assets/js/site.js?v=20261215-12"></script>
 </body>
 </html>
