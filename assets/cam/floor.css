@@ -75,8 +75,9 @@
 .cam-floor .tip.on { opacity: 1; }
 .cam-floor .tip b { display: block; font: 400 16px/1.2 var(--display); margin-bottom: 4px; }
 .cam-floor .tip .r { opacity: .72; }
+.cam-floor .tip .q.qb { -webkit-line-clamp: 5; opacity: .8; font-size: 12px; }
 .cam-floor .tip .xav { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 6px; border: 1px solid currentColor; font: 400 9px/1 var(--body); letter-spacing: 0; vertical-align: 2px; }
-.cam-floor .tip .q { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(69, 86, 102, .2); display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.cam-floor .tip .q { white-space: pre-line; overflow-wrap: anywhere; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(69, 86, 102, .2); display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
 .cam-floor .st { position: absolute; top: -9px; right: 10px; display: flex; gap: 4px; pointer-events: none; }
 .cam-floor .chip { display: none; align-items: center; justify-content: center; height: 18px; min-width: 24px; padding: 0 6px; background: var(--well); border: 1px solid rgb(var(--c) / .55); font-size: 11px; line-height: 1; letter-spacing: 0; color: var(--cream); }
 .cam-floor .chip.on { display: inline-flex; animation: cf-chip-in 220ms var(--ease); }
@@ -122,17 +123,22 @@
 .cam-floor .log-sp { position: relative; width: 100%; }
 .cam-floor .lr { position: absolute; left: 0; right: 0; display: grid; grid-template-columns: 56px 14px minmax(0, 1fr); gap: 0 8px; align-items: start; padding: 8px 8px 0 14px; font-size: 12.5px; line-height: 1.3; border-top: 1px solid rgb(var(--c) / .07); cursor: pointer; }
 .cam-floor .log-sp { will-change: transform; }
-.cam-floor .lr:hover .lr-s, .cam-floor .lr.sel .lr-s { -webkit-line-clamp: unset; }
-.cam-floor .lr:hover:not(.bot), .cam-floor .lr.sel { height: auto !important; z-index: 2; background: linear-gradient(rgb(var(--c) / .08), rgb(var(--c) / .08)), var(--slate); box-shadow: 0 1px 0 rgb(var(--c) / .12); }
-.cam-floor .lr:hover { background: rgb(var(--c) / .07); }
-.cam-floor .lr.sel { background: rgb(var(--c) / .16); }
+.cam-floor .lr-b { display: none; margin-top: 6px; padding-top: 6px; border-top: 1px solid rgb(var(--c) / .12); white-space: pre-line; overflow-wrap: anywhere; color: rgb(var(--c) / .7); font-size: 12.5px; }
+.cam-floor .lr:hover .lr-s { -webkit-line-clamp: 12; }
+.cam-floor .lr:hover .lr-b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 8; overflow: hidden; }
+.cam-floor .lr.sel .lr-s { -webkit-line-clamp: unset; }
+.cam-floor .lr.sel .lr-b { display: block; }
+.cam-floor .lr.sel .lr-m { max-height: 340px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-bottom: 8px; }
+.cam-floor .lr:hover:not(.bot), .cam-floor .lr.sel { height: auto !important; z-index: 2; background: linear-gradient(rgb(var(--c) / .08), rgb(var(--c) / .08)), var(--slate); box-shadow: 0 1px 0 rgb(var(--c) / .3); }
+.cam-floor .lr.bot:hover { background: rgb(var(--c) / .04); }
+.cam-floor .lr.sel { background: linear-gradient(rgb(var(--c) / .16), rgb(var(--c) / .16)), var(--slate); }
 .cam-floor .lr-t { color: rgb(var(--c) / .55); font-variant-numeric: tabular-nums; font-size: 11.5px; padding-top: 1px; }
 .cam-floor .lr-i img { width: 14px; height: 14px; display: block; margin-top: 1px; }
 .cam-floor .lr-m { min-width: 0; }
 .cam-floor .lr-w { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cam-floor .lr-w .k { color: rgb(var(--c) / .55); }
 .cam-floor .lr-w .g { color: rgb(var(--c) / .42); }
-.cam-floor .lr-s { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 3px; color: rgb(var(--c) / .82); font-family: var(--display); font-size: 13px; }
+.cam-floor .lr-s { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; overflow-wrap: anywhere; margin-top: 3px; color: rgb(var(--c) / .82); font-family: var(--display); font-size: 13px; }
 .cam-floor .xi { display: inline-grid; place-items: center; width: 17px; height: 15px; margin-right: 5px; border: 1px solid rgb(var(--c) / .55); font-size: 8.5px; letter-spacing: 0; vertical-align: 1px; color: rgb(var(--c) / .8); }
 .cam-floor .lr.bot { cursor: default; color: rgb(var(--c) / .55); }
 .cam-floor .lr.bot .bot-i { margin-top: 3px; }

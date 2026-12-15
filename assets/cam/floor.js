@@ -76,9 +76,9 @@
     const rec = []
     for (let i = 0; i + STRIDE <= d.rec.length; i += STRIDE) {
       const v = (n) => d.rec[i + F(n)]
-      const x = v('text'), c = v('ctx'), ki = Array.isArray(d.kind) ? d.kind[i / STRIDE] : -1
+      const x = v('text'), c = v('ctx'), ki = Array.isArray(d.kind) ? d.kind[i / STRIDE] : -1, bi = Array.isArray(d.body) ? d.body[i / STRIDE] : -1
       const kd = Array.isArray(D.kinds) && ki >= 0 ? D.kinds[ki] : null
-      rec.push({ i: rec.length, kind: kd || null, km: (ki >= 0 && KM[ki]) || null, t: v('t'), app: D.apps[v('app')], type: D.types[v('type')], who: v('who'), ctx: c >= 0 ? D.ctx[c] : '', text: TEXT && x >= 0 ? D.text[x] : null })
+      rec.push({ i: rec.length, kind: kd || null, km: (ki >= 0 && KM[ki]) || null, t: v('t'), app: D.apps[v('app')], type: D.types[v('type')], who: v('who'), ctx: c >= 0 ? D.ctx[c] : '', text: TEXT && x >= 0 ? D.text[x] : null, body: TEXT && bi >= 0 ? D.text[bi] : null })
     }
     rec.sort((a, b) => a.t - b.t); rec.forEach((r, i) => { r.i = i })
     const groups = {}
@@ -96,8 +96,10 @@
       else { run = null; items.push({ t: r.t, r }) }
     })
     const cum = [0]
-    // Row height follows the text: up to 3 lines of about 34 characters; hover or select shows the rest over the rows below.
-    items.forEach((it) => cum.push(cum[cum.length - 1] + (it.bot ? 30 : it.r.text ? 45 + 17 * (Math.min(3, Math.ceil(it.r.text.length / 34)) - 1) : 40)))
+    // Row height follows the text: up to 3 visual lines (about 30 characters each, line breaks kept); hover or select shows the rest,
+    // and the body (email, commit or PR description), over the rows below.
+    const vlines = (t) => t.split('\n').reduce((a, ln) => a + Math.max(1, Math.ceil(ln.length / 30)), 0)
+    items.forEach((it) => { const t = it.bot ? null : it.r.text || it.r.body; cum.push(cum[cum.length - 1] + (it.bot ? 30 : t ? 45 + 17 * (Math.min(3, vlines(t)) - 1) : 40)) })
     // Desk states: Slack lines (typing), code (commit, PR) and meetings, each per persona.
     const sl = {}, cd = {}, mt = {}
     rec.forEach((r) => {
@@ -335,7 +337,7 @@
       '<span class="lr-i" aria-hidden="true">' + iconHTML(r.app) + '</span><span class="lr-m"><span class="lr-w">' +
       (!p && r.km && r.km.t === 'extra' && r.kind ? '<span class="xi" title="Not in the core cast">' + esc(initials(r.kind)) + '</span>' : '') + esc(p ? shortName(p[0]) : whoLabel(r)) +
       ' <span class="k">' + esc(r.type) + '</span>' + (r.ctx ? ' <span class="g">' + esc(r.ctx) + '</span>' : '') + '</span>' +
-      (r.text ? '<span class="lr-s" title="' + esc(r.text) + '">' + esc(r.text) + '</span>' : '') + '</span></div>'
+      (r.text || r.body ? '<span class="lr-s">' + esc(r.text || r.body) + '</span>' : '') + (r.text && r.body ? '<span class="lr-b">' + esc(r.body) + '</span>' : '') + '</span></div>'
   }
   // Rows are kept between frames; a burst slides the list down on an eased offset instead of jumping.
   let rowEls = new Map(), slide = 0, slideAt = 0
@@ -474,7 +476,7 @@
     const name = extra ? '<span class="xav">' + esc(initials(r.kind)) + '</span>' + esc(r.kind) : esc(p ? p[0] : whoLabel(r))
     return '<b>' + name + '</b>' + (sub ? '<div class="r">' + esc(sub) + '</div>' : '') + '<div>' + (NAME[r.app] || r.app) + ' · ' + esc(r.type) + (r.ctx ? ' · ' + esc(r.ctx) : '') + '</div>' +
       '<div class="r">' + dateLabel(days[S.day].date) + ', ' + hms(r.t) + '</div>' +
-      (r.text ? '<div class="q">' + esc(r.text) + '</div>' : '')
+      (r.text ? '<div class="q">' + esc(r.text) + '</div>' : '') + (r.body ? '<div class="q qb">' + esc(r.body) + '</div>' : '')
   }
   function cellAt(u, e) {
     if (!u || !u.cv || !u.geo) return null
