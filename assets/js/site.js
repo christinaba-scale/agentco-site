@@ -227,3 +227,16 @@
     }
   }
 })();
+
+/* 7. Security Cam. The iframe in #tests posts its content height; size it to fit, and drop the placeholder hatch. */
+(() => {
+  const cam = document.querySelector('.cam');
+  const frame = cam && cam.querySelector('iframe');
+  if (!frame) return;
+  addEventListener('message', (e) => {
+    const m = e.data;
+    if (e.source !== frame.contentWindow || !m || m.type !== 'viz-height' || !m.h) return;
+    frame.style.height = Math.ceil(m.h) + 'px';
+    cam.classList.remove('empty');
+  });
+})();

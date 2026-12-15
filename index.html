@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400&family=IBM+Plex+Sans:ital,wght@0,400;1,400&family=Inter:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/scale.css?v=20261214-10"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
-<link rel="stylesheet" href="assets/css/site.css?v=20261214-10">
+<link rel="stylesheet" href="assets/css/scale.css?v=20261215-1"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
+<link rel="stylesheet" href="assets/css/site.css?v=20261215-1">
 <script>
   document.documentElement.classList.add('js');
   // Media slots call this from onerror when their file is missing, so the slot shows its label instead.
@@ -136,15 +136,14 @@
   <div class="wrap">
     <h2 class="h2 reveal">Real work, in a real workspace.</h2>
     <hr class="rule">
+    <!-- The Security Cam (office floor), owned by the camviz team; assets/cam/ is a copy made by tools/sync-cam.py. It replaces the planned what-it-tests diagram. -->
+    <figure class="slot cam empty reveal">
+      <iframe src="assets/cam/index.html" title="One real day at the company, replayed" loading="lazy" scrolling="no"></iframe>
+      <figcaption class="slot-l"><b>Security Cam</b><span>assets/cam/index.html</span><span>run tools/sync-cam.py to copy it from the gallery</span></figcaption>
+    </figure>
     <div class="row">
       <p class="aside draft">[Two sentences: what an agent is handed, and what counts as finishing the job.]</p>
       <div>
-        <!-- SLOT what-it-tests: one diagram, made in Figma and exported as SVG. No node graphs or glowing streams. -->
-        <figure class="slot reveal" style="aspect-ratio: 2/1">
-          <img class="contain" src="assets/img/what-it-tests.svg" alt="[Describe the diagram]" loading="lazy" onerror="slotEmpty(this)">
-          <figcaption class="slot-l"><b>What it tests: diagram</b><span>assets/img/what-it-tests.svg</span><span>2:1 · ~2400×1200 viewBox · Figma export</span><span>The agent inside the frozen workspace, apps as labelled boxes</span></figcaption>
-        </figure>
-
         <ul class="facts reveal">
           <li class="draft">[83] tasks</li>
           <li class="draft">[11] apps</li>
@@ -353,7 +352,7 @@
   </div>
 </footer>
 
-<script src="assets/data/leaderboard.js?v=20261214-10"></script>
-<script src="assets/js/site.js?v=20261214-10"></script>
+<script src="assets/data/leaderboard.js?v=20261215-1"></script>
+<script src="assets/js/site.js?v=20261215-1"></script>
 </body>
 </html>

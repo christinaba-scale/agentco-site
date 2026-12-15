@@ -111,7 +111,10 @@
 .lb-empty p { color: var(--slate); }
 .lb-note { margin-top: 16px; }
 
-/* WHAT IT TESTS: the diagram, a ruled line of draft counts, three columns */
+/* WHAT IT TESTS: the Security Cam (an iframe that reports its own height), a ruled line of draft counts, three columns */
+.cam { margin-bottom: 48px; }
+.cam > iframe { position: relative; z-index: 1; display: block; width: 100%; height: 760px; border: 0; }
+.cam.empty > iframe { visibility: hidden; }
 .facts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 32px; padding: 16px 0; border-block: 1px solid rgb(var(--fg) / var(--rule)); font-size: 14px; line-height: 1.4; letter-spacing: 0; }
 .points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 48px; }
 .points > div { display: grid; gap: 12px; align-content: start; }
