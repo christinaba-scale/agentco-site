@@ -20,9 +20,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400&family=IBM+Plex+Sans:ital,wght@0,400;1,400&family=Inter:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/scale.css?v=20261215-7"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
-<link rel="stylesheet" href="assets/css/site.css?v=20261215-7">
-<link rel="stylesheet" href="assets/cam/floor.css?v=20261215-7">
+<link rel="stylesheet" href="assets/css/scale.css?v=20261215-8"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
+<link rel="stylesheet" href="assets/css/site.css?v=20261215-8">
+<link rel="stylesheet" href="assets/cam/floor.css?v=20261215-8">
+<link rel="stylesheet" href="assets/css/viz.css?v=20261215-8"><!-- shared layer for the PY9 components in assets/py9/ -->
+<!-- VIZ: timeline (CSS) -->
+<!-- VIZ: stories (CSS) -->
+<!-- VIZ: band (CSS) -->
 <script>
   document.documentElement.classList.add('js');
   // Media slots call this from onerror when their file is missing, so the slot shows its label instead.
@@ -365,12 +369,19 @@
   </div>
 </footer>
 
-<script src="universe/data.js"></script>
-<script src="assets/cam/app-icons.js?v=20261215-7"></script><!-- the Security Cam: logos, data, meetings, then the component -->
-<script src="assets/cam/cam.js?v=20261215-7"></script>
-<script src="assets/cam/meetings.js?v=20261215-7"></script>
-<script src="assets/cam/floor.js?v=20261215-7"></script><!-- the universe's counts, for #tests (site.js section 8) -->
-<script src="assets/data/leaderboard.js?v=20261215-7"></script>
-<script src="assets/js/site.js?v=20261215-7"></script>
+<!-- PY9 data and component core (assets/py9/, copied by tools/sync-py9.py). data.js sets window.PY9 (#tests numbers, site.js section 8);
+     core.js sets window.PY9C; app-icons.js sets PY9C.ICONS for both the components and the Cam, so the Cam's identical copy isn't loaded. -->
+<script src="assets/py9/data.js?v=20261215-8"></script>
+<script src="assets/py9/core.js?v=20261215-8"></script>
+<script src="assets/py9/app-icons.js?v=20261215-8"></script>
+<!-- VIZ: timeline (JS) -->
+<!-- VIZ: stories (JS) -->
+<!-- VIZ: band (JS) -->
+<!-- the Security Cam: data, meetings, then the component -->
+<script src="assets/cam/cam.js?v=20261215-8"></script>
+<script src="assets/cam/meetings.js?v=20261215-8"></script>
+<script src="assets/cam/floor.js?v=20261215-8"></script>
+<script src="assets/data/leaderboard.js?v=20261215-8"></script>
+<script src="assets/js/site.js?v=20261215-8"></script>
 </body>
 </html>

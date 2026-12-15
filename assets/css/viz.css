@@ -1,0 +1,35 @@
+/* VIZ: the shared layer for the PY9 landing components (assets/py9/, never edited). Each section worker adds
+   assets/css/viz-<name>.css for its own component and puts class="viz" on the element it mounts into.
+
+   Inside .viz the landing's own custom-property names point at the page's tokens, so rules ported from the landing
+   styles.css keep their var() names and follow the panel: --fg flips between slate and cream panels (scale.css).
+   Collisions with scale.css: components emit .chip (gets the page's pill, on purpose), .h3 (page display type),
+   .on, and the timeline's "Show everyone" .btn.quiet (gets the page's slate pill). Canvas colours live in the JS. */
+.viz {
+  --ink: rgb(var(--fg));
+  --ink-80: rgb(var(--fg) / .9);
+  --ink-soft: rgb(var(--fg) / .7);
+  --grey-60: rgb(var(--fg) / .5);
+  --grey-80: rgb(var(--fg) / .3);
+  --line: rgb(var(--fg) / var(--rule));
+  --ground: transparent;
+  --paper: rgb(var(--fg) / .06);
+  --sans: var(--body);
+  --mono: var(--body);
+}
+.viz [hidden] { display: none !important; }
+.viz b, .viz strong { font-weight: 400; }
+.viz button { font: inherit; color: inherit; }
+/* the landing's mono caps labels: one weight, no caps, Geist (as the viewer's restyle did) */
+.viz .mono { font: 400 14px/1.3 var(--body); letter-spacing: 0; text-transform: none; }
+
+/* One #tip per page, created by core.js on first hover; it floats over slate and cream alike, so it's slate with a shadow. */
+#tip { position: fixed; z-index: 50; pointer-events: none; max-width: 320px; padding: 10px 12px; background: var(--slate); color: var(--cream); font: 400 14px/1.3 var(--body); letter-spacing: 0; box-shadow: 0 2px 12px rgb(0 0 0 / .25); opacity: 0; transition: opacity .12s; }
+#tip.on { opacity: 1; }
+#tip b { font-weight: 400; }
+#tip .m { display: block; margin-bottom: 4px; font-size: 12px; color: rgb(247 244 235 / .7); }
+#tip table { border-collapse: collapse; margin-top: 4px; }
+#tip td { padding: 1px 0; font-size: 12px; font-variant-numeric: tabular-nums; }
+#tip td:last-child { padding-left: 16px; text-align: right; }
+#tip td i { display: inline-block; width: 7px; height: 7px; margin-right: 6px; }
+@media (prefers-reduced-motion: reduce) { #tip { transition: none; } }

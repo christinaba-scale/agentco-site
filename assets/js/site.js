@@ -246,7 +246,7 @@
   }, { threshold: [0, .3] }).observe(el);
 })();
 
-/* 8. Interaction space (#tests): the universe numbers and their sublines come from universe/data.js (window.PY9), as the PY9 landing page's
+/* 8. Interaction space (#tests): the universe numbers and their sublines come from assets/py9/data.js (window.PY9), as the PY9 landing page's
    figures do, so they can't drift from the viewer. */
 (() => {
   const P = window.PY9, D = P && P.meta;
