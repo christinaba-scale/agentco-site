@@ -940,32 +940,6 @@ window.PY9_FEATURED = {
       "1618429220.011700",
       "1618433370.016000",
       "1618433729.017500"
-     ],
-     "results": [
-      {
-       "model": "Claude Fable 5.2",
-       "passed": 17,
-       "total": 17,
-       "all": true
-      },
-      {
-       "model": "Claude Fable 5.2",
-       "passed": 14,
-       "total": 17,
-       "all": false
-      },
-      {
-       "model": "GPT-6.3 Astra",
-       "passed": 17,
-       "total": 17,
-       "all": true
-      },
-      {
-       "model": "GPT-6.3 Astra",
-       "passed": 16,
-       "total": 17,
-       "all": false
-      }
      ]
     },
     {
@@ -993,32 +967,6 @@ window.PY9_FEATURED = {
       "1614042003.002800",
       "1615583648.006700",
       "1615673443.007600"
-     ],
-     "results": [
-      {
-       "model": "Claude Fable 5.2",
-       "passed": 27,
-       "total": 27,
-       "all": true
-      },
-      {
-       "model": "Claude Fable 5.2",
-       "passed": 27,
-       "total": 27,
-       "all": true
-      },
-      {
-       "model": "Claude Fable 5.2",
-       "passed": 26,
-       "total": 27,
-       "all": false
-      },
-      {
-       "model": "GPT-6.2 Astra",
-       "passed": 25,
-       "total": 27,
-       "all": false
-      }
      ]
     },
     {
@@ -1042,32 +990,6 @@ window.PY9_FEATURED = {
       "1611107592.000300",
       "1614089773.000500",
       "1615260096.004900"
-     ],
-     "results": [
-      {
-       "model": "Claude Fable 5.2",
-       "passed": 34,
-       "total": 34,
-       "all": true
-      },
-      {
-       "model": "Claude Fable 5.2",
-       "passed": 34,
-       "total": 34,
-       "all": true
-      },
-      {
-       "model": "Claude Fable 5.2",
-       "passed": 34,
-       "total": 34,
-       "all": true
-      },
-      {
-       "model": "GPT-6.2 Astra",
-       "passed": 34,
-       "total": 34,
-       "all": true
-      }
      ]
     },
     {
@@ -1091,20 +1013,6 @@ window.PY9_FEATURED = {
      "cites": [
       "1615812829.071700",
       "1615814920.072300"
-     ],
-     "results": [
-      {
-       "model": "Claude Fable 5.2",
-       "passed": 16,
-       "total": 18,
-       "all": false
-      },
-      {
-       "model": "Claude Fable 5.2",
-       "passed": 15,
-       "total": 18,
-       "all": false
-      }
      ]
     }
    ]
@@ -2190,14 +2098,6 @@ window.PY9_FEATURED = {
       "1652505303.015269",
       "1652505309.336849",
       "1652505434.583279"
-     ],
-     "results": [
-      {
-       "model": "Claude Fable 5.2",
-       "passed": 5,
-       "total": 16,
-       "all": false
-      }
      ]
     },
     {
@@ -2221,20 +2121,6 @@ window.PY9_FEATURED = {
       "1652370909.300839",
       "1652379069.243829",
       "1652392364.381599"
-     ],
-     "results": [
-      {
-       "model": "Claude Fable 5.2",
-       "passed": 0,
-       "total": 50,
-       "all": false
-      },
-      {
-       "model": "GPT-6.3 Astra",
-       "passed": 0,
-       "total": 50,
-       "all": false
-      }
      ]
     },
     {
@@ -2259,14 +2145,6 @@ window.PY9_FEATURED = {
       "1643036049.000100",
       "1643044543.000400",
       "1644630176.880609"
-     ],
-     "results": [
-      {
-       "model": "Claude Fable 5.2",
-       "passed": 19,
-       "total": 19,
-       "all": true
-      }
      ]
     }
    ]
@@ -2524,32 +2402,6 @@ window.PY9_FEATURED = {
       "1680548905.675469",
       "1680549039.990189",
       "1680549270.388589"
-     ],
-     "results": [
-      {
-       "model": "Claude Fable 5.2",
-       "passed": 6,
-       "total": 31,
-       "all": false
-      },
-      {
-       "model": "Claude Fable 5.2",
-       "passed": 6,
-       "total": 31,
-       "all": false
-      },
-      {
-       "model": "Claude Fable 5.2",
-       "passed": 6,
-       "total": 31,
-       "all": false
-      },
-      {
-       "model": "GPT-6.3 Astra",
-       "passed": 7,
-       "total": 31,
-       "all": false
-      }
      ]
     }
    ]
@@ -2872,8 +2724,7 @@ window.PY9_FEATURED = {
       "1711129156.970129",
       "1711133571.959349",
       "1711133609.058019"
-     ],
-     "results": []
+     ]
     },
     {
      "id": "s4-deposit-yield",
@@ -2895,32 +2746,6 @@ window.PY9_FEATURED = {
       "1711893157.158499",
       "1711893211.303079",
       "1711915739.792529"
-     ],
-     "results": [
-      {
-       "model": "Claude Fable 5.2",
-       "passed": 15,
-       "total": 15,
-       "all": true
-      },
-      {
-       "model": "GPT-6.2 Astra",
-       "passed": 15,
-       "total": 15,
-       "all": true
-      },
-      {
-       "model": "GPT-6.2 Astra",
-       "passed": 15,
-       "total": 15,
-       "all": true
-      },
-      {
-       "model": "GPT-6.2 Astra",
-       "passed": 15,
-       "total": 15,
-       "all": true
-      }
      ]
     }
    ]
@@ -3349,20 +3174,6 @@ window.PY9_FEATURED = {
       "1752432581.123979",
       "1752432977.619759",
       "1752483328.697569"
-     ],
-     "results": [
-      {
-       "model": "Claude Fable 5.2",
-       "passed": 20,
-       "total": 21,
-       "all": false
-      },
-      {
-       "model": "GPT-6.2 Astra",
-       "passed": 21,
-       "total": 21,
-       "all": true
-      }
      ]
     },
     {
@@ -3387,20 +3198,6 @@ window.PY9_FEATURED = {
       "ENG-4291",
       "ENG-4309",
       "ENG-4743"
-     ],
-     "results": [
-      {
-       "model": "Claude Fable 5.2",
-       "passed": 17,
-       "total": 17,
-       "all": true
-      },
-      {
-       "model": "GPT-6.2 Astra",
-       "passed": 17,
-       "total": 17,
-       "all": true
-      }
      ]
     }
    ]

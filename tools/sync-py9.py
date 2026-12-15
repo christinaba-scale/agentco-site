@@ -3,8 +3,10 @@
 
 The site-iteration agent owns them; the benchmark page mounts them in its own sections (assets/js/viz-*.js)
 with its own styles (assets/css/viz*.css). Run this after they ship a change, then check the page.
-Every file is copied byte for byte; anything else in assets/py9/ is removed. Never edit the copies.
+Every file is copied byte for byte, except that featured.js loses its tasks' model results (hard rules 1 and 2:
+no model names or scores ship until results lock). Anything else in assets/py9/ is removed. Never edit the copies.
 """
+import json
 import shutil
 import sys
 from pathlib import Path
@@ -29,10 +31,20 @@ FILES = {
 }
 
 
+def strip_results(path):
+    head, sep, body = path.read_text().partition("window.PY9_FEATURED = ")
+    data = json.loads(body.strip().rstrip(";"))
+    for sl in data["slices"].values():
+        for task in sl.get("tasks", []):
+            task.pop("results", None)
+    path.write_text(head + sep + json.dumps(data, ensure_ascii=False, indent=1) + ";\n")
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for src, dst in FILES.items():
         shutil.copyfile(SRC / src, OUT / dst)
+    strip_results(OUT / "featured.js")
 
     for stale in OUT.iterdir():
         if stale.name not in FILES.values():
