@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- Dev harness for #task only; delete before hand-off. Copy any change to the #task markup below back into index.html. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness: #task</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400&family=IBM+Plex+Sans:ital,wght@0,400;1,400&family=Inter:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/scale.css?v=20261215-12"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
+<link rel="stylesheet" href="../assets/css/site.css?v=20261215-12">
+<link rel="stylesheet" href="../assets/css/viz.css?v=20261215-12"><!-- shared layer for the PY9 components in assets/py9/ -->
+<!-- VIZ: stories (CSS) -->
+<link rel="stylesheet" href="../assets/css/viz-stories.css?v=20261215-12">
+<script>
+  document.documentElement.classList.add('js');
+  // Media slots call this from onerror when their file is missing, so the slot shows its label instead.
+  function slotEmpty(el) { var s = el.closest('.slot'); if (s) s.classList.add('empty'); }
+</script>
+<style>.js .reveal { opacity: 1; transform: none; }</style>
+</head>
+<body>
+<main id="main">
+
+<!-- ============================================================ EXAMPLE TASK -->
+<section class="panel" id="task">
+  <div class="wrap">
+    <h2 class="h2 reveal">One task, start to finish.</h2>
+    <hr class="rule">
+    <div class="row">
+      <p class="aside"><span class="draft">[Task title].</span> What the agent was asked, what it did across apps, and how it was graded.</p>
+      <div class="tk-intro reveal">
+        <p class="tk-lead">Three storylines from the company’s records, each with the task built on it. Pick one to read the conversation, then the prompt the agent gets and what the grader checks.</p>
+        <p class="small dim">Numbered markers show the records each task rests on, not records an agent touched.</p>
+        <p class="small draft tk-note">[Sample records; data/legal clearance pending]</p>
+      </div>
+    </div>
+    <!-- storylines and their sample tasks (assets/js/viz-stories.js mounts PY9C.stories here) -->
+    <div class="viz tk-stories reveal" id="tkStories"></div>
+    <div class="task reveal">
+      <div class="task-col">
+        <span class="small dim"><span class="tk-n">1</span>Prompt</span>
+        <p class="tk-state small">Shown above, in each task card, with what the grader checks.</p>
+        <div class="todo"><b>Task prompt</b>Build as an HTML card: who asks, in which app, at what moment. Reuse the .msg styles from universe/index.html.</div>
+      </div>
+      <div class="task-col">
+        <span class="small dim"><span class="tk-n">2</span>What the agent did</span>
+        <p class="tk-state small">Coming at launch.</p>
+        <div class="todo"><b>Trajectory</b>Step list of tool calls and the records they touched, each record as a card (reuse .rec / .msg and trail.js helpers). Cleared, de-identified records only.</div>
+      </div>
+      <div class="task-col">
+        <span class="small dim"><span class="tk-n">3</span>Grading</span>
+        <p class="tk-state small">Coming at launch.</p>
+        <div class="todo"><b>Rubric and result</b>Each check with pass/fail shown by text and position, never red/green. No model names until results are locked.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="../assets/py9/data.js?v=20261215-12"></script>
+<script src="../assets/py9/core.js?v=20261215-12"></script>
+<script src="../assets/py9/app-icons.js?v=20261215-12"></script>
+<script src="../assets/py9/featured.js?v=20261215-12"></script>
+<script src="../assets/py9/records.js?v=20261215-12"></script>
+<script src="../assets/py9/task.js?v=20261215-12"></script>
+<script src="../assets/py9/stories.js?v=20261215-12"></script>
+<script src="../assets/js/viz-stories.js?v=20261215-12"></script>
+<script src="../assets/js/site.js?v=20261215-12"></script>
+</body>
+</html>

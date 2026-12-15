@@ -32,6 +32,7 @@ assets/py9/                the PY9 landing components (data, core, icons, timeli
 assets/{css,js}/viz-*.     the page's own mounts and styles for #universe and #task; assets/css/viz.css maps the components onto the page's tokens
 MEDIA.md                   where each image and animation goes
 _archive/old-design/       the design before 2026-12-13, including the viewer as it was; delete before hand-off
+lab/                       dev harnesses for single sections (task.html); delete before hand-off
 _share/                    a one-file preview for the team (top bar, hero, pinned panel, welcome, plus the universe viewer) and the script that builds it; delete before hand-off
 ```
 
@@ -137,6 +138,7 @@ grep -n 'href="#"' index.html
 grep -n 'fonts.googleapis' index.html
 grep -rn 'slot-l' index.html   # only if every slot is filled; otherwise remove unused slots
 ls _archive _share             # both folders should be gone
+ls lab                         # the folder should be gone
 ```
 
 ## Open questions
