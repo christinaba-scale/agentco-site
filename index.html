@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400&family=IBM+Plex+Sans:ital,wght@0,400;1,400&family=Inter:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/scale.css?v=20261215-1"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
-<link rel="stylesheet" href="assets/css/site.css?v=20261215-1">
+<link rel="stylesheet" href="assets/css/scale.css?v=20261215-2"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
+<link rel="stylesheet" href="assets/css/site.css?v=20261215-2">
 <script>
   document.documentElement.classList.add('js');
   // Media slots call this from onerror when their file is missing, so the slot shows its label instead.
@@ -131,31 +131,50 @@
   </div>
 </section>
 
-<!-- ============================================================ WHAT IT TESTS -->
-<section class="panel cream" id="tests">
-  <div class="wrap">
-    <h2 class="h2 reveal">Real work, in a real workspace.</h2>
-    <hr class="rule">
+<!-- ============================================================ INTERACTION SPACE ("what it tests" and the universe numbers, merged 2026-12-15)
+     site.js section 8 pins .cz-view and moves the Cam window through three states as you scroll: small and dim beside the side line,
+     full screen, then framed and dim behind the numbers. Without the pin (reduced motion, narrow screens, no JS) it all stacks. -->
+<section class="panel cream cz" id="tests">
+  <div class="cz-pin"><div class="cz-view">
+    <div class="wrap cz-head">
+      <h2 class="h2 reveal">Real work is messy.</h2>
+      <hr class="rule">
+      <div class="row">
+        <p class="aside cz-side">One day at the company, replayed. Every square is a real message, ticket or commit. Agents have to find their task inside all of this.</p>
+        <div class="cz-slot"></div>
+      </div>
+    </div>
+
     <!-- The Security Cam (office floor), owned by the camviz team; assets/cam/ is a copy made by tools/sync-cam.py. It replaces the planned what-it-tests diagram. -->
-    <figure class="slot cam empty reveal">
+    <figure class="wrap slot cam cz-win empty">
       <iframe src="assets/cam/index.html" title="One real day at the company, replayed" loading="lazy" scrolling="no"></iframe>
       <figcaption class="slot-l"><b>Security Cam</b><span>assets/cam/index.html</span><span>run tools/sync-cam.py to copy it from the gallery</span></figcaption>
     </figure>
+
+    <!-- One row, no number twice: the benchmark's counts, then the company's. Records, people, apps and months are filled from
+         universe/data.js by site.js section 8 and stay marked draft until confirmed; tasks and tools wait for the results owner. -->
+    <ul class="wrap cz-stats">
+      <li><b class="draft">[83]</b><small>tasks</small></li>
+      <li><b class="draft">[~284]</b><small>tools</small></li>
+      <li><b class="draft" data-uni="records">[—]</b><small>records</small></li>
+      <li><b class="draft" data-uni="people">[46]</b><small>people</small></li>
+      <li><b class="draft" data-uni="apps">[11]</b><small>apps</small></li>
+      <li><b class="draft" data-uni="months">[90]</b><small>months of records, <span class="draft" data-uni="span">[Feb 2018 to Jul 2025]</span></small></li>
+    </ul>
+  </div></div>
+
+  <div class="wrap cz-more">
     <div class="row">
       <p class="aside draft">[Two sentences: what an agent is handed, and what counts as finishing the job.]</p>
       <div>
-        <ul class="facts reveal">
-          <li class="draft">[83] tasks</li>
-          <li class="draft">[11] apps</li>
-          <li class="draft">[~284] tools</li>
-          <li class="draft">[46] people</li>
-          <li class="draft">[90] months of records</li>
-        </ul>
-
         <div class="points reveal">
           <div><span class="small dim">01</span><h3 class="h3">One frozen workspace.</h3><p>Each task is cut at a fixed moment. Records after it don't exist for the agent.</p></div>
           <div><span class="small dim">02</span><h3 class="h3 draft">Work that crosses apps.</h3><p class="draft">[What a typical task asks for, and how many apps and people it touches.]</p></div>
           <div><span class="small dim">03</span><h3 class="h3 draft">[Graded against what.]</h3><p class="draft">[How grading works: rubric, checks, judges.]</p></div>
+        </div>
+        <div class="uni-cta reveal">
+          <span class="small">Universe frozen at 14 Jul 2025, 14:21 UTC</span>
+          <a class="btn" href="universe/index.html">Explore the universe</a>
         </div>
       </div>
     </div>
@@ -176,19 +195,8 @@
     <hr class="rule">
     <div class="row">
       <p class="aside">A real company's workspace across <span class="draft">[90]</span> months, with consistent fake identities throughout. Every task runs inside it.</p>
-      <div>
-        <div class="stats reveal">
-          <!-- Records and apps: read from universe/data.js (app.js computes figRecords). -->
-          <div><b class="draft">[—]</b><small>records</small></div>
-          <div><b class="draft">[46]</b><small>people</small></div>
-          <div><b class="draft">[90]</b><small>months, <span class="draft">[Feb 2018 to Jul 2025]</span></small></div>
-          <div><b class="draft">[—]</b><small>apps</small></div>
-        </div>
-        <div class="uni-cta reveal">
-          <span class="small">Universe frozen at 14 Jul 2025, 14:21 UTC</span>
-          <a class="btn" href="universe/index.html">Explore the universe</a>
-        </div>
-      </div>
+      <!-- TIMESLICES goes here. Its numbers (records, people, months, apps) and the "frozen at" line moved up to #tests on 2026-12-15. -->
+      <div></div>
     </div>
   </div>
 </section>
@@ -352,7 +360,8 @@
   </div>
 </footer>
 
-<script src="assets/data/leaderboard.js?v=20261215-1"></script>
-<script src="assets/js/site.js?v=20261215-1"></script>
+<script src="universe/data.js"></script><!-- the universe's counts, for #tests (site.js section 8) -->
+<script src="assets/data/leaderboard.js?v=20261215-2"></script>
+<script src="assets/js/site.js?v=20261215-2"></script>
 </body>
 </html>

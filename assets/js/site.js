@@ -6,7 +6,9 @@
       The behaviour comes from the HTML prototype (which used GSAP ScrollTrigger); the layout and colours come from Figma.
    5. Top bar ink: white over the dark sections (hero, video panel, slate panels), slate over the light ones.
    6. Hero load-in video: plays once, then holds its last frame; the title, lines and top bar fade in as it brightens to the photo.
-      The photo (and the text, at once) shows instead with reduced motion or if the video can't play. */
+      The photo (and the text, at once) shows instead with reduced motion or if the video can't play.
+   7. Security Cam: sizes its iframe to the height the Cam reports.
+   8. Interaction space: fills the universe numbers from universe/data.js, and pins the Cam's zoom in, step back on wide screens. */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -184,7 +186,7 @@
   /* 5. Top bar ink. The bar's fade is only 35% white, so slate ink nearly vanishes over dark ground (Christina, 2026-12-14):
      it turns white (.on-dark, scale.css) while the bar's middle is over the hero, the video panel or a slate panel. */
   const bar = document.querySelector('.top');
-  const darks = [...document.querySelectorAll('.hero, .pin, .panel:not(.cream):not(.welcome)')];
+  const darks = [...document.querySelectorAll('.hero, .pin, .panel:not(.cream):not(.welcome), .cz-win')];
   if (bar && darks.length) {
     const ink = () => {
       const y = bar.offsetHeight / 2;
@@ -192,6 +194,7 @@
     };
     addEventListener('scroll', ink, { passive: true });
     addEventListener('resize', ink);
+    addEventListener('cz-paint', ink);  // the Cam window (section 8) moves after the scroll has stopped
     ink();
   }
 
@@ -239,4 +242,99 @@
     frame.style.height = Math.ceil(m.h) + 'px';
     cam.classList.remove('empty');
   });
+})();
+
+/* 8. Interaction space (#tests).
+   Numbers: records, people, apps and months come from universe/data.js (window.PY9), so they can't drift from the viewer.
+   Pin, on screens 900 px and wider without reduced motion: the view sticks for 1.2 screens of scroll, and progress p runs 0 to 1:
+     0.05 to 0.40  the Cam grows from the content column (dim) to the full screen (bright); the side line fades
+     0.50 to 0.80  it steps back to a dim frame under the headline
+     0.62 to 0.92  the six numbers rise in front of it, one after another
+   Anywhere else the section just stacks: side line, the Cam at full width, the numbers, the points. */
+(() => {
+  const D = window.PY9 && window.PY9.meta;
+  if (D) {
+    const mon = d => new Date(d).toLocaleString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+    const a = new Date(D.date_span.first), b = new Date(D.current_date);
+    const set = {
+      records: D.total_records.toLocaleString('en-US'),
+      people: D.total_personas,
+      apps: D.total_services,
+      months: (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + b.getUTCMonth() - a.getUTCMonth() + 1,
+      span: mon(a) + ' to ' + mon(b),
+    };
+    document.querySelectorAll('#tests [data-uni]').forEach(el => { el.textContent = set[el.dataset.uni]; });
+  }
+
+  const cz = document.querySelector('.cz');
+  if (!cz) return;
+  const view = cz.querySelector('.cz-view'), slot = cz.querySelector('.cz-slot'), side = cz.querySelector('.cz-side');
+  const win = cz.querySelector('.cz-win'), frame = win.querySelector('iframe'), stats = cz.querySelector('.cz-stats');
+  const items = [...stats.children];
+  const wide = matchMedia('(min-width: 900px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const TAU = .25, W = 1280;  // TAU: how far the motion trails the scroll, as on the video panel; W: the width the Cam lays out at
+  const clamp = x => Math.min(1, Math.max(0, x));
+  const inOut = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+  const mix = (a, b, t) => a + (b - a) * t;
+  const box = (a, b, t) => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), w: mix(a.w, b.w, t), h: mix(a.h, b.h, t) });
+
+  let on = false, A, B, C, target = 0, cur = 0, raf = 0, last = 0;
+  const measure = () => {
+    const v = view.getBoundingClientRect(), s = slot.getBoundingClientRect(), wrap = cz.querySelector('.cz-head').getBoundingClientRect();
+    const y = s.top - v.top, h = v.height - y - 48;
+    A = { x: s.left - v.left, y, w: s.width, h };
+    B = { x: 0, y: 0, w: v.width, h: v.height };
+    C = { x: wrap.left - v.left, y, w: wrap.width, h };
+  };
+  const paint = p => {
+    const g1 = inOut(clamp((p - .05) / .35)), g2 = inOut(clamp((p - .5) / .3));
+    const r = box(box(A, B, g1), C, g2);
+    Object.assign(win.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px', opacity: mix(mix(.5, 1, g1), .1, g2).toFixed(3) });
+    win.style.pointerEvents = g1 > .98 && g2 < .02 ? 'auto' : 'none';
+    frame.style.transform = `scale(${(r.w / W).toFixed(4)})`;
+    side.style.opacity = (1 - g1).toFixed(3);
+    stats.style.left = C.x + 'px';
+    stats.style.width = C.w + 'px';
+    stats.style.top = (C.y + (C.h - stats.offsetHeight) / 2) + 'px';
+    items.forEach((li, i) => {
+      const t = inOut(clamp((p - .62 - i * .04) / .1));
+      li.style.opacity = t.toFixed(3);
+      li.style.transform = `translate3d(0, ${(16 * (1 - t)).toFixed(1)}px, 0)`;
+    });
+  };
+  const read = () => {
+    const span = cz.querySelector('.cz-pin').offsetHeight - view.offsetHeight;
+    target = span > 0 ? clamp(-cz.querySelector('.cz-pin').getBoundingClientRect().top / span) : 0;
+  };
+  const tick = now => {
+    const dt = Math.max(.001, (now - last) / 1000);
+    last = now;
+    cur += (target - cur) * (1 - Math.exp(-dt / TAU));
+    if (Math.abs(target - cur) < .0004) cur = target;
+    paint(cur);
+    raf = cur === target ? 0 : requestAnimationFrame(tick);
+    dispatchEvent(new Event('cz-paint'));
+  };
+  const kick = () => {
+    if (!on) return;
+    read();
+    if (!raf && cur !== target) { last = performance.now(); raf = requestAnimationFrame(tick); }
+  };
+  const mode = () => {
+    on = wide.matches && !still.matches;
+    cz.classList.toggle('on', on);
+    if (!on) {
+      [win, side, stats, ...items].forEach(el => el.removeAttribute('style'));
+      frame.style.transform = '';  // keep its height: section 7 set it
+      return;
+    }
+    measure(); read(); cur = target; paint(cur);
+    dispatchEvent(new Event('cz-paint'));
+  };
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', mode);
+  addEventListener('load', mode);
+  wide.addEventListener('change', mode);
+  still.addEventListener('change', mode);
+  mode();
 })();
