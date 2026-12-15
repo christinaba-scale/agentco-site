@@ -18,9 +18,14 @@
 /* The title and lines wait for the photo: hidden until site.js adds .text-in as the video brightens (3.05 s), then fade in over the same 0.6 s. */
 .hero-title, .hero-foot { transition: opacity 600ms ease-out; }
 .js .hero:not(.text-in) .hero-title, .js .hero:not(.text-in) .hero-foot { opacity: 0; }
+/* The top bar loads in with them (site.js section 6), white fade and all. It shows if a keyboard user tabs into it first. */
+.top { transition: color var(--dur) var(--ease), opacity 600ms ease-out; }
+.js .top:not(.text-in) { opacity: 0; pointer-events: none; }
+.js .top:not(.text-in):focus-within { opacity: 1; pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) {
   .hero-intro { display: none; }
   .js .hero:not(.text-in) .hero-title, .js .hero:not(.text-in) .hero-foot { opacity: 1; }
+  .js .top:not(.text-in) { opacity: 1; pointer-events: auto; }
 }
 .hero-bg::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / .4); }
 .hero-title { position: relative; font: 400 clamp(52px, 9.375vw, 120px)/.95 var(--display); letter-spacing: -.03em; }

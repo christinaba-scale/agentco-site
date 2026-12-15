@@ -15,7 +15,7 @@ Each slot shows a hatched box with its file name until the file exists. Save the
 | Figure 1–3 | Method | `assets/img/fig-1.svg`, `fig-2.svg`, `fig-3.svg` | 16:9 | Figma, or code (SVG/canvas) |
 | Finding 1–3 loops (optional) | Findings | `assets/video/finding-1.webm` + `.mp4` + `finding-1-poster.jpg` (and 2, 3) | 4:3, 6 s or less, 2 MB or less, no audio | Film cutdowns |
 | Scale logo | Hero ("Real enterprise RL from") and footer | `assets/brand/scale-logo-white.svg` (**in place**) | 77×15 viewBox | Exported from the Figma frame. The footer shows the same file in black through a CSS mask. Replace with the brand team's official file before launch. |
-| Scale mark | Top bar | `assets/brand/scale-mark.png` (**in place**) | 70×70 PNG with transparency, shown at 27×27 | Exported from the Figma frame; drawn through a CSS mask in the bar's slate ink. Replace with the brand team's official SVG before launch (then change the file name in `.mark` in `scale.css`). |
+| Scale mark | Top bar | `assets/brand/scale-mark.png` (**in place**) | 70×70 PNG with transparency, shown at 27×27 | Exported from the Figma frame; drawn through a CSS mask in the bar's ink (slate, white over the dark sections). Replace with the brand team's official SVG before launch (then change the file name in `.mark` in `scale.css`). |
 | Favicon | Browser tab | `assets/brand/favicon.svg` | Official file | Brand team |
 | Fonts | Everywhere | None yet: IBM Plex Sans, Geist and Inter load from Google Fonts | Regular and italic for Plex, regular for Geist, semibold for Inter | Before launch, download the three families (all open licence), save the `.woff2` files in `assets/fonts/`, and swap the Google Fonts link in `index.html` for `@font-face` rules in `scale.css`. |
 

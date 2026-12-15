@@ -4,8 +4,8 @@
    3. Videos pause for people who ask for reduced motion
    4. Pinned video panel: the video grows to fill the screen while the second sentence lights up letter by letter, both tied to scroll.
       The behaviour comes from the HTML prototype (which used GSAP ScrollTrigger); the layout and colours come from Figma.
-   5. (Removed: the top bar's ink used to follow the section under it.)
-   6. Hero load-in video: plays once, then holds its last frame; the title and lines fade in as it brightens to the photo.
+   5. Top bar ink: white over the dark sections (hero, video panel, slate panels), slate over the light ones.
+   6. Hero load-in video: plays once, then holds its last frame; the title, lines and top bar fade in as it brightens to the photo.
       The photo (and the text, at once) shows instead with reduced motion or if the video can't play. */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -181,14 +181,30 @@
     }
   }
 
-  /* 5. (Removed 2026-12-14: the top bar has a white fill now, so its ink no longer follows the section under it.) */
+  /* 5. Top bar ink. The bar's fade is only 35% white, so slate ink nearly vanishes over dark ground (Christina, 2026-12-14):
+     it turns white (.on-dark, scale.css) while the bar's middle is over the hero, the video panel or a slate panel. */
+  const bar = document.querySelector('.top');
+  const darks = [...document.querySelectorAll('.hero, .pin, .panel:not(.cream):not(.welcome)')];
+  if (bar && darks.length) {
+    const ink = () => {
+      const y = bar.offsetHeight / 2;
+      bar.classList.toggle('on-dark', darks.some(s => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; }));
+    };
+    addEventListener('scroll', ink, { passive: true });
+    addEventListener('resize', ink);
+    ink();
+  }
 
   /* 6. Hero load-in video. No loop, so it stops on its last frame. With reduced motion (section 3 has already paused it),
      a load error, or autoplay refused (some phones in low-power mode), it's hidden and the Figma photo shows.
-     The title and lines (hidden by site.css until .text-in) appear when the video brightens to the photo. */
+     The title and lines (hidden by site.css until .text-in) appear when the video brightens to the photo, and the top bar with them
+     (Christina, 2026-12-14). If the reader scrolls before then, or the page opens part-way down, the bar comes in at once. */
   const hero = document.querySelector('.hero');
   const intro = document.querySelector('.hero-intro');
-  const showText = () => { if (hero) hero.classList.add('text-in'); };
+  const showBar = () => { if (bar) bar.classList.add('text-in'); };
+  const showText = () => { if (hero) hero.classList.add('text-in'); showBar(); };
+  if (scrollY > 0) showBar();
+  else addEventListener('scroll', showBar, { once: true, passive: true });
   if (!intro) showText();
   else {
     const TEXT_AT = 3.05;  // seconds into the video: it brightens from the dark atrium to the photo between 3.05 and 3.65 s. Re-time if the video changes.
