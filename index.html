@@ -29,6 +29,7 @@
 <!-- VIZ: stories (CSS) -->
 <link rel="stylesheet" href="assets/css/viz-stories.css?v=20261215-8">
 <!-- VIZ: band (CSS) -->
+<link rel="stylesheet" href="assets/css/viz-band.css?v=20261215-8">
 <script>
   document.documentElement.classList.add('js');
   // Media slots call this from onerror when their file is missing, so the slot shows its label instead.
@@ -193,7 +194,7 @@
 </section>
 
 <!-- ============================================================ THE BAND (Figma's "Image breaker section"): the universe still, full width. Clicks through to the viewer. -->
-<!-- SLOT universe-still: a still (or short loop) of the viewer's ridgeline. -->
+<!-- SLOT universe-still: drawn live by assets/js/viz-band.js (records per person per month); the still and its label below are the fallback (no script, print). -->
 <a class="slot band" href="universe/index.html#world" aria-label="Explore the universe">
   <img src="assets/img/universe-still.webp" alt="Ridgeline of records per person per month in the universe" loading="lazy" onerror="slotEmpty(this)">
   <span class="slot-l"><b>Universe still</b><span>assets/img/universe-still.webp</span><span>1280:625 (about 2:1) · 2560×1250 · screenshot of universe/#world</span></span>
@@ -397,6 +398,8 @@
 <script src="assets/py9/stories.js?v=20261215-8"></script>
 <script src="assets/js/viz-stories.js?v=20261215-8"></script>
 <!-- VIZ: band (JS) -->
+<script src="assets/py9/ridgeline.js?v=20261215-8"></script>
+<script src="assets/js/viz-band.js?v=20261215-8"></script>
 <!-- the Security Cam: data, meetings, then the component -->
 <script src="assets/cam/cam.js?v=20261215-8"></script>
 <script src="assets/cam/meetings.js?v=20261215-8"></script>
