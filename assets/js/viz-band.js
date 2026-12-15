@@ -56,17 +56,4 @@
   }, { threshold: 0.2 })
   io.observe(band)
 
-  /* The top bar's ink (site.js section 5) only knows the hero, the video panel and slate panels; the band is dark too.
-     Registered after site.js's own listener, so this runs last and wins. */
-  addEventListener('DOMContentLoaded', () => {
-    const bar = document.querySelector('.top')
-    if (!bar) return
-    const ink = () => {
-      const r = band.getBoundingClientRect(), y = bar.offsetHeight / 2
-      if (r.top <= y && r.bottom > y) bar.classList.add('on-dark')
-    }
-    addEventListener('scroll', ink, { passive: true })
-    addEventListener('resize', ink)
-    ink()
-  })
 })()

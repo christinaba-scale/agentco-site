@@ -186,7 +186,7 @@
   /* 5. Top bar ink. The bar's fade is only 35% white, so slate ink nearly vanishes over dark ground (Christina, 2026-12-14):
      it turns white (.on-dark, scale.css) while the bar's middle is over the hero, the video panel or a slate panel. */
   const bar = document.querySelector('.top');
-  const darks = [...document.querySelectorAll('.hero, .pin, .panel:not(.cream):not(.welcome)')];
+  const darks = [...document.querySelectorAll('.hero, .pin, .panel:not(.cream):not(.welcome), .band')];
   if (bar && darks.length) {
     const ink = () => {
       const y = bar.offsetHeight / 2;
