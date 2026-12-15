@@ -20,8 +20,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400&family=IBM+Plex+Sans:ital,wght@0,400;1,400&family=Inter:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/scale.css?v=20261215-2"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
-<link rel="stylesheet" href="assets/css/site.css?v=20261215-2">
+<link rel="stylesheet" href="assets/css/scale.css?v=20261215-3"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
+<link rel="stylesheet" href="assets/css/site.css?v=20261215-3">
+<link rel="stylesheet" href="assets/cam/floor.css?v=20261215-3">
 <script>
   document.documentElement.classList.add('js');
   // Media slots call this from onerror when their file is missing, so the slot shows its label instead.
@@ -145,10 +146,10 @@
       </div>
     </div>
 
-    <!-- The Security Cam (office floor), owned by the camviz team; assets/cam/ is a copy made by tools/sync-cam.py. It replaces the planned what-it-tests diagram. -->
+    <!-- The Security Cam (office floor), owned by the camviz team; assets/cam/ is a copy made by tools/sync-cam.py, mounted by site.js section 7. It replaces the planned what-it-tests diagram. -->
     <figure class="wrap slot cam cz-win empty">
-      <iframe src="assets/cam/index.html" title="One real day at the company, replayed" loading="lazy" scrolling="no"></iframe>
-      <figcaption class="slot-l"><b>Security Cam</b><span>assets/cam/index.html</span><span>run tools/sync-cam.py to copy it from the gallery</span></figcaption>
+      <div class="cz-cam" role="region" aria-label="One real day at the company, replayed"></div>
+      <figcaption class="slot-l"><b>Security Cam</b><span>assets/cam/</span><span>run tools/sync-cam.py to copy it from the gallery</span></figcaption>
     </figure>
 
     <!-- One row, no number twice: the benchmark's counts, then the company's. Records, people, apps and months are filled from
@@ -360,8 +361,12 @@
   </div>
 </footer>
 
-<script src="universe/data.js"></script><!-- the universe's counts, for #tests (site.js section 8) -->
-<script src="assets/data/leaderboard.js?v=20261215-2"></script>
-<script src="assets/js/site.js?v=20261215-2"></script>
+<script src="universe/data.js"></script>
+<script src="assets/cam/app-icons.js?v=20261215-3"></script><!-- the Security Cam: logos, data, meetings, then the component -->
+<script src="assets/cam/cam.js?v=20261215-3"></script>
+<script src="assets/cam/meetings.js?v=20261215-3"></script>
+<script src="assets/cam/floor.js?v=20261215-3"></script><!-- the universe's counts, for #tests (site.js section 8) -->
+<script src="assets/data/leaderboard.js?v=20261215-3"></script>
+<script src="assets/js/site.js?v=20261215-3"></script>
 </body>
 </html>

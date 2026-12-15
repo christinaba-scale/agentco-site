@@ -114,9 +114,10 @@
 /* INTERACTION SPACE ("Real work is messy."): the Security Cam, one row of numbers, then the three points.
    Stacked by default. With .on (site.js section 8) the view pins for 1.2 screens of scroll while the Cam window moves
    from the content column to the full screen and back to a dim frame behind the numbers; site.js sets its box. */
-.cam { margin-top: 48px; background: var(--slate); }
-.cam > iframe { position: relative; z-index: 1; display: block; width: 100%; height: 760px; border: 0; }
-.cam.empty > iframe { visibility: hidden; }
+.cam { margin: 48px auto 0; background: var(--slate); }  /* .slot zeroes the margin .wrap centres with */
+.cam.empty { min-height: 480px; }
+.cz-cam { position: relative; z-index: 1; padding: 32px; }
+.cam.empty > .cz-cam { visibility: hidden; }
 .cz-stats { display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; gap: 24px; margin-top: 48px; padding: 24px 0 0; list-style: none; border-top: 1px solid rgb(var(--fg) / var(--rule)); }
 .cz-stats b { display: block; width: fit-content; font: 400 clamp(32px, 3.2vw, 44px)/1 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cz-stats small { display: block; margin-top: 12px; font-size: 14px; line-height: 1.4; letter-spacing: 0; }
@@ -127,7 +128,7 @@
 .cz.on .cz-view { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .cz.on .cz-head { padding-top: clamp(64px, 8.125vw, 104px); }
 .cz.on .cz-win { position: absolute; z-index: 3; width: auto; margin: 0; overflow: hidden; }
-.cz.on .cz-win > iframe { width: 1280px; transform-origin: 0 0; }
+.cz.on .cz-cam { width: 1280px; transform-origin: 0 0; }
 .cz.on .cz-stats { position: absolute; z-index: 4; margin: 0; padding: 0; border: 0; pointer-events: none; }
 .cz.on .cz-stats li { opacity: 0; }
 .points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 48px; }
@@ -195,6 +196,7 @@
   .pin-src { right: 20px; bottom: 16px; font-size: 16px; line-height: 24px; }
   .welcome-cols, .points { grid-template-columns: minmax(0, 1fr); }
   .cz-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+  .cz-cam { padding: 20px 16px; }
   .welcome-cols { font-size: 18px; }
   .lb-empty { min-height: 260px; padding: 30px 24px; }
   .lb-hd, .lb-row { grid-template-columns: 2rem minmax(0, 1fr) 4rem; gap: 12px; }

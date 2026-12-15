@@ -7,7 +7,7 @@
    5. Top bar ink: white over the dark sections (hero, video panel, slate panels), slate over the light ones.
    6. Hero load-in video: plays once, then holds its last frame; the title, lines and top bar fade in as it brightens to the photo.
       The photo (and the text, at once) shows instead with reduced motion or if the video can't play.
-   7. Security Cam: sizes its iframe to the height the Cam reports.
+   7. Security Cam: mounts the camviz team's component.
    8. Interaction space: fills the universe numbers from universe/data.js, and pins the Cam's zoom in, step back on wide screens. */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -231,17 +231,12 @@
   }
 })();
 
-/* 7. Security Cam. The iframe in #tests posts its content height; size it to fit, and drop the placeholder hatch. */
+/* 7. Security Cam: mount the camviz team's component (assets/cam/) in #tests; until then the slot shows its label. */
 (() => {
-  const cam = document.querySelector('.cam');
-  const frame = cam && cam.querySelector('iframe');
-  if (!frame) return;
-  addEventListener('message', (e) => {
-    const m = e.data;
-    if (e.source !== frame.contentWindow || !m || m.type !== 'viz-height' || !m.h) return;
-    frame.style.height = Math.ceil(m.h) + 'px';
-    cam.classList.remove('empty');
-  });
+  const el = document.querySelector('.cz-cam');
+  if (!el || !window.CamFloor) return;
+  window.CamFloor.mount(el);
+  el.closest('.cam').classList.remove('empty');
 })();
 
 /* 8. Interaction space (#tests).
@@ -269,7 +264,7 @@
   const cz = document.querySelector('.cz');
   if (!cz) return;
   const view = cz.querySelector('.cz-view'), slot = cz.querySelector('.cz-slot'), side = cz.querySelector('.cz-side');
-  const win = cz.querySelector('.cz-win'), frame = win.querySelector('iframe'), stats = cz.querySelector('.cz-stats');
+  const win = cz.querySelector('.cz-win'), cam = win.querySelector('.cz-cam'), stats = cz.querySelector('.cz-stats');
   const items = [...stats.children];
   const wide = matchMedia('(min-width: 900px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
   const TAU = .25, W = 1280;  // TAU: how far the motion trails the scroll, as on the video panel; W: the width the Cam lays out at
@@ -291,7 +286,7 @@
     const r = box(box(A, B, g1), C, g2);
     Object.assign(win.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px', opacity: mix(mix(.5, 1, g1), .1, g2).toFixed(3) });
     win.style.pointerEvents = g1 > .98 && g2 < .02 ? 'auto' : 'none';
-    frame.style.transform = `scale(${(r.w / W).toFixed(4)})`;
+    cam.style.transform = `scale(${(r.w / W).toFixed(4)})`;
     side.style.opacity = (1 - g1).toFixed(3);
     stats.style.left = C.x + 'px';
     stats.style.width = C.w + 'px';
@@ -325,7 +320,7 @@
     cz.classList.toggle('on', on);
     if (!on) {
       [win, side, stats, ...items].forEach(el => el.removeAttribute('style'));
-      frame.style.transform = '';  // keep its height: section 7 set it
+      cam.style.transform = '';
       return;
     }
     measure(); read(); cur = target; paint(cur);

@@ -1,10 +1,9 @@
 /* Office floor: replay one real Quillfern day as squares landing on each persona's desk, one row per app.
- * Data: window.CAM from ../cam/cam.js (generated on the devbox; read only). d3 for scales, bisect, easing and the clock. */
+ * Entry point: CamFloor.mount(el, opts) -> { destroy, ... }. Data defaults to window.CAM (cam.js) and window.FLOOR_MEETINGS (meetings.js).
+ * opts: days (keys or indices, in order), text (default true), autoplay (default true), data { cam, meetings }, postHeight, slug.
+ * Styles live under .cam-floor (floor.css). No dependencies. */
 ;(function () {
-  const D = window.CAM, ICONS = (window.PY9C && window.PY9C.ICONS) || {}
-  const $ = (s, el) => (el || document).querySelector(s)
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const SLUG = 'cam-floor'
   const NAME = { slack: 'Slack', gmail: 'Gmail', github: 'GitHub', linear: 'Linear', gcal: 'Calendar', drive: 'Drive', notion: 'Notion' }
   const ICON = { drive: 'gdrive' }
   const ORDER = ['slack', 'gmail', 'github', 'linear', 'gcal', 'drive', 'notion']
@@ -25,9 +24,26 @@
   const dateLabel = (d) => { const x = new Date(d + 'T12:00:00Z'); return WD[x.getUTCDay()] + ' ' + x.getUTCDate() + ' ' + MON[x.getUTCMonth()] + ' ' + x.getUTCFullYear() }
   const initials = (n) => { const w = n.split(' '); return (w[0][0] + w[w.length - 1][0]).toUpperCase() }
   const shortName = (n) => { const w = n.split(' '); return w.length > 1 ? w[0] + ' ' + w[w.length - 1][0] + '.' : n }
-  const iconHTML = (a) => ICONS[ICON[a] || a] || ''
+  const iconHTML = (a) => (((window.PY9C && window.PY9C.ICONS) || {})[ICON[a] || a]) || ''
   const CREAM = (a) => 'rgba(247,244,235,' + a + ')'
-  const byT = d3.bisector((r) => r.t).right
+  // Small stand-ins for the d3 calls this used: bisect, a square-root scale, cubic ease-out and a frame timer.
+  const bisect = (arr, x, acc, right) => { let lo = 0, hi = arr.length; while (lo < hi) { const m = (lo + hi) >>> 1, v = acc ? acc(arr[m]) : arr[m]; if (right ? v <= x : v < x) lo = m + 1; else hi = m } return lo }
+  const byT = (arr, t) => bisect(arr, t, (r) => r.t, true)
+  const sqrtScale = (max, range) => (v) => Math.sqrt(Math.max(0, v) / max) * range
+  const popEase = (t) => --t * t * t + 1
+  const frames = (fn) => { let id = requestAnimationFrame(function tick() { fn(); if (id) id = requestAnimationFrame(tick) }); return { stop() { cancelAnimationFrame(id); id = 0 } } }
+  let mounts = 0
+
+  function mount(root, opts) {
+  opts = opts || {}
+  const data = opts.data || {}, D = data.cam || window.CAM
+  const TEXT = opts.text !== false, SLUG = opts.slug || 'cam-floor', uid = 'cf' + ++mounts
+  if (!D || !D.days) throw new Error('CamFloor.mount: no cam data (load cam.js or pass opts.data.cam)')
+  root.classList.add('cam-floor')
+  root.innerHTML = '<div class="cf-in"><nav class="tapes" data-k="tapes" aria-label="Choose a day"></nav> <section class="desk-room" aria-label="Playback"> <div class="console"> <button class="pill play" data-k="play" type="button" aria-label="Play"><span class="i-play" aria-hidden="true"></span><span class="lbl">Play</span></button> <div class="clock" aria-live="off"> <span class="clock-t" data-k="clockT">07:00</span> <span class="clock-d" data-k="clockD"></span> </div> <div class="speed" role="group" aria-label="A day in" data-k="speed"></div> <p class="tally" data-k="tally"></p> </div> <div class="strip" data-k="strip"> <div class="pins" data-k="pins"></div> <canvas data-k="stripCv" role="img" aria-label="Records per ten minutes across the day; click or drag to jump"></canvas> <div class="strip-axis" data-k="stripAxis" aria-hidden="true"></div> </div> <div class="bots" data-k="bots"> <span class="z-l"><span class="bot-i" aria-hidden="true"></span>Automated</span> <canvas data-k="botCv" aria-hidden="true"></canvas> <span class="z-n" data-k="botN"></span> </div> <div class="stage"> <div class="main"> <div class="floor" data-k="floor"></div> <div class="edge" data-k="edge"></div> </div> <aside class="side" data-k="side"> <div class="side-in"> <section class="sec rooms" data-k="roomsSec" aria-label="Meeting rooms"> <div class="sec-h"> <button class="sec-t" type="button" aria-expanded="true" aria-controls="' + uid + '-rooms">Meeting rooms</button> <span class="log-n" data-k="roomsN"></span> </div> <div class="sec-b rooms-b" id="' + uid + '-rooms" data-k="rooms"></div> </section> <section class="sec log" data-k="log" aria-label="Activity log"> <div class="sec-h"> <button class="sec-t" data-k="logT" type="button" aria-expanded="true" aria-controls="' + uid + '-log">Activity log</button> <span class="log-n" data-k="logN"></span> <button class="live" data-k="live" type="button" hidden>Back to live</button> </div> <div class="sec-b log-list" id="' + uid + '-log" data-k="logList" tabindex="0"><div class="log-sp" data-k="logSp"></div></div> </section> </div> </aside> </div> <p class="key">One square is one record, landing at its author\'s desk at the minute it happened. Outside senders and other employees, people outside the core cast, sit below the floor; bots and automated senders are counted on the line under the timeline. On a desk, … is someone typing in Slack and &lt;/&gt; is code on its way to a commit or pull request, and 📅 means they are in a calendar meeting. Meeting rooms show everyone invited to a calendar meeting who didn\'t decline, while it runs; the small marks along the top of the timeline are those meetings.</p> </section></div><div class="tip" data-k="tip" role="tooltip"></div>'
+  const $ = (s, el) => (el || root).querySelector(s)
+  const K = (k) => root.querySelector('[data-k="' + k + '"]')
+  let dead = false
 
   // Records are flat runs; read the field order from cam.js if it ever declares one, so added fields don't break decoding.
   const FIELDS = Array.isArray(D.fields) ? D.fields : ['t', 'app', 'type', 'who', 'ctx', 'text']
@@ -49,19 +65,20 @@
   const pidByName = new Map(D.people.map((p, w) => [p[0], w]))
   // meetings.js rows are positional and only ever appended to (see the file header); older files stop after [3].
   // [3] counts everyone not a persona; [7] (others) is that minus the named extras in [6].
-  const FM = window.FLOOR_MEETINGS || {}, MEET = FM.days || {}
+  const FM = data.meetings || window.FLOOR_MEETINGS || {}, MEET = FM.days || {}
   const MF = ['start', 'end', 'people', 'outside', 'rec', 'series', 'extras', 'others', 'accepted', 'noresp', 'title']
   const mval = (row, k) => (Array.isArray(row) ? row[MF.indexOf(k)] : row[k] !== undefined ? row[k] : row[{ start: 'a', end: 'b', people: 'names' }[k]])
   const mins = (x) => (x >= 3600 && x % 3600 ? Math.floor(x / 3600) + ' h ' + (x % 3600) / 60 + ' min' : x >= 3600 ? x / 3600 + ' h' : Math.round(x / 60) + ' min')
   const TYPING = /^(message|thread reply)$/, CODING = { 'pull request': 2700, commit: 1200 }
 
-  const days = D.days.map((d) => {
+  const SRC = Array.isArray(opts.days) ? opts.days.map((k) => (typeof k === 'number' ? D.days[k] : D.days.find((d) => d.key === k || d.date === k))).filter(Boolean) : D.days
+  const days = SRC.map((d) => {
     const rec = []
     for (let i = 0; i + STRIDE <= d.rec.length; i += STRIDE) {
       const v = (n) => d.rec[i + F(n)]
       const x = v('text'), c = v('ctx'), ki = Array.isArray(d.kind) ? d.kind[i / STRIDE] : -1
       const kd = Array.isArray(D.kinds) && ki >= 0 ? D.kinds[ki] : null
-      rec.push({ i: rec.length, kind: kd || null, km: (ki >= 0 && KM[ki]) || null, t: v('t'), app: D.apps[v('app')], type: D.types[v('type')], who: v('who'), ctx: c >= 0 ? D.ctx[c] : '', text: x >= 0 ? D.text[x] : null })
+      rec.push({ i: rec.length, kind: kd || null, km: (ki >= 0 && KM[ki]) || null, t: v('t'), app: D.apps[v('app')], type: D.types[v('type')], who: v('who'), ctx: c >= 0 ? D.ctx[c] : '', text: TEXT && x >= 0 ? D.text[x] : null })
     }
     rec.sort((a, b) => a.t - b.t); rec.forEach((r, i) => { r.i = i })
     const groups = {}
@@ -79,7 +96,8 @@
       else { run = null; items.push({ t: r.t, r }) }
     })
     const cum = [0]
-    items.forEach((it) => cum.push(cum[cum.length - 1] + (it.bot ? 30 : it.r.text ? 62 : 40)))
+    // Row height follows the text: up to 3 lines of about 34 characters; hover or select shows the rest over the rows below.
+    items.forEach((it) => cum.push(cum[cum.length - 1] + (it.bot ? 30 : it.r.text ? 45 + 17 * (Math.min(3, Math.ceil(it.r.text.length / 34)) - 1) : 40)))
     // Desk states: Slack lines (typing), code (commit, PR) and meetings, each per persona.
     const sl = {}, cd = {}, mt = {}
     rec.forEach((r) => {
@@ -100,7 +118,7 @@
       if (n < 2) { ids.forEach((w) => (mt[w] = mt[w] || []).push({ a, b })); return }
       const rec = mval(row, 'rec'), recL = typeof rec === 'string' && rec ? rec[0].toUpperCase() + rec.slice(1) : 'Meeting'
       const title = mval(row, 'title')
-      const m = { a, b, ids, others, outside, n, title: typeof title === 'string' && title ? title : null, recL, name: 'Room ' + hm(a), label: recL + ' · ' + (n === 2 ? '1:1' : n + ' people') + ' · ' + mins(b - a), short: (n === 2 ? '1:1' : n + ' people') }
+      const m = { a, b, ids, others, outside, n, title: TEXT && typeof title === 'string' && title ? title : null, recL, name: 'Room ' + hm(a), label: recL + ' · ' + (n === 2 ? '1:1' : n + ' people') + ' · ' + mins(b - a), short: (n === 2 ? '1:1' : n + ' people') }
       meetings.push(m); ids.forEach((w) => (mt[w] = mt[w] || []).push(m))
     })
     // Rooms are slots: each meeting takes the first slot free at its start, so overlapping meetings get separate rooms.
@@ -117,16 +135,16 @@
 
   const S = { day: 0, t: START, playing: false, speed: 1, focus: null, ended: false, hoverBin: -1, hl: -1, follow: true }
   const land = new Map()
-  const floor = $('#floor'), edge = $('#edge'), tip = $('#tip'), playBtn = $('#play')
+  const floor = K('floor'), edge = K('edge'), tip = K('tip'), playBtn = K('play')
   let units = []
 
   // ---- tapes and speed ----
-  const tapes = $('#tapes')
+  const tapes = K('tapes')
   tapes.style.setProperty('--n', days.length)
   tapes.innerHTML = days.map((d, i) => '<button class="tape" type="button" aria-pressed="' + (i === 0) + '" data-i="' + i + '" title="' + esc(d.caption || '') + '">' +
     '<span class="tape-k">' + esc(d.title) + '</span><span class="tape-d">' + dateLabel(d.date) + '</span></button>').join('')
   tapes.addEventListener('click', (e) => { const b = e.target.closest('.tape'); if (b) loadDay(+b.dataset.i, true) })
-  const speedEl = $('#speed')
+  const speedEl = K('speed')
   speedEl.innerHTML = SPEEDS.map(([s, l], i) => '<button type="button" data-i="' + i + '" aria-pressed="' + (i === S.speed) + '" aria-label="A day in ' + s + ' seconds">' + l + '</button>').join('')
   speedEl.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return
@@ -159,7 +177,7 @@
       const st = !zone && { rm: $('.chip.rm', el), cd: $('.chip.cd', el), ty: $('.chip.dots', el), w: +key.slice(1), on: {} }
       return { key, el, zone, cv, st, cnt: $(zone ? '.zone-h .z-n' : '.dsk-c', el), rows: apps.map((a) => ({ app: a, list: (g && g.by[a]) || [] })), all: (g && g.all) || [] }
     })
-    $('#bots').classList.toggle('none', !d.botList.length)
+    K('bots').classList.toggle('none', !d.botList.length)
     applyFocus(); layout()
   }
 
@@ -197,7 +215,6 @@
     return { g, w, h }
   }
 
-  const popEase = d3.easeCubicOut
   function drawUnits(now) {
     let landed = 0
     units.forEach((u) => {
@@ -250,16 +267,16 @@
   function paint(now) {
     now = now || performance.now()
     const d = days[S.day]
-    $('#clockT').textContent = hm(S.t)
+    K('clockT').textContent = hm(S.t)
     const landed = drawUnits(now)
     const bk = byT(d.botList, S.t)
-    $('#botN').textContent = d.botList.length ? fmt(bk) + ' of ' + fmt(d.botList.length) + ' automated records' : 'None this day'
-    $('#tally').innerHTML = '<b>' + fmt(landed) + '</b>of ' + fmt(d.human.length) + ' records that day'
+    K('botN').textContent = d.botList.length ? fmt(bk) + ' of ' + fmt(d.botList.length) + ' automated records' : 'None this day'
+    K('tally').innerHTML = '<b>' + fmt(landed) + '</b>of ' + fmt(d.human.length) + ' records that day'
     bots(); strip(); renderLog(); renderRooms(); paintPins()
   }
 
   // ---- meeting pins: one per meeting in the strip's headroom (no added height); its own hover/tap target ----
-  const pinsEl = $('#pins')
+  const pinsEl = K('pins')
   let pins = []
   function buildPins() {
     const d = days[S.day]
@@ -283,7 +300,7 @@
   })
 
   // ---- meeting rooms: one card per slot; lit while its meeting runs, else "next: …" or done ----
-  const roomsEl = $('#rooms')
+  const roomsEl = K('rooms')
   let roomSig = ''
   const pInit = (w) => '<span class="ri" title="' + esc(D.people[w][0]) + '">' + esc(initials(D.people[w][0])) + '</span>'
   const xInit = (n) => '<span class="ri x" title="' + esc(n) + ', not in the core cast">' + esc(initials(n)) + '</span>'
@@ -292,7 +309,7 @@
     const st = d.slots.map((sl) => { const cur = sl.find((m) => m.a <= t && t < m.b), nx = sl.find((m) => m.a > t); return [cur, nx] })
     const sig = S.day + '|' + st.map(([c, n]) => (c ? 'c' + c.a : '') + (n ? 'n' + n.a : '')).join(',')
     const live = st.filter(([c]) => c).length
-    $('#roomsN').textContent = d.meetings.length ? (live ? live + ' in session' : d.meetings.length + ' today') : ''
+    K('roomsN').textContent = d.meetings.length ? (live ? live + ' in session' : d.meetings.length + ' today') : ''
     if (sig === roomSig) return
     roomSig = sig
     if (!d.meetings.length) { roomsEl.innerHTML = '<div class="room idle"><div class="room-h">No calls on the calendar this day</div></div>'; return }
@@ -304,7 +321,7 @@
   }
 
   // ---- activity log: newest first, virtualized (only rows near the viewport exist) ----
-  const logEl = $('#log'), list = $('#logList'), sp = $('#logSp'), liveBtn = $('#live')
+  const logEl = K('log'), list = K('logList'), sp = K('logSp'), liveBtn = K('live')
   let nvShown = -1, botShown = -1, prog = false, logH = 0
   const scrollTo = (y) => { prog = true; list.scrollTop = y; requestAnimationFrame(() => { prog = false }) }
   function rowHTML(it, top, h) {
@@ -341,12 +358,12 @@
     nvShown = nv; botShown = bc; logH = newTotal
     sp.style.height = Math.max(1, logH) + 'px'
     if (S.follow && list.scrollTop) scrollTo(0)
-    $('#logN').textContent = fmt(byT(d.human, S.t)) + ' records'
+    K('logN').textContent = fmt(byT(d.human, S.t)) + ' records'
     liveBtn.hidden = S.follow || !S.playing
     if (!nv) { rowEls = new Map(); sp.innerHTML = '<p class="log-empty">Nothing yet. Records appear here as they land.</p>'; return }
     const empty = sp.querySelector('.log-empty'); if (empty) empty.remove()
     const st = list.scrollTop, buf = 300 + slide, A = logH - st
-    const lo = Math.max(0, d3.bisectRight(d.cum, A - vh - buf) - 1), hi = Math.min(nv - 1, d3.bisectLeft(d.cum, A + buf))
+    const lo = Math.max(0, bisect(d.cum, A - vh - buf, null, true) - 1), hi = Math.min(nv - 1, bisect(d.cum, A + buf))
     const keep = new Map()
     for (let j = hi; j >= lo; j--) {
       const it = d.items[j], y = logH - d.cum[j + 1]
@@ -376,20 +393,20 @@
     if (j >= 0) scrollTo(Math.max(0, logH - d.cum[j + 1] - 60))
     renderLog(true)
   })
-  const side = $('#side')
+  const side = K('side')
   function shut(sec, on) {
     sec.classList.toggle('shut', on); $('.sec-t', sec).setAttribute('aria-expanded', !on)
     side.classList.toggle('log-shut', logEl.classList.contains('shut'))
   }
   side.querySelectorAll('.sec').forEach((sec) => $('.sec-t', sec).addEventListener('click', () => { shut(sec, !sec.classList.contains('shut')); renderLog(true); post() }))
-  if (matchMedia('(max-width: 940px)').matches) side.querySelectorAll('.sec').forEach((sec) => shut(sec, true))
+  if (root.clientWidth < 880) side.querySelectorAll('.sec').forEach((sec) => shut(sec, true))
 
   // ---- bots gauge: their own 10-minute silhouette, lit up to now ----
-  const botCv = $('#botCv')
+  const botCv = K('botCv')
   function bots() {
     const c = prep(botCv); if (!c) return
     const d = days[S.day], b = d.binsOf(d.botList), n = b.length, bw = c.w / n
-    const y = d3.scaleSqrt().domain([0, Math.max(1, ...b)]).range([0, c.h])
+    const y = sqrtScale(Math.max(1, ...b), c.h)
     for (let i = 0; i < n; i++) {
       if (!b[i]) continue
       const h = Math.max(1.5, y(b[i]))
@@ -399,14 +416,14 @@
   }
 
   // ---- 24-hour strip; with a desk focused it shows only that desk's day ----
-  const stripCv = $('#stripCv')
+  const stripCv = K('stripCv')
   function strip() {
     const c = prep(stripCv); if (!c) return
     const d = days[S.day], { g, w, h } = c, top = 10
     const fg = S.focus ? (d.groups[S.focus] || { all: [] }).all : null
     const b = fg ? d.binsOf(fg) : d.binsAll, hb = fg ? b : d.binsHuman
     const n = b.length, bw = w / n
-    const y = d3.scaleSqrt().domain([0, Math.max(1, ...b)]).range([0, h - top])
+    const y = sqrtScale(Math.max(1, ...b), h - top)
     for (let i = 0; i < n; i++) {
       const on = i * BIN <= S.t
       const bh = b[i] ? Math.max(2, y(b[i])) : 1, hh = hb[i] ? Math.max(2, bh * hb[i] / b[i]) : 0
@@ -420,7 +437,7 @@
     g.fillStyle = CREAM(1); g.fillRect(x - 1, 0, 2, h)
     g.beginPath(); g.moveTo(x - 6, 0); g.lineTo(x + 6, 0); g.lineTo(x, 8); g.closePath(); g.fill()
   }
-  $('#stripAxis').innerHTML = [0, 6, 12, 18].map((hr) => '<span style="left:' + (hr / 24) * 100 + '%">' + (hr % 12 || 12) + (hr < 12 ? ' AM' : ' PM') + '</span>').join('') + '<span style="left:100%;transform:translateX(-100%)">12 AM</span>'
+  K('stripAxis').innerHTML = [0, 6, 12, 18].map((hr) => '<span style="left:' + (hr / 24) * 100 + '%">' + (hr % 12 || 12) + (hr < 12 ? ' AM' : ' PM') + '</span>').join('') + '<span style="left:100%;transform:translateX(-100%)">12 AM</span>'
 
   const tAt = (e) => { const r = stripCv.getBoundingClientRect(); return ((e.clientX - r.left) / r.width) * DAY }
   let dragging = false, wasPlaying = false
@@ -457,7 +474,7 @@
     const name = extra ? '<span class="xav">' + esc(initials(r.kind)) + '</span>' + esc(r.kind) : esc(p ? p[0] : whoLabel(r))
     return '<b>' + name + '</b>' + (sub ? '<div class="r">' + esc(sub) + '</div>' : '') + '<div>' + (NAME[r.app] || r.app) + ' · ' + esc(r.type) + (r.ctx ? ' · ' + esc(r.ctx) : '') + '</div>' +
       '<div class="r">' + dateLabel(days[S.day].date) + ', ' + hms(r.t) + '</div>' +
-      '<div class="q">' + (r.text ? esc(r.text) : '<span class="r">Metadata only: no text shown for this record.</span>') + '</div>'
+      (r.text ? '<div class="q">' + esc(r.text) + '</div>' : '')
   }
   function cellAt(u, e) {
     if (!u || !u.cv || !u.geo) return null
@@ -485,7 +502,8 @@
     })
     el.addEventListener('keydown', (e) => { const h = e.target.closest('.dsk, .zone'); if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); h.click() } })
   })
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.focus) { S.focus = null; applyFocus(); strip() } })
+  const onKey = (e) => { if (e.key === 'Escape' && S.focus) { S.focus = null; applyFocus(); strip() } }
+  addEventListener('keydown', onKey)
   function applyFocus() {
     floor.classList.toggle('focus', !!S.focus); $('.desk-room').classList.toggle('room-focus', !!S.focus)
     units.forEach((u) => u.el.classList.toggle('on', u.key === S.focus))
@@ -510,7 +528,7 @@
     if (timer) { timer.stop(); timer = null }
     if (on) {
       last = performance.now()
-      timer = d3.timer(() => {
+      timer = frames(() => {
         const now = performance.now(), dt = Math.min(0.1, (now - last) / 1000); last = now
         const t = S.t + dt * (DAY / SPEEDS[S.speed][0])
         if (t >= DAY - 1) { advance(DAY - 1, now); S.ended = true; setPlaying(false); return }
@@ -523,22 +541,35 @@
   function loadDay(i, keepPlaying) {
     S.day = i; S.focus = null; S.hl = -1; S.follow = true; roomSig = ''
     tapes.querySelectorAll('.tape').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.i === i))
-    $('#clockD').textContent = dateLabel(days[i].date) + ' · New York time'
+    K('clockD').textContent = dateLabel(days[i].date) + ' · New York time'
     build(); buildPins()
     seek(reduce ? DAY - 1 : START)
     if (reduce) { S.ended = true; setPlaying(false) } else if (keepPlaying && !S.playing) setPlaying(true)
     post()
   }
 
-  // ---- embed: report height; autoplay once when the floor scrolls into view ----
-  function post() { try { parent.postMessage({ type: 'viz-height', slug: SLUG, h: document.documentElement.scrollHeight }, '*') } catch (e) {} }
-  new ResizeObserver(() => { layout(); post(); paint() }).observe(document.body)
-  addEventListener('load', post)
+  // ---- embed: report height only when asked; autoplay once when the floor scrolls into view ----
+  function post() { if (!opts.postHeight || dead) return; try { parent.postMessage({ type: 'viz-height', slug: SLUG, h: document.documentElement.scrollHeight }, '*') } catch (e) {} }
+  const ro = new ResizeObserver(() => { if (dead) return; layout(); post(); paint() })
+  ro.observe(root)
+  if (opts.postHeight) addEventListener('load', post)
   loadDay(0, false)
-  if (!reduce) {
-    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(() => setPlaying(true), 500) } }, { threshold: 0.3 })
+  let io = null
+  if (!reduce && opts.autoplay !== false) {
+    io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); io = null; setTimeout(() => { if (!dead) setPlaying(true) }, 500) } }, { threshold: 0.3 })
     io.observe(floor)
   }
-  if (document.fonts) document.fonts.ready.then(() => { paint(); post() })
-  window.FLOOR = { seek, loadDay, setPlaying, S, renderLog, focus: (k) => { S.focus = k; applyFocus(); strip() } }
+  if (document.fonts) document.fonts.ready.then(() => { if (!dead) { paint(); post() } })
+  function destroy() {
+    if (dead) return
+    dead = true
+    if (timer) { timer.stop(); timer = null }
+    ro.disconnect(); if (io) io.disconnect()
+    removeEventListener('keydown', onKey); removeEventListener('load', post)
+    root.innerHTML = ''; root.classList.remove('cam-floor')
+  }
+  return { destroy, seek, loadDay, setPlaying, S, renderLog, focus: (k) => { S.focus = k; applyFocus(); strip() } }
+  }
+
+  window.CamFloor = { mount }
 })()
