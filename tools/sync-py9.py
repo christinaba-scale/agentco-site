@@ -16,7 +16,7 @@ SRC = Path(sys.argv[1]).expanduser() if len(sys.argv) > 1 else Path.home() / "kn
 OUT = ROOT / "assets" / "py9"
 
 # Load order on the page: data, core, app-icons, then components. records needs task; stories needs records
-# and task; terrain needs ridgeline (drawRidgeline). The timeline needs only core, so drawer stays out.
+# and task. The timeline needs only core, so drawer stays out.
 FILES = {
     "data.js": "data.js",
     "featured.js": "featured.js",
@@ -26,8 +26,6 @@ FILES = {
     "components/records.js": "records.js",
     "components/task.js": "task.js",
     "components/stories.js": "stories.js",
-    "components/ridgeline.js": "ridgeline.js",
-    "components/terrain.js": "terrain.js",
 }
 
 
