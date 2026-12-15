@@ -20,9 +20,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400&family=IBM+Plex+Sans:ital,wght@0,400;1,400&family=Inter:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/scale.css?v=20261215-3"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
-<link rel="stylesheet" href="assets/css/site.css?v=20261215-3">
-<link rel="stylesheet" href="assets/cam/floor.css?v=20261215-3">
+<link rel="stylesheet" href="assets/css/scale.css?v=20261215-7"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
+<link rel="stylesheet" href="assets/css/site.css?v=20261215-7">
+<link rel="stylesheet" href="assets/cam/floor.css?v=20261215-7">
 <script>
   document.documentElement.classList.add('js');
   // Media slots call this from onerror when their file is missing, so the slot shows its label instead.
@@ -133,36 +133,40 @@
 </section>
 
 <!-- ============================================================ INTERACTION SPACE ("what it tests" and the universe numbers, merged 2026-12-15)
-     site.js section 8 pins .cz-view and moves the Cam window through three states as you scroll: small and dim beside the side line,
-     full screen, then framed and dim behind the numbers. Without the pin (reduced motion, narrow screens, no JS) it all stacks. -->
-<section class="panel cream cz" id="tests">
-  <div class="cz-pin"><div class="cz-view">
-    <div class="wrap cz-head">
+     The header carries the numbers; the Cam plays below it at full width. No scroll effect (dropped 2026-12-15, Corey). -->
+<section class="panel cz" id="tests">
+  <div class="wrap">
+    <!-- Header after the Cam's gallery page (eyebrow, headline, lede); numbers after the PY9 landing page's #numbers, in this page's fonts. -->
+    <div class="cz-hd">
+      <p class="cz-over">Interaction space</p>
       <h2 class="h2 reveal">Real work is messy.</h2>
-      <hr class="rule">
-      <div class="row">
-        <p class="aside cz-side">One day at the company, replayed. Every square is a real message, ticket or commit. Agents have to find their task inside all of this.</p>
-        <div class="cz-slot"></div>
+      <p class="cz-lead">One day at the company, replayed. Every square is a real message, ticket or commit. Agents have to find their task inside all of this.</p>
+    </div>
+    <!-- Records, people, apps and months, and their sublines, are filled from universe/data.js by site.js section 8; the bracketed text shows
+         only if it fails to load. Tasks and tools wait for the results owner: their brackets are the unconfirmed marker (hard rule 1). -->
+    <div class="cz-figs reveal">
+      <p class="cz-src">Counted from the published universe, frozen at 14 Jul 2025, 14:21 UTC</p>
+      <div class="cz-grid">
+        <div class="cz-hero">
+          <div><span class="cz-l">Records</span><b data-uni="records">[—]</b></div>
+          <small data-uni="recordsSub">[Dated and undated records, and the share attributed to a person.]</small>
+        </div>
+        <ul class="cz-stats">
+          <li><span class="cz-l">People</span><b data-uni="people">[46]</b><small data-uni="peopleSub">[How many have records.]</small></li>
+          <li><span class="cz-l">Tools</span><b>[~284]</b><small>[One line on the tools.]</small></li>
+          <li><span class="cz-l">Apps</span><b data-uni="apps">[11]</b><small>chat, mail, code, tickets, docs, calendar</small></li>
+          <li><span class="cz-l">Tasks</span><b>[83]</b><small>[One line on the tasks.]</small></li>
+          <li><span class="cz-l">Months of records</span><b data-uni="months">[90]</b><small data-uni="span">[Feb 2018 to Jul 2025]</small></li>
+        </ul>
       </div>
     </div>
+  </div>
 
     <!-- The Security Cam (office floor), owned by the camviz team; assets/cam/ is a copy made by tools/sync-cam.py, mounted by site.js section 7. It replaces the planned what-it-tests diagram. -->
-    <figure class="wrap slot cam cz-win empty">
+    <figure class="slot cam empty">
       <div class="cz-cam" role="region" aria-label="One real day at the company, replayed"></div>
       <figcaption class="slot-l"><b>Security Cam</b><span>assets/cam/</span><span>run tools/sync-cam.py to copy it from the gallery</span></figcaption>
     </figure>
-
-    <!-- One row, no number twice: the benchmark's counts, then the company's. Records, people, apps and months are filled from
-         universe/data.js by site.js section 8 and stay marked draft until confirmed; tasks and tools wait for the results owner. -->
-    <ul class="wrap cz-stats">
-      <li><b class="draft">[83]</b><small>tasks</small></li>
-      <li><b class="draft">[~284]</b><small>tools</small></li>
-      <li><b class="draft" data-uni="records">[—]</b><small>records</small></li>
-      <li><b class="draft" data-uni="people">[46]</b><small>people</small></li>
-      <li><b class="draft" data-uni="apps">[11]</b><small>apps</small></li>
-      <li><b class="draft" data-uni="months">[90]</b><small>months of records, <span class="draft" data-uni="span">[Feb 2018 to Jul 2025]</span></small></li>
-    </ul>
-  </div></div>
 
   <div class="wrap cz-more">
     <div class="row">
@@ -175,7 +179,7 @@
         </div>
         <div class="uni-cta reveal">
           <span class="small">Universe frozen at 14 Jul 2025, 14:21 UTC</span>
-          <a class="btn" href="universe/index.html">Explore the universe</a>
+          <a class="btn light" href="universe/index.html">Explore the universe</a>
         </div>
       </div>
     </div>
@@ -362,11 +366,11 @@
 </footer>
 
 <script src="universe/data.js"></script>
-<script src="assets/cam/app-icons.js?v=20261215-3"></script><!-- the Security Cam: logos, data, meetings, then the component -->
-<script src="assets/cam/cam.js?v=20261215-3"></script>
-<script src="assets/cam/meetings.js?v=20261215-3"></script>
-<script src="assets/cam/floor.js?v=20261215-3"></script><!-- the universe's counts, for #tests (site.js section 8) -->
-<script src="assets/data/leaderboard.js?v=20261215-3"></script>
-<script src="assets/js/site.js?v=20261215-3"></script>
+<script src="assets/cam/app-icons.js?v=20261215-7"></script><!-- the Security Cam: logos, data, meetings, then the component -->
+<script src="assets/cam/cam.js?v=20261215-7"></script>
+<script src="assets/cam/meetings.js?v=20261215-7"></script>
+<script src="assets/cam/floor.js?v=20261215-7"></script><!-- the universe's counts, for #tests (site.js section 8) -->
+<script src="assets/data/leaderboard.js?v=20261215-7"></script>
+<script src="assets/js/site.js?v=20261215-7"></script>
 </body>
 </html>

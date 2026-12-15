@@ -111,26 +111,36 @@
 .lb-empty p { color: var(--slate); }
 .lb-note { margin-top: 16px; }
 
-/* INTERACTION SPACE ("Real work is messy."): the Security Cam, one row of numbers, then the three points.
-   Stacked by default. With .on (site.js section 8) the view pins for 1.2 screens of scroll while the Cam window moves
-   from the content column to the full screen and back to a dim frame behind the numbers; site.js sets its box. */
-.cam { margin: 48px auto 0; background: var(--slate); }  /* .slot zeroes the margin .wrap centres with */
+/* INTERACTION SPACE ("Real work is messy."): a slate panel, the Cam's own ground, so the Cam sits in it with no edge.
+   The header follows the Cam's gallery page; the numbers follow the PY9 landing page's #numbers (knowledge-base/py9/landing). */
+.cz { border-top: 1px solid rgb(var(--fg) / .16); }  /* #results above is slate too */
+.cz-hd { margin-bottom: 72px; }
+.cz-over { margin-bottom: 20px; font-size: 16px; line-height: 1.2; color: rgb(var(--fg) / .7); }
+.cz-hd .h2 { text-wrap: wrap; }
+.cz-lead { max-width: 820px; margin-top: 24px; font-size: 20px; line-height: 1.4; color: rgb(var(--fg) / .78); }
+/* Figures: a mono caption over a hairline, then the record count as the hero cell beside five tiles, all ruled apart. */
+.cz-src, .cz-l { font: 400 13px/1.1 var(--mono); letter-spacing: .02em; text-transform: uppercase; color: rgb(var(--fg) / .62); }
+.cz-src { padding-bottom: 16px; }
+.cz-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 2fr); border-block: 1px solid rgb(var(--fg) / .22); }
+.cz-l { display: block; margin-bottom: 14px; }
+.cz-figs b { display: block; font-weight: 400; font-family: var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cz-figs small { display: block; font-size: 14px; line-height: 20px; letter-spacing: 0; color: rgb(var(--fg) / .72); }
+.cz-hero { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 32px 32px 32px 0; border-right: 1px solid rgb(var(--fg) / .22); }
+.cz-hero b { font-size: clamp(56px, 6.9vw, 88px); line-height: .9; letter-spacing: -.03em; }
+.cz-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.cz-stats li { padding: 32px 0 32px 28px; border-left: 1px solid rgb(var(--fg) / .22); }
+.cz-stats li:nth-child(-n+3) { border-bottom: 1px solid rgb(var(--fg) / .22); }
+.cz-stats li:nth-child(3n+1) { border-left: 0; }
+.cz-stats li:last-child { grid-column: span 2; }
+.cz-stats b { font-size: 40px; line-height: 44px; letter-spacing: -.02em; }
+.cz-stats small { margin-top: 8px; }
+/* The Cam box is 1036 px (Corey, 2026-12-15), a little wider than the 976 px column; narrower windows keep a 32 px gutter (16 px on phones). */
+.cam { width: min(1036px, calc(100% - 64px)); margin: 72px auto 0; background: var(--slate); }
 .cam.empty { min-height: 480px; }
-.cz-cam { position: relative; z-index: 1; padding: 32px; }
+.cz-cam { position: relative; z-index: 1; }
 .cam.empty > .cz-cam { visibility: hidden; }
-.cz-stats { display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; gap: 24px; margin-top: 48px; padding: 24px 0 0; list-style: none; border-top: 1px solid rgb(var(--fg) / var(--rule)); }
-.cz-stats b { display: block; width: fit-content; font: 400 clamp(32px, 3.2vw, 44px)/1 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.cz-stats small { display: block; margin-top: 12px; font-size: 14px; line-height: 1.4; letter-spacing: 0; }
 .cz-more { margin-top: 64px; }
 .cz-more .points { margin-top: 0; }
-.cz.on { padding-top: 0; }
-.cz.on .cz-pin { height: 220vh; }
-.cz.on .cz-view { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-.cz.on .cz-head { padding-top: clamp(64px, 8.125vw, 104px); }
-.cz.on .cz-win { position: absolute; z-index: 3; width: auto; margin: 0; overflow: hidden; }
-.cz.on .cz-cam { width: 1280px; transform-origin: 0 0; }
-.cz.on .cz-stats { position: absolute; z-index: 4; margin: 0; padding: 0; border: 0; pointer-events: none; }
-.cz.on .cz-stats li { opacity: 0; }
 .points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 48px; }
 .points > div { display: grid; gap: 12px; align-content: start; }
 .points .h3 { font-size: 24px; }
@@ -179,8 +189,10 @@
 .ft-bot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 14px; line-height: 1.4; letter-spacing: 0; }
 
 @media (max-width: 1023px) {
-  .cz-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); justify-content: stretch; row-gap: 32px; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+  .cz-grid { grid-template-columns: minmax(0, 1fr); }
+  .cz-hero { padding-right: 0; border-right: 0; border-bottom: 1px solid rgb(var(--fg) / .22); }
+  .cz-stats li:nth-child(3n+1) { padding-left: 0; }
   .ft-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ft-cols > :last-child { grid-column: 1 / -1; }
 }
@@ -195,8 +207,14 @@
   .typed { white-space: normal; }
   .pin-src { right: 20px; bottom: 16px; font-size: 16px; line-height: 24px; }
   .welcome-cols, .points { grid-template-columns: minmax(0, 1fr); }
-  .cz-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
-  .cz-cam { padding: 20px 16px; }
+  /* tiles two to a row: people, tools / apps, tasks / months across both */
+  .cz-hd { margin-bottom: 48px; }
+  .cz-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cz-stats li, .cz-stats li:nth-child(3n+1) { padding: 24px 0 24px 20px; border-left: 1px solid rgb(var(--fg) / .22); border-bottom: 1px solid rgb(var(--fg) / .22); }
+  .cz-stats li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .cz-stats li:last-child { border-bottom: 0; }
+  .cz-stats b { font-size: 32px; line-height: 36px; }
+  .cam { width: calc(100% - 32px); margin-top: 48px; }
   .welcome-cols { font-size: 18px; }
   .lb-empty { min-height: 260px; padding: 30px 24px; }
   .lb-hd, .lb-row { grid-template-columns: 2rem minmax(0, 1fr) 4rem; gap: 12px; }
