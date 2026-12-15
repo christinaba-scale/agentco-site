@@ -16,6 +16,8 @@
  *     dim: 0.22, fade: 180,          // hover focus: other ribbons drop to `dim` of their alpha, eased over `fade` ms
  *     focusPin: false,               // also dim the others while the pin shows (nobody hovering)
  *     crosshair: true,               // dotted crosshair on the iso floor at the hovered (row, month)
+ *     band: '#193A29', ink: '#FFFFFF', highlight: '#E27553',  // floor/knockout, every grey tint and the marker, the highlighted row
+ *     tipBg: '#fff', tipInk: '#000', // the built-in tooltip (only when `tooltip` is omitted)
  *   })
  *   chart.play(onDone) · chart.stop() · chart.pin(on) · chart.redraw() · chart.setRows(rows) · chart.hovering() · chart.destroy()
  *
@@ -35,7 +37,7 @@
 
   function drawRidgeline(canvas, opts) {
     const o = Object.assign({
-      band: '#193A29', highlight: '#E27553', ink: '#FFFFFF',
+      band: '#193A29', highlight: '#E27553', ink: '#FFFFFF', tipBg: '#fff', tipInk: '#000',
       depth: 0.62, height: 5.5, thickness: 0.34, labelEvery: 4,
       font: '"Aeonik Mono", ui-monospace, monospace', fontSize: 13,
       unit: 'records', animate: true, duration: 1700,
@@ -57,7 +59,7 @@
     let tipEl = o.tooltip, ownTip = false
     if (!tipEl) {
       ownTip = true; tipEl = document.createElement('div')
-      tipEl.style.cssText = 'position:absolute;pointer-events:none;background:#fff;color:#000;border-radius:4px;padding:8px 10px;font:13px/16px ' + o.font + ';white-space:nowrap;opacity:0;transition:opacity .2s'
+      tipEl.style.cssText = 'position:absolute;pointer-events:none;background:' + o.tipBg + ';color:' + o.tipInk + ';border-radius:4px;padding:8px 10px;font:13px/16px ' + o.font + ';white-space:nowrap;opacity:0;transition:opacity .2s'
       const host = canvas.parentElement
       if (getComputedStyle(host).position === 'static') host.style.position = 'relative'
       host.appendChild(tipEl)
@@ -206,8 +208,8 @@
           text(P(x, LY + pad + sp * 0.9, 0), -Math.PI / 6, String(o.monthLabel(months[mark.i], mark.i)).toUpperCase(), inkA(1), 'right')
           g.beginPath(); g.arc(foot[0], foot[1], 2, 0, Math.PI * 2); g.fillStyle = inkA(0.8); g.fill()
         }
-        if (z > 0) dotted(base, at, '#fff', 1.5)
-        g.beginPath(); g.arc(at[0], at[1], 3.5, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 2; g.strokeStyle = rgb(BAND); g.stroke()
+        if (z > 0) dotted(base, at, inkA(1), 1.5)
+        g.beginPath(); g.arc(at[0], at[1], 3.5, 0, Math.PI * 2); g.fillStyle = inkA(1); g.fill(); g.lineWidth = 2; g.strokeStyle = rgb(BAND); g.stroke()
         mark.at = at
       }
 

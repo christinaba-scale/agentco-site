@@ -25,10 +25,11 @@
     name: 'task',
     title: 'Sample task',
     desc: "A sample eval task built on a slice's featured conversation: the prompt the agent sees, what the grader checks, the apps it must use and the messages it rests on. Cited messages get a numbered marker; hovering a cite highlights its message in place.",
-    sig: 'PY9C.task.render(el, task, { set, scope, sample }) -> { update, destroy }',
+    sig: 'PY9C.task.render(el, task, { set, scope, sample, hideResults }) -> { update, destroy }',
     mount(el, t, opts) {
       const task = t || {}, L = C.life(), cites = task.cites || []
       const sample = !!(opts.sample || task.sample)
+      C.theme(opts, el)
       const citeBtn = (c, i) => {
         const r = record(opts.set, c)
         return '<button type="button" class="tq-cite" data-c="' + i + '"><span class="tq-n">' + (i + 1) + '</span>' +
@@ -39,7 +40,7 @@
         '<div class="tq-card">' +
           '<div class="rc-hd"><span>Eval task</span>' + (sample ? '<span class="rc-sample">Sample</span>' : '') + '</div>' +
           '<b class="tq-title">' + esc(task.title || '') + '</b>' +
-          ((task.results || []).length ? '<ul class="tq-runs" aria-label="Model runs">' + task.results.map((r) =>
+          (!opts.hideResults && (task.results || []).length ? '<ul class="tq-runs" aria-label="Model runs">' + task.results.map((r) =>
             '<li class="tq-run ' + (r.all ? 'ok' : 'no') + '" title="' + (r.all ? 'Passed every check' : 'Missed ' + (r.total - r.passed) + ' of ' + r.total + ' checks') + '">' +
             '<span class="tq-mk" aria-hidden="true">' + (r.all ? '✓' : '✕') + '</span>' + esc(r.model) +
             '<span class="tq-n2 mono">' + r.passed + '/' + r.total + '</span></li>').join('') + '</ul>' : '') +

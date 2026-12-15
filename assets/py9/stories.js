@@ -16,11 +16,19 @@
     name: 'stories',
     title: 'Storylines (open-source slices)',
     desc: 'Every S1/S2 featured set as a storyline: a list beside one viewer with the story, its conversation and its sample task. The first is selected; picking another swaps the viewer in place.',
-    sig: "PY9C.stories.render(el, PY9, { featured, slices: ['s1', 's2'] }) -> { update, destroy, show(setId) }",
+    // only: set ids or task ids, shown in that order from any slice; a task id picks the storyline it is built on
+    sig: "PY9C.stories.render(el, PY9, { featured, slices: ['s1', 's2'], only: [setOrTaskId], hideResults, theme }) -> { update, destroy, show(setId) }",
     mount(el, D, opts) {
-      const F = opts.featured || window.PY9_FEATURED || { slices: {} }, keys = opts.slices || ['s1', 's2']
+      const F = opts.featured || window.PY9_FEATURED || { slices: {} }
       const SL = C.model(D).SL, L = C.life(), m = C.mount(el, HTML), { $, $$ } = m
-      const items = keys.flatMap((k) => ((F.slices[k] || {}).sets || []).map((set) => ({ k, set, tasks: ((F.slices[k] || {}).tasks || []).filter((t) => t.set === set.id) })))
+      C.theme(opts, el)
+      const itemsOf = (ks) => ks.flatMap((k) => ((F.slices[k] || {}).sets || []).map((set) => ({ k, set, tasks: ((F.slices[k] || {}).tasks || []).filter((t) => t.set === set.id) })))
+      let keys = opts.slices || ['s1', 's2'], items = itemsOf(keys)
+      if (opts.only) {
+        const all = itemsOf(Object.keys(F.slices))
+        items = opts.only.map((id) => all.find((x) => x.set.id === id || x.tasks.some((t) => t.id === id))).filter((x, i, a) => x && a.indexOf(x) === i)
+        keys = Object.keys(F.slices).filter((k) => items.some((x) => x.k === k))
+      }
       if (!items.length) { m.remove(); return { destroy() {} } }
       const nT = items.reduce((a, x) => a + x.tasks.length, 0)
       $('#stoFigs').innerHTML = '<div><b>' + items.length + '</b><small>storylines from the open-source slices</small></div><div><b>' + nT + '</b><small>sample tasks built on them</small></div>' +
@@ -40,7 +48,7 @@
         const recs = v.querySelector('.sto-recs')
         // the records header keeps the channel; its blurb would repeat the summary above
         parts.push(C.records.render(recs, Object.assign({}, x.set, { blurb: '' }), {}))
-        if (C.task) x.tasks.forEach((t) => parts.push(C.task.render(recs, t, { set: x.set, scope: recs })))
+        if (C.task) x.tasks.forEach((t) => parts.push(C.task.render(recs, t, { set: x.set, scope: recs, hideResults: opts.hideResults })))
         v.scrollTop = 0
       }
       L.on($('#stoList'), 'click', (e) => { const b = e.target.closest('.sto-it'); if (b) show(+b.dataset.i) })

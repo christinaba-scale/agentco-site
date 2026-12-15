@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="assets/cam/floor.css?v=20261215-8">
 <link rel="stylesheet" href="assets/css/viz.css?v=20261215-8"><!-- shared layer for the PY9 components in assets/py9/ -->
 <!-- VIZ: timeline (CSS) -->
+<link rel="stylesheet" href="assets/css/viz-timeline.css?v=20261215-8">
 <!-- VIZ: stories (CSS) -->
 <!-- VIZ: band (CSS) -->
 <script>
@@ -204,9 +205,10 @@
     <hr class="rule">
     <div class="row">
       <p class="aside">A real company's workspace across <span class="draft">[90]</span> months, with consistent fake identities throughout. Every task runs inside it.</p>
-      <!-- TIMESLICES goes here. Its numbers (records, people, months, apps) and the "frozen at" line moved up to #tests on 2026-12-15. -->
-      <div></div>
+      <p class="tlv-how dim">Hover over a month to read it. Pick a slice to see where the universe is cut, or an era to light up its months.</p>
     </div>
+    <!-- TIMESLICES: the landing timeline (assets/py9/timeline.js), mounted hover-only by viz-timeline.js; it spans the full column below the aside. Its numbers (records, people, months, apps) and the "frozen at" line moved up to #tests on 2026-12-15. -->
+    <div class="viz tlv" id="timeslices"></div>
   </div>
 </section>
 
@@ -375,6 +377,8 @@
 <script src="assets/py9/core.js?v=20261215-8"></script>
 <script src="assets/py9/app-icons.js?v=20261215-8"></script>
 <!-- VIZ: timeline (JS) -->
+<script src="assets/py9/timeline.js?v=20261215-8"></script>
+<script src="assets/js/viz-timeline.js?v=20261215-8"></script>
 <!-- VIZ: stories (JS) -->
 <!-- VIZ: band (JS) -->
 <!-- the Security Cam: data, meetings, then the component -->

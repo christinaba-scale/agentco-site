@@ -66,8 +66,10 @@
     sig: "PY9C.timeline.render(el, PY9, { slice: 's5', onPerson(id, fromEl), onConversation(sliceKey, fromEl), hasConversation(sliceKey) }) -> { update, destroy, setSlice(k), slice() }",
     mount(el, D, opts) {
       const M = C.model(D), L = C.life(), mt = C.mount(el, HTML, 'tl'), { $, $$ } = mt
-      const { months, NM, P, PID, COL, APP, APPS, DATED, total, SM, SN, at, nowX, seenEnd, activeIn, tenureIn, SLICES, SL } = M
-      const onPerson = opts.onPerson || (() => {})
+      const { months, NM, P, PID, APP, APPS, DATED, total, SM, SN, at, nowX, seenEnd, activeIn, tenureIn, SLICES, SL } = M
+      const T = C.theme(opts, el), COL = C.colors(M, T)
+      // without onPerson the people rows are plain rows: no button, pointer or "Open" label
+      const onPerson = opts.onPerson || (() => {}), rowTag = opts.onPerson ? 'button' : 'div'
       const reduce = C.reduce
       const head = SM.map((m) => (m > NOW_M ? 0 : P.filter((p) => activeIn(p, m, m)).length))
       const headMax = Math.max(...head), seenN = P.filter((p) => p.first).length
@@ -128,7 +130,7 @@
           limit = left - 6
           spans[i].style.left = left + 'px'
           const ax = Math.max(left + 12, Math.min(right - 12, x))
-          paths += '<path d="M' + ax + ' 0V6L' + x + ' 22" fill="none" stroke="' + (e.k ? '#000' : '#575757') + '" stroke-width="1"' + (e.k ? '' : ' stroke-dasharray="2 3"') + '/>'
+          paths += '<path d="M' + ax + ' 0V6L' + x + ' 22" fill="none" stroke="' + (e.k ? T.ink : T.inkSoft) + '" stroke-width="1"' + (e.k ? '' : ' stroke-dasharray="2 3"') + '/>'
         })
         lead.innerHTML = paths
       }
@@ -185,12 +187,12 @@
         const Y = (v) => base - (v / ymax) * (base - top)
         const ticks = share ? [0.25, 0.5, 0.75, 1] : Array.from({ length: Math.round(ymax / step) }, (_, k) => (k + 1) * step).filter((v, k, a) => a.length <= 6 || k % 2 === 1)
         g.font = '11px "Aeonik Mono", monospace'; g.textBaseline = 'bottom'
-        ticks.forEach((v) => { g.fillStyle = '#EAEAEA'; g.fillRect(0, Math.round(Y(v)), w, 1) })
+        ticks.forEach((v) => { g.fillStyle = T.line; g.fillRect(0, Math.round(Y(v)), w, 1) })
         const gapw = bw > 6 ? 1.5 : 0.75
         months.forEach((_, i) => {
           const x = i * bw + gapw / 2, bwid = Math.max(1, bw - gapw)
           if (lens === 'total') {
-            const y = Y(sums[i]); g.fillStyle = i === hov ? '#000' : i === peakI && act.length === DATED.length ? '#212121' : '#929292'
+            const y = Y(sums[i]); g.fillStyle = i === hov ? T.ink : i === peakI && act.length === DATED.length ? T.ink80 : T.grey60
             g.fillRect(x, y, bwid, base - y); return
           }
           let acc = 0
@@ -200,12 +202,12 @@
             g.fillStyle = hov >= 0 && i !== hov ? rgba(COL[a], 0.55) : COL[a]; g.fillRect(x, y1, bwid, y0 - y1)
           })
         })
-        ticks.forEach((v) => { const t = share ? Math.round(v * 100) + '%' : kfmt(v), y = Math.round(Y(v)); g.fillStyle = 'rgba(243,243,243,.88)'; g.fillRect(0, y - 15, g.measureText(t).width + 6, 14); g.fillStyle = '#575757'; g.fillText(t, 3, y - 3) })
-        g.fillStyle = '#000'; g.fillRect(0, base, slice.x * bw, 1)
-        g.fillStyle = '#C7C7C7'; g.fillRect(slice.x * bw, base, w - slice.x * bw, 1)
+        ticks.forEach((v) => { const t = share ? Math.round(v * 100) + '%' : kfmt(v), y = Math.round(Y(v)); g.fillStyle = rgba(T.ground, 0.88); g.fillRect(0, y - 15, g.measureText(t).width + 6, 14); g.fillStyle = T.inkSoft; g.fillText(t, 3, y - 3) })
+        g.fillStyle = T.ink; g.fillRect(0, base, slice.x * bw, 1)
+        g.fillStyle = T.grey80; g.fillRect(slice.x * bw, base, w - slice.x * bw, 1)
         if (lens === 'total' && act.length === DATED.length && hov < 0) {
           const t = 'PEAK · ' + mLabel(months[peakI]).toUpperCase() + ' · ' + fmt(total[peakI]), tw = g.measureText(t).width, px = peakI * bw + bw / 2
-          g.fillStyle = '#212121'; g.textAlign = 'left'; g.fillText(t, Math.max(4, px - bw / 2 - 8 - tw), Y(total[peakI]) + 12)
+          g.fillStyle = T.ink80; g.textAlign = 'left'; g.fillText(t, Math.max(4, px - bw / 2 - 8 - tw), Y(total[peakI]) + 12)
         }
         g.textAlign = 'left'
       }
@@ -233,7 +235,7 @@
       const cells = (p) => HCOLS.map((a) => {
         const v = p.apps[a] || 0; if (!v) return '<i data-tip="cell" data-a="' + a + '"></i>'
         const al = 0.12 + 0.88 * Math.log(1 + v) / Math.log(1 + hmax)
-        return '<i data-tip="cell" data-a="' + a + '"' + (al > 0.62 ? ' class="w"' : '') + ' style="background:' + rgba('#598DD2', al.toFixed(3)) + '">' + kfmt(v) + '</i>'
+        return '<i data-tip="cell" data-a="' + a + '"' + (al > 0.62 ? ' class="w"' : '') + ' style="background:' + rgba(T.data, al.toFixed(3)) + '">' + kfmt(v) + '</i>'
       }).join('')
       const yrLines = [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026].map((y) => '<span class="yr" style="left:' + pos(y + '-01-01') + '%"></span>').join('')
       function renderPeople() {
@@ -246,14 +248,14 @@
         const rows = cut ? list.slice(0, 20) : list
         $('#plist').innerHTML = rows.length ? rows.map((p) => {
           const s0 = p.start && p.start <= NOW ? pos(p.start) : null, s1 = pos(C.tenureEnd(p)), f0 = pos(p.first), f1 = pos(p.last && p.last > NOW ? NOW : p.last)
-          return '<button class="prow" type="button" data-id="' + p.id + '" aria-label="Open ' + esc(p.name) + '">' +
+          return '<' + rowTag + ' class="prow' + (opts.onPerson ? '" type="button" aria-label="Open ' + esc(p.name) : ' ro') + '" data-id="' + p.id + '">' +
             '<span class="pn"><s' + (hereAt(p) ? ' class="here"' : '') + '></s><b>' + esc(p.name) + '</b><small>' + esc(p.role) + '</small></span>' +
             '<span class="span" data-tip="span"><span class="trk"></span>' + yrLines +
             (s0 != null ? '<span class="ten" style="left:' + s0 + '%;width:' + Math.max(0.4, s1 - s0) + '%"></span>' : '') +
             (f0 != null ? '<span class="seen" style="left:' + f0 + '%;width:' + Math.max(0.4, f1 - f0) + '%"></span>' : '') +
             '<span class="nowl" style="left:' + pos(slice.day) + '%"></span></span>' +
             '<span class="pr">' + (p.total ? fmt(p.total) : '0') + '</span>' +
-            '<span class="hm">' + cells(p) + '</span></button>'
+            '<span class="hm">' + cells(p) + '</span></' + rowTag + '>'
         }).join('') : '<p class="pempty">Nobody matches both filters.</p>'
         paint()
       }
@@ -321,7 +323,7 @@
           const ord = Object.entries(r.by).filter((x) => x[1]).sort((a, b) => b[1] - a[1])
           $('#rdMix').innerHTML = ord.map(([a, v]) => '<i style="flex:' + v + ' 1 0;background:' + COL[a] + '" title="' + NAME[a] + '"></i>').join('')
           $('#rdTop').innerHTML = ord.slice(0, 3).map(([a, v]) => ico(a) + '<span>' + NAME[a] + ' ' + fmt(v) + '</span><em>' + Math.round(v / r.sum * 100) + '%</em>').join('')
-        } else { $('#rdMix').innerHTML = ''; $('#rdTop').innerHTML = '<span style="grid-column:1/-1;color:#929292">Held back: no records</span>' }
+        } else { $('#rdMix').innerHTML = ''; $('#rdTop').innerHTML = '<span style="grid-column:1/-1;color:' + T.grey60 + '">Held back: no records</span>' }
         // the last column follows the active slice; only an era picked on the rail (and not hovering) replaces it
         const eraCard = sel && !onVol ? ERA[sel] : null
         eL = eraCard ? 'Era · selected' : 'Slice ' + slice.label + (slice.k === 's5' ? ' · the main universe' : ' · py9-' + slice.k)

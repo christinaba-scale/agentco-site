@@ -1,6 +1,16 @@
 /* PY9 component library core: shared helpers, brand tokens and the derived data model.
  * Every component registers on window.PY9C as { title, desc, sig, render(el, data, opts) -> { update, destroy, ... } }.
- * Components append their markup into el and remove it on destroy; element ids must stay unique per page. */
+ * Components append their markup into el and remove it on destroy; element ids must stay unique per page.
+ *
+ * Theme: PY9C.theme (page-wide) merged under opts.theme (per mount, wins); read at mount, so change it then update().
+ * Colours are '#RRGGBB'. Defaults are the landing page's own values (THEME_DEFAULT):
+ *   ink #000 · ink80 #212121 · inkSoft #575757 · grey60 #929292 · grey80 #C7C7C7 · line #EAEAEA   (text, bars, rules)
+ *   ground #F3F3F3 (panel; chart label knockouts) · paper #FFF · data #598DD2 (heat cells, rhythm)
+ *   band #193A29 · bandInk #FFF (terrain floor and ink) · highlight: null = the selected app's colour
+ *   palette: null (Labs colours) | ['#..', ...] by app rank | { slack: '#..' } by app | '#..' one colour, apps
+ *   told apart by tint toward ground (bandInk/band on the terrain)
+ * A mount given a theme also sets the matching CSS vars on its el (--ink, --ink-80, --ink-soft, --grey-60, --grey-80,
+ * --line, --ground, --paper, --data) for its DOM parts; rules in styles.css that hard-code #000/#fff do not follow. */
 ;(function () {
   const C = (window.PY9C = window.PY9C || {})
 
@@ -19,6 +29,30 @@
   // Brand 2.0 surfaces plus one fixed Scale Labs colour per app, in categorical order by record count.
   const BRAND = { white: '#FFFFFF', ground: '#F3F3F3', ink: '#000000', evergreen: '#193A29', atlas: '#273252', tan: '#A8927C', grey: ['#212121', '#575757', '#929292', '#C7C7C7', '#EAEAEA'] }
   const PALETTE = ['#E27553', '#65C2B9', '#598DD2', '#D1B745', '#A37CAD', '#E072AF', '#6FCBEF', '#79C96E', '#8D86E8', '#E09A3B', '#E39CAB']
+  const THEME_DEFAULT = { ink: '#000000', ink80: '#212121', inkSoft: '#575757', grey60: '#929292', grey80: '#C7C7C7', line: '#EAEAEA', ground: '#F3F3F3', paper: '#FFFFFF', data: '#598DD2', band: '#193A29', bandInk: '#FFFFFF', highlight: null, palette: null }
+  C.theme = Object.assign({}, THEME_DEFAULT, C.theme)
+  const CSS_VAR = { ink: '--ink', ink80: '--ink-80', inkSoft: '--ink-soft', grey60: '--grey-60', grey80: '--grey-80', line: '--line', ground: '--ground', paper: '--paper', data: '--data' }
+  const hexMix = (a, b, t) => '#' + [1, 3, 5].map((i) => { const x = parseInt(a.slice(i, i + 2), 16), y = parseInt(b.slice(i, i + 2), 16); return Math.round(x + (y - x) * t).toString(16).padStart(2, '0') }).join('').toUpperCase()
+  // the theme for one mount; with an el, keys that differ from the defaults go onto it as CSS vars
+  function theme(opts, el) {
+    const t = Object.assign({}, THEME_DEFAULT, C.theme, opts && opts.theme)
+    if (el) {
+      const mine = new Set((el.dataset.py9Vars || '').split(' ').filter(Boolean))
+      Object.entries(CSS_VAR).forEach(([k, v]) => {
+        if (t[k] !== THEME_DEFAULT[k]) { el.style.setProperty(v, t[k]); mine.add(v) } else if (mine.delete(v)) el.style.removeProperty(v)
+      })
+      if (mine.size) el.dataset.py9Vars = [...mine].join(' '); else delete el.dataset.py9Vars
+    }
+    return t
+  }
+  // app -> colour for a theme; ground is what single-colour tints fade toward
+  function colors(M, t, ground) {
+    const pal = t.palette
+    if (!pal) return M.COL
+    const names = M.APPS.map((a) => a.name), n = names.length
+    if (typeof pal === 'string') return Object.fromEntries(names.map((a, i) => [a, hexMix(ground || t.ground, pal, 1 - 0.6 * i / Math.max(1, n - 1))]))
+    return Object.fromEntries(names.map((a, i) => [a, (Array.isArray(pal) ? pal[i % pal.length] : pal[a]) || M.COL[a]]))
+  }
   const NAME = { slack: 'Slack', gmail: 'Gmail', github: 'GitHub', gdrive: 'Drive', gcal: 'Calendar', notion: 'Notion', linear: 'Linear', contacts: 'Contacts', gsheets: 'Sheets', gdocs: 'Docs', gslides: 'Slides' }
   const STATUS = { here: 'Here at now', gone: 'Gone by now', after: 'After now' }
   const TEAM_L = { '—': 'Unknown' }
@@ -129,5 +163,5 @@
     return m
   }
 
-  Object.assign(C, { MON, fmt, kfmt, mLabel, dLabel, esc, rgba, initials, tipRow, reduce, NOW, NOW_M, tenureEnd, tenureLabel, BRAND, PALETTE, NAME, STATUS, TEAM_L, status, ARROW, showTip, hideTip, prep, life, mount, component, model })
+  Object.assign(C, { MON, fmt, kfmt, mLabel, dLabel, esc, rgba, initials, tipRow, reduce, NOW, NOW_M, tenureEnd, tenureLabel, BRAND, PALETTE, THEME_DEFAULT, theme, colors, hexMix, NAME, STATUS, TEAM_L, status, ARROW, showTip, hideTip, prep, life, mount, component, model })
 })()

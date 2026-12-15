@@ -25,9 +25,11 @@
     name: 'terrain',
     title: 'Terrain',
     desc: 'Isometric ridgeline with one ridge per app (or the 12 busiest people), with a pinned peak, hover tips and a 9 s replay loop. Sits on the Evergreen band.',
-    sig: "PY9C.terrain.render(el, PY9, { mode: 'apps'|'people', app: 'slack' }) -> { update, destroy, setMode(mode, app) }",
+    sig: "PY9C.terrain.render(el, PY9, { mode: 'apps'|'people', app: 'slack', theme: { band, bandInk, highlight, palette } }) -> { update, destroy, setMode(mode, app) }",
     mount(el, D, opts) {
-      const M = C.model(D), { months, PID, COL, DATED, P } = M, L = C.life(), m = C.mount(el, HTML), { $, $$ } = m
+      const M = C.model(D), { months, PID, DATED, P } = M, L = C.life(), m = C.mount(el, HTML), { $, $$ } = m
+      // the band's ink is the floor colour here, so a one-colour palette tints toward the band
+      const T = C.theme(opts, el), COL = C.colors(M, T, T.band), inkA = (a) => C.rgba(T.bandInk, a)
       const ridgeCv = $('#ridge'), ridgeTip = $('#ridgeTip'), ridgeKey = $('#ridgeKey'), pauseBtn = $('#ridgePause')
       const activeMonths = (v) => v.filter((x) => x > 0).length
       const peopleRows = P.filter((p) => p.top12 && p.monthly).sort((a, b) => a.first.localeCompare(b.first))
@@ -58,11 +60,11 @@
         if (mode === 'people') {
           rows = peopleRows.map((r) => Object.assign({}, r, { highlight: false }))
           o = { pin: { row: 'Corey I. Combs', month: 'peak' }, labelEvery: 1, height: 3.6, depth: 1.05, thickness: 0.3 }
-          ridgeKey.innerHTML = '<span><i style="background:rgba(255,255,255,.3)"></i>Quiet</span><span><i style="background:#fff"></i>Busy</span><span>12 busiest people · back row joined first · height: records per month</span>'
+          ridgeKey.innerHTML = '<span><i style="background:' + inkA(0.3) + '"></i>Quiet</span><span><i style="background:' + T.bandInk + '"></i>Busy</span><span>12 busiest people · back row joined first · height: records per month</span>'
         } else {
           rows = appRows.map((r) => Object.assign({}, r, { highlight: r.app === selApp }))
-          o = { pin: { row: NAME[selApp], month: 'peak' }, labelEvery: 1, highlight: COL[selApp], height: 3.4, depth: 0.95, thickness: 0.32 }
-          ridgeKey.innerHTML = '<span>' + '<span class="ai" aria-hidden="true">' + ((C.ICONS || {})[selApp] || '') + '</span>' + NAME[selApp] + '</span><span><i style="background:rgba(255,255,255,.5)"></i>Other apps</span><span>Height: √ records per month</span>'
+          o = { pin: { row: NAME[selApp], month: 'peak' }, labelEvery: 1, highlight: T.highlight || COL[selApp], height: 3.4, depth: 0.95, thickness: 0.32 }
+          ridgeKey.innerHTML = '<span>' + '<span class="ai" aria-hidden="true">' + ((C.ICONS || {})[selApp] || '') + '</span>' + NAME[selApp] + '</span><span><i style="background:' + inkA(0.5) + '"></i>Other apps</span><span>Height: √ records per month</span>'
         }
         const narrow = innerWidth < 640
         if (narrow) {
@@ -71,7 +73,7 @@
           delete o.pin
           rows = rows.map((r) => Object.assign({}, r, { label: r.name, name: '' }))
         }
-        ridge = drawRidgeline(ridgeCv, Object.assign({ rows, months, unit: 'records', tooltip: ridgeTip, animate: false, tip: (row, i) => tipFor(row, i) }, o))
+        ridge = drawRidgeline(ridgeCv, Object.assign({ band: T.band, ink: T.bandInk, rows, months, unit: 'records', tooltip: ridgeTip, animate: false, tip: (row, i) => tipFor(row, i) }, o))
         if (!narrow) ridge.pin(true)
         if (animate && !C.reduce) intro(); else schedule()
         $$('.ridge-bar [data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)))
