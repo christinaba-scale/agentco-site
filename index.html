@@ -20,14 +20,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400&family=IBM+Plex+Sans:ital,wght@0,400;1,400&family=Inter:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/scale.css?v=20261215-14"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
-<link rel="stylesheet" href="assets/css/site.css?v=20261215-14">
-<link rel="stylesheet" href="assets/cam/floor.css?v=20261215-14">
-<link rel="stylesheet" href="assets/css/viz.css?v=20261215-14"><!-- shared layer for the PY9 components in assets/py9/ -->
+<link rel="stylesheet" href="assets/css/scale.css?v=20261215-16"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
+<link rel="stylesheet" href="assets/css/site.css?v=20261215-16">
+<link rel="stylesheet" href="assets/cam/floor.css?v=20261215-16">
+<link rel="stylesheet" href="assets/css/viz.css?v=20261215-16"><!-- shared layer for the PY9 components in assets/py9/ -->
 <!-- VIZ: timeline (CSS) -->
-<link rel="stylesheet" href="assets/css/viz-timeline.css?v=20261215-14">
+<link rel="stylesheet" href="assets/css/viz-timeline.css?v=20261215-16">
 <!-- VIZ: stories (CSS) -->
-<link rel="stylesheet" href="assets/css/viz-stories.css?v=20261215-14">
+<link rel="stylesheet" href="assets/css/viz-stories.css?v=20261215-16">
 <script>
   document.documentElement.classList.add('js');
   // Media slots call this from onerror when their file is missing, so the slot shows its label instead.
@@ -205,9 +205,13 @@
     <hr class="rule">
     <div class="row">
       <p class="aside">A real company's workspace across <span class="draft">[90]</span> months, with consistent fake identities throughout. Every task runs inside it.</p>
-      <p class="tlv-how dim">Hover over a month to read it. Pick a slice to see where the universe is cut, or an era to light up its months.</p>
+      <div class="tlv-how">
+        <p class="tlv-arc">It began with tradespeople, became a charge-card company, shut down in April 2024 and was rebuilt as an AI co-pilot for finance teams. The universe is cut at five moments along the way.</p>
+        <p class="dim">Pick a slice, or move across the chart, to read where the company stood at that cut and what changed since the last one.</p>
+        <p class="small draft">[Story copy drafted from the records; data/legal review pending]</p>
+      </div>
     </div>
-    <!-- TIMESLICES: the landing timeline (assets/py9/timeline.js), mounted hover-only by viz-timeline.js; it spans the full column below the aside. Its numbers (records, people, months, apps) and the "frozen at" line moved up to #tests on 2026-12-15. -->
+    <!-- TIMESLICES: the landing timeline (assets/py9/timeline.js), mounted hover-only by viz-timeline.js; it spans the full column below the aside. viz-timeline.js also adds the story panel (the active slice's chapter and the turns since the last slice) after the slice row, and the "Who was there" toggle for the people list. Its numbers (records, people, months, apps) and the "frozen at" line moved up to #tests on 2026-12-15. -->
     <div class="viz tlv" id="timeslices"></div>
   </div>
 </section>
@@ -383,23 +387,23 @@
 
 <!-- PY9 data and component core (assets/py9/, copied by tools/sync-py9.py). data.js sets window.PY9 (#tests numbers, site.js section 8);
      core.js sets window.PY9C; app-icons.js sets PY9C.ICONS for both the components and the Cam, so the Cam's identical copy isn't loaded. -->
-<script src="assets/py9/data.js?v=20261215-14"></script>
-<script src="assets/py9/core.js?v=20261215-14"></script>
-<script src="assets/py9/app-icons.js?v=20261215-14"></script>
+<script src="assets/py9/data.js?v=20261215-16"></script>
+<script src="assets/py9/core.js?v=20261215-16"></script>
+<script src="assets/py9/app-icons.js?v=20261215-16"></script>
 <!-- VIZ: timeline (JS) -->
-<script src="assets/py9/timeline.js?v=20261215-14"></script>
-<script src="assets/js/viz-timeline.js?v=20261215-14"></script>
+<script src="assets/py9/timeline.js?v=20261215-16"></script>
+<script src="assets/js/viz-timeline.js?v=20261215-16"></script>
 <!-- VIZ: stories (JS) -->
-<script src="assets/py9/featured.js?v=20261215-14"></script>
-<script src="assets/py9/records.js?v=20261215-14"></script>
-<script src="assets/py9/task.js?v=20261215-14"></script>
-<script src="assets/py9/stories.js?v=20261215-14"></script>
-<script src="assets/js/viz-stories.js?v=20261215-14"></script>
+<script src="assets/py9/featured.js?v=20261215-16"></script>
+<script src="assets/py9/records.js?v=20261215-16"></script>
+<script src="assets/py9/task.js?v=20261215-16"></script>
+<script src="assets/py9/stories.js?v=20261215-16"></script>
+<script src="assets/js/viz-stories.js?v=20261215-16"></script>
 <!-- the Security Cam: data, meetings, then the component -->
-<script src="assets/cam/cam.js?v=20261215-14"></script>
-<script src="assets/cam/meetings.js?v=20261215-14"></script>
-<script src="assets/cam/floor.js?v=20261215-14"></script>
-<script src="assets/data/leaderboard.js?v=20261215-14"></script>
-<script src="assets/js/site.js?v=20261215-14"></script>
+<script src="assets/cam/cam.js?v=20261215-16"></script>
+<script src="assets/cam/meetings.js?v=20261215-16"></script>
+<script src="assets/cam/floor.js?v=20261215-16"></script>
+<script src="assets/data/leaderboard.js?v=20261215-16"></script>
+<script src="assets/js/site.js?v=20261215-16"></script>
 </body>
 </html>
