@@ -85,6 +85,12 @@
 .t3-g > * { min-width: 0; }
 .t3-g-ask { grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); }
 .t3-g-catch { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; }
+/* References: the record pager stays put as records change; the reader fills the row and the record text box has a fixed height (Corey, 2026-12-16) */
+.t3-g-catch { align-items: stretch; }
+.t3-reader { display: flex; flex-direction: column; }
+.t3-reader .t3-paper { display: flex; flex-direction: column; height: 530px; }
+.t3-reader .t3-scroll { flex: 1 1 0; min-height: 0; max-height: none; }
+.t3-reader .t3-seens { margin-top: auto; padding-top: 14px; }
 .t3-g-hunt { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 48px; }
 .t3-g-work { grid-template-columns: minmax(0, .78fr) minmax(0, 1.5fr); gap: 48px; }
 .t3-g-verdict { grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); gap: 48px; }
