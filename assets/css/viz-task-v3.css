@@ -408,3 +408,12 @@
 .t3-armed .t3-keyhint { opacity: 1; }
 .t3-keyhint kbd { font: inherit; font-size: 11px; line-height: 1; padding: 3px 5px; border: 1px solid rgb(var(--fg) / .35); color: rgb(var(--fg) / var(--dim)); }
 @media (hover: none) { .t3-keyhint { display: none; } }
+
+/* Rounded corners (Corey, 2026-12-15: not committing to square). Set --r / --r-sm to 0 to go back to square.
+   The missed marks stay square on purpose: square = missed, circle = met. */
+#task.task-v3 { --r: 12px; --r-sm: 6px; }
+.t3-paper, .t3-chat, .t3-stepcard { border-radius: var(--r); }
+.t3-tasks { border-radius: var(--r); overflow: hidden; }
+.t3-pinned, .t3-dom, .t3-cal, .t3-outb { border-radius: var(--r-sm); }
+.t3-cal { overflow: hidden; }
+.t3-keyhint kbd { border-radius: 4px; }
