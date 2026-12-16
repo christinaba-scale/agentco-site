@@ -1,6 +1,6 @@
 /* #task v3: the v2 storybook in the index page's own look (slate, cream, hairlines, Inter). Each task in window.PY9_TASKRUNS
    (assets/data/task-runs.js; contract in knowledge-base/temp/12-15-26/task-section/schema.md) is told in five chapters on one
-   stage: the ask, the catch (context records), the hunt (the run's steps), the hand-in (what it wrote) and the verdict (the rubric).
+   stage: prompt, references (context records), trajectory (the run's steps), output (what it wrote) and rubric (the grader's verdicts).
    One chapter shows at a time, so the section stays one screen tall; long lists page inside their chapter.
    Runs carry labels (A, B) only: no model names, scores or rubric weights may reach the page until results lock. */
 ;(function () {
@@ -13,11 +13,11 @@
   const still = () => STILL || RM.matches
   if (STILL) document.documentElement.classList.add('still')
   const CH = [
-    { id: 'ask', name: 'The ask' },
-    { id: 'catch', name: 'The catch' },
-    { id: 'hunt', name: 'The hunt' },
-    { id: 'work', slug: 'hand-in', name: 'The hand-in' },
-    { id: 'verdict', name: 'The verdict' }
+    { id: 'ask', slug: 'prompt', name: 'Prompt' },
+    { id: 'catch', slug: 'references', name: 'References' },
+    { id: 'hunt', slug: 'trajectory', name: 'Trajectory' },
+    { id: 'work', slug: 'output', name: 'Output' },
+    { id: 'verdict', slug: 'rubric', name: 'Rubric' }
   ]
   const S = { t: 0, ch: 0, run: 0, rec: null, step: 0, out: 0, row: null, turn: 0, only: false, seen: STILL }
 
