@@ -171,7 +171,7 @@
       const p = D.people[w], g = d.groups['p' + w]
       return '<article class="dsk' + (g ? '' : ' empty') + '" data-g="p' + w + '" tabindex="0" aria-label="' + esc(p[0]) + (p[1] ? ', ' + esc(p[1]) : '') + '">' +
         '<div class="st" aria-hidden="true"><span class="chip rm" title="In a meeting">📅</span><span class="chip cd">&lt;/&gt;</span><span class="chip dots"><i></i><i></i><i></i></span></div>' +
-        '<div class="dsk-h"><span class="av" aria-hidden="true">' + esc(initials(p[0])) + '</span><span class="dsk-n">' + esc(shortName(p[0])) +
+        '<div class="dsk-h"><span class="av" aria-hidden="true">' + esc(initials(p[0])) + '<span class="zz"><i>z</i><i>z</i></span></span><span class="dsk-n">' + esc(shortName(p[0])) +
         '<span class="dsk-r">' + (p[1] ? esc(p[1]) : '&nbsp;') + '</span></span><span class="dsk-c">0</span></div>' +
         '<div class="grid">' + icons(d.apps) + '<canvas></canvas></div></article>'
     }).join('')
@@ -187,7 +187,7 @@
       const apps = zone ? zoneApps[key] : d.apps
       const cv = $('canvas', el)
       const st = !zone && { rm: $('.chip.rm', el), cd: $('.chip.cd', el), ty: $('.chip.dots', el), w: +key.slice(1), on: {} }
-      return { key, el, zone, cv, st, cnt: $(zone ? '.zone-h .z-n' : '.dsk-c', el), rows: apps.map((a) => ({ app: a, list: (g && g.by[a]) || [] })), all: (g && g.all) || [] }
+      return { key, el, zone, cv, st, lab: el.getAttribute('aria-label'), awake: null, cnt: $(zone ? '.zone-h .z-n' : '.dsk-c', el), rows: apps.map((a) => ({ app: a, list: (g && g.by[a]) || [] })), all: (g && g.all) || [] }
     })
     K('bots').classList.toggle('none', !d.botList.length)
     applyFocus(); layout()
@@ -237,6 +237,8 @@
       const warm = u.zone ? 0 : Math.max(0, 1 - (S.t - lastT) / WARM_S)
       u.el.style.setProperty('--warm', (0.1 + 0.62 * warm).toFixed(3))
       u.el.classList.toggle('in', k > 0)
+      // Asleep until the first record lands; the label changes only on waking, so screen readers aren't spammed.
+      if (!u.zone && u.awake !== k > 0) { u.awake = k > 0; u.el.setAttribute('aria-label', u.lab + (u.awake ? '' : u.all.length ? ', asleep until first record' : ', asleep, no records this day')) }
       u.el.classList.toggle('hl', S.hl >= 0 && u.all.some((r) => r.i === S.hl))
       if (u.st) chips(u)
       if (!u.cv || !u.geo) return

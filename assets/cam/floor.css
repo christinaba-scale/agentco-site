@@ -41,7 +41,12 @@
 .cam-floor .floor { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .cam-floor .dsk { position: relative; min-width: 0; padding: 10px 10px 8px; background: var(--well); border: 1px solid rgb(var(--c) / var(--warm, .1)); cursor: pointer; transition: opacity 400ms var(--ease), filter 600ms var(--ease); }
 .cam-floor .dsk-h { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 0 8px; align-items: center; height: 28px; margin-bottom: 6px; }
-.cam-floor .av { width: 26px; height: 26px; display: grid; place-items: center; font-size: 10px; letter-spacing: 0; border: 1px solid rgb(var(--c) / .5); }
+.cam-floor .av { width: 26px; height: 26px; position: relative; display: grid; place-items: center; font-size: 10px; letter-spacing: 0; border: 1px solid rgb(var(--c) / .5); }
+/* Asleep marker: two text z's in the card's ink (no emoji, so it renders alike everywhere); fades once the first record lands. */
+.cam-floor .zz { position: absolute; left: 21px; bottom: 19px; display: flex; align-items: flex-end; gap: 1px; font: 400 10px/1 var(--body); color: var(--cream); pointer-events: none; transition: opacity var(--dur) var(--ease); }
+.cam-floor .zz i { font-style: normal; }
+.cam-floor .zz i + i { font-size: 13px; margin-bottom: 4px; }
+.cam-floor .dsk.in .zz { opacity: 0; }
 .cam-floor .dsk-n { font-size: 13px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cam-floor .dsk-r { display: block; font-size: 10.5px; line-height: 1.2; color: rgb(var(--c) / .58); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cam-floor .dsk-c { font: 400 19px/1 var(--display); font-variant-numeric: tabular-nums; }
