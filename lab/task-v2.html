@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- Dev harness for the #task redesign (v2, "storybook"); delete before hand-off. Layout B lives on in lab/task.html.
+     To ship it: copy the <section> below into index.html, add Geist 600 and 800 to index.html's fonts link,
+     and load viz-task-v2.css, assets/data/task-runs.js and viz-task-v2.js there. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness: #task v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=IBM+Plex+Sans:ital,wght@0,400;1,400&family=Inter:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/scale.css?v=20261215-12">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261215-12">
+<link rel="stylesheet" href="../assets/css/viz-task-v2.css?v=20261215-v2a"><!-- bump ?v= here and on the script below after any change -->
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<main id="main">
+
+<!-- ============================================================ EXAMPLE TASK (v2) -->
+<section class="panel task-v2" id="task">
+  <div class="wrap">
+    <div class="t2-hd">
+      <h2 class="h2 reveal">Two tasks, start to finish.</h2>
+      <svg class="t2-badge" viewBox="0 0 132 132" aria-hidden="true">
+        <circle cx="66" cy="66" r="64" fill="#FFC940"/>
+        <g class="spin"><path id="t2-arc" d="M66 66m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0" fill="none"/>
+          <text><textPath href="#t2-arc" textLength="296">PICK A TASK ✦ TURN THE PAGE ✦ PICK A TASK ✦</textPath></text></g>
+        <path d="M66 44v40m-15-14 15 15 15-15" fill="none" stroke="#141C24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <hr class="rule">
+    <div class="row">
+      <p class="aside">Real requests, the company’s own records, two runs each.</p>
+      <p class="t2-intro reveal">Each task is a short story in five chapters: what was asked, where the answer hid, what the agent did, what it handed in and how it was graded.</p>
+    </div>
+  </div>
+  <!-- tabs and the stage (assets/js/viz-task-v2.js mounts window.PY9_TASKRUNS here) -->
+  <div class="reveal" id="t2Mount"></div>
+  <div class="t2-notes">
+    <p>[todo] Sample records; data/legal clearance pending.</p>
+    <p>[todo] Questions, tags and summaries are draft copy.</p>
+  </div>
+</section>
+
+</main>
+<script src="../assets/py9/app-icons.js?v=20261215-12"></script>
+<script src="task-runs-stub.js?v=20261215-v2a"></script><!-- fallback only: the real file below replaces it when it loads -->
+<script src="../assets/data/task-runs.js?v=20261215-v2a"></script>
+<script src="../assets/js/viz-task-v2.js?v=20261215-v2a"></script>
+<script src="../assets/js/site.js?v=20261215-12"></script>
+</body>
+</html>
