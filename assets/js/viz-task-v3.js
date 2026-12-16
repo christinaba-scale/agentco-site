@@ -475,7 +475,7 @@
       <div class="t3-scene" id="t3-scene" role="tabpanel" aria-labelledby="t3-ch-0" tabindex="-1"></div>
       <div class="t3-foot">
         <button type="button" class="t3-back" data-act="back">${SVG.back}<span>Back</span></button>
-        <p class="t3-where-am" aria-hidden="true"></p>
+        <p class="t3-where-am" aria-hidden="true"><span class="t3-where-n"></span><span class="t3-keyhint"><kbd>←</kbd><kbd>→</kbd></span></p>
         <button type="button" class="t3-next" data-act="next"><span></span>${SVG.next}</button>
       </div>
     </div>
@@ -502,7 +502,7 @@
     scene.setAttribute('aria-labelledby', `t3-ch-${S.ch}`)
     $('.t3-back').disabled = S.ch === 0
     $('.t3-next span').textContent = !last ? `Next: ${CH[S.ch + 1].name}` : more ? `Next task: ${D.tasks[(S.t + 1) % D.tasks.length].title}` : 'Back to the start'
-    $('.t3-where-am').textContent = `Chapter ${S.ch + 1} of ${CH.length}`
+    $('.t3-where-n').textContent = `Chapter ${S.ch + 1} of ${CH.length}`
     $('.t3-fine').textContent = `Runs ${(t.runs || []).map((r) => r.label).join(' and ')} come from an earlier version of this task (${t.version}). Which models ran them is held until results are published.`
   }
   function go (ch, from, quietScroll) {
@@ -589,6 +589,26 @@
     const all = $$(list), to = all[(all.indexOf(b) + d + all.length) % all.length]
     to.focus()
     if (list === '.t3-ch' || list === '.t3-task' || list === '.t3-dom') to.click()
+  })
+  // Once the reader hovers or clicks the section, ← / → page through it from anywhere until they click elsewhere or scroll it away.
+  let armed = false
+  const arm = (on) => { armed = on; root.classList.toggle('t3-armed', on) }
+  root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') arm(true) })
+  root.addEventListener('pointerdown', () => arm(true))
+  root.addEventListener('focusin', () => arm(true))
+  document.addEventListener('pointerdown', (e) => { if (!root.contains(e.target)) arm(false) })
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { if (!es[0].isIntersecting) arm(false) }).observe(stage)
+  document.addEventListener('keydown', (e) => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
+    if (!armed || !d || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+    const t = e.target
+    if (t.closest && t.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]')) return
+    e.preventDefault()
+    const had = root.contains(document.activeElement)
+    if (d > 0) { if (S.ch < CH.length - 1) go(S.ch + 1, null, true); else task((S.t + 1) % D.tasks.length, null) }
+    else if (S.ch > 0) go(S.ch - 1, null, true)
+    else { pick((S.t - 1 + D.tasks.length) % D.tasks.length); go(CH.length - 1, null, true) }
+    if (had && !root.contains(document.activeElement)) scene.focus({ preventScroll: true })
   })
   root.addEventListener('input', (e) => { if (e.target.id === 't3-range') { play(false); step(+e.target.value - 1) } })
 

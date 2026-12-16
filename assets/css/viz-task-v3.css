@@ -402,3 +402,9 @@
   .t3-back span, .t3-where-am { display: none; }
   .t3-next { padding: 13px 16px 13px 20px; font-size: 15px; }
 }
+
+/* Arrow-key hint: shows once the section is listening for ← / → */
+.t3-keyhint { display: inline-flex; gap: 4px; margin-left: 10px; opacity: 0; transition: opacity var(--dur, 300ms) var(--ease, ease); vertical-align: middle; }
+.t3-armed .t3-keyhint { opacity: 1; }
+.t3-keyhint kbd { font: inherit; font-size: 11px; line-height: 1; padding: 3px 5px; border: 1px solid rgb(var(--fg) / .35); color: rgb(var(--fg) / var(--dim)); }
+@media (hover: none) { .t3-keyhint { display: none; } }
