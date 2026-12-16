@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Dev harness for #task v3: the v2 storybook in the index page's look (slate, cream, hairlines, Inter); delete before hand-off.
+     v2 lives on in lab/task-v2.html and layout B in lab/task.html.
+     To ship it: copy the <section> below into index.html, add Inter 400 and 500 to index.html's fonts link (it has 600),
+     and load viz-task-v3.css, assets/data/task-runs.js and viz-task-v3.js there. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness: #task v3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400&family=IBM+Plex+Sans:ital,wght@0,400;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/scale.css?v=20261215-12">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261215-12">
+<link rel="stylesheet" href="../assets/css/viz-task-v3.css?v=20261215-v3a"><!-- bump ?v= here and on the script below after any change -->
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<main id="main">
+
+<!-- ============================================================ EXAMPLE TASK (v3) -->
+<section class="panel task-v3" id="task">
+  <div class="wrap">
+    <h2 class="h2 reveal">Two tasks, start to finish.</h2>
+    <hr class="rule">
+    <div class="row">
+      <p class="aside">Real requests, the company’s own records, two runs each.</p>
+      <p class="t3-intro reveal">Each task is told in five chapters: what was asked, where the answer hid, what the agent did, what it handed in and how it was graded.</p>
+    </div>
+  </div>
+  <!-- tabs and the stage (assets/js/viz-task-v3.js mounts window.PY9_TASKRUNS here) -->
+  <div class="reveal" id="t3Mount"></div>
+  <div class="t3-notes">
+    <p>[todo] Sample records; data/legal clearance pending.</p>
+    <p>[todo] Questions, tags and summaries are draft copy.</p>
+  </div>
+</section>
+
+</main>
+<script src="../assets/py9/app-icons.js?v=20261215-12"></script>
+<script src="task-runs-stub.js?v=20261215-v3a"></script><!-- fallback only: the real file below replaces it when it loads -->
+<script src="../assets/data/task-runs.js?v=20261215-v3a"></script>
+<script src="../assets/js/viz-task-v3.js?v=20261215-v3a"></script>
+<script src="../assets/js/site.js?v=20261215-12"></script>
+</body>
+</html>
