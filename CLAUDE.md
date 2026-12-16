@@ -39,7 +39,7 @@ lab/                       dev harnesses for #task: task-v3.html (the shipped se
 _share/                    a one-file preview for the team (top bar, hero, pinned panel, welcome, plus the universe viewer) and the script that builds it; delete before hand-off
 ```
 
-`index.html` loads its CSS and JS with a version tag (`?v=20261215-23`). After changing any of those files, bump the tag on every link that carries it (all of them, Cam and viz files included), or browsers keep showing the old copy (the local server sends no cache headers).
+`index.html` loads its CSS and JS with a version tag (`?v=20261215-28`). After changing any of those files, bump the tag on every link that carries it (all of them, Cam and viz files included), or browsers keep showing the old copy (the local server sends no cache headers).
 
 Page order: top bar, hero, pinned video panel (`#pin`), welcome (`#welcome`), leaderboard (`#results`), interaction space (`#tests`, "Real work is messy.": the Security Cam, the headline numbers, the three points), universe band, timeslices (`#universe`, "A company, frozen in time."; its numbers moved up to `#tests` on 2026-12-15), example task (`#task`), method (`#method`), findings (`#findings`), footer. After the welcome section (light blue-grey `#F1F5F9`), sections alternate slate and cream; `.panel.cream` flips the ink colour through `--fg`. The top bar is fixed, on a white fade; its ink is slate over the light sections and white over the hero, the video panel and the slate panels (`site.js` section 5).
 

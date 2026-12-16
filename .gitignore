@@ -6,3 +6,6 @@ _archive/
 _share/
 # internal component gallery; delete before hand-off
 _gallery/
+
+# scratch pages for iterating on one section; never committed
+scratch/
