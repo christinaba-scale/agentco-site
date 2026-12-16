@@ -217,3 +217,6 @@
 .tlv-how p { margin: 0; }
 .tlv-how .tlv-arc { margin-bottom: 10px; font-size: 18px; line-height: 1.35; letter-spacing: -.02em; }
 .tlv-how .draft { width: fit-content; margin-top: 12px; }
+/* two-tone headline (taste guide): the last clause in slate at ~55% on cream */
+#universe .h2-tail { color: rgb(var(--fg) / .55); }
+.tlv .tls, .tlv .tls-turn .mono { font-variant-numeric: tabular-nums; }
