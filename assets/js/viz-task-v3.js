@@ -8,15 +8,18 @@
   if (!root || !D || !(D.tasks || []).length) return
 
   const RM = window.matchMedia('(prefers-reduced-motion: reduce)')
-  const still = () => RM.matches
+  // ?still in the URL: nothing types, plays or enters; every scene shows its finished state (for screenshots).
+  const STILL = /[?&]still\b/.test(window.location.search)
+  const still = () => STILL || RM.matches
+  if (STILL) document.documentElement.classList.add('still')
   const CH = [
     { id: 'ask', name: 'The ask' },
     { id: 'catch', name: 'The catch' },
     { id: 'hunt', name: 'The hunt' },
-    { id: 'work', name: 'The hand-in' },
+    { id: 'work', slug: 'hand-in', name: 'The hand-in' },
     { id: 'verdict', name: 'The verdict' }
   ]
-  const S = { t: 0, ch: 0, run: 0, rec: null, step: 0, out: 0, row: null, turn: 0, only: false, seen: false }
+  const S = { t: 0, ch: 0, run: 0, rec: null, step: 0, out: 0, row: null, turn: 0, only: false, seen: STILL }
 
   /* ---------------------------------------------------------------- helpers */
   const ICONS = (window.PY9C && window.PY9C.ICONS) || {}
@@ -130,6 +133,18 @@
   const face = (name, cls) => `<span class="t3-face ${cls || ''}" aria-hidden="true">${esc(initials(name))}</span>`
   const runToggle = (t) => `<div class="t3-runs" role="group" aria-label="Which run">${(t.runs || []).map((r, i) => `<button type="button" class="t3-runb" data-act="run" data-i="${i}" aria-pressed="${i === S.run}">Run ${esc(r.label)}</button>`).join('')}</div>`
   const stampText = (t, i) => { const n = prep(t).runs[i].missed.length; return n ? `Missed ${count(n, 'check')}` : 'Met every check' }
+  // Where a run's track rests: its first step, or its last with ?still (the finished run).
+  const rest = () => STILL ? Math.max(0, (T().runs[S.run].steps || []).length - 1) : 0
+
+  /* ---------------------------------------------------------------- the task cards */
+  // One tile per rubric check, missed first: a ring for met, a filled square for missed. No counts are written out.
+  const RANK = ['miss', 'met', 'none']
+  const rank = (v) => v && v.met === false ? 0 : v && v.met === true ? 1 : 2
+  const tiles = (t, run) => prep(t).rows.map((r) => rank((run.verdicts || {})[r.id])).sort((a, b) => a - b).map((k) => `<i class="${RANK[k]}"></i>`).join('')
+  const card = (t, i) => `<button type="button" class="t3-task" role="tab" id="t3-task-${i}" aria-controls="t3-stage" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-act="task" data-i="${i}">
+      <small>${kind(t)} · ${esc(t.slice)}</small><b>${esc(t.title)}</b>${t.question ? `<span class="t3-task-q">${esc(t.question)}</span>` : ''}
+      <span class="t3-strips">${(t.runs || []).map((run, k) => `<span class="t3-strip"><span class="t3-strip-l">Run ${esc(run.label)}</span><span class="t3-tiles" aria-hidden="true">${tiles(t, run)}</span><span class="t3-sr">: ${stampText(t, k).toLowerCase()}.</span></span>`).join('')}</span>
+    </button>`
 
   /* ---------------------------------------------------------------- chapter 1: the ask */
   function ask (t) {
@@ -453,7 +468,8 @@
   const AFTER = { ask: typeTurn, catch: () => { reader(); string() }, hunt: track, work: () => art(), verdict: detail }
   root.classList.add('t3')
   root.innerHTML = `
-    <div class="t3-tasks" role="tablist" aria-label="Tasks">${D.tasks.map((t, i) => `<button type="button" class="t3-task" role="tab" id="t3-task-${i}" aria-controls="t3-stage" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-act="task" data-i="${i}"><small>${kind(t)} · ${esc(t.slice)}</small><b>${esc(t.title)}</b></button>`).join('')}</div>
+    <p class="t3-key"><span>One tile per rubric check, missed first.</span><span><i class="miss"></i>Missed</span><span><i class="met"></i>Met</span></p>
+    <div class="t3-tasks" role="tablist" aria-label="Tasks">${D.tasks.map(card).join('')}</div>
     <div class="t3-stage" id="t3-stage" role="tabpanel" aria-labelledby="t3-task-0">
       <div class="t3-chs" role="tablist" aria-label="Chapters">${CH.map((c, i) => `<button type="button" class="t3-ch" role="tab" id="t3-ch-${i}" aria-controls="t3-scene" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-act="ch" data-i="${i}"><span class="t3-ch-n">0${i + 1}</span><span class="t3-ch-t">${c.name}</span></button>`).join('')}</div>
       <div class="t3-scene" id="t3-scene" role="tabpanel" aria-labelledby="t3-ch-0" tabindex="-1"></div>
@@ -492,13 +508,27 @@
   function go (ch, from, quietScroll) {
     S.ch = Math.max(0, Math.min(CH.length - 1, ch))
     nav(); render(true)
+    // The address follows the reader (index.html#task/<task>/<chapter>), without adding to the Back button's history.
+    if (window.history && window.history.replaceState) window.history.replaceState(null, '', `#task/${T().id}/${CH[S.ch].slug || CH[S.ch].id}`)
     $('.t3-sr').textContent = `Chapter ${S.ch + 1} of ${CH.length}: ${CH[S.ch].name}`
     const top = stage.getBoundingClientRect().top
     if (!quietScroll && (top < 0 || top > window.innerHeight * 0.6)) stage.scrollIntoView({ block: 'start', behavior: still() ? 'auto' : 'smooth' })
   }
-  function task (i, from) {
-    S.t = i; S.run = 0; S.rec = null; S.step = 0; S.out = 0; S.row = null; S.turn = 0; S.only = false
-    go(0, from)
+  function pick (i) { S.t = i; S.run = 0; S.rec = null; S.step = rest(); S.out = 0; S.row = null; S.turn = 0; S.only = false }
+  function task (i, from) { pick(i); go(0, from) }
+  // A deep link opens its task and chapter: #task/betty/hunt (a task id or the start of one; chapter ask, catch, hunt, hand-in or
+  // verdict). Plain #task is left to the browser.
+  function open () {
+    const m = /^#task\/([\w-]+)(?:\/([\w-]+))?\/?$/.exec(window.location.hash)
+    if (!m) return false
+    const want = m[1].toLowerCase(), exact = D.tasks.findIndex((t) => t.id === want)
+    const i = exact >= 0 ? exact : D.tasks.findIndex((t) => t.id.startsWith(want))
+    if (i < 0) return false
+    S.seen = true
+    if (i !== S.t) pick(i)
+    go(CH.findIndex((c) => c.id === m[2] || c.slug === m[2]), null, true)
+    root.scrollIntoView({ block: 'start', behavior: 'instant' })
+    return true
   }
 
   const ACT = {
@@ -509,7 +539,7 @@
     turn: (b) => { S.turn = +b.dataset.i; $$('.t3-turns button').forEach((x, i) => x.setAttribute('aria-pressed', i === S.turn)); typeTurn() },
     rec: (b) => { S.rec = b.dataset.id; reader() },
     recnav: (b) => { const rs = prep(T()).recs, i = rs.findIndex((r) => r.id === S.rec); S.rec = rs[(i + +b.dataset.d + rs.length) % rs.length].id; reader() },
-    run: (b) => { S.run = +b.dataset.i; S.step = 0; S.out = 0; render(false); if (!still()) scene.classList.add('t3-rerun') },
+    run: (b) => { S.run = +b.dataset.i; S.step = rest(); S.out = 0; render(false); if (!still()) scene.classList.add('t3-rerun') },
     play: () => play(!timer),
     node: (b) => { play(false); step(+b.dataset.i) },
     out: (b) => { S.out = +b.dataset.i; art() },
@@ -576,6 +606,7 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (CH[S.ch].id === 'catch') string() })
   if (RM.addEventListener) RM.addEventListener('change', () => { play(false); render(false) })
 
+  S.step = rest()
   nav(); render(false)
   // Hold the first chapter's entrance (and the typing) until the stage scrolls into view.
   const seen = () => { if (S.seen) return; S.seen = true; render(true) }
@@ -583,4 +614,8 @@
     const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); seen() } }, { threshold: 0.2 })
     io.observe(stage)
   } else seen()
+
+  // The page above (the Cam, the timeline, fonts) is still growing when this runs, so a deep link is lined up again once it has loaded.
+  if (open() && document.readyState !== 'complete') window.addEventListener('load', () => root.scrollIntoView({ block: 'start', behavior: 'instant' }), { once: true })
+  window.addEventListener('hashchange', open)
 })()

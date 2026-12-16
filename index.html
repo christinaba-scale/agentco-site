@@ -20,16 +20,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400&family=IBM+Plex+Sans:ital,wght@0,400;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/scale.css?v=20261215-14"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
-<link rel="stylesheet" href="assets/css/site.css?v=20261215-14">
-<link rel="stylesheet" href="assets/cam/floor.css?v=20261215-14">
-<link rel="stylesheet" href="assets/css/viz.css?v=20261215-14"><!-- shared layer for the PY9 components in assets/py9/ -->
+<link rel="stylesheet" href="assets/css/scale.css?v=20261215-15"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
+<link rel="stylesheet" href="assets/css/site.css?v=20261215-15">
+<link rel="stylesheet" href="assets/cam/floor.css?v=20261215-15">
+<link rel="stylesheet" href="assets/css/viz.css?v=20261215-15"><!-- shared layer for the PY9 components in assets/py9/ -->
 <!-- VIZ: timeline (CSS) -->
-<link rel="stylesheet" href="assets/css/viz-timeline.css?v=20261215-14">
+<link rel="stylesheet" href="assets/css/viz-timeline.css?v=20261215-15">
 <!-- the example task (#task): the storybook, v3 -->
-<link rel="stylesheet" href="assets/css/viz-task-v3.css?v=20261215-14">
+<link rel="stylesheet" href="assets/css/viz-task-v3.css?v=20261215-15">
 <script>
   document.documentElement.classList.add('js');
+  // ?still in the URL: every animation in its finished state, for screenshots (scale.css, site.js, viz-task-v3.js).
+  if (/[?&]still\b/.test(location.search)) document.documentElement.classList.add('still');
   // Media slots call this from onerror when their file is missing, so the slot shows its label instead.
   function slotEmpty(el) { var s = el.closest('.slot'); if (s) s.classList.add('empty'); }
 </script>
@@ -144,24 +146,25 @@
     <!-- Header after the Cam's gallery page (eyebrow, headline, lede); numbers after the PY9 landing page's #numbers, in this page's fonts. -->
     <div class="cz-hd">
       <p class="cz-over">Interaction space</p>
-      <h2 class="h2 reveal">Real work is messy.</h2>
+      <h2 class="h2 reveal">Real work <span class="tail">is messy.</span></h2>
       <p class="cz-lead">One day at the company, replayed. Every square is a real message, ticket or commit. Agents have to find their task inside all of this.</p>
     </div>
-    <!-- Records, people, apps and months, and their sublines, are filled from universe/data.js by site.js section 8; the bracketed text shows
-         only if it fails to load. Tasks and tools wait for the results owner: their brackets are the unconfirmed marker (hard rule 1). -->
+    <!-- Records, people, apps and months, their sublines and their unit squares (.cz-units) are filled from assets/py9/data.js by site.js
+         section 8; the bracketed text shows only if it fails to load. Tasks and tools wait for the results owner: their brackets are the
+         unconfirmed marker (hard rule 1), and they get no squares. -->
     <div class="cz-figs reveal">
       <p class="cz-src">Counted from the published universe, frozen at 14 Jul 2025, 14:21 UTC</p>
       <div class="cz-grid">
         <div class="cz-hero">
           <div><span class="cz-l">Records</span><b data-uni="records">[—]</b></div>
-          <small data-uni="recordsSub">[Dated and undated records, and the share attributed to a person.]</small>
+          <div><span class="cz-units" data-units="records" aria-hidden="true"></span><small data-uni="recordsSub">[Dated and undated records, and the share attributed to a person.]</small></div>
         </div>
         <ul class="cz-stats">
-          <li><span class="cz-l">People</span><b data-uni="people">[46]</b><small data-uni="peopleSub">[How many have records.]</small></li>
+          <li><span class="cz-l">People</span><b data-uni="people">[46]</b><span class="cz-units" data-units="people" aria-hidden="true"></span><small data-uni="peopleSub">[How many have records.]</small></li>
           <li><span class="cz-l">Tools</span><b>[~284]</b><small>[One line on the tools.]</small></li>
-          <li><span class="cz-l">Apps</span><b data-uni="apps">[11]</b><small>chat, mail, code, tickets, docs, calendar</small></li>
+          <li><span class="cz-l">Apps</span><b data-uni="apps">[11]</b><span class="cz-units" data-units="apps" aria-hidden="true"></span><small data-uni="appsSub">chat, mail, code, tickets, docs, calendar</small></li>
           <li><span class="cz-l">Tasks</span><b>[83]</b><small>[One line on the tasks.]</small></li>
-          <li><span class="cz-l">Months of records</span><b data-uni="months">[90]</b><small data-uni="span">[Feb 2018 to Jul 2025]</small></li>
+          <li class="cz-cal"><span class="cz-l">Months of records</span><b data-uni="months">[90]</b><small data-uni="span">[Feb 2018 to Jul 2025]</small><span class="cz-units" data-units="months" aria-hidden="true"></span></li>
         </ul>
       </div>
     </div>
@@ -172,6 +175,7 @@
       <div class="cz-cam" role="region" aria-label="One real day at the company, replayed"></div>
       <figcaption class="slot-l"><b>Security Cam</b><span>assets/cam/</span><span>run tools/sync-cam.py to copy it from the gallery</span></figcaption>
     </figure>
+    <p class="cz-note draft">One real day of the company, replayed; names and companies are pseudonymised.</p>
 
   <div class="wrap cz-more">
     <div class="row">
@@ -215,14 +219,14 @@
 <!-- ============================================================ EXAMPLE TASK -->
 <section class="panel task-v3" id="task">
   <div class="wrap">
-    <h2 class="h2 reveal">Two tasks, start to finish.</h2>
+    <h2 class="h2 reveal">Two tasks, <span class="tail">start to finish.</span></h2>
     <hr class="rule">
     <div class="row">
       <p class="aside">Real requests, the company’s own records, two runs each.</p>
       <p class="t3-intro reveal">Each task is told in five chapters: what was asked, where the answer hid, what the agent did, what it handed in and how it was graded.</p>
     </div>
   </div>
-  <!-- task tabs and the five-chapter stage (assets/js/viz-task-v3.js mounts window.PY9_TASKRUNS here). Runs are "Run A" / "Run B": no model names or scores until results lock. -->
+  <!-- task cards and the five-chapter stage (assets/js/viz-task-v3.js mounts window.PY9_TASKRUNS here). Runs are "Run A" / "Run B": no model names or scores until results lock. -->
   <div class="reveal" id="t3Mount"></div>
   <div class="t3-notes">
     <p>[todo] Sample records; data/legal clearance pending.</p>
@@ -358,7 +362,7 @@
     </div>
     <hr class="rule">
     <div class="ft-bot">
-      <span>Fake identities throughout. Withheld labels stay withheld.</span>
+      <span><span class="draft">Every person and company shown is simulated.</span> Withheld labels stay withheld.</span>
       <span>© 2026 Scale AI</span>
     </div>
   </div>
@@ -366,20 +370,20 @@
 
 <!-- PY9 data and component core (assets/py9/, copied by tools/sync-py9.py). data.js sets window.PY9 (#tests numbers, site.js section 8);
      core.js sets window.PY9C; app-icons.js sets PY9C.ICONS for both the components and the Cam, so the Cam's identical copy isn't loaded. -->
-<script src="assets/py9/data.js?v=20261215-14"></script>
-<script src="assets/py9/core.js?v=20261215-14"></script>
-<script src="assets/py9/app-icons.js?v=20261215-14"></script>
+<script src="assets/py9/data.js?v=20261215-15"></script>
+<script src="assets/py9/core.js?v=20261215-15"></script>
+<script src="assets/py9/app-icons.js?v=20261215-15"></script>
 <!-- VIZ: timeline (JS) -->
-<script src="assets/py9/timeline.js?v=20261215-14"></script>
-<script src="assets/js/viz-timeline.js?v=20261215-14"></script>
+<script src="assets/py9/timeline.js?v=20261215-15"></script>
+<script src="assets/js/viz-timeline.js?v=20261215-15"></script>
 <!-- the example task: its data (window.PY9_TASKRUNS, built by tools/build-task-runs.py), then the section -->
-<script src="assets/data/task-runs.js?v=20261215-14"></script>
-<script src="assets/js/viz-task-v3.js?v=20261215-14"></script>
+<script src="assets/data/task-runs.js?v=20261215-15"></script>
+<script src="assets/js/viz-task-v3.js?v=20261215-15"></script>
 <!-- the Security Cam: data, meetings, then the component -->
-<script src="assets/cam/cam.js?v=20261215-14"></script>
-<script src="assets/cam/meetings.js?v=20261215-14"></script>
-<script src="assets/cam/floor.js?v=20261215-14"></script>
-<script src="assets/data/leaderboard.js?v=20261215-14"></script>
-<script src="assets/js/site.js?v=20261215-14"></script>
+<script src="assets/cam/cam.js?v=20261215-15"></script>
+<script src="assets/cam/meetings.js?v=20261215-15"></script>
+<script src="assets/cam/floor.js?v=20261215-15"></script>
+<script src="assets/data/leaderboard.js?v=20261215-15"></script>
+<script src="assets/js/site.js?v=20261215-15"></script>
 </body>
 </html>
