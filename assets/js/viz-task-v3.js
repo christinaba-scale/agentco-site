@@ -127,7 +127,8 @@
       })
       marks.forEach((m) => m.sort((x, y) => x.a - y.a))
       const missed = rows.filter((r) => ((run.verdicts || {})[r.id] || {}).met === false)
-      return { found, marks, rowAt, missed, outs, at }
+      const met = rows.filter((r) => ((run.verdicts || {})[r.id] || {}).met === true).length
+      return { found, marks, rowAt, missed, met, outs, at }
     })
     return (t._p = { recs, rows, groups, runs })
   }
@@ -140,8 +141,15 @@
   const rest = () => STILL ? Math.max(0, (T().runs[S.run].steps || []).length - 1) : 0
 
   /* ---------------------------------------------------------------- the task cards */
+  // The one place a run is named on the cards: swap in model names here once results lock.
+  const runName = (run) => `Run ${run.label}`
+  const scores = (t) => {
+    const P = prep(t), m = P.rows.length
+    if (!m || !(t.runs || []).length) return ''
+    return `<span class="t3-task-s">${(t.runs || []).map((run, k) => `<span><span aria-hidden="true">${esc(runName(run))} <i>${P.runs[k].met} / ${m}</i></span><span class="t3-vh">${esc(runName(run))} met ${P.runs[k].met} of ${m} checks.</span></span>`).join('')}</span>`
+  }
   const card = (t, i) => `<button type="button" class="t3-task" role="tab" id="t3-task-${i}" aria-controls="t3-stage" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-act="task" data-i="${i}">
-      <small>${kind(t)} · ${esc(t.slice)}</small><b>${esc(t.title)}</b>${t.question ? `<span class="t3-task-q">${esc(t.question)}</span>` : ''}
+      <small>${kind(t)} · ${esc(t.slice)}</small><b>${esc(t.title)}</b>${scores(t)}${t.question ? `<span class="t3-task-q">${esc(t.question)}</span>` : ''}
     </button>`
 
   /* ---------------------------------------------------------------- chapter 1: the ask */
