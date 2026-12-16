@@ -53,22 +53,6 @@
 .tlv .slc .os { margin-left: 3px; font-size: 10px; line-height: 0; vertical-align: 1px; }
 .tlv .slc .os-tip { position: absolute; top: calc(100% + 6px); left: 50%; z-index: 9; transform: translateX(-50%); padding: 4px 8px; background: var(--slate); color: var(--cream); font-size: 12px; line-height: 16px; white-space: nowrap; pointer-events: none; visibility: hidden; }
 .tlv .slc button:hover .os-tip { visibility: visible; }
-.tlv .tl-apps { display: flex; flex-wrap: wrap; gap: 4px; }
-/* app chips. aria-pressed here means "included", which is every app by default, so it must not paint them all dark:
-   only the pinned app (and "All apps" while nothing is filtered) is solid. Contrast on cream, measured: rest 5.8:1,
-   hover 4.9:1, pressed 6.9:1, off 6.9:1, none 5.4:1 */
-.tlv .tl-apps .chip[aria-pressed] { background: var(--ink-12); color: var(--ink); cursor: pointer; }
-.tlv .tl-apps .chip:hover, .tlv .tl-apps .chip.iso[data-a] { background: rgb(var(--fg) / .22); color: var(--ink); }
-.tlv .tl-apps .chip.iso[data-a] { box-shadow: inset 0 0 0 1.5px var(--ink); }
-.tlv .tl-apps .chip.none[data-a] { background: transparent; color: var(--ink-80); box-shadow: inset 0 0 0 1px var(--ink-20); }
-.tlv .tl-apps .chip.off[data-a] { background: transparent; color: var(--ink); text-decoration: line-through; box-shadow: inset 0 0 0 1px var(--grey-80); }
-.tlv .tl-apps .chip.off[data-a] .ai { opacity: .5; }
-.tlv .tl-apps .chip.pin[data-a], .tlv .tl-apps .chip[data-a=""][aria-pressed="true"] { background: var(--ink); color: var(--cream); box-shadow: none; text-decoration: none; }
-.tlv .tl-apps .chip.pin[data-a]:hover { background: var(--slate-hover); }
-.tlv .tl-apps .chip.pin .ai { filter: grayscale(1) brightness(3); opacity: 1; }
-/* the component's "pin" class collides with site.css .pin (the 250vh video panel): undo its height and position */
-.tlv .tl-apps .chip.pin { position: static; height: auto; }
-
 /* tracks: eras rail, records per month, axis; one overlay for the crosshair */
 .tlv .tl-tracks { position: relative; margin-top: 10px; touch-action: pan-y; }
 .tlv .tk { position: relative; z-index: 1; display: grid; grid-template-columns: var(--hd) minmax(0, 1fr); column-gap: var(--gap); }
@@ -238,10 +222,6 @@
    chart lines and the rail notch. Cut markers are .k; Now is always the last event (leaders are drawn in reverse) */
 .tlv .ev span:not(.k):not(:last-child), .tlv .lead-l path[stroke-dasharray]:not(:first-child),
 .tlv .tl-ov .evl:not(.k):not(:last-of-type), .tlv .notch { display: none; }
-/* app chip swatch: the colour of the app's band in "By app" and "Share" (set as --sw by viz-timeline.js) */
-.tlv .tl-apps .chip[data-a]:not([data-a=""])::after { content: ''; flex: none; width: 10px; height: 10px; margin-left: 2px; background: var(--sw); box-shadow: inset 0 0 0 1px rgb(247 244 235 / .6); }
-.tlv .tl-apps .chip.pin[data-a]::after { box-shadow: 0 0 0 1px var(--cream); }
-.tlv .tl-apps .chip.off[data-a]::after { opacity: .4; }
 
 /* #universe header: no hairline under the headline, so the headline and the aside read as one group */
 #universe .rule { display: none; }
@@ -258,19 +238,14 @@
 .tlv .tl-fl { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 0 14px; }
 .tlv .tl-fl-l { margin-bottom: -2px; color: var(--ink-soft); }
 .tlv .tl-apps { align-self: stretch; width: 100%; min-width: 0; }
-/* one chip size for both rows (32 px, 14 px type); the slice cut stays one joined segmented pill (pick one), the apps
-   stay separate pills (filter any), so the shape tells the two jobs apart */
-.tlv .slc button, .tlv .tl-apps .chip { height: 32px; padding: 0 12px; font: 400 14px/1 var(--body); }
+/* the slice cut: one joined segmented pill, 32 px, 14 px type */
+.tlv .slc button { height: 32px; padding: 0 12px; font: 400 14px/1 var(--body); }
 .tlv .slc button:first-of-type { padding-left: 16px; }
 .tlv .slc button:last-of-type { padding-right: 16px; }
 .tlv .slc { justify-self: start; }
 @media (max-width: 640px) {
-  /* phones: the apps scroll sideways in their own row instead of wrapping to four lines under the sticky head */
-  .tlv .tl-apps { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: calc(100% + 24px); margin-right: -24px; padding-right: 24px; }
-  .tlv .tl-apps::-webkit-scrollbar { display: none; }
-  .tlv .tl-apps .chip { flex: none; }
   /* compact readout so the sticky head stays near a quarter of the screen: three numbers on one line, the app mix
-     bar under them; the sublines and the top-three list drop (the app chips carry the same swatches) */
+     bar under them; the sublines and the top-three list drop */
   .tlv .tl-read { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.1fr) minmax(0, .85fr); column-gap: 12px; row-gap: 8px; padding: 10px 0 12px; }
   .tlv .rd-m, .tlv .rd-e { grid-column: auto; }
   .tlv .rd { gap: 2px; }
@@ -285,5 +260,26 @@
   .tlv .slc button:first-of-type { padding-left: 12px; }
   .tlv .slc button:last-of-type { padding-right: 12px; }
 }
-/* the By app list shows one to three rows depending on the hovered app: hold it at three so the head never reflows */
+/* the By app list shows one to three rows depending on the slice: hold it at three so the head never reflows */
 .tlv .rd-top { height: 54px; align-content: start; overflow: hidden; }
+
+/* ---- apps: a legend of logos, no filtering (Corey, 2026-12-16). The name shows in a small tooltip on hover or focus,
+   above the logo, since the sticky head clips anything below it. Only the slice buttons change the timeline ---- */
+.tlv .tl-apps { display: flex; flex-wrap: nowrap; gap: 4px; margin-left: -7px; }
+.tlv .tl-app { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; border-radius: 500px; outline: none; transition: background-color var(--dur) var(--ease); }
+.tlv .tl-app .ai { width: 18px; height: 18px; }
+.tlv .tl-app:hover, .tlv .tl-app:focus-visible { background: var(--ink-12); }
+.tlv .tl-app:focus-visible { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.tlv .tl-tip { position: absolute; bottom: calc(100% + 4px); left: 50%; z-index: 11; transform: translateX(-50%); padding: 3px 8px; background: var(--slate); color: var(--cream); font: 400 12px/16px var(--body); white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity var(--dur) var(--ease), visibility var(--dur); }
+.tlv .tl-app:first-child .tl-tip { left: 0; transform: none; }
+.tlv .tl-app:last-child .tl-tip { left: auto; right: 0; transform: none; }
+.tlv .tl-app:hover .tl-tip, .tlv .tl-app:focus-visible .tl-tip { opacity: 1; visibility: visible; }
+@media (max-width: 360px) {
+  .tlv .tl-apps { gap: 0; margin-left: -6px; }
+  .tlv .tl-app { width: 30px; }
+}
+/* the chart shows one view (total records); eras are labels; no crosshair or readout change on hover */
+.tlv .lens { display: none; }
+.tlv .es, .tlv .es:hover { cursor: default; background-color: var(--ink-12); }
+.tlv .es.after, .tlv .es.after:hover { background-color: rgb(var(--fg) / .04); }
+.tlv .es.pre, .tlv .es.pre:hover { background-color: transparent; }

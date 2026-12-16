@@ -1,14 +1,13 @@
-/* VIZ: timeslices in #universe. Mounts the landing timeline (assets/py9/timeline.js) hover-only (no onPerson,
-   onConversation or hasConversation) and adds the story: a chapter panel between the slice row and the chart that
-   follows the active slice, so moving across the chart walks the company's history. Counts come from window.PY9. */
+/* VIZ: timeslices in #universe. Mounts the landing timeline (assets/py9/timeline.js) with no onPerson, onConversation
+   or hasConversation, and adds the story: a chapter panel above the readout that follows the active slice. Only the
+   slice buttons change what the timeline shows; the apps row is a legend. Counts come from window.PY9. */
 ;(function () {
   const el = document.getElementById('timeslices')
   if (!el || !window.PY9 || !window.PY9C || !PY9C.timeline) return
   const D = window.PY9, C = PY9C
   const SLATE = '#455666', CREAM = '#F7F4EB', tint = (t) => C.hexMix(CREAM, SLATE, t)
-  // slate tints on cream; palette as one colour tells the apps apart by tint, so the lenses stay on-brand
-  // grey60 also paints the Total bars, so it sits at 72% (3.6:1 on cream). By app: two hues only, slate and #task's
-  // teal, in four separated steps; the small apps share one tint so they read as "Other" (palette is keyed by app)
+  // slate tints on cream; grey60 also paints the Total bars, so it sits at 72% (3.6:1 on cream). The palette now only
+  // colours the readout's By app bar: slate, a slate tint, #task's teal, and one tint shared by the small apps
   const TEAL = '#1F7069', OTHER = C.hexMix(CREAM, TEAL, 0.4)
   const palette = { slack: SLATE, gmail: tint(0.45), github: TEAL }
   D.apps.forEach((a) => { if (!palette[a.name]) palette[a.name] = OTHER })
@@ -21,8 +20,22 @@
   const quiet = () => el.querySelectorAll('.prow[data-id]').forEach((r) => { r.tabIndex = -1; r.removeAttribute('aria-label') })
   quiet()
   new MutationObserver(quiet).observe(el.querySelector('#plist'), { childList: true })
-  // each app chip carries its band's swatch, so the chips double as the chart's legend
-  el.querySelectorAll('#tlApps .chip[data-a]').forEach((b) => { if (b.dataset.a) b.style.setProperty('--sw', palette[b.dataset.a]) })
+  // Only the slice buttons change what the timeline shows (Corey, 2026-12-16). Hovering or pressing the tracks used to
+  // move a crosshair, rewrite the readout and even switch the slice; stop those events before the component sees them
+  const tracks = el.querySelector('#tlTracks')
+  ;['pointermove', 'pointerdown', 'pointerleave'].forEach((t) => el.addEventListener(t, (e) => { if (tracks.contains(e.target)) e.stopPropagation() }, true))
+  // eras are labels now: a click on one used to dim the months outside it
+  el.querySelector('#tlSegs').addEventListener('click', (e) => e.stopPropagation(), true)
+  el.querySelector('#tlSegs').setAttribute('aria-label', 'Eras')
+  el.querySelectorAll('#tlSegs .es[data-era]').forEach((s) => { s.tabIndex = -1; s.removeAttribute('aria-pressed') })
+  // apps: a plain legend of logos, each named by a tooltip on hover or focus; no data-a, so the component's app
+  // filter (hover to isolate, click to pin or hide) never fires
+  const apps = el.querySelector('#tlApps')
+  apps.setAttribute('aria-label', 'Apps in the data')
+  apps.innerHTML = [...apps.querySelectorAll('.chip[data-a]')].filter((b) => b.dataset.a).map((b) => {
+    const name = C.NAME[b.dataset.a]
+    return '<span class="tl-app" tabindex="0" role="img" aria-label="' + name + '">' + b.querySelector('.ai').outerHTML + '<span class="tl-tip" aria-hidden="true">' + name + '</span></span>'
+  }).join('')
 
   // ---- the story ----
   const NOW_M = D.meta.current_date.slice(0, 7)
