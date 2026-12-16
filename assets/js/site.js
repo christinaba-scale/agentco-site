@@ -8,7 +8,7 @@
    6. Hero load-in video: plays once, then holds its last frame; the title, lines and top bar fade in as it brightens to the photo.
       The photo (and the text, at once) shows instead with reduced motion or if the video can't play.
    7. Security Cam: mounts the camviz team's component.
-   8. Interaction space: fills the record count and its unit squares from assets/py9/data.js.
+   8. #universe: fills the record count, its unit squares and the month count from assets/py9/data.js.
    ?still in the URL (the page's head script sets html.still) is treated as reduced motion throughout, and the Cam shows its whole day:
    every reveal, the pinned panel, the hero and the Cam sit in their finished state, for screenshots. */
 (() => {
@@ -251,7 +251,7 @@
   }, { threshold: [0, .3] }).observe(el);
 })();
 
-/* 8. Interaction space (#tests) and #universe: the record count and its subline come from assets/py9/data.js (window.PY9), as the PY9 landing page's
+/* 8. #universe: the record count (in .cz-figs, moved from #tests on 2026-12-16) and its subline come from assets/py9/data.js (window.PY9), as the PY9 landing page's
    figures do, so they can't drift from the viewer. Its unit squares are 100 squares of 1% each, filled for the share attributed to a person.
    Tasks and tools aren't computed here: they wait for the results owner. */
 (() => {
@@ -263,10 +263,10 @@
     records: fmt(D.total_records),
     recordsSub: fmt(D.total_records_dated) + ' dated, ' + fmt(P.undated) + ' undated contacts. ' + fmt(P.attributed) + ' (' + share + '%) are attributed to a named person: the filled squares, at 1% each.',
   };
-  document.querySelectorAll('#tests [data-uni]').forEach(el => { el.textContent = set[el.dataset.uni]; });
+  document.querySelectorAll('.cz-figs [data-uni]').forEach(el => { el.textContent = set[el.dataset.uni]; });
   // #universe's month count: the months up to the freeze, as the timeslices timeline counts them (90 in py9 v10, the no-JS text).
   const months = document.querySelector('#universe [data-uni="months"]');
   if (months && P.months) months.textContent = P.months.filter(m => m <= D.current_date.slice(0, 7)).length;
-  const units = document.querySelector('#tests [data-units="records"]');
+  const units = document.querySelector('.cz-figs [data-units="records"]');
   if (units) units.innerHTML = Array.from({ length: 100 }, (_, i) => `<i${i < share ? ' class="on"' : ''}></i>`).join('');
 })();

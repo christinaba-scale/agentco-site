@@ -20,14 +20,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/scale.css?v=20261216-12"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
-<link rel="stylesheet" href="assets/css/site.css?v=20261216-12">
-<link rel="stylesheet" href="assets/cam/floor.css?v=20261216-12">
-<link rel="stylesheet" href="assets/css/viz.css?v=20261216-12"><!-- shared layer for the PY9 components in assets/py9/ -->
+<link rel="stylesheet" href="assets/css/scale.css?v=20261216-13"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
+<link rel="stylesheet" href="assets/css/site.css?v=20261216-13">
+<link rel="stylesheet" href="assets/cam/floor.css?v=20261216-13">
+<link rel="stylesheet" href="assets/css/viz.css?v=20261216-13"><!-- shared layer for the PY9 components in assets/py9/ -->
 <!-- VIZ: timeline (CSS) -->
-<link rel="stylesheet" href="assets/css/viz-timeline.css?v=20261216-12">
+<link rel="stylesheet" href="assets/css/viz-timeline.css?v=20261216-13">
 <!-- the example task (#task): the storybook, v3 -->
-<link rel="stylesheet" href="assets/css/viz-task-v3.css?v=20261216-12">
+<link rel="stylesheet" href="assets/css/viz-task-v3.css?v=20261216-13">
 <script>
   document.documentElement.classList.add('js');
   // ?still in the URL: every animation in its finished state, for screenshots (scale.css, site.js, viz-task-v3.js).
@@ -151,31 +151,8 @@
   <div class="wrap">
     <h2 class="h2 reveal">A company, frozen <span class="h2-tail">in time.</span></h2>
     <hr class="rule">
-    <div class="row">
-      <p class="aside">A real company's workspace across <span data-uni="months">90</span> months, with consistent fake identities throughout. Every task runs inside it.</p>
-      <div class="tlv-how">
-        <p class="tlv-arc">It began with tradespeople, became a charge-card company, shut down in April 2024 and was rebuilt as an AI co-pilot for finance teams. The universe is cut at five moments along the way.</p>
-        <p class="dim">Pick a slice, or move across the chart, to read where the company stood at that cut and what changed since the last one.</p>
-        <p class="small draft">[Story copy drafted from the records; data/legal review pending]</p>
-      </div>
-    </div>
-    <!-- TIMESLICES: the landing timeline (assets/py9/timeline.js), mounted hover-only by viz-timeline.js; it spans the full column below the aside. viz-timeline.js also adds the story panel (the active slice's chapter and the turns since the last slice) after the slice row. Its numbers (records, people, months, apps) and the "frozen at" line moved to #tests (now below it) on 2026-12-15. -->
-    <div class="viz tlv" id="timeslices"></div>
-  </div>
-</section>
-
-<!-- ============================================================ INTERACTION SPACE ("what it tests" and the universe numbers, merged 2026-12-15)
-     The header carries the numbers; the Cam plays below it at full width. No scroll effect (dropped 2026-12-15, Corey). -->
-<section class="panel cz" id="tests">
-  <div class="wrap">
-    <!-- Header after the Cam's gallery page (eyebrow, headline, lede); numbers after the PY9 landing page's #numbers, in this page's fonts. -->
-    <div class="cz-hd">
-      <p class="cz-over">Interaction space</p>
-      <h2 class="h2 reveal">Real work <span class="tail">is messy.</span></h2>
-      <p class="cz-lead">One day at the company, replayed. Every square is a real message, ticket or commit. Agents have to find their task inside all of this.</p>
-    </div>
-    <!-- One row: records (the headline) plus the two counts stated nowhere else on the page. People, apps and months are left to the
-         timeslices timeline in #universe, which shows each in full. Records, its subline and its unit squares come from
+    <!-- The numbers (moved here from #tests on 2026-12-16, Corey): records (the headline) plus the two counts stated nowhere else on the page.
+         People, apps and months are left to the timeline below, which shows each in full. Records, its subline and its unit squares come from
          assets/py9/data.js (site.js section 8); tasks and tools keep their brackets until the results owner confirms them (hard rule 1). -->
     <div class="cz-figs reveal">
       <p class="cz-src">Counted from the published universe, frozen at 14 Jul 2025, 14:21 UTC</p>
@@ -184,6 +161,29 @@
         <li><span class="cz-l">Tasks</span><b>[83]</b><small>[One line on the tasks.]</small></li>
         <li><span class="cz-l">Tools</span><b>[~284]</b><small>[One line on the tools.]</small></li>
       </ul>
+    </div>
+    <div class="row">
+      <p class="aside">A real company's workspace across <span data-uni="months">90</span> months, with consistent fake identities throughout. Every task runs inside it.</p>
+      <div class="tlv-how">
+        <p class="tlv-arc">It began with tradespeople, became a charge-card company, shut down in April 2024 and was rebuilt as an AI co-pilot for finance teams. The universe is cut at five moments along the way.</p>
+        <p class="dim">Pick a slice, or move across the chart, to read where the company stood at that cut and what changed since the last one.</p>
+        <p class="small draft">[Story copy drafted from the records; data/legal review pending]</p>
+      </div>
+    </div>
+    <!-- TIMESLICES: the landing timeline (assets/py9/timeline.js), mounted hover-only by viz-timeline.js; it spans the full column below the aside. viz-timeline.js also adds the story panel (the active slice's chapter and the turns since the last slice) after the slice row. Records, tasks and tools sit above it (since 2026-12-16); people, months and apps are the timeline's own. -->
+    <div class="viz tlv" id="timeslices"></div>
+  </div>
+</section>
+
+<!-- ============================================================ INTERACTION SPACE ("what it tests"; its numbers moved to #universe on 2026-12-16)
+     The header, then the Cam at the content column's width. No scroll effect (dropped 2026-12-15, Corey). -->
+<section class="panel cz" id="tests">
+  <div class="wrap">
+    <!-- Header after the Cam's gallery page (eyebrow, headline, lede). -->
+    <div class="cz-hd">
+      <p class="cz-over">Interaction space</p>
+      <h2 class="h2 reveal">Real work <span class="tail">is messy.</span></h2>
+      <p class="cz-lead">One day at the company, replayed. Every square is a real message, ticket or commit. Agents have to find their task inside all of this.</p>
     </div>
   </div>
 
@@ -366,20 +366,20 @@
 
 <!-- PY9 data and component core (assets/py9/, copied by tools/sync-py9.py). data.js sets window.PY9 (#tests numbers, site.js section 8);
      core.js sets window.PY9C; app-icons.js sets PY9C.ICONS for both the components and the Cam, so the Cam's identical copy isn't loaded. -->
-<script src="assets/py9/data.js?v=20261216-12"></script>
-<script src="assets/py9/core.js?v=20261216-12"></script>
-<script src="assets/py9/app-icons.js?v=20261216-12"></script>
+<script src="assets/py9/data.js?v=20261216-13"></script>
+<script src="assets/py9/core.js?v=20261216-13"></script>
+<script src="assets/py9/app-icons.js?v=20261216-13"></script>
 <!-- VIZ: timeline (JS) -->
-<script src="assets/py9/timeline.js?v=20261216-12"></script>
-<script src="assets/js/viz-timeline.js?v=20261216-12"></script>
+<script src="assets/py9/timeline.js?v=20261216-13"></script>
+<script src="assets/js/viz-timeline.js?v=20261216-13"></script>
 <!-- the example task: its data (window.PY9_TASKRUNS, built by tools/build-task-runs.py), then the section -->
-<script src="assets/data/task-runs.js?v=20261216-12"></script>
-<script src="assets/js/viz-task-v3.js?v=20261216-12"></script>
+<script src="assets/data/task-runs.js?v=20261216-13"></script>
+<script src="assets/js/viz-task-v3.js?v=20261216-13"></script>
 <!-- the Security Cam: data, meetings, then the component -->
-<script src="assets/cam/cam.js?v=20261216-12"></script>
-<script src="assets/cam/meetings.js?v=20261216-12"></script>
-<script src="assets/cam/floor.js?v=20261216-12"></script>
-<script src="assets/data/leaderboard.js?v=20261216-12"></script>
-<script src="assets/js/site.js?v=20261216-12"></script>
+<script src="assets/cam/cam.js?v=20261216-13"></script>
+<script src="assets/cam/meetings.js?v=20261216-13"></script>
+<script src="assets/cam/floor.js?v=20261216-13"></script>
+<script src="assets/data/leaderboard.js?v=20261216-13"></script>
+<script src="assets/js/site.js?v=20261216-13"></script>
 </body>
 </html>

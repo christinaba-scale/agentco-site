@@ -114,12 +114,14 @@
 /* INTERACTION SPACE ("Real work is messy."): a slate panel, the Cam's own ground, so the Cam sits in it with no edge.
    The header follows the Cam's gallery page; the numbers follow the PY9 landing page's #numbers (knowledge-base/py9/landing). */
 #task { border-top: 1px solid rgb(var(--fg) / .16); }  /* #tests above is slate too */
-.cz-hd { margin-bottom: 72px; }
 .cz-over { margin-bottom: 20px; font-size: 16px; line-height: 1.2; color: rgb(var(--fg) / .76); }
 .cz-hd .h2 { text-wrap: wrap; }
 .cz-lead { max-width: 820px; margin-top: 24px; font-size: 20px; line-height: 1.4; color: rgb(var(--fg) / .78); }
-/* Figures: a caption, then one ruled row: the record count as the wide hero cell, then tasks and tools.
-   The caption and labels were mono; Inter like the rest since 2026-12-15 (Christina). */
+/* Figures, in #universe (cream) since 2026-12-16: a caption, then one ruled row: the record count as the wide hero cell, then tasks and tools.
+   Every tint is rgb(var(--fg) / …), so they read on cream as on slate. The caption and labels are Inter since 2026-12-15 (Christina). */
+.cz-figs { margin-bottom: 72px; }
+/* viz-timeline.css hides #universe's rule under the headline, so the figures keep their own distance from it. */
+#universe .rule + .cz-figs { margin-top: clamp(28px, 3.1vw, 40px); }
 .cz-src, .cz-l { font: 400 13px/1.1 var(--body); letter-spacing: .02em; text-transform: uppercase; font-variant-numeric: tabular-nums; color: rgb(var(--fg) / .76); }
 .cz-src { padding-bottom: 16px; }
 .cz-l { display: block; margin-bottom: 14px; }
@@ -128,6 +130,8 @@
 #tests .cam-floor { --display: var(--display-inter); --body: var(--body-inter); }
 .cz-figs b { display: block; font-weight: 400; font-family: var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cz-figs small { display: block; font-size: 14px; line-height: 20px; letter-spacing: 0; font-variant-numeric: tabular-nums; color: rgb(var(--fg) / .76); }
+/* Slate at 76% is 3.9:1 on cream; 85% clears 4.5:1 for the 13–14 px caption, labels and sublines. */
+.cream .cz-src, .cream .cz-l, .cream .cz-figs small { color: rgb(var(--fg) / .85); }
 .cz-stats { display: grid; grid-template-columns: minmax(0, 1.8fr) repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-block: 1px solid rgb(var(--fg) / .22); }
 .cz-stats li { padding: 32px 0 32px 28px; border-left: 1px solid rgb(var(--fg) / .22); }
 .cz-stats li.cz-hero { padding: 32px 32px 32px 0; border-left: 0; }
@@ -212,7 +216,7 @@
   .typed { white-space: normal; }
   .pin-src { right: 20px; bottom: 16px; font-size: 16px; line-height: 24px; }
   .welcome-cols, .points { grid-template-columns: minmax(0, 1fr); }
-  .cz-hd { margin-bottom: 48px; }
+  .cz-figs { margin-bottom: 48px; }
   .cz-stats li { padding: 24px 0 24px 20px; }
   .cz-stats li.cz-hero { padding: 24px 0; }
   .cz-stats li:not(.cz-hero) b { font-size: 32px; line-height: 36px; }
