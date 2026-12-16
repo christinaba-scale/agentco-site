@@ -1,6 +1,6 @@
 /* VIZ: timeslices in #universe. Mounts the landing timeline (assets/py9/timeline.js) with no onPerson, onConversation
    or hasConversation, and adds the story: a chapter panel above the readout that follows the active slice. Only the
-   slice buttons change what the timeline shows; the apps row is a legend. Counts come from window.PY9. */
+   slice buttons and a click on an app logo change what the timeline shows. Counts come from window.PY9. */
 ;(function () {
   const el = document.getElementById('timeslices')
   if (!el || !window.PY9 || !window.PY9C || !PY9C.timeline) return
@@ -20,7 +20,7 @@
   const quiet = () => el.querySelectorAll('.prow[data-id]').forEach((r) => { r.tabIndex = -1; r.removeAttribute('aria-label') })
   quiet()
   new MutationObserver(quiet).observe(el.querySelector('#plist'), { childList: true })
-  // Only the slice buttons change what the timeline shows (Corey, 2026-12-16). Hovering or pressing the tracks used to
+  // Only clicks change what the timeline shows (Corey, 2026-12-16). Hovering or pressing the tracks used to
   // move a crosshair, rewrite the readout and even switch the slice; stop those events before the component sees them
   const tracks = el.querySelector('#tlTracks')
   ;['pointermove', 'pointerdown', 'pointerleave'].forEach((t) => el.addEventListener(t, (e) => { if (tracks.contains(e.target)) e.stopPropagation() }, true))
@@ -28,14 +28,31 @@
   el.querySelector('#tlSegs').addEventListener('click', (e) => e.stopPropagation(), true)
   el.querySelector('#tlSegs').setAttribute('aria-label', 'Eras')
   el.querySelectorAll('#tlSegs .es[data-era]').forEach((s) => { s.tabIndex = -1; s.removeAttribute('aria-pressed') })
-  // apps: a plain legend of logos, each named by a tooltip on hover or focus; no data-a, so the component's app
-  // filter (hover to isolate, click to pin or hide) never fires
+  // apps: a row of logos; a click shows only that app (chart and readout, through the component's own app filter),
+  // a click on the active one shows all again (Corey, 2026-12-16). Hover never changes the timeline
   const apps = el.querySelector('#tlApps')
-  apps.setAttribute('aria-label', 'Apps in the data')
-  apps.innerHTML = [...apps.querySelectorAll('.chip[data-a]')].filter((b) => b.dataset.a).map((b) => {
-    const name = C.NAME[b.dataset.a]
-    return '<span class="tl-app" tabindex="0" role="img" aria-label="' + name + '">' + b.querySelector('.ai').outerHTML + '<span class="tl-tip" aria-hidden="true">' + name + '</span></span>'
-  }).join('')
+  apps.setAttribute('aria-label', 'Show one app')
+  apps.innerHTML = [...apps.querySelectorAll('.chip[data-a]')].filter((b) => b.dataset.a).map((b) =>
+    '<button type="button" class="tl-app" data-a="' + b.dataset.a + '" aria-pressed="false">' + b.querySelector('.ai').outerHTML + '<span class="tl-tip" aria-hidden="true"></span></button>'
+  ).join('') + '<span data-a="" hidden></span>'
+  const appBtns = [...apps.querySelectorAll('.tl-app')], reset = apps.lastChild
+  let only = null
+  const label = () => appBtns.forEach((b) => {
+    const name = C.NAME[b.dataset.a], on = only === b.dataset.a, t = on ? 'Show all apps' : 'Show only ' + name
+    b.setAttribute('aria-pressed', String(on))
+    b.setAttribute('aria-label', on ? name + ', shown alone: show all apps' : t)
+    b.querySelector('.tl-tip').textContent = t
+  })
+  label()
+  // the component's setApp pins an app on the first click but hides it on the second, so the second click is
+  // sent to a hidden data-a="" element instead, which is the component's "All apps"
+  el.addEventListener('click', (e) => {
+    const b = e.target.closest('.tl-app'); if (!b || !apps.contains(b)) return
+    if (only === b.dataset.a) { e.stopPropagation(); only = null; reset.click() } else only = b.dataset.a
+    apps.classList.toggle('has-only', !!only)
+    label()
+  }, true)
+  ;['pointerover', 'pointerleave'].forEach((t) => el.addEventListener(t, (e) => { if (apps.contains(e.target)) e.stopPropagation() }, true))
 
   // ---- the story ----
   const NOW_M = D.meta.current_date.slice(0, 7)
