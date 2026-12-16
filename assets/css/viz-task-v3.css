@@ -21,7 +21,8 @@
   scroll-margin-top: 16px;
   --fg: 247 244 235; --surface: var(--slate); --ring: var(--cream); --pos: 143 216 207; --acc: 238 156 128; --dim: .76;
   --out: cubic-bezier(.2, .7, .2, 1);
-  --travel: clamp(44px, 7vw, 96px); --spring: cubic-bezier(.2, 1.25, .35, 1);
+  /* a chapter change: how far the strip moves (one chapter and a gap), how long it takes, and its curve (quick off, long damped settle) */
+  --travel: calc(100% + 72px); --slide: .56s; --glide: cubic-bezier(.32, .72, 0, 1);
   width: min(1036px, calc(100% - 64px)); margin: 64px auto 0; color: rgb(var(--fg)); font: 400 16px/1.5 var(--body); letter-spacing: -.011em;
 }
 /* paper, and controls that turn to paper when selected */
@@ -320,22 +321,18 @@
 .t3-enter .a { animation: t3-rise .55s var(--out) both; animation-delay: calc(var(--i, 0) * 60ms + 60ms); }
 /* groups come in together: no staggered pops or drops along a row of marks */
 .t3-enter .t3-pinned, .t3-enter .t3-pop, .t3-rerun .t3-pop, .t3-enter .t3-dom { animation: t3-fade .45s .2s var(--ease) both; }
-@supports (animation-timing-function: linear(0, 1)) {
-  /* a spring with damping ratio .7: about 5% past its place, then settled */
-  .t3 { --spring: linear(0, 0.022 2.5%, 0.08 5%, 0.161 7.5%, 0.256 10%, 0.357 12.5%, 0.459 15%, 0.556 17.5%, 0.646 20%, 0.727 22.5%, 0.797 25%, 0.858 27.5%, 0.908 30%, 0.949 32.5%, 0.981 35%, 1.005 37.5%, 1.023 40%, 1.034 42.5%, 1.042 45%, 1.045 47.5%, 1.046 50%, 1.044 52.5%, 1.042 55%, 1.038 57.5%, 1.033 60%, 1.028 62.5%, 1.024 65%, 1.019 67.5%, 1.015 70%, 1.012 72.5%, 1.009 75%, 1.006 77.5%, 1.004 80%, 1.002 82.5%, 1.001 85%, 1 87.5%, 0.999 90%, 0.998 92.5%, 0.998 95%, 0.998 97.5%, 1); }
-}
-/* a chapter change is a swipe: the old chapter (a copy, .t3-ghost) leaves to one side and the new one comes in from the other
-   on a damped spring that runs a little past its place and settles */
-.t3-from-r, .t3-from-l { --from: var(--travel); animation: t3-in .65s var(--spring) both, t3-fade .26s .07s var(--ease) both; }
+/* a chapter change moves like one strip: the old chapter (a copy, .t3-ghost) and the new one travel the same distance on the same
+   curve, a chapter's width apart, so they never cross; the old one fades out as the new one fades in */
+.t3-from-r, .t3-from-l { --from: var(--travel); animation: t3-in var(--slide) var(--glide) both; }
 .t3-from-l { --from: calc(var(--travel) * -1); }
-.t3-scene.t3-ghost { position: absolute; left: 0; right: 0; margin-top: 0; pointer-events: none; animation: t3-out .22s cubic-bezier(.4, 0, 1, 1) both; }
+.t3-scene.t3-ghost { position: absolute; left: 0; right: 0; margin-top: 0; pointer-events: none; animation: t3-out var(--slide) var(--glide) both; }
 .t3-ghost.t3-out-l { --to: calc(var(--travel) * -1); }
 .t3-ghost.t3-out-r { --to: var(--travel); }
 .t3-enter .t3-road { animation: t3-fade .8s .15s both; }
 @keyframes t3-rise { from { opacity: 0; transform: translateY(14px); } }
 @keyframes t3-fade { from { opacity: 0; } }
-@keyframes t3-in { from { transform: translateX(var(--from)); } }
-@keyframes t3-out { 65% { opacity: 0; } to { opacity: 0; transform: translateX(var(--to)); } }
+@keyframes t3-in { from { opacity: 0; transform: translateX(var(--from)); } }
+@keyframes t3-out { to { opacity: 0; transform: translateX(var(--to)); } }
 @keyframes t3-swap { from { opacity: 0; transform: translateY(8px); } }
 @keyframes t3-blink { 50% { border-right-color: transparent; } }
 @keyframes t3-flash { 0%, 100% { box-shadow: 0 0 0 0 rgb(var(--acc) / 0); } 40% { box-shadow: 0 0 0 4px rgb(var(--acc) / .3); } }

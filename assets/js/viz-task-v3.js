@@ -467,7 +467,9 @@
   const stage = $('#t3-stage'), scene = $('#t3-scene')
 
   let enterT = 0
-  // A chapter change is a swipe: a copy of the old chapter leaves to one side while the new one springs in from the other.
+  // A chapter change moves like one strip: a copy of the old chapter leaves to one side as the new one arrives from the other,
+  // both on the same curve (viz-task-v3.css), while the stage eases from the old chapter's height to the new one's.
+  const SLIDE = 560
   function swipe (dir) {
     if (ghost) ghost.remove()
     ghost = scene.cloneNode(true)
@@ -476,15 +478,28 @@
     ghost.style.top = scene.offsetTop + 'px'
     scene.after(ghost)
     const mine = ghost
-    setTimeout(() => { mine.remove(); if (ghost === mine) ghost = null }, 320)
+    setTimeout(() => { mine.remove(); if (ghost === mine) ghost = null }, SLIDE + 40)
+  }
+  let sizeT = 0
+  function resize (from) {
+    clearTimeout(sizeT)
+    scene.style.transition = scene.style.height = ''
+    const to = scene.offsetHeight
+    if (Math.abs(to - from) < 2) return
+    scene.style.height = from + 'px'
+    void scene.offsetHeight
+    scene.style.transition = `height ${SLIDE}ms cubic-bezier(.32, .72, 0, 1)`
+    scene.style.height = to + 'px'
+    sizeT = setTimeout(() => { scene.style.transition = scene.style.height = '' }, SLIDE + 40)
   }
   function render (enter, dir) {
     play(false); cancelAnimationFrame(typeRaf)
-    const id = CH[S.ch].id, slide = dir && !still() && S.seen
+    const id = CH[S.ch].id, slide = dir && !still() && S.seen, was = scene.offsetHeight
     if (slide) swipe(dir)
     scene.className = `t3-scene t3-s-${id}${slide ? (dir > 0 ? ' t3-from-r' : ' t3-from-l') : enter && !still() && S.seen ? ' t3-enter' : ''}`
     scene.innerHTML = SCENE[id](T())
     AFTER[id]()
+    if (slide) resize(was)
     clearTimeout(enterT)
     enterT = setTimeout(() => scene.classList.remove('t3-enter'), 2000)
   }
