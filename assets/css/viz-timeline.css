@@ -7,7 +7,7 @@
   --ink-12: rgb(var(--fg) / .12);
   --ink-20: rgb(var(--fg) / .2);
   --hatch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7'%3E%3Cpath d='M-1 8 8-1' stroke='%23455666' stroke-opacity='.35' stroke-width='1'/%3E%3C/svg%3E");
-  margin-top: 56px; font-size: 14px; line-height: 1.4; letter-spacing: 0;
+  margin-top: 64px; font-size: 14px; line-height: 1.4; letter-spacing: 0;
 }
 .tlv .lab { color: var(--ink-soft); }
 
@@ -28,7 +28,8 @@
 .tlv .rd + .rd { border-left: 1px solid var(--line); padding-left: 24px; margin-left: -24px; }
 .tlv .rd > .mono { color: var(--ink-soft); }
 .tlv .rd b { font: 400 28px/1.1 var(--body); letter-spacing: -.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
-.tlv .rd small { font-size: 13px; line-height: 16px; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* sublines wrap (a filtered app's name runs long) and keep two lines, so the sticky head doesn't jump on filtering */
+.tlv .rd small { min-height: 32px; font-size: 13px; line-height: 16px; color: var(--ink-soft); }
 .tlv .rd-mix { display: flex; gap: 1px; height: 8px; margin-top: 6px; background: var(--ink-12); }
 .tlv .rd-mix i { display: block; height: 100%; transition: flex-grow .2s ease; }
 .tlv .rd-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 3px 8px; font-size: 13px; line-height: 16px; color: var(--ink-80); font-variant-numeric: tabular-nums; }
@@ -160,7 +161,7 @@
   .tlv .prow { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 3.5rem calc(var(--hm-n, 10) * 26px); gap: 12px; }
 }
 @media (max-width: 1023px) {
-  .tlv { margin-top: 40px; }
+  .tlv { margin-top: 48px; }
 }
 @media (max-width: 640px) {
   .tlv { --hd: 0px; --gap: 0px; }
@@ -220,19 +221,15 @@
   .tlv .tls-ch p { font-size: 16px; }
 }
 .tlv-how p { margin: 0; }
-.tlv-how .tlv-arc { margin-bottom: 10px; font-size: 18px; line-height: 1.35; letter-spacing: -.02em; }
+/* the section's lede, as .cz-lead and .t3-intro; slate at 85% clears 4.5:1 on cream */
+.tlv-how .tlv-arc { margin-bottom: 10px; font-size: 20px; line-height: 1.4; letter-spacing: -.02em; color: rgb(var(--fg) / .85); }
 .tlv-how .draft { width: fit-content; margin-top: 12px; }
-/* two-tone headline (taste guide): the last clause in slate at ~55% on cream */
-#universe .h2-tail { color: rgb(var(--fg) / .55); }
 .tlv .tls, .tlv .tls-turn .mono { font-variant-numeric: tabular-nums; }
 /* the dated event markers (Shutdown, Rebuild, FP&A co-pilot) muddle slice filtering (Corey): hide their pills, leaders,
    chart lines and the rail notch. Cut markers are .k; Now is always the last event (leaders are drawn in reverse) */
 .tlv .ev span:not(.k):not(:last-child), .tlv .lead-l path[stroke-dasharray]:not(:first-child),
 .tlv .tl-ov .evl:not(.k):not(:last-of-type), .tlv .notch { display: none; }
 
-/* #universe header: no hairline under the headline, so the headline and the aside read as one group */
-#universe .rule { display: none; }
-#universe .h2 + .rule + .row { margin-top: 28px; }
 
 /* ---- sticky head (viz-timeline.js wraps the readout and the filter row in .tlv-head, below the story): the
    "Slice · cut" readout and both filter rows stay under the 64 px top bar until the component scrolls away ---- */

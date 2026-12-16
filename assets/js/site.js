@@ -261,7 +261,7 @@
   const share = Math.round(P.attributed / D.total_records * 100);
   const set = {
     records: fmt(D.total_records),
-    recordsSub: fmt(D.total_records_dated) + ' dated, ' + fmt(P.undated) + ' undated contacts. ' + fmt(P.attributed) + ' (' + share + '%) are attributed to a named person: the filled squares, at 1% each.',
+    recordsSub: fmt(D.total_records_dated) + ' dated records and ' + fmt(P.undated) + ' undated contacts. ' + fmt(P.attributed) + ' (' + share + '%) are attributed to a named person: the filled squares, 1% each.',
   };
   document.querySelectorAll('.cz-figs [data-uni]').forEach(el => { el.textContent = set[el.dataset.uni]; });
   // #universe's month count: the months up to the freeze, as the timeslices timeline counts them (90 in py9 v10, the no-JS text).

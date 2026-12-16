@@ -51,6 +51,7 @@ ul, ol { padding: 0; list-style: none; }
 .h2 { font: 400 clamp(36px, 5vw, 64px)/1 var(--display); letter-spacing: -.03em; text-wrap: balance; }
 /* Two-tone headline (slate panels only so far): the last clause, the payoff, is greyed. 3.3:1 on slate, enough for type this large. */
 .h2 .tail { color: rgb(226 232 240 / .6); }
+.cream .h2 .tail { color: rgb(var(--fg) / .55); }
 /* Figma Header 1: IBM Plex Sans Italic 32 / 1.09 / -5%. The page's speaking voice: hero lines, the empty leaderboard, the footer line. */
 .voice { font: italic 400 clamp(22px, 2.5vw, 32px)/1.09 var(--display); letter-spacing: -.05em; }
 /* Not in Figma: a third headline size for items inside a section, cut from the same face. */
@@ -126,6 +127,10 @@ ul, ol { padding: 0; list-style: none; }
   .top { padding-inline: 20px; }
   .top-links { gap: 14px; font-size: 14px; }
   .top-links .ext { display: none; }  /* Blog and Paper: six links don't fit beside the mark on a phone; both are in the footer too */
+}
+@media (max-width: 359px) {
+  .top { gap: 16px; }
+  .top-links { gap: 8px; font-size: 13px; }
 }
 /* ?still in the URL (the head script adds .still to <html>): everything in its finished state, for screenshots. */
 html.still { scroll-behavior: auto; }

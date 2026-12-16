@@ -20,14 +20,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/scale.css?v=20261216-13"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
-<link rel="stylesheet" href="assets/css/site.css?v=20261216-13">
-<link rel="stylesheet" href="assets/cam/floor.css?v=20261216-13">
-<link rel="stylesheet" href="assets/css/viz.css?v=20261216-13"><!-- shared layer for the PY9 components in assets/py9/ -->
+<link rel="stylesheet" href="assets/css/scale.css?v=20261216-14"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
+<link rel="stylesheet" href="assets/css/site.css?v=20261216-14">
+<link rel="stylesheet" href="assets/cam/floor.css?v=20261216-14">
+<link rel="stylesheet" href="assets/css/viz.css?v=20261216-14"><!-- shared layer for the PY9 components in assets/py9/ -->
 <!-- VIZ: timeline (CSS) -->
-<link rel="stylesheet" href="assets/css/viz-timeline.css?v=20261216-13">
+<link rel="stylesheet" href="assets/css/viz-timeline.css?v=20261216-14">
 <!-- the example task (#task): the storybook, v3 -->
-<link rel="stylesheet" href="assets/css/viz-task-v3.css?v=20261216-13">
+<link rel="stylesheet" href="assets/css/viz-task-v3.css?v=20261216-14">
 <script>
   document.documentElement.classList.add('js');
   // ?still in the URL: every animation in its finished state, for screenshots (scale.css, site.js, viz-task-v3.js).
@@ -149,7 +149,7 @@
 <!-- ============================================================ UNIVERSE -->
 <section class="panel cream" id="universe">
   <div class="wrap">
-    <h2 class="h2 reveal">A company, frozen <span class="h2-tail">in time.</span></h2>
+    <h2 class="h2 reveal">A company, frozen <span class="tail">in time.</span></h2>
     <hr class="rule">
     <!-- The numbers (moved here from #tests on 2026-12-16, Corey): records (the headline) plus the two counts stated nowhere else on the page.
          People, apps and months are left to the timeline below, which shows each in full. Records, its subline and its unit squares come from
@@ -166,7 +166,7 @@
       <p class="aside">A real company's workspace across <span data-uni="months">90</span> months, with consistent fake identities throughout. Every task runs inside it.</p>
       <div class="tlv-how">
         <p class="tlv-arc">It began with tradespeople, became a charge-card company, shut down in April 2024 and was rebuilt as an AI co-pilot for finance teams. The universe is cut at five moments along the way.</p>
-        <p class="dim">Pick a slice, or move across the chart, to read where the company stood at that cut and what changed since the last one.</p>
+        <p class="dim">Pick a slice to see where the company stood then and what changed since the last one.</p>
         <p class="small draft">[Story copy drafted from the records; data/legal review pending]</p>
       </div>
     </div>
@@ -183,6 +183,7 @@
     <div class="cz-hd">
       <p class="cz-over">Interaction space</p>
       <h2 class="h2 reveal">Real work <span class="tail">is messy.</span></h2>
+      <hr class="rule">
       <p class="cz-lead">One day at the company, replayed. Every square is a real message, ticket or commit. Agents have to find their task inside all of this.</p>
     </div>
   </div>
@@ -204,7 +205,6 @@
           <div><span class="small dim">03</span><h3 class="h3 draft">[Graded against what.]</h3><p class="draft">[How grading works: rubric, checks, judges.]</p></div>
         </div>
         <div class="uni-cta reveal">
-          <span class="small">Universe frozen at 14 Jul 2025, 14:21 UTC</span>
           <a class="btn light" href="universe/index.html">Explore the universe</a>
         </div>
       </div>
@@ -366,20 +366,20 @@
 
 <!-- PY9 data and component core (assets/py9/, copied by tools/sync-py9.py). data.js sets window.PY9 (#tests numbers, site.js section 8);
      core.js sets window.PY9C; app-icons.js sets PY9C.ICONS for both the components and the Cam, so the Cam's identical copy isn't loaded. -->
-<script src="assets/py9/data.js?v=20261216-13"></script>
-<script src="assets/py9/core.js?v=20261216-13"></script>
-<script src="assets/py9/app-icons.js?v=20261216-13"></script>
+<script src="assets/py9/data.js?v=20261216-14"></script>
+<script src="assets/py9/core.js?v=20261216-14"></script>
+<script src="assets/py9/app-icons.js?v=20261216-14"></script>
 <!-- VIZ: timeline (JS) -->
-<script src="assets/py9/timeline.js?v=20261216-13"></script>
-<script src="assets/js/viz-timeline.js?v=20261216-13"></script>
+<script src="assets/py9/timeline.js?v=20261216-14"></script>
+<script src="assets/js/viz-timeline.js?v=20261216-14"></script>
 <!-- the example task: its data (window.PY9_TASKRUNS, built by tools/build-task-runs.py), then the section -->
-<script src="assets/data/task-runs.js?v=20261216-13"></script>
-<script src="assets/js/viz-task-v3.js?v=20261216-13"></script>
+<script src="assets/data/task-runs.js?v=20261216-14"></script>
+<script src="assets/js/viz-task-v3.js?v=20261216-14"></script>
 <!-- the Security Cam: data, meetings, then the component -->
-<script src="assets/cam/cam.js?v=20261216-13"></script>
-<script src="assets/cam/meetings.js?v=20261216-13"></script>
-<script src="assets/cam/floor.js?v=20261216-13"></script>
-<script src="assets/data/leaderboard.js?v=20261216-13"></script>
-<script src="assets/js/site.js?v=20261216-13"></script>
+<script src="assets/cam/cam.js?v=20261216-14"></script>
+<script src="assets/cam/meetings.js?v=20261216-14"></script>
+<script src="assets/cam/floor.js?v=20261216-14"></script>
+<script src="assets/data/leaderboard.js?v=20261216-14"></script>
+<script src="assets/js/site.js?v=20261216-14"></script>
 </body>
 </html>

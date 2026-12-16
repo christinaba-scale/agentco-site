@@ -159,7 +159,6 @@
     const cast = (t.people || []).map((p) => `<li>${face(p.name)}<span><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></li>`).join('')
     return `<div class="t3-g t3-g-ask">
       <div class="t3-col">
-        <p class="t3-kick a" style="--i:0">${kind(t)} task, built on ${esc(t.slice)} of <a href="#universe">the company’s timeline</a></p>
         <h3 class="t3-q a" style="--i:1">${esc(t.question)}</h3>
         <ul class="t3-tags">${tags}</ul>
         <p class="t3-req a" style="--i:5">${esc(t.request)}</p>
