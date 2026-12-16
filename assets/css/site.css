@@ -139,12 +139,12 @@
 .cz-units:empty { display: none; }
 .cz-units i { width: 10px; height: 10px; box-shadow: inset 0 0 0 1.5px rgb(var(--fg) / .5); }
 .cz-units i.on { background: rgb(var(--fg)); box-shadow: none; }
-/* The Cam box is 1036 px (Corey, 2026-12-15), a little wider than the 976 px column; narrower windows keep a 32 px gutter (16 px on phones). */
-.cam { width: min(1036px, calc(100% - 64px)); margin: 72px auto 0; background: var(--slate); }
+/* The Cam box takes the content column's width, as .wrap does (Corey, 2026-12-16; it was 1036 px). */
+.cam { width: min(976px, 76.25%); margin: 72px auto 0; background: var(--slate); }
 .cam.empty { min-height: 480px; }
 .cz-cam { position: relative; z-index: 1; }
 .cam.empty > .cz-cam { visibility: hidden; }
-.cz-note { width: fit-content; max-width: min(1036px, calc(100% - 64px)); margin: 22px max(32px, calc((100% - 1036px) / 2)) 0; font-size: 14px; line-height: 20px; letter-spacing: 0; color: rgb(var(--fg) / .76); }
+.cz-note { width: min(976px, 76.25%); margin: 22px auto 0; font-size: 14px; line-height: 20px; letter-spacing: 0; color: rgb(var(--fg) / .76); }
 .cz-more { margin-top: 64px; }
 .cz-more .points { margin-top: 0; }
 .points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 48px; }
@@ -216,8 +216,8 @@
   .cz-stats li { padding: 24px 0 24px 20px; }
   .cz-stats li.cz-hero { padding: 24px 0; }
   .cz-stats li:not(.cz-hero) b { font-size: 32px; line-height: 36px; }
-  .cam { width: calc(100% - 32px); margin-top: 48px; }
-  .cz-note { max-width: calc(100% - 32px); margin-inline: 16px; }
+  .cam, .cz-note { width: calc(100% - 48px); }
+  .cam { margin-top: 48px; }
   .welcome-cols { font-size: 18px; }
   .lb-empty { min-height: 260px; padding: 30px 24px; }
   .lb-hd, .lb-row { grid-template-columns: 2rem minmax(0, 1fr) 4rem; gap: 12px; }
