@@ -238,7 +238,8 @@
 (() => {
   const el = document.querySelector('.cz-cam');
   if (!el || !window.CamFloor) return;
-  const cam = window.CamFloor.mount(el, { autoplay: false });
+  // Before about 10:00 New York time almost nothing lands, so the morning races to 9:30 at most and eases into the chosen speed.
+  const cam = window.CamFloor.mount(el, { autoplay: false, rush: 9.5 * 3600 });
   el.closest('.cam').classList.remove('empty');
   // ?still: the end of the day, every record landed (what the Cam itself shows with reduced motion).
   if (document.documentElement.classList.contains('still')) { cam.seek(86399); cam.S.ended = true; return; }

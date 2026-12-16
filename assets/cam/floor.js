@@ -1,6 +1,7 @@
 /* Office floor: replay one real Quillfern day as squares landing on each persona's desk, one row per app.
  * Entry point: CamFloor.mount(el, opts) -> { destroy, ... }. Data defaults to window.CAM (cam.js) and window.FLOOR_MEETINGS (meetings.js).
- * opts: days (keys or indices, in order), text (default true), autoplay (default true), data { cam, meetings }, postHeight, slug.
+ * opts: days (keys or indices, in order), text (default true), autoplay (default true), data { cam, meetings }, postHeight, slug,
+ *   rush (seconds of the day, e.g. 34200 for 9:30: the quiet morning before it races, then eases into the chosen speed; Replay restarts at 7:00).
  * Styles live under .cam-floor (floor.css). No dependencies. */
 ;(function () {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -128,7 +129,16 @@
     const slots = []
     meetings.forEach((m) => { let k = slots.findIndex((sl) => sl[sl.length - 1].b <= m.a); if (k < 0) { k = slots.length; slots.push([]) } slots[k].push(m); m.slot = k })
     const binsOf = (list) => { const b = new Array(DAY / BIN).fill(0); list.forEach((r) => b[Math.floor(r.t / BIN)]++); return b }
-    return Object.assign({}, d, { rec, human, groups, apps, binsAll: binsOf(rec), binsHuman: binsOf(human), botList: (groups.bot && groups.bot.all) || [], binsOf, items, cum, sl, cd, mt, meetings, slots })
+    // The rush ends where human records start to flow (a 30-minute window with 2% of the day's, at least 3), capped at opts.rush;
+    // a day already busy before 8:00 doesn't rush.
+    let cue = 0
+    if (opts.rush) {
+      const need = Math.max(3, Math.ceil(0.02 * human.length))
+      for (let b = START; b < opts.rush; b += BIN) if (human.filter((r) => r.t >= b && r.t < b + 1800).length >= need) { cue = b; break }
+      if (!cue) cue = opts.rush
+      if (cue < START + 3600) cue = 0
+    }
+    return Object.assign({}, d, { cue, rec, human, groups, apps, binsAll: binsOf(rec), binsHuman: binsOf(human), botList: (groups.bot && groups.bot.all) || [], binsOf, items, cum, sl, cd, mt, meetings, slots })
   })
 
   // Desks keep one order across days (busiest persona first), so switching tapes doesn't reshuffle the room.
@@ -520,8 +530,16 @@
     paint(now)
   }
   let timer = null, last = 0
+  // The rush runs a day in 8 s, then eases (smoothstep on the log of the rate) into the chosen speed over its last 90 minutes.
+  const RUSH = DAY / 8, EASE = 5400
+  function rate(t) {
+    const base = DAY / SPEEDS[S.speed][0], cue = days[S.day].cue
+    if (!cue || t >= cue || RUSH <= base) return base
+    const x = Math.max(0, Math.min(1, (cue - t) / EASE)), w = x * x * (3 - 2 * x)
+    return base * Math.pow(RUSH / base, w)
+  }
   function setPlaying(on) {
-    if (on && S.ended) seek(0)
+    if (on && S.ended) seek(opts.rush ? START : 0)
     if (on) { S.hl = -1; S.follow = true }
     S.playing = on
     playBtn.classList.toggle('on', on)
@@ -532,7 +550,7 @@
       last = performance.now()
       timer = frames(() => {
         const now = performance.now(), dt = Math.min(0.1, (now - last) / 1000); last = now
-        const t = S.t + dt * (DAY / SPEEDS[S.speed][0])
+        const t = S.t + dt * rate(S.t)
         if (t >= DAY - 1) { advance(DAY - 1, now); S.ended = true; setPlaying(false); return }
         advance(t, now)
       })
