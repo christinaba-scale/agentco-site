@@ -17,7 +17,8 @@
 .tlv .chip:hover { background: rgb(var(--fg) / .22); }
 .tlv .chip[aria-pressed="true"]:hover { background: var(--slate-hover); }
 .tlv .chip[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
-.tlv .ai { display: inline-flex; width: 14px; height: 14px; flex: none; filter: grayscale(1); opacity: .85; }
+/* app logos in brand colour, as in #task and the Cam (Corey, 2026-12-16): the shared PY9C.ICONS, not greyed */
+.tlv .ai { display: inline-flex; width: 14px; height: 14px; flex: none; }
 .tlv .ai img, .tlv .ai svg { width: 100%; height: 100%; object-fit: contain; }
 .tlv .ai i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink) !important; align-self: center; }
 
