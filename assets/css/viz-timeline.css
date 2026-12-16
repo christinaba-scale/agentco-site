@@ -220,3 +220,7 @@
 /* two-tone headline (taste guide): the last clause in slate at ~55% on cream */
 #universe .h2-tail { color: rgb(var(--fg) / .55); }
 .tlv .tls, .tlv .tls-turn .mono { font-variant-numeric: tabular-nums; }
+/* the dated event markers (Shutdown, Rebuild, FP&A co-pilot) muddle slice filtering (Corey): hide their pills, leaders,
+   chart lines and the rail notch. Cut markers are .k; Now is always the last event (leaders are drawn in reverse) */
+.tlv .ev span:not(.k):not(:last-child), .tlv .lead-l path[stroke-dasharray]:not(:first-child),
+.tlv .tl-ov .evl:not(.k):not(:last-of-type), .tlv .notch { display: none; }
