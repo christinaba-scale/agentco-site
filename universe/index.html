@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PY9 · Quillfern Systems · Universe</title>
-<!-- Restyled on 13 Dec 2026 to the benchmark page's design (the Figma frame "Desktop"): slate and cream, IBM Plex Sans and Geist, one weight, square corners.
+<!-- Restyled on 13 Dec 2026 to the benchmark page's design (the Figma frame "Desktop"): slate and cream, IBM Plex Sans and Geist, one weight, square corners. Every font is Inter since 15 Dec 2026 (Christina).
      The tokens in :root mirror ../assets/css/scale.css. That file is not linked here because its class names (.wrap, .btn, .chip, .h2) collide with this page's.
      Chart colours live in the scripts (data.js, ridgeline.js, trail.js, app.js), which are not in this folder yet: check them against this palette when they arrive.
      The copy is unchanged. The page as it was is in ../_archive/old-design/universe/. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400&family=IBM+Plex+Sans:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" rel="stylesheet">
 <style>
 
 :root {
   /* Colours: the original viewer's palette, kept for now (Christina, 2026-12-14). Fonts mirror ../assets/css/scale.css. */
   --ground: #F3F3F3; --paper: #FFFFFF; --ink: #000; --ink-80: #212121; --ink-soft: #575757; --grey-60: #929292;
   --grey-80: #C7C7C7; --line: #EAEAEA; --evergreen: #193A29; --atlas: #273252; --tan: #A8927C; --data: #598DD2;
-  --display: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; --mono: var(--sans);
+  --display: 'Inter', 'Helvetica Neue', Arial, sans-serif; --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; --mono: var(--sans);
   --wrap: min(1280px, calc(100% - 100px)); --nav: 64px;
 }
 * { box-sizing: border-box; }
@@ -46,7 +46,7 @@ section.paper { background: var(--paper); }
 .sec-hd .lead { justify-self: end; }
 
 /* nav: the benchmark page's top bar: a white fade, 35% at the top to clear 32 px below the 64 px bar (Christina, 2026-12-14; halved from 70% the same day), black ink in the viewer's original palette.
-   The Scale mark 27 × 27, 40 px in; text links in Geist 18 / 1.35 / -2%, 30 px apart, ending 35 px from the right, all centred in the band.
+   The Scale mark 27 × 27, 40 px in; text links in Inter 18 / 1.35 / -2%, 30 px apart, ending 35 px from the right, all centred in the band.
    Fixed over the page, so the hero leaves room for it. */
 .nav { position: fixed; inset: 0 0 auto 0; z-index: 30; height: var(--nav); color: #000; }
 .nav::before { content: ''; position: absolute; inset: 0 0 -32px 0; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, rgb(255 255 255 / .35) 0, rgb(255 255 255 / .275) var(--nav), rgb(255 255 255 / 0) 100%); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1); -webkit-mask: linear-gradient(to bottom, #000 0, #000 var(--nav), transparent 100%); mask: linear-gradient(to bottom, #000 0, #000 var(--nav), transparent 100%); }

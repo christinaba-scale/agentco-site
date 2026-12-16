@@ -19,15 +19,15 @@
 <!-- FONTS: the three families the Figma frame uses, loaded from Google Fonts. Before launch, self-host them in assets/fonts/ and drop these three lines. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400&family=IBM+Plex+Sans:ital,wght@0,400;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/scale.css?v=20261215-28"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
-<link rel="stylesheet" href="assets/css/site.css?v=20261215-28">
-<link rel="stylesheet" href="assets/cam/floor.css?v=20261215-28">
-<link rel="stylesheet" href="assets/css/viz.css?v=20261215-28"><!-- shared layer for the PY9 components in assets/py9/ -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/scale.css?v=20261215-29"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
+<link rel="stylesheet" href="assets/css/site.css?v=20261215-29">
+<link rel="stylesheet" href="assets/cam/floor.css?v=20261215-29">
+<link rel="stylesheet" href="assets/css/viz.css?v=20261215-29"><!-- shared layer for the PY9 components in assets/py9/ -->
 <!-- VIZ: timeline (CSS) -->
-<link rel="stylesheet" href="assets/css/viz-timeline.css?v=20261215-28">
+<link rel="stylesheet" href="assets/css/viz-timeline.css?v=20261215-29">
 <!-- the example task (#task): the storybook, v3 -->
-<link rel="stylesheet" href="assets/css/viz-task-v3.css?v=20261215-28">
+<link rel="stylesheet" href="assets/css/viz-task-v3.css?v=20261215-29">
 <script>
   document.documentElement.classList.add('js');
   // ?still in the URL: every animation in its finished state, for screenshots (scale.css, site.js, viz-task-v3.js).
@@ -366,20 +366,20 @@
 
 <!-- PY9 data and component core (assets/py9/, copied by tools/sync-py9.py). data.js sets window.PY9 (#tests numbers, site.js section 8);
      core.js sets window.PY9C; app-icons.js sets PY9C.ICONS for both the components and the Cam, so the Cam's identical copy isn't loaded. -->
-<script src="assets/py9/data.js?v=20261215-28"></script>
-<script src="assets/py9/core.js?v=20261215-28"></script>
-<script src="assets/py9/app-icons.js?v=20261215-28"></script>
+<script src="assets/py9/data.js?v=20261215-29"></script>
+<script src="assets/py9/core.js?v=20261215-29"></script>
+<script src="assets/py9/app-icons.js?v=20261215-29"></script>
 <!-- VIZ: timeline (JS) -->
-<script src="assets/py9/timeline.js?v=20261215-28"></script>
-<script src="assets/js/viz-timeline.js?v=20261215-28"></script>
+<script src="assets/py9/timeline.js?v=20261215-29"></script>
+<script src="assets/js/viz-timeline.js?v=20261215-29"></script>
 <!-- the example task: its data (window.PY9_TASKRUNS, built by tools/build-task-runs.py), then the section -->
-<script src="assets/data/task-runs.js?v=20261215-28"></script>
-<script src="assets/js/viz-task-v3.js?v=20261215-28"></script>
+<script src="assets/data/task-runs.js?v=20261215-29"></script>
+<script src="assets/js/viz-task-v3.js?v=20261215-29"></script>
 <!-- the Security Cam: data, meetings, then the component -->
-<script src="assets/cam/cam.js?v=20261215-28"></script>
-<script src="assets/cam/meetings.js?v=20261215-28"></script>
-<script src="assets/cam/floor.js?v=20261215-28"></script>
-<script src="assets/data/leaderboard.js?v=20261215-28"></script>
-<script src="assets/js/site.js?v=20261215-28"></script>
+<script src="assets/cam/cam.js?v=20261215-29"></script>
+<script src="assets/cam/meetings.js?v=20261215-29"></script>
+<script src="assets/cam/floor.js?v=20261215-29"></script>
+<script src="assets/data/leaderboard.js?v=20261215-29"></script>
+<script src="assets/js/site.js?v=20261215-29"></script>
 </body>
 </html>

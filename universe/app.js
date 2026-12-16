@@ -273,7 +273,7 @@
     const step = mx > 12000 ? 5000 : mx > 3000 ? 1000 : mx > 600 ? 250 : 50, ymax = share ? 1 : Math.ceil(mx / step) * step
     const Y = (v) => base - (v / ymax) * (base - top)
     const ticks = share ? [0.25, 0.5, 0.75, 1] : Array.from({ length: Math.round(ymax / step) }, (_, k) => (k + 1) * step).filter((v, k, a) => a.length <= 6 || k % 2 === 1)
-    g.font = '11px "Aeonik Mono", monospace'; g.textBaseline = 'bottom'
+    g.font = '11px "Inter", system-ui, sans-serif'; g.textBaseline = 'bottom'
     ticks.forEach((v) => { g.fillStyle = '#EAEAEA'; g.fillRect(0, Math.round(Y(v)), w, 1) })
     const gapw = bw > 6 ? 1.5 : 0.75
     months.forEach((_, i) => {
@@ -665,7 +665,7 @@
       g.strokeStyle = rgba(pairCol(q), on ? (hoverNode || hoverPair ? 0.9 : 0.55) : 0.07); g.lineWidth = lw; g.stroke()
       netGeo.arcs.push({ q, cx, rx, ry, lw })
     })
-    g.font = '13px "Aeonik Mono", monospace'; g.textBaseline = 'middle'; g.textAlign = 'right'
+    g.font = '13px "Inter", system-ui, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'right'
     nodeIds.forEach((id) => {
       const x = X(id), on = !hoverNode || hoverNode === id || pairs.some((q) => (q.a === hoverNode && q.b === id) || (q.b === hoverNode && q.a === id))
       g.beginPath(); g.arc(x, base, hoverNode === id ? 6 : 4.5, 0, Math.PI * 2); g.fillStyle = on ? '#000' : '#C7C7C7'; g.fill()

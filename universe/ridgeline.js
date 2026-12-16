@@ -37,7 +37,7 @@
     const o = Object.assign({
       band: '#193A29', highlight: '#E27553', ink: '#FFFFFF',
       depth: 0.62, height: 5.5, thickness: 0.34, labelEvery: 4,
-      font: '"Aeonik Mono", ui-monospace, monospace', fontSize: 13,
+      font: '"Inter", system-ui, sans-serif', fontSize: 13,
       unit: 'records', animate: true, duration: 1700,
       dim: 0.22, fade: 180, focusPin: false, crosshair: true,
       monthLabel: (m) => { const d = ym(m); return d ? MON[d[1] - 1] + ' ' + d[0] : String(m) },
