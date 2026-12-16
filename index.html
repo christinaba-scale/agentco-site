@@ -19,15 +19,15 @@
 <!-- FONTS: the three families the Figma frame uses, loaded from Google Fonts. Before launch, self-host them in assets/fonts/ and drop these three lines. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400&family=IBM+Plex+Sans:ital,wght@0,400;1,400&family=Inter:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/scale.css?v=20261215-12"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
-<link rel="stylesheet" href="assets/css/site.css?v=20261215-12">
-<link rel="stylesheet" href="assets/cam/floor.css?v=20261215-12">
-<link rel="stylesheet" href="assets/css/viz.css?v=20261215-12"><!-- shared layer for the PY9 components in assets/py9/ -->
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400&family=IBM+Plex+Sans:ital,wght@0,400;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/scale.css?v=20261215-14"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
+<link rel="stylesheet" href="assets/css/site.css?v=20261215-14">
+<link rel="stylesheet" href="assets/cam/floor.css?v=20261215-14">
+<link rel="stylesheet" href="assets/css/viz.css?v=20261215-14"><!-- shared layer for the PY9 components in assets/py9/ -->
 <!-- VIZ: timeline (CSS) -->
-<link rel="stylesheet" href="assets/css/viz-timeline.css?v=20261215-12">
-<!-- VIZ: stories (CSS) -->
-<link rel="stylesheet" href="assets/css/viz-stories.css?v=20261215-12">
+<link rel="stylesheet" href="assets/css/viz-timeline.css?v=20261215-14">
+<!-- the example task (#task): the storybook, v3 -->
+<link rel="stylesheet" href="assets/css/viz-task-v3.css?v=20261215-14">
 <script>
   document.documentElement.classList.add('js');
   // Media slots call this from onerror when their file is missing, so the slot shows its label instead.
@@ -213,37 +213,20 @@
 </section>
 
 <!-- ============================================================ EXAMPLE TASK -->
-<section class="panel" id="task">
+<section class="panel task-v3" id="task">
   <div class="wrap">
-    <h2 class="h2 reveal">One task, start to finish.</h2>
+    <h2 class="h2 reveal">Two tasks, start to finish.</h2>
     <hr class="rule">
     <div class="row">
-      <p class="aside"><span class="draft">[Task title].</span> What the agent was asked, what it did across apps, and how it was graded.</p>
-      <div class="tk-intro reveal">
-        <p class="tk-lead">Three storylines from the company’s records, each with the task built on it. Pick one to read the conversation, then the prompt the agent gets and what the grader checks.</p>
-        <p class="small dim">Numbered markers show the records each task rests on, not records an agent touched.</p>
-        <p class="small draft tk-note">[Sample records; data/legal clearance pending]</p>
-      </div>
+      <p class="aside">Real requests, the company’s own records, two runs each.</p>
+      <p class="t3-intro reveal">Each task is told in five chapters: what was asked, where the answer hid, what the agent did, what it handed in and how it was graded.</p>
     </div>
-    <!-- storylines and their sample tasks (assets/js/viz-stories.js mounts PY9C.stories here) -->
-    <div class="viz tk-stories reveal" id="tkStories"></div>
-    <div class="task reveal">
-      <div class="task-col">
-        <span class="small dim"><span class="tk-n">1</span>Prompt</span>
-        <p class="tk-state small">Shown above, in each task card, with what the grader checks.</p>
-        <div class="todo"><b>Task prompt</b>Build as an HTML card: who asks, in which app, at what moment. Reuse the .msg styles from universe/index.html.</div>
-      </div>
-      <div class="task-col">
-        <span class="small dim"><span class="tk-n">2</span>What the agent did</span>
-        <p class="tk-state small">Coming at launch.</p>
-        <div class="todo"><b>Trajectory</b>Step list of tool calls and the records they touched, each record as a card (reuse .rec / .msg and trail.js helpers). Cleared, de-identified records only.</div>
-      </div>
-      <div class="task-col">
-        <span class="small dim"><span class="tk-n">3</span>Grading</span>
-        <p class="tk-state small">Coming at launch.</p>
-        <div class="todo"><b>Rubric and result</b>Each check with pass/fail shown by text and position, never red/green. No model names until results are locked.</div>
-      </div>
-    </div>
+  </div>
+  <!-- task tabs and the five-chapter stage (assets/js/viz-task-v3.js mounts window.PY9_TASKRUNS here). Runs are "Run A" / "Run B": no model names or scores until results lock. -->
+  <div class="reveal" id="t3Mount"></div>
+  <div class="t3-notes">
+    <p>[todo] Sample records; data/legal clearance pending.</p>
+    <p>[todo] Questions, tags and summaries are draft copy.</p>
   </div>
 </section>
 
@@ -383,23 +366,20 @@
 
 <!-- PY9 data and component core (assets/py9/, copied by tools/sync-py9.py). data.js sets window.PY9 (#tests numbers, site.js section 8);
      core.js sets window.PY9C; app-icons.js sets PY9C.ICONS for both the components and the Cam, so the Cam's identical copy isn't loaded. -->
-<script src="assets/py9/data.js?v=20261215-12"></script>
-<script src="assets/py9/core.js?v=20261215-12"></script>
-<script src="assets/py9/app-icons.js?v=20261215-12"></script>
+<script src="assets/py9/data.js?v=20261215-14"></script>
+<script src="assets/py9/core.js?v=20261215-14"></script>
+<script src="assets/py9/app-icons.js?v=20261215-14"></script>
 <!-- VIZ: timeline (JS) -->
-<script src="assets/py9/timeline.js?v=20261215-12"></script>
-<script src="assets/js/viz-timeline.js?v=20261215-12"></script>
-<!-- VIZ: stories (JS) -->
-<script src="assets/py9/featured.js?v=20261215-12"></script>
-<script src="assets/py9/records.js?v=20261215-12"></script>
-<script src="assets/py9/task.js?v=20261215-12"></script>
-<script src="assets/py9/stories.js?v=20261215-12"></script>
-<script src="assets/js/viz-stories.js?v=20261215-12"></script>
+<script src="assets/py9/timeline.js?v=20261215-14"></script>
+<script src="assets/js/viz-timeline.js?v=20261215-14"></script>
+<!-- the example task: its data (window.PY9_TASKRUNS, built by tools/build-task-runs.py), then the section -->
+<script src="assets/data/task-runs.js?v=20261215-14"></script>
+<script src="assets/js/viz-task-v3.js?v=20261215-14"></script>
 <!-- the Security Cam: data, meetings, then the component -->
-<script src="assets/cam/cam.js?v=20261215-12"></script>
-<script src="assets/cam/meetings.js?v=20261215-12"></script>
-<script src="assets/cam/floor.js?v=20261215-12"></script>
-<script src="assets/data/leaderboard.js?v=20261215-12"></script>
-<script src="assets/js/site.js?v=20261215-12"></script>
+<script src="assets/cam/cam.js?v=20261215-14"></script>
+<script src="assets/cam/meetings.js?v=20261215-14"></script>
+<script src="assets/cam/floor.js?v=20261215-14"></script>
+<script src="assets/data/leaderboard.js?v=20261215-14"></script>
+<script src="assets/js/site.js?v=20261215-14"></script>
 </body>
 </html>
