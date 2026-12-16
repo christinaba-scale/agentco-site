@@ -43,7 +43,9 @@
   const kind = (t) => t.type === 'multi' ? 'Multi-turn' : 'Single-turn'
   const T = () => D.tasks[S.t]
   const $ = (q, el) => (el || root).querySelector(q)
-  const $$ = (q, el) => [...(el || root).querySelectorAll(q)]
+  // ghost: the outgoing chapter's copy during a swipe; lookups skip it
+  let ghost = null
+  const $$ = (q, el) => [...(el || root).querySelectorAll(q)].filter((x) => !ghost || !ghost.contains(x))
 
   const SVG = {
     next: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -54,9 +56,9 @@
     miss: '<svg class="t3-m miss" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21"/><path d="m7.5 7.5 9 9m0-9-9 9"/></svg>',
     none: '<svg class="t3-m none" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/></svg>',
     cursor: '<path d="M2 2l5.2 17 3-6.6 6.8-2.6z" class="t3-cur"/>',
-    look: '<circle r="6.5" class="k-look"/>',
-    find: '<rect x="-6.5" y="-6.5" width="13" height="13" transform="rotate(45)" class="k-find"/>',
-    write: '<rect x="-8" y="-8" width="16" height="16" class="k-write"/><rect x="-3" y="-3" width="6" height="6" class="k-core"/>'
+    look: '<circle r="6" class="k-look"/>',
+    find: '<circle r="6.5" class="k-find"/>',
+    write: '<rect x="-6.5" y="-6.5" width="13" height="13" class="k-write"/>'
   }
   const mark = (v) => v && v.met === false ? SVG.miss : v && v.met === true ? SVG.met : SVG.none
   const word = (v) => v && v.met === false ? 'Missed' : v && v.met === true ? 'Met' : 'Not graded'
@@ -164,7 +166,7 @@
         ${multi ? `<div class="t3-turns" role="group" aria-label="${esc(first(req.name))}’s messages"><span class="t3-turns-l">Turn</span>${turns.map((u, i) => `<button type="button" data-act="turn" data-i="${i}" aria-pressed="${i === S.turn}" aria-label="Turn ${esc(u.n)}">${esc(u.n)}</button>`).join('')}</div>` : ''}
         <div class="t3-prompt"><p class="t3-typed" id="t3-typed"></p></div>
         <p class="t3-exact">${multi ? 'Every word as sent. Pick a turn to read it.' : 'The exact prompt, typos and all.'}</p>
-        <div class="t3-agent" id="t3-agent"><svg viewBox="0 0 20 22" width="15" height="17" aria-hidden="true">${SVG.cursor}</svg><span class="t3-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="t3-agent-t"></span></div>
+        <div class="t3-agent" id="t3-agent"><svg viewBox="0 0 20 22" width="15" height="17" aria-hidden="true">${SVG.cursor}</svg><span id="t3-agent-t"></span></div>
       </div>
     </div>`
   }
@@ -201,16 +203,14 @@
         <h3 class="t3-h a" style="--i:0">Where the truth hides.</h3>
         <p class="t3-lead a" style="--i:1">${esc(t.whereHidden)}</p>
         <div class="t3-board${recs.length > 6 ? '' : ' wide'}" style="--cols:${recs.length > 6 ? 5 : 3}" role="group" aria-label="The records this task rests on, oldest first">
-          <svg class="t3-string" aria-hidden="true"><path pathLength="1"/></svg>
           ${recs.map((r, i) => `<button type="button" class="t3-pinned" data-act="rec" data-id="${esc(r.id)}" aria-pressed="${r.id === S.rec}" style="--i:${i}">
-            <span class="t3-pin" aria-hidden="true"></span>
             <span class="t3-pinned-h">${icon(r.app)}<span>${day(r.ts)}</span></span>
             <span class="t3-pinned-t">${esc(r.title || r.where)}</span>
             <span class="t3-pinned-x">${esc(String(r.text || '').slice(0, 90))}</span>
             <span class="t3-pinned-f">${esc(first(r.from))}</span>
           </button>`).join('')}
         </div>
-        <p class="t3-hint a" style="--i:4">Hung oldest to newest. Pick a card to read it.</p>
+        <p class="t3-hint a" style="--i:4">Oldest to newest. Pick a card to read it.</p>
       </div>
       <div class="t3-reader a" style="--i:3" id="t3-reader" aria-live="polite"></div>
     </div>`
@@ -233,27 +233,6 @@
       <div class="t3-pager"><button type="button" class="t3-rnd" data-act="recnav" data-d="-1" aria-label="Previous record">${SVG.back}</button><span>Record ${i + 1} of ${P.recs.length}</span><button type="button" class="t3-rnd" data-act="recnav" data-d="1" aria-label="Next record">${SVG.next}</button></div>`
     $$('.t3-pinned').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === S.rec))
   }
-  /* The string runs pin to pin in date order, off one edge of the board and back in on the next row. */
-  function string () {
-    const board = $('.t3-board')
-    if (!board) return
-    const rows = {}
-    $$('.t3-pinned', board).forEach((c) => (rows[c.offsetTop] = rows[c.offsetTop] || []).push([c.offsetLeft + c.offsetWidth / 2, c.offsetTop - 13]))
-    const ys = Object.keys(rows).map(Number).sort((x, y) => x - y)
-    let d = ''
-    ys.forEach((y, k) => {
-      const pts = rows[y].slice()
-      if (k) pts.unshift([-16, y - 8])
-      if (k < ys.length - 1) pts.push([board.scrollWidth + 16, y - 8])
-      pts.forEach((p, i) => {
-        if (!i) { d += `M${p[0]} ${p[1]}`; return }
-        const q = pts[i - 1]
-        d += ` Q${(p[0] + q[0]) / 2} ${(p[1] + q[1]) / 2 + 4 + Math.abs(p[0] - q[0]) * 0.035} ${p[0]} ${p[1]}`
-      })
-    })
-    $('.t3-string path', board).setAttribute('d', d)
-  }
-
   /* ---------------------------------------------------------------- chapter 3: the hunt */
   function hunt (t) {
     const run = t.runs[S.run], n = (run.steps || []).length
@@ -318,7 +297,7 @@
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">
       <path d="${d}" class="t3-road"/><path d="${d}" class="t3-done" id="t3-done" style="stroke-dasharray:${geo.total} ${geo.total}"/>
       ${nodes}
-      <g class="t3-token" id="t3-token"><circle r="${17 * k}" class="t3-ring"/><circle r="${17 * k}" class="t3-halo"/><g transform="translate(${8 * k} ${9 * k})">${SVG.cursor}</g></g>
+      <g class="t3-token" id="t3-token"><circle r="${17 * k}" class="t3-ring"/><g transform="translate(${8 * k} ${9 * k})">${SVG.cursor}</g></g>
     </svg>`
     step(S.step, true)
   }
@@ -353,7 +332,7 @@
       b.classList.toggle('on', on)
       b.setAttribute('aria-label', `${P.recs[k].title || P.recs[k].where}: ${on ? 'found' : 'not found yet'}. Open the record`)
     })
-    $('.t3-tray-n', tray).textContent = last && gaps ? `Run ${run.label} finished without the faded ones.` : last ? `Run ${run.label} turned up every record.` : 'Each one lights up when the run first sees it.'
+    $('.t3-tray-n', tray).textContent = last && gaps ? `Run ${run.label} finished without the faded ones.` : last ? `Run ${run.label} turned up every record.` : 'Each one fills in when the run first sees it.'
   }
   let timer = 0
   function play (on) {
@@ -465,7 +444,7 @@
 
   /* ---------------------------------------------------------------- shell */
   const SCENE = { ask, catch: catchScene, hunt, work, verdict }
-  const AFTER = { ask: typeTurn, catch: () => { reader(); string() }, hunt: track, work: () => art(), verdict: detail }
+  const AFTER = { ask: typeTurn, catch: reader, hunt: track, work: () => art(), verdict: detail }
   root.classList.add('t3')
   root.innerHTML = `
     <p class="t3-key"><span>One tile per rubric check, missed first.</span><span><i class="miss"></i>Missed</span><span><i class="met"></i>Met</span></p>
@@ -484,10 +463,22 @@
   const stage = $('#t3-stage'), scene = $('#t3-scene')
 
   let enterT = 0
-  function render (enter) {
+  // A chapter change is a swipe: a copy of the old chapter leaves to one side while the new one springs in from the other.
+  function swipe (dir) {
+    if (ghost) ghost.remove()
+    ghost = scene.cloneNode(true)
+    ghost.removeAttribute('id'); ghost.setAttribute('aria-hidden', 'true'); ghost.inert = true
+    ghost.className = `${scene.className.replace(/ t3-(enter|rerun|from-[lr])/g, '')} t3-ghost ${dir > 0 ? 't3-out-l' : 't3-out-r'}`
+    ghost.style.top = scene.offsetTop + 'px'
+    scene.after(ghost)
+    const mine = ghost
+    setTimeout(() => { mine.remove(); if (ghost === mine) ghost = null }, 320)
+  }
+  function render (enter, dir) {
     play(false); cancelAnimationFrame(typeRaf)
-    const id = CH[S.ch].id
-    scene.className = `t3-scene t3-s-${id}${enter && !still() && S.seen ? ' t3-enter' : ''}`
+    const id = CH[S.ch].id, slide = dir && !still() && S.seen
+    if (slide) swipe(dir)
+    scene.className = `t3-scene t3-s-${id}${slide ? (dir > 0 ? ' t3-from-r' : ' t3-from-l') : enter && !still() && S.seen ? ' t3-enter' : ''}`
     scene.innerHTML = SCENE[id](T())
     AFTER[id]()
     clearTimeout(enterT)
@@ -505,14 +496,27 @@
     $('.t3-where-n').textContent = `Chapter ${S.ch + 1} of ${CH.length}`
     $('.t3-fine').textContent = `Runs ${(t.runs || []).map((r) => r.label).join(' and ')} come from an earlier version of this task (${t.version}). Which models ran them is held until results are published.`
   }
-  function go (ch, from, quietScroll) {
+  // The new chapter comes in from the side it lies on (later ones from the right); dir overrides that where paging wraps round.
+  let at = 0
+  function go (ch, from, quietScroll, dir) {
     S.ch = Math.max(0, Math.min(CH.length - 1, ch))
-    nav(); render(true)
+    const now = S.t * CH.length + S.ch
+    nav(); render(false, dir || Math.sign(now - at))
+    at = now
     // The address follows the reader (index.html#task/<task>/<chapter>), without adding to the Back button's history.
     if (window.history && window.history.replaceState) window.history.replaceState(null, '', `#task/${T().id}/${CH[S.ch].slug || CH[S.ch].id}`)
     $('.t3-sr').textContent = `Chapter ${S.ch + 1} of ${CH.length}: ${CH[S.ch].name}`
     const top = stage.getBoundingClientRect().top
     if (!quietScroll && (top < 0 || top > window.innerHeight * 0.6)) stage.scrollIntoView({ block: 'start', behavior: still() ? 'auto' : 'smooth' })
+  }
+  // One chapter on (1) or back (-1), across tasks at either end: what ← / → and a swipe do.
+  function page (d) {
+    const had = root.contains(document.activeElement), n = D.tasks.length
+    if (d > 0 && S.ch < CH.length - 1) go(S.ch + 1, null, true, d)
+    else if (d > 0) { pick((S.t + 1) % n); go(0, null, false, d) }
+    else if (S.ch > 0) go(S.ch - 1, null, true, d)
+    else { pick((S.t - 1 + n) % n); go(CH.length - 1, null, true, d) }
+    if (had && !root.contains(document.activeElement)) scene.focus({ preventScroll: true })
   }
   function pick (i) { S.t = i; S.run = 0; S.rec = null; S.step = rest(); S.out = 0; S.row = null; S.turn = 0; S.only = false }
   function task (i, from) { pick(i); go(0, from) }
@@ -526,7 +530,9 @@
     if (i < 0) return false
     S.seen = true
     if (i !== S.t) pick(i)
-    go(CH.findIndex((c) => c.id === m[2] || c.slug === m[2]), null, true)
+    const ch = Math.max(0, CH.findIndex((c) => c.id === m[2] || c.slug === m[2]))
+    at = i * CH.length + ch  // a link opens in place: nothing slides
+    go(ch, null, true)
     root.scrollIntoView({ block: 'start', behavior: 'instant' })
     return true
   }
@@ -535,7 +541,7 @@
     task: (b) => { if (+b.dataset.i !== S.t) task(+b.dataset.i, b) },
     ch: (b) => { if (+b.dataset.i !== S.ch) go(+b.dataset.i, b) },
     back: (b) => go(S.ch - 1, b),
-    next: (b) => { if (S.ch < CH.length - 1) go(S.ch + 1, b); else task((S.t + 1) % D.tasks.length, b) },
+    next: (b) => { if (S.ch < CH.length - 1) go(S.ch + 1, b); else { pick((S.t + 1) % D.tasks.length); go(0, b, false, 1) } },
     turn: (b) => { S.turn = +b.dataset.i; $$('.t3-turns button').forEach((x, i) => x.setAttribute('aria-pressed', i === S.turn)); typeTurn() },
     rec: (b) => { S.rec = b.dataset.id; reader() },
     recnav: (b) => { const rs = prep(T()).recs, i = rs.findIndex((r) => r.id === S.rec); S.rec = rs[(i + +b.dataset.d + rs.length) % rs.length].id; reader() },
@@ -604,12 +610,46 @@
     const t = e.target
     if (t.closest && t.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]')) return
     e.preventDefault()
-    const had = root.contains(document.activeElement)
-    if (d > 0) { if (S.ch < CH.length - 1) go(S.ch + 1, null, true); else task((S.t + 1) % D.tasks.length, null) }
-    else if (S.ch > 0) go(S.ch - 1, null, true)
-    else { pick((S.t - 1 + D.tasks.length) % D.tasks.length); go(CH.length - 1, null, true) }
-    if (had && !root.contains(document.activeElement)) scene.focus({ preventScroll: true })
+    page(d)
   })
+
+  /* Swipes page the stage like ← / →, one chapter per gesture. A touch swipe is judged when the finger lifts. A trackpad swipe
+     arrives as a burst of wheel events with momentum: sideways travel adds up to SWIPE, the chapter changes once, and nothing
+     more happens until the burst has been quiet for QUIET ms. Mostly-vertical gestures are left alone, so the page scrolls. */
+  const SWIPE = 60, QUIET = 200
+  const noSwipe = (el) => {
+    const sel = window.getSelection && window.getSelection()
+    if (sel && !sel.isCollapsed && el.nodeType === 1 && sel.containsNode(el, true)) return true
+    for (; el && el !== stage; el = el.parentElement) {
+      if (el.matches('input, select, textarea, .t3-scrub')) return true
+      if (el.scrollWidth > el.clientWidth + 1 && /auto|scroll/.test(window.getComputedStyle(el).overflowX)) return true
+    }
+    return false
+  }
+  let touch = null
+  stage.addEventListener('pointerdown', (e) => { touch = e.pointerType === 'touch' && e.isPrimary && !noSwipe(e.target) ? { id: e.pointerId, x: e.clientX, y: e.clientY, at: e.timeStamp } : null })
+  stage.addEventListener('pointercancel', () => { touch = null })
+  stage.addEventListener('pointerup', (e) => {
+    if (!touch || e.pointerId !== touch.id) return
+    const dx = e.clientX - touch.x, dy = e.clientY - touch.y, slow = e.timeStamp - touch.at > 1000
+    touch = null
+    if (slow || Math.abs(dx) < SWIPE || Math.abs(dx) < Math.abs(dy) * 1.5) return
+    page(dx < 0 ? 1 : -1)
+  })
+  let travel = 0, locked = false, quiet = 0
+  stage.addEventListener('wheel', (e) => {
+    const dx = e.deltaX * (e.deltaMode === 1 ? 16 : 1)
+    if (e.ctrlKey || !dx || Math.abs(dx) < Math.abs(e.deltaY) * 1.5) return
+    if (!locked && !travel && noSwipe(e.target)) return
+    e.preventDefault()  // also keeps the browser's own back / forward swipe from firing
+    clearTimeout(quiet)
+    quiet = setTimeout(() => { travel = 0; locked = false }, QUIET)
+    if (locked) return
+    travel += dx
+    if (Math.abs(travel) < SWIPE) return
+    locked = true
+    page(travel > 0 ? 1 : -1)
+  }, { passive: false })
   root.addEventListener('input', (e) => { if (e.target.id === 't3-range') { play(false); step(+e.target.value - 1) } })
 
   let rz = 0, lastW = 0
@@ -619,11 +659,9 @@
       if (scene.clientWidth === lastW) return
       lastW = scene.clientWidth
       if (CH[S.ch].id === 'hunt') { const on = !!timer; track(); if (on) play(true) }
-      if (CH[S.ch].id === 'catch') string()
     })
   }
   if ('ResizeObserver' in window) new ResizeObserver(onResize).observe(scene); else window.addEventListener('resize', onResize)
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (CH[S.ch].id === 'catch') string() })
   if (RM.addEventListener) RM.addEventListener('change', () => { play(false); render(false) })
 
   S.step = rest()
