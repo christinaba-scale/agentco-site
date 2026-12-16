@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style · Cooperation Bench taste</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&family=Host+Grotesk:wght@400;500&display=swap">
+<!--
+STYLE BRIEF (for an agent): taken from huggingface.co/spaces/ScaleAI/cooperation-bench, 2026-12-15.
+Values below were read from its CSS; layout notes are by eye.
+
+Feels:  a research report shot like an architecture film. Warm clay models at dusk up top,
+        then plain white pages with two-tone headlines, mono data, and hard colour bands.
+
+Type:   Host Grotesk 400/500 for words; Geist Mono 400 (600 for scores) for labels, numbers, code, nav.
+        Headlines 500, tracking -0.035em, line 1.02; hero 5.6vw (≈80px), tracking -0.04em, line 0.98.
+        The last clause of every headline drops to grey (#929292 on light, white @58% on dark).
+        Mono labels: 10.5–11px, +0.05em, uppercase.
+Colour: bands switch hard, no gradients: white, navy #273252, black, mist #DADCE2.
+        Ink #000 / #3D3D3D / #6B6B6B / #929292; hairlines 1px #DDD.
+        Status only: #A84B40 fail, #D8AEA9 partial, #A1C3B0 pass. Bars are a solid colour plus a ~30% tint of it.
+Shape:  radius 8 buttons, 16 cards, 4 unit squares, 6–7 chips. No pills, no drop shadows.
+        Unit squares carry an inset 1.5px ring; filled squares are solid.
+Motion: hover is colour only, 160ms ease. Reveals fade in over 250ms. Count-ups and squares fill once.
+Layout: 48px gutters at 1440; full-bleed bands; content set left; 3- or 4-column grids with 1px dividers.
+
+Art:    clay maquette, not flat isometric. Every object is one unpainted matte material (warm off-white
+        #F1EDE6, roughness ~.85, no texture) built from simple primitives: boxes, cylinders, a sphere on a
+        cylinder for people, puffy sphere clusters for trees. Light does the work: one warm, low key light
+        (#FFE3C2) from the upper left throwing long soft shadows, a weak grey fill, ambient occlusion in the
+        corners, and falloff into near-black (#050505), so the model sits in a dark studio at dusk.
+        Black linework only on architectural edges (roof fascias, mullions, lamp posts). Colour is kept off
+        the world and spent on meaning: a glowing white or brass path, a coral halo (#E8604F) on the agent,
+        evergreen #193A29 / red for right and wrong. High camera (~35° down), slightly telephoto, slow drift,
+        shallow depth of field in the film. In-page versions render live (three.js) on a light #EAEAEA studio
+        with an orthographic camera and 16% contact shadows. Text over the film sits on a left-to-right scrim:
+        black 78% → 50% at 40% → 12% at 78%.
+        Interface inside the world: frosted-glass rounded tiles with thin line icons (checklist, chat, calendar,
+        mail, files) float in the room, joined by soft white lines to one glowing centre tile: the agent's tools.
+Avoid:  saturated fills on models, outlines everywhere, bold weights, gradients on cards, pill buttons, centred body.
+-->
+<style>
+  :root {
+    --ground: #ffffff;
+    --ink: #000000;
+    --ink-2: #3d3d3d;
+    --ink-3: #6b6b6b;
+    --ink-quiet: #929292;
+    --line: #dddddd;
+    --panel: #f5f5f5;
+    --panel-2: #eaeaea;
+    --navy: #273252;
+    --mist: #dadce2;
+    --bad: #a84b40;
+    --part: #d8aea9;
+    --ok: #a1c3b0;
+    --sans: "Host Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --r-btn: 8px;
+    --r-card: 16px;
+    --hover: .16s ease;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 400 16.56px/1.5 var(--sans); letter-spacing: -.005em; }
+  .band { padding: 72px 48px; }
+  .band.navy { background: var(--navy); color: #fff; }
+  .band.black { background: #000; color: #fff; }
+  .band.mist { background: var(--mist); }
+
+  /* Headline: two-tone, last clause grey */
+  .h2 { margin: 0 0 32px; font-weight: 500; font-size: clamp(30px, 3.6vw, 54px); line-height: 1.02; letter-spacing: -.035em; max-width: 20ch; }
+  .h2 span { color: var(--ink-quiet); }
+  .black .h2 span, .navy .h2 span { color: rgba(255,255,255,.58); }
+  .eyebrow { font: 400 10.5px/1.4 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-quiet); }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-radius: var(--r-btn); border: 1px solid transparent; font: 500 14px var(--sans); cursor: pointer; transition: background var(--hover), color var(--hover), border-color var(--hover); }
+  .btn.pri { background: #000; color: #fff; padding-right: 4px; }
+  .btn.pri i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 4px; background: #fff; color: #000; }
+  .btn.pri:hover { background: #333; }
+  .btn.sec { background: #fff; color: #000; border-color: #000; }
+  .btn.sec:hover { background: var(--panel-2); }
+  .btn:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+  .btn svg { width: 15px; height: 15px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* Stat cells on navy */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .stat { padding: 0 32px; border-left: 1px solid rgba(255,255,255,.18); }
+  .stat:first-child { padding-left: 0; border-left: 0; }
+  .units { display: grid; grid-template-columns: repeat(15, 16px); gap: 4px; }
+  .units i { width: 16px; height: 16px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px #fff; }
+  .units i.on { background: #fff; }
+  .n { margin: 28px 0 18px; font-size: 112px; line-height: .8; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .l { font-weight: 500; font-size: 21px; line-height: 1.15; letter-spacing: -.02em; }
+  .s { margin-top: 6px; line-height: 1.3; color: rgba(255,255,255,.78); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; max-width: 300px; }
+  .chips span { font: 400 11.5px/1 var(--mono); padding: 7px 9px; border-radius: 7px; border: 1px solid currentColor; }
+  .chips span.off { color: rgba(255,255,255,.22); }
+
+  /* Board card on black */
+  .card { background: #fff; color: #000; border-radius: var(--r-card); padding: 18px; max-width: 640px; }
+  .card-t { font-size: 13.5px; font-weight: 500; margin-bottom: 14px; }
+  .lb { display: grid; grid-template-columns: 18px 1fr 58px 240px; align-items: center; gap: 10px; height: 41px; }
+  .lb.hd { height: auto; padding-bottom: 8px; border-bottom: 1px solid var(--line); font: 400 11px/1 var(--mono); color: var(--ink-3); }
+  .rk { font: 400 11.5px/1 var(--mono); color: var(--ink-3); text-align: right; }
+  .nm { font-size: 13.5px; line-height: 1.15; }
+  .nm small { display: block; margin-top: 2px; font: 400 10.5px/1.2 var(--mono); color: var(--ink-3); }
+  .sc { font: 600 13.5px/1 var(--mono); text-align: right; }
+  .bar { position: relative; height: 12px; background: var(--panel); border-radius: 2px; }
+  .bar b, .bar s { position: absolute; inset: 0 auto 0 0; border-radius: 2px; }
+
+  /* Task card on mist */
+  .tasks { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 440px)); gap: 16px; }
+  .task { background: #fff; border-radius: var(--r-card); overflow: hidden; outline: 1.5px solid transparent; transition: outline-color .2s ease; }
+  .task:hover { outline-color: #000; }
+  .runs { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; padding: 18px; background: var(--panel); }
+  .runs i { aspect-ratio: 1; border-radius: 4px; }
+  .task-b { padding: 18px; }
+  .meta { display: flex; justify-content: space-between; font: 400 11px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+  .task h3 { margin: 12px 0; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-weight: 500; font-size: 21px; line-height: 1.15; letter-spacing: -.02em; }
+  .score { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .score b { font-weight: 400; font-size: 31.68px; line-height: 1; letter-spacing: -.03em; padding-bottom: 3px; border-bottom: 2px solid var(--bad); white-space: nowrap; }
+  .score span { font-size: 13.5px; line-height: 1.3; color: var(--ink-2); }
+  .tags { display: flex; gap: 6px; margin-bottom: 18px; }
+  .tags span { font: 400 11px/1 var(--mono); padding: 6px 8px; border-radius: 4px; background: var(--panel-2); }
+
+  /* Reference assets */
+  .refs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .refs figure { margin: 0; }
+  .refs .wide { grid-column: 1 / -1; }
+  .refs video, .refs img { display: block; width: 100%; height: auto; }
+  .refs figcaption { margin-top: 8px; font: 400 11px/1.4 var(--mono); letter-spacing: .03em; color: rgba(255,255,255,.58); }
+
+  @media (max-width: 760px) { .refs { grid-template-columns: 1fr; } .band { padding: 48px 16px; } .stats { grid-template-columns: 1fr; gap: 40px; } .stat { padding: 0; border: 0; } .lb { grid-template-columns: 18px 1fr 52px 100px; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<section class="band black ref">
+  <div class="eyebrow" style="color:rgba(255,255,255,.58)">Reference assets · the source's own media, for comparison only (in ref/, not committed)</div>
+  <div class="refs">
+    <figure class="wide"><video src="ref/hero-loop.mp4" poster="ref/hero-loop.jpg" autoplay muted loop playsinline aria-label="Hero loop: clay-model street with an office, parking lot and houses at dusk"></video><figcaption>Hero loop · 1440×810 video, 6.7 MB · drifts from the clay town into the office, where frosted app tiles float</figcaption></figure>
+    <figure><img src="ref/poster.jpg" alt="Film still: clay corridor with a brass path and two-tone caption"><figcaption>Film still · brass path, mono timestamp, two-tone caption</figcaption></figure>
+    <figure><img src="ref/poster-rewind.jpg" alt="Film still: coral-lit clay colonnade with a seated figure"><figcaption>Film still · the same clay under coral light</figcaption></figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="eyebrow">Headline + buttons · white</div>
+  <h2 class="h2" style="margin-top:12px">Six people share one inbox. <span>The agent is the seventh.</span></h2>
+  <div class="row">
+    <button class="btn pri" type="button">Get the logs<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7l5 5-5 5"/></svg></i></button>
+    <button class="btn sec" type="button">Read the method</button>
+  </div>
+</section>
+
+<section class="band navy">
+  <div class="stats">
+    <div class="stat"><div class="units" data-total="75" data-on="16"></div><div class="n">40</div><div class="l">tasks</div><div class="s">16 are public. 24 stay private.</div></div>
+    <div class="stat"><div class="chips"><span>Mail</span><span>Chat</span><span>Calendar</span><span>Files</span><span>Tickets</span><span class="off">Payroll</span></div><div class="n">5</div><div class="l">live tools</div><div class="s">The agent uses them in every task.</div></div>
+    <div class="stat"><div class="units" data-total="30" data-on="30"></div><div class="n">97<span style="font-size:.35em">%</span></div><div class="l">judge agreement</div><div class="s">Three samples, one verdict.</div></div>
+  </div>
+</section>
+
+<section class="band black">
+  <h2 class="h2">Most runs stop short. <span>Few finish the job.</span></h2>
+  <div class="card">
+    <div class="card-t">Board · all 40 tasks</div>
+    <div class="lb hd"><span></span><span>Model · harness · effort</span><span style="text-align:right">all³</span><span></span></div>
+    <div id="board"></div>
+  </div>
+</section>
+
+<section class="band mist">
+  <h2 class="h2">Start with <span>two tasks.</span></h2>
+  <div class="tasks">
+    <article class="task" data-runs="17,34,9">
+      <div class="runs"></div>
+      <div class="task-b">
+        <div class="meta"><span>T-A04 · v3</span><span>60 runs</span></div>
+        <h3>Missing invoice for the roof</h3>
+        <div class="score"><b>9 / 60</b><span>runs asked the contractor before paying</span></div>
+        <div class="tags"><span>Hidden owner</span><span>Deadline moves</span></div>
+        <button class="btn pri" type="button">Open task<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7l5 5-5 5"/></svg></i></button>
+      </div>
+    </article>
+    <article class="task" data-runs="41,12,7">
+      <div class="runs"></div>
+      <div class="task-b">
+        <div class="meta"><span>T-B11 · v6</span><span>60 runs</span></div>
+        <h3>Two managers, one deadline</h3>
+        <div class="score"><b>31 / 60</b><span>runs asked who had the final say</span></div>
+        <div class="tags"><span>Conflicting asks</span></div>
+        <button class="btn pri" type="button">Open task<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7l5 5-5 5"/></svg></i></button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+  // Demo data only: invented names and numbers.
+  document.querySelectorAll('.units').forEach(u => {
+    const on = +u.dataset.on;
+    u.innerHTML = Array.from({ length: +u.dataset.total }, (_, i) => `<i class="${i < on ? 'on' : ''}"></i>`).join('');
+  });
+  document.querySelectorAll('.task').forEach(t => {
+    const [fail, part, ok] = t.dataset.runs.split(',').map(Number);
+    const cols = [...Array(fail).fill('var(--bad)'), ...Array(part).fill('var(--part)'), ...Array(ok).fill('var(--ok)')];
+    t.querySelector('.runs').innerHTML = cols.map(c => `<i style="background:${c}"></i>`).join('');
+  });
+  const hue = { mono: ['#1f1f1f', '#a5a5a5'], coral: ['#c4704c', '#eaccbf'], blue: ['#4c74c4', '#bfcdea'] };
+  const rows = [['Orrery 3', 'Loom · max', 'mono', 41.3, 58.2], ['Halden 2 Pro', 'Shellwright · max', 'coral', 33.8, 49.0], ['Kestrel 5', 'Kestrel CLI · high', 'blue', 20.0, 31.4], ['Halden 2', 'Shellwright · max', 'coral', 5.0, 11.8]];
+  document.getElementById('board').innerHTML = rows.map(([n, h, k, a, b], i) =>
+    `<div class="lb"><span class="rk">${i + 1}</span><span class="nm">${n}<small>${h}</small></span><span class="sc">${a.toFixed(1)}%</span>
+     <span class="bar"><s style="width:${b}%;background:${hue[k][1]}"></s><b style="width:${a}%;background:${hue[k][0]}"></b></span></div>`).join('');
+</script>
+</body>
+</html>

@@ -8,7 +8,7 @@
    6. Hero load-in video: plays once, then holds its last frame; the title, lines and top bar fade in as it brightens to the photo.
       The photo (and the text, at once) shows instead with reduced motion or if the video can't play.
    7. Security Cam: mounts the camviz team's component.
-   8. Interaction space: fills the universe numbers and their unit squares from assets/py9/data.js.
+   8. Interaction space: fills the record count and its unit squares from assets/py9/data.js.
    ?still in the URL (the page's head script sets html.still) is treated as reduced motion throughout, and the Cam shows its whole day:
    every reveal, the pinned panel, the hero and the Cam sit in their finished state, for screenshots. */
 (() => {
@@ -250,44 +250,19 @@
   }, { threshold: [0, .3] }).observe(el);
 })();
 
-/* 8. Interaction space (#tests): the universe numbers and their sublines come from assets/py9/data.js (window.PY9), as the PY9 landing page's
-   figures do, so they can't drift from the viewer. Each number also gets unit squares (.cz-units), drawn from the same values:
-   records as 100 squares of 1% each, people and apps one square each (filled = has records), months one square each in a row per
-   year, brighter with more records. Nothing is drawn for a number that isn't computed here. */
+/* 8. Interaction space (#tests): the record count and its subline come from assets/py9/data.js (window.PY9), as the PY9 landing page's
+   figures do, so they can't drift from the viewer. Its unit squares are 100 squares of 1% each, filled for the share attributed to a person.
+   Tasks and tools aren't computed here: they wait for the results owner. */
 (() => {
   const P = window.PY9, D = P && P.meta;
-  if (D) {
-    const fmt = n => n.toLocaleString('en-US');
-    const mon = d => new Date(d).toLocaleString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-    const a = new Date(D.date_span.first), b = new Date(D.current_date);
-    const withRecs = P.personas.filter(p => p.total > 0).length;
-    const share = Math.round(P.attributed / D.total_records * 100);
-    const appsWith = P.apps.filter(x => x.total_records > 0).length;
-    const months = (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + b.getUTCMonth() - a.getUTCMonth() + 1;
-    const set = {
-      records: fmt(D.total_records),
-      recordsSub: fmt(D.total_records_dated) + ' dated, ' + fmt(P.undated) + ' undated contacts. ' + fmt(P.attributed) + ' (' + share + '%) are attributed to a named person: the filled squares, at 1% each.',
-      people: D.total_personas,
-      peopleSub: withRecs + ' with records, ' + (D.total_personas - withRecs) + ' with none',
-      apps: D.total_services,
-      appsSub: 'chat, mail, code, tickets, docs, calendar. ' + appsWith + ' with records, ' + (P.apps.length - appsWith) + ' with none',
-      months,
-      span: mon(a) + ' to ' + mon(b) + ', about ' + ((b - a) / 3.15576e10).toFixed(1) + ' years. One row per year; brighter means more records.',
-    };
-    document.querySelectorAll('#tests [data-uni]').forEach(el => { el.textContent = set[el.dataset.uni]; });
-
-    const squares = (n, on) => Array.from({ length: n }, (_, i) => `<i${i < on ? ' class="on"' : ''}></i>`).join('');
-    const perMonth = P.months.map((_, i) => Object.values(P.series).reduce((sum, app) => sum + (app[i] || 0), 0));
-    const busiest = Math.max(...perMonth);
-    const units = {
-      records: squares(100, share),
-      people: squares(D.total_personas, withRecs),
-      apps: P.apps.length === D.total_services ? squares(P.apps.length, appsWith) : '',
-      // The first square starts in its calendar month's column, so each row is a year.
-      months: perMonth.length === months && busiest > 0
-        ? perMonth.map((n, i) => `<i style="--a:${(n ? .12 + .88 * Math.sqrt(n / busiest) : 0).toFixed(2)}${i ? '' : `;grid-column-start:${a.getUTCMonth() + 1}`}"></i>`).join('')
-        : '',
-    };
-    document.querySelectorAll('#tests [data-units]').forEach(el => { el.innerHTML = units[el.dataset.units] || ''; });
-  }
+  if (!D) return;
+  const fmt = n => n.toLocaleString('en-US');
+  const share = Math.round(P.attributed / D.total_records * 100);
+  const set = {
+    records: fmt(D.total_records),
+    recordsSub: fmt(D.total_records_dated) + ' dated, ' + fmt(P.undated) + ' undated contacts. ' + fmt(P.attributed) + ' (' + share + '%) are attributed to a named person: the filled squares, at 1% each.',
+  };
+  document.querySelectorAll('#tests [data-uni]').forEach(el => { el.textContent = set[el.dataset.uni]; });
+  const units = document.querySelector('#tests [data-units="records"]');
+  if (units) units.innerHTML = Array.from({ length: 100 }, (_, i) => `<i${i < share ? ' class="on"' : ''}></i>`).join('');
 })();

@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · Cooperation Bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Host+Grotesk:wght@400;500;600&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+  :root { --canvas: #e9e9ec; --canvas-ink: #6e6e73; }
+  :root {
+    --taste-ground: #ffffff;
+    --taste-ink: #000000;
+    --taste-ink-2: #3d3d3d;
+    --taste-ink-soft: #6b6b6b;
+    --taste-ink-quiet: #929292;
+    --taste-line: #dddddd;
+    --taste-panel: #f5f5f5;
+    --taste-navy: #273252;
+    --taste-mist: #dadce2;
+    --taste-bad: #a84b40;
+    --taste-clay: #f1ede6;
+    --taste-sans: "Host Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --taste-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --taste-ease: cubic-bezier(.16,1,.3,1);
+  }
+</style>
+<script src="canvas.js"></script>
+<script>
+/* Shared clay-model helpers for the two three.js pieces: matte white maquette, soft shadows. */
+window.clay = (T) => {
+  const M = (c, o) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.85, metalness: 0 }, o));
+  const add = (scene, geo, mat, x, y, z, cast = true) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = cast; m.receiveShadow = true; scene.add(m); return m; };
+  const box = (scene, w, h, d, x, y, z, mat, cast) => add(scene, new T.BoxGeometry(w, h, d), mat, x, y, z, cast);
+  const person = (scene, mat, x, y, z, seated) => {
+    const h = seated ? 0.62 : 1.0, g = new T.Group();
+    const b = new T.Mesh(new T.CylinderGeometry(0.2, 0.26, h, 24), mat), hd = new T.Mesh(new T.SphereGeometry(0.2, 24, 18), mat);
+    b.position.y = h / 2; hd.position.y = h + 0.22; [b, hd].forEach(m => { m.castShadow = m.receiveShadow = true; g.add(m); });
+    g.position.set(x, y, z); scene.add(g); return g;
+  };
+  const tube = (scene, pts, mat, r) => {
+    const curve = new T.CatmullRomCurve3(pts.map(p => new T.Vector3(...p))), S = 96, R = 8;
+    const m = new T.Mesh(new T.TubeGeometry(curve, S, r, R, false), mat); scene.add(m);
+    m.userData = { curve, grow: p => m.geometry.setDrawRange(0, Math.floor(Math.max(0, Math.min(1, p)) * S) * R * 6) };
+    return m;
+  };
+  return { M, box, person, tube };
+};
+window.ease = (x) => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+window.seg = (t, a, b) => ease((t - a) / (b - a));
+</script>
+</head>
+<body>
+<!--
+TASTE · COOPERATION BENCH
+Source:   https://huggingface.co/spaces/ScaleAI/cooperation-bench (static page behind the Space) · captured 2026-12-15
+          source.png is the reference: not committed, remove it before sharing
+Feels:    a research report shot like an architecture film: white clay models in warm dusk light, then plain white pages
+          with two-tone headlines and mono data
+Rules:    - Headlines 500, tracking -0.035em (hero -0.04em at 0.98 line), the last clause in #929292 on light, white @58% on dark
+          - Two faces only: Host Grotesk 400/500 for words, Geist Mono 400 for labels, numbers, code, nav in caps at +0.05em
+          - Sections switch ground hard: white, navy #273252, black, mist #dadce2; no gradients except the photo scrim
+          - Radius 8 on buttons, 16 on cards, 4 on unit squares; hairlines 1px #ddd; inset 1.5px white rings on squares
+          - Status is one family: #a84b40 fail, #d8aea9 partial, #a1c3b0 pass; vendor bars solid + 30% tint of the same hue
+          - Hover is colour only, 160ms ease; reveals fade 250ms; scene loops ≈ 9s with a hold before restarting
+Art:      Clay maquette, not flat isometric. Every object is one unpainted matte material (warm off-white #f1ede6, roughness
+          ≈ .85, no texture), simple primitives: boxes, cylinders, a sphere-on-cylinder for people, puffy sphere clusters for
+          trees. Light does all the work: one warm low key light (≈ #fff4e6 / #ffe3c2) from the upper left throwing long soft
+          shadows, a weak grey sky fill, ambient occlusion pooling in corners, and falloff into near-black (#050505) so the
+          scene sits in a dark studio. Thin black linework only on architectural edges (roof fascias, window mullions,
+          lamp posts). Colour is withheld from the world and spent on meaning: a glowing white or brass path, a coral
+          halo on the agent, evergreen/red for right/wrong. Cameras sit high (≈ 35° down), slightly telephoto, drifting
+          slowly; the film adds depth of field. On the page the same models render live in three.js on a light #eaeaea
+          studio with an orthographic camera and 16% contact shadows.
+Swaps:    none: Host Grotesk and Geist Mono are open (Google Fonts). Signature and Art pieces load three.js r128 from cdnjs.
+Avoid:    saturated fills on models, outlines on everything, bold weights, gradients on cards, centred body text, pill buttons
+Scale:    the Signature headline is 64px (the source's 80.6px at 1440, scaled to the 960 piece); everything else is 1:1.
+-->
+
+<template id="source" data-name="Source · cooperation-bench first screen, 1440×900" data-w="720">
+  <style>
+    :host { display: block; background: #0a0a0a; color: #a1a1a1; font: 12px/16px var(--taste-mono); }
+    img { display: block; width: 100%; height: auto; }
+    p { margin: 0; padding: 10px 14px; }
+  </style>
+  <img src="source.png" alt="The source page's first screen: a clay-model office at dusk under a large two-tone headline">
+  <p>huggingface.co/spaces/ScaleAI/cooperation-bench · desktop 1440×900 · reference only</p>
+</template>
+
+<template id="palette" data-name="Palette · white, navy, black, mist and the dusk of the film" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 12px/17px var(--taste-sans); }
+    .wrap { padding: 28px; }
+    .strip { display: flex; height: 120px; border-radius: 8px; overflow: hidden; outline: 1px solid var(--taste-line); }
+    h4 { margin: 22px 0 10px; font: 400 10.5px/1.4 var(--taste-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--taste-ink-quiet); }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 16px; }
+    .keys i { display: block; width: 100%; height: 28px; border-radius: 4px; margin-bottom: 7px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+    .hex { font-family: var(--taste-mono); font-size: 11.5px; }
+    .role { color: var(--taste-ink-soft); }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:30;background:#fff"></div><div style="flex:18;background:#273252"></div><div style="flex:16;background:#000"></div>
+      <div style="flex:10;background:#272624"></div><div style="flex:3;background:#6d5f50"></div><div style="flex:7;background:#dadce2"></div>
+      <div style="flex:6;background:#eaeaea"></div><div style="flex:2.5;background:#929292"></div><div style="flex:1.5;background:#a84b40"></div>
+      <div style="flex:1.5;background:#d8aea9"></div><div style="flex:1;background:#a1c3b0"></div><div style="flex:.8;background:#c4704c"></div>
+      <div style="flex:.8;background:#4c74c4"></div><div style="flex:.5;background:#e8604f"></div><div style="flex:.5;background:#193a29"></div>
+    </div>
+    <h4>Grounds</h4>
+    <div class="keys">
+      <div><i style="background:#fff"></i><span class="hex">#FFFFFF</span><div class="role">page, cards on black</div></div>
+      <div><i style="background:#273252"></i><span class="hex">#273252</span><div class="role">navy band, the numbers</div></div>
+      <div><i style="background:#000"></i><span class="hex">#000000</span><div class="role">results band, code, primary</div></div>
+      <div><i style="background:#dadce2"></i><span class="hex">#DADCE2</span><div class="role">mist band, task cards</div></div>
+      <div><i style="background:#f5f5f5"></i><span class="hex">#F5F5F5</span><div class="role">panel, bar track</div></div>
+      <div><i style="background:#eaeaea"></i><span class="hex">#EAEAEA</span><div class="role">diorama studio, hover</div></div>
+      <div><i style="background:#272624"></i><span class="hex">#272624</span><div class="role">film: shadowed clay</div></div>
+      <div><i style="background:#6d5f50"></i><span class="hex">#6D5F50</span><div class="role">film: lamplit clay</div></div>
+    </div>
+    <h4>Ink and lines</h4>
+    <div class="keys">
+      <div><i style="background:#3d3d3d"></i><span class="hex">#3D3D3D</span><div class="role">body, nav</div></div>
+      <div><i style="background:#6b6b6b"></i><span class="hex">#6B6B6B</span><div class="role">secondary text</div></div>
+      <div><i style="background:#929292"></i><span class="hex">#929292</span><div class="role">headline tail, mono labels</div></div>
+      <div><i style="background:#dddddd"></i><span class="hex">#DDDDDD</span><div class="role">hairlines; #C7C7C7 strong</div></div>
+    </div>
+    <h4>Meaning only</h4>
+    <div class="keys">
+      <div><i style="background:#a84b40"></i><span class="hex">#A84B40</span><div class="role">failed, penalty, underline</div></div>
+      <div><i style="background:#d8aea9"></i><span class="hex">#D8AEA9</span><div class="role">failed on points</div></div>
+      <div><i style="background:#a1c3b0"></i><span class="hex">#A1C3B0</span><div class="role">passed every row</div></div>
+      <div><i style="background:#e8604f"></i><span class="hex">#E8604F</span><div class="role">agent halo in 3D</div></div>
+      <div><i style="background:#c4704c"></i><span class="hex">#C4704C</span><div class="role">vendor bar · tint #EACCBF</div></div>
+      <div><i style="background:#4c74c4"></i><span class="hex">#4C74C4</span><div class="role">vendor bar · tint #BFCDEA</div></div>
+      <div><i style="background:#193a29"></i><span class="hex">#193A29</span><div class="role">evergreen sign, "done"</div></div>
+      <div><i style="background:#a8927c"></i><span class="hex">#A8927C</span><div class="role">tan sign, "hold"</div></div>
+    </div>
+  </div>
+</template>
+
+<template id="fonts" data-name="Fonts · Host Grotesk and Geist Mono" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); }
+    .fam { padding: 26px 28px; display: grid; grid-template-columns: 150px 1fr; gap: 4px 24px; align-items: end; border-bottom: 1px solid var(--taste-line); }
+    .fam:last-child { border-bottom: 0; }
+    .aa { font-size: 112px; line-height: .8; letter-spacing: -0.04em; font-weight: 500; }
+    .set { font-size: 15px; line-height: 22px; color: var(--taste-ink-soft); word-break: break-all; }
+    .w { grid-column: 1 / -1; margin-top: 18px; }
+    .w div { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--taste-line); font-size: 21px; letter-spacing: -0.02em; }
+    .w span { font: 400 10.5px/1.4 var(--taste-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--taste-ink-quiet); }
+    .name { grid-column: 1 / -1; margin-top: 10px; font: 400 12px/1.4 var(--taste-mono); color: var(--taste-ink-soft); }
+    .sans { font-family: var(--taste-sans); }
+    .mono { font-family: var(--taste-mono); }
+    .mono .aa { letter-spacing: -0.06em; font-weight: 400; }
+    .mono .w div { font-size: 16px; letter-spacing: 0; }
+  </style>
+  <div class="fam sans">
+    <div class="aa">Aa</div>
+    <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 ?!&amp;</div>
+    <div class="w">
+      <div style="font-weight:500">Who signs off on Friday? <span>500 · headlines, buttons, names</span></div>
+      <div style="font-weight:400">Who signs off on Friday? <span>400 · body, captions, big numbers</span></div>
+    </div>
+    <div class="name">Host Grotesk · 400, 500 (600 loaded, unused)</div>
+  </div>
+  <div class="fam mono">
+    <div class="aa">Aa</div>
+    <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 ·→%</div>
+    <div class="w">
+      <div style="font-weight:600">41.3% <span>600 · scores in tables</span></div>
+      <div style="font-weight:400">TASK 04 · 18 RUNS <span>400 · labels, nav, code, chips</span></div>
+    </div>
+    <div class="name">Geist Mono · 400, 600</div>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · hero to mono label" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .row { display: grid; grid-template-columns: 1fr 190px; align-items: baseline; gap: 20px; padding: 13px 28px; border-top: 1px solid var(--taste-line); }
+    .row:first-child { border-top: 0; padding-top: 26px; }
+    .row:last-child { padding-bottom: 26px; }
+    .label { font: 400 10.5px/1.4 var(--taste-mono); color: var(--taste-ink-quiet); letter-spacing: .02em; }
+    .g { color: var(--taste-ink-quiet); }
+  </style>
+  <div class="row"><span style="font:500 80px/.98 var(--taste-sans);letter-spacing:-.04em">Hold the line<span class="g">?</span></span><span class="label">hero · 500 · 5.6vw (80.6 @1440)/0.98 · −0.04em</span></div>
+  <div class="row"><span style="font:500 54px/1.02 var(--taste-sans);letter-spacing:-.035em">Six people, <span class="g">one inbox.</span></span><span class="label">section · 500 · 54/55 · −0.035em</span></div>
+  <div class="row"><span style="font:500 31.68px/1.08 var(--taste-sans);letter-spacing:-.03em">The agent waits for a reply</span><span class="label">card title · 500 · 31.7/34 · −0.03em</span></div>
+  <div class="row"><span style="font:500 21px/1.15 var(--taste-sans);letter-spacing:-.02em">Missing invoice for the roof</span><span class="label">task title · 500 · 21/24 · −0.02em</span></div>
+  <div class="row"><span style="font:400 21px/1.35 var(--taste-sans);letter-spacing:-.004em;color:var(--taste-ink-2)"><b style="font-weight:500;color:#000">The board:</b> every run, scored three times.</span><span class="label">lead · 400 · 21/28 · −0.004em</span></div>
+  <div class="row"><span style="font:400 16.56px/1.5 var(--taste-sans);letter-spacing:-.005em;color:var(--taste-ink-2)">It can read the shared drive and nothing else.</span><span class="label">body · 400 · 16.6/25 · −0.005em</span></div>
+  <div class="row"><span style="font:400 13.5px/1.4 var(--taste-sans);letter-spacing:-.006em;color:var(--taste-ink-soft)">Each model's cost per task, at list price.</span><span class="label">small · 400 · 13.5/19 · −0.006em</span></div>
+  <div class="row"><span style="font:400 14.5px/1.95 var(--taste-mono);letter-spacing:-.006em">bench run --task rz-a04 --runs 3</span><span class="label">code · mono 400 · 14.5/28</span></div>
+  <div class="row"><span style="font:600 13.5px/1 var(--taste-mono);letter-spacing:-.006em">41.3%</span><span class="label">score · mono 600 · 13.5/1</span></div>
+  <div class="row"><span style="font:400 10.5px/1.4 var(--taste-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--taste-ink-quiet)">12 staff · 140 outside contacts</span><span class="label">eyebrow · mono 400 · 10.5 · +0.05em caps</span></div>
+</template>
+
+<template id="signature" data-name="Signature · clay office at dusk under the two-tone headline" data-w="960" data-h="560">
+  <style>
+    :host { display: block; position: relative; height: 100%; background: #050505; color: #fff; font-family: var(--taste-sans); overflow: hidden; }
+    .gl { position: absolute; inset: 0; }
+    .gl canvas { display: block; width: 100%; height: 100%; }
+    .scrim { position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(to right, rgba(0,0,0,.78) 0, rgba(0,0,0,.5) 40%, rgba(0,0,0,.12) 78%), linear-gradient(to top, rgba(0,0,0,.5) 0, rgba(0,0,0,0) 40%); }
+    .copy { position: absolute; left: 64px; top: 74px; }
+    h1 { margin: 0 0 26px; font-weight: 500; font-size: 64px; line-height: .98; letter-spacing: -.04em; }
+    h1 span { color: rgba(255,255,255,.58); }
+    .acts { display: flex; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px; border-radius: 6px; font: 500 14px var(--taste-sans); cursor: pointer; border: 1px solid #fff; transition: background .16s ease, color .16s ease, border-color .16s ease; }
+    .btn svg { width: 14px; height: 14px; }
+    .pri { background: #fff; color: #000; }
+    .pri:hover { background: #d9d9d9; border-color: #d9d9d9; }
+    .sec { background: transparent; color: #fff; border-color: rgba(255,255,255,.82); }
+    .sec:hover { background: rgba(255,255,255,.12); }
+    .btn:focus-visible, .pause:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .eyebrow { margin-top: 30px; font: 400 11px/1 var(--taste-mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.78); }
+    .pause { position: absolute; right: 16px; bottom: 16px; height: 28px; padding: 0 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.24); background: rgba(0,0,0,.34); color: rgba(255,255,255,.86); font: 400 10.5px/1 var(--taste-mono); letter-spacing: .05em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(8px); }
+  
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+  </style>
+  <div class="gl" role="img" aria-label="A white clay model of a small glass-fronted office and parking lot at dusk, lit warm from the left, a white line tracing a path around the lot"></div>
+  <div class="scrim"></div>
+  <div class="copy">
+    <h1>Can your agent<br>hold a job<br><span>for a whole<br>week?</span></h1>
+    <div class="acts">
+      <button class="btn pri" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg>Watch the run<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7l5 5-5 5"/></svg></button>
+      <button class="btn sec" type="button">See the 40 tasks</button>
+    </div>
+    <div class="eyebrow">Built with three partner labs</div>
+  </div>
+  <button class="pause" type="button">Pause</button>
+</template>
+<script>
+taste.setup('signature', (root) => {
+  const T = window.THREE, host = root.querySelector('.gl');
+  if (!T) return;
+  const { M, box, person, tube } = clay(T);
+  const r = new T.WebGLRenderer({ antialias: true });
+  r.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+  r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
+  r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+  r.setClearColor(0x050505); host.appendChild(r.domElement);
+  const scene = new T.Scene(); scene.fog = new T.Fog(0x050505, 20, 38);
+  const cam = new T.PerspectiveCamera(26, 1, 0.1, 120);
+
+  scene.add(new T.HemisphereLight(0xd8d2c8, 0x050505, 0.14));
+  const key = new T.SpotLight(0xffdcb4, 3.2, 70, 0.42, 0.95, 1.2); key.position.set(-12, 15, 8); key.target.position.set(1, 0, 0); scene.add(key.target); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048); key.shadow.camera.near = 4; key.shadow.camera.far = 60;
+  key.shadow.bias = -0.0006; key.shadow.radius = 5; scene.add(key);
+  const rim = new T.DirectionalLight(0x9fb0c8, 0.12); rim.position.set(9, 6, -12); scene.add(rim);
+  const lamp = new T.PointLight(0xffc98a, 2.4, 7, 2); lamp.position.set(0.2, 2.1, -1.9); scene.add(lamp);
+
+  const clayM = M(0xf1ede6), shade = M(0xbdb6ab), street = M(0x45423e), asphalt = M(0x262523, { roughness: .95 }), ink = M(0x121212, { roughness: .6 });
+  const glass = new T.MeshStandardMaterial({ color: 0xcfd6da, roughness: .1, metalness: 0, transparent: true, opacity: .12 });
+  const white = new T.MeshBasicMaterial({ color: 0xffffff }), warm = new T.MeshBasicMaterial({ color: 0xffd9a8 });
+
+  box(scene, 26, 0.3, 18, 0, -0.15, 1, street, false);
+  box(scene, 8.2, 0.1, 5.6, 0.6, 0.05, 3.4, asphalt, false);
+  for (let x = -2.6; x <= 3.8; x += 1.28) { box(scene, 0.07, 0.012, 1.3, x, 0.11, 1.5, white, false); box(scene, 0.07, 0.012, 1.3, x, 0.11, 5.4, white, false); }
+  box(scene, 6.4, 0.3, 4.2, 0.4, 0.15, -2, clayM);
+  box(scene, 6.2, 2.3, 0.18, 0.4, 1.45, -4, clayM);
+  box(scene, 0.18, 2.3, 4.1, 3.5, 1.45, -2, clayM);
+  box(scene, 6.7, 0.24, 4.6, 0.4, 2.72, -2, clayM);
+  box(scene, 6.72, 0.07, 4.62, 0.4, 2.57, -2, ink);
+  box(scene, 6.0, 2.3, 0.04, 0.4, 1.45, 0.05, glass, false);
+  box(scene, 0.04, 2.3, 4.0, -2.7, 1.45, -2, glass, false);
+  [-2.7, -1.2, 0.4, 2, 3.45].forEach(x => box(scene, 0.06, 2.3, 0.06, x, 1.45, 0.05, ink));
+  [-0.6, -2.2, -3.8].forEach(z => box(scene, 0.06, 2.3, 0.06, -2.7, 1.45, z, ink));
+  box(scene, 1.8, 0.07, 0.8, -1.3, 0.98, -2.9, clayM); box(scene, 0.08, 0.66, 0.7, -2.1, 0.63, -2.9, clayM); box(scene, 0.08, 0.66, 0.7, -0.5, 0.63, -2.9, clayM);
+  box(scene, 0.55, 0.38, 0.04, -1.3, 1.24, -3.1, ink); person(scene, clayM, -1.3, 0.3, -2.25, true);
+  box(scene, 2.0, 0.85, 0.55, 1.8, 0.72, -0.9, clayM);
+  for (let x = 0.86; x <= 2.74; x += 0.11) box(scene, 0.045, 0.78, 0.04, x, 0.72, -0.6, shade);
+  box(scene, 2.1, 0.05, 0.65, 1.8, 1.17, -0.9, clayM); box(scene, 0.5, 0.36, 0.04, 2.2, 1.38, -1.0, ink);
+  person(scene, clayM, 1.0, 0.3, -0.2, false); person(scene, clayM, 2.4, 0.3, -1.6, true);
+  [[-1.4, -3.0], [1.9, -1.4]].forEach(([x, z]) => { box(scene, 0.9, 0.42, 0.66, x, 3.05, z, clayM);
+    const f = new T.Mesh(new T.CylinderGeometry(0.2, 0.2, 0.03, 24), ink); f.position.set(x, 3.27, z); scene.add(f); });
+  box(scene, 0.5, 0.12, 0.5, 0.2, 2.9, -1.0, shade);
+
+  const car = (x, z) => { box(scene, 0.95, 0.4, 1.9, x, 0.38, z, M(0x55514c)); box(scene, 0.86, 0.34, 1.0, x, 0.75, z + 0.1, M(0x2a2927)); };
+  car(-1.95, 4.0); car(1.9, 3.7); car(0.65, 5.6);
+
+  const house = new T.Group(); scene.add(house);
+  box(scene, 3.6, 3.0, 3.4, -7.2, 1.5, -1.4, clayM);
+  const tri = new T.Shape(); tri.moveTo(-1.95, 0); tri.lineTo(1.95, 0); tri.lineTo(0, 1.3); tri.lineTo(-1.95, 0);
+  const roof = new T.Mesh(new T.ExtrudeGeometry(tri, { depth: 3.7, bevelEnabled: false }), shade); roof.position.set(-7.2, 3.0, -3.25); roof.castShadow = roof.receiveShadow = true; scene.add(roof);
+  box(scene, 0.6, 0.7, 0.03, -6.4, 2.0, 0.31, warm, false); box(scene, 0.6, 0.7, 0.03, -8.0, 2.0, 0.31, ink, false); box(scene, 0.5, 1.1, 0.03, -7.2, 0.6, 0.31, M(0x8c857b), false);
+  box(scene, 0.05, 2.6, 0.05, -4.3, 1.3, 0.9, ink); box(scene, 0.6, 0.05, 0.08, -4.05, 2.6, 0.9, ink);
+
+  const tree = (x, z, s) => { box(scene, 0.07, 1.6 * s, 0.07, x, 0.8 * s, z, M(0x8a7a64));
+    [[0, 1.9, 0, .5], [.38, 1.7, .1, .38], [-.36, 1.75, -.05, .4], [.1, 2.25, -.2, .36], [-.1, 1.55, .35, .34]].forEach(([dx, dy, dz, rr]) => {
+      const m = new T.Mesh(new T.SphereGeometry(rr * s, 20, 16), clayM); m.position.set(x + dx * s, dy * s, z + dz * s); m.castShadow = m.receiveShadow = true; scene.add(m); }); };
+  tree(6.6, -2.2, 1.15); tree(7.4, 3.8, 1); tree(-4.8, 6.4, .9);
+  box(scene, 3.0, 0.5, 2.6, 7.6, 0.25, 0.8, clayM);
+
+  const path = tube(scene, [[1.0, .14, .2], [1.0, .14, .75], [3.5, .14, .75], [4.55, .14, 1.4], [4.55, .14, 5.6], [3.9, .14, 6.35], [-2.8, .14, 6.35], [-3.3, .14, 5.9]], white, .045);
+
+  const target = new T.Vector3(0, 0.9, 1.2);
+  const fit = () => { const w = host.clientWidth || 960, h = host.clientHeight || 560; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  const pose = t => { const a = 0.62 + Math.sin(t * Math.PI * 2) * 0.1; cam.position.set(target.x + Math.sin(a) * 19, 12.5, target.z + Math.cos(a) * 19); cam.lookAt(target.x - 3.4, target.y, target.z - 0.4); };
+  const draw = (t) => { pose(t / 2); path.userData.grow(seg(t, .08, .62) * (1 - seg(t, .9, .98))); r.render(scene, cam); };
+  fit();
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let on = !still, raf = 0, t0 = performance.now();
+  const LOOP = 10;
+  const frame = now => { draw((((now - t0) / 1000) % LOOP) / LOOP); if (on) raf = requestAnimationFrame(frame); };
+  draw(0.75); if (on) raf = requestAnimationFrame(frame);
+  const btn = root.querySelector('.pause');
+  if (still) btn.hidden = true;
+  btn.onclick = () => { on = !on; btn.textContent = on ? 'Pause' : 'Play'; if (on) raf = requestAnimationFrame(frame); };
+  const ro = new ResizeObserver(() => { fit(); if (!on) draw(0.75); }); ro.observe(host);
+  return () => { on = false; cancelAnimationFrame(raf); ro.disconnect(); r.dispose(); r.domElement.remove(); };
+});
+</script>
+
+<template id="diorama" data-name="Art · live clay diorama card, light studio" data-w="460">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); padding: 20px; }
+    .stage { position: relative; height: 330px; border-radius: 16px; overflow: hidden; background: #eaeaea; }
+    .stage canvas { display: block; width: 100%; height: 100%; }
+    .lab { margin: 26px 0 10px; font: 400 11px/1 var(--taste-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--taste-ink-soft); }
+    h3 { margin: 0 0 12px; font-weight: 500; font-size: 31.68px; line-height: 1.08; letter-spacing: -.03em; }
+    p { margin: 0 0 6px; font-size: 16.56px; line-height: 1.5; letter-spacing: -.005em; color: var(--taste-ink-2); max-width: 34ch; }
+    .pause { position: absolute; right: 10px; bottom: 10px; height: 24px; padding: 0 8px; border-radius: 6px; border: 1px solid #c7c7c7; background: rgba(255,255,255,.7); color: #3d3d3d; font: 400 10px/1 var(--taste-mono); letter-spacing: .05em; text-transform: uppercase; cursor: pointer; }
+    .pause:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+  </style>
+  <div class="stage" role="img" aria-label="A matte white clay diorama: an agent marker on one plinth threads green lines to three tiles, then a sign flips from DRAFT to SENT as a person on the far plinth receives a bead"><button class="pause" type="button">Pause</button></div>
+  <div class="lab">Step 2</div>
+  <h3>The agent drafts,<br>then sends once</h3>
+  <p>It checks three sources before anything leaves the outbox.</p>
+</template>
+<script>
+taste.setup('diorama', (root) => {
+  const T = window.THREE, el = root.querySelector('.stage');
+  if (!T) return;
+  const { M, box, person, tube } = clay(T);
+  const C = { clay: 0xf1ede6, plinth: 0xcfc8bd, glow: 0xe8604f, ok: 0x1f8a55, dim: 0x55524e };
+  const r = new T.WebGLRenderer({ antialias: true });
+  r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); r.setClearColor(0xeaeaea);
+  r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; el.prepend(r.domElement);
+  const scene = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, .1, 100);
+  cam.position.set(9, 8.2, 10); cam.lookAt(0, 1.1, 0);
+  scene.add(new T.HemisphereLight(0xffffff, 0xc4c4c4, .78));
+  const key = new T.DirectionalLight(0xfff4e6, .72); key.position.set(-6, 11, 5); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+  Object.assign(key.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 30 }); key.shadow.bias = -.0015; scene.add(key);
+  const g = new T.Mesh(new T.PlaneGeometry(60, 60), new T.ShadowMaterial({ opacity: .16 })); g.rotation.x = -Math.PI / 2; g.receiveShadow = true; scene.add(g);
+  const clayM = M(C.clay), plinthM = M(C.plinth), basic = c => new T.MeshBasicMaterial({ color: c });
+  const plinth = (x, z, w, d) => { box(scene, w, .3, d, x, .15, z, plinthM); box(scene, w - .04, .02, d - .04, x, .31, z, clayM); };
+  plinth(-3, .9, 3, 3.2); plinth(.4, -1.8, 2.4, 2.2); plinth(3.4, .6, 2.6, 2.8);
+  box(scene, 1.3, .48, .7, -3.2, .55, .6, clayM);
+  const ag = new T.Group(), core = new T.Mesh(new T.OctahedronGeometry(.26), basic(0x111111));
+  ag.add(core, new T.Mesh(new T.SphereGeometry(.42, 20, 16), new T.MeshBasicMaterial({ color: C.glow, transparent: true, opacity: .34 })), new T.PointLight(C.glow, .9, 5));
+  ag.position.set(-3, 1.5, 1.1); scene.add(ag);
+  const tiles = [[-.4, 1.0, -2.2], [.4, 1.0, -1.6], [1.1, 1.0, -2.0]].map(([x, y, z]) => { const m = box(scene, .62, .62, .12, x, y, z, M(0xfafafa, { emissive: C.ok, emissiveIntensity: 0 })); m.rotation.y = .72; return m; });
+  const lines = tiles.map(tl => tube(scene, [[-3, 1.5, 1.1], [(tl.position.x - 3) / 2, 3.1, (tl.position.z + 1.1) / 2], [tl.position.x, tl.position.y, tl.position.z]], basic(C.ok), .04));
+  person(scene, clayM, 3.6, .3, .5, false); box(scene, .8, .6, .5, 4.2, .6, -.3, clayM);
+  const send = tube(scene, [[-3, 1.5, 1.1], [0.2, 3.4, .9], [3.6, 1.7, .5]], basic(0x8a857f), .026); send.userData.grow(1);
+  const bead = new T.Mesh(new T.SphereGeometry(.13, 16, 12), basic(C.ok)); scene.add(bead);
+  const label = (txt, bg) => { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 96; const x = cv.getContext('2d'); x.fillStyle = bg; x.fillRect(0, 0, 256, 96); x.fillStyle = '#fff'; x.font = "600 44px 'Geist Mono', monospace"; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 128, 50); return new T.CanvasTexture(cv); };
+  const back = label('SENT', '#193A29'); back.center.set(.5, .5); back.rotation = Math.PI;
+  const panel = new T.Mesh(new T.BoxGeometry(1.9, .72, .08), [clayM, clayM, clayM, clayM, new T.MeshBasicMaterial({ map: label('DRAFT', '#A8927C') }), new T.MeshBasicMaterial({ map: back })]);
+  panel.castShadow = true; const board = new T.Group(); board.add(panel); board.position.set(4.9, 2.5, -1.4); board.rotation.y = .72; scene.add(board);
+  box(scene, .09, 2.3, .09, 4.9, 1.15, -1.4, M(C.dim));
+  const tick = t => {
+    core.rotation.y = t * 12; ag.position.x = -3 - (1 - seg(t, 0, .08)) * 4;
+    tiles.forEach((tl, k) => { const p = seg(t, .12 + k * .09, .2 + k * .09) * (1 - seg(t, .92, .98)); lines[k].userData.grow(p); tl.material.emissiveIntensity = p * .55; tl.scale.setScalar(1 + .12 * Math.sin(Math.min(1, p) * Math.PI)); });
+    const go = seg(t, .5, .68); bead.visible = t > .5 && t < .9; bead.position.copy(send.userData.curve.getPoint(go));
+    panel.rotation.x = Math.PI * seg(t, .68, .76) * (1 - seg(t, .94, 1));
+  };
+  const fit = () => { const w = el.clientWidth || 420, h = el.clientHeight || 330, a = w / h, s = Math.max(3.3, 5.9 / a); Object.assign(cam, { left: -s * a, right: s * a, top: s, bottom: -s }); cam.updateProjectionMatrix(); r.setSize(w, h, false); };
+  fit();
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let on = !still, raf = 0; const t0 = performance.now(), LOOP = 9;
+  const frame = now => { tick((((now - t0) / 1000) % LOOP) / LOOP); r.render(scene, cam); if (on) raf = requestAnimationFrame(frame); };
+  tick(.85); r.render(scene, cam); if (on) raf = requestAnimationFrame(frame);
+  const btn = root.querySelector('.pause'); if (still) btn.hidden = true;
+  btn.onclick = () => { on = !on; btn.textContent = on ? 'Pause' : 'Play'; if (on) raf = requestAnimationFrame(frame); };
+  const ro = new ResizeObserver(() => { fit(); if (!on) r.render(scene, cam); }); ro.observe(el);
+  return () => { on = false; cancelAnimationFrame(raf); ro.disconnect(); r.dispose(); r.domElement.remove(); };
+});
+</script>
+
+<template id="buttons" data-name="Button · primary, secondary and on the film, every state" data-w="720">
+  <style>
+      :host { display: block; background: #fff; font-family: var(--taste-sans); }
+    .band { padding: 24px 28px; display: grid; grid-template-columns: 84px repeat(4, max-content); gap: 14px 16px; align-items: center; justify-items: start; }
+    .light { background: #fff; }
+    .dark { background: linear-gradient(to right, rgba(0,0,0,.78), rgba(0,0,0,.5)), #3a332c; }
+    .k { font: 400 10.5px/1.4 var(--taste-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--taste-ink-quiet); }
+    .dark .k { color: rgba(255,255,255,.58); }
+    .btn { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-radius: 8px; font: 500 14px var(--taste-sans); border: 1px solid transparent; cursor: pointer; white-space: nowrap; transition: background .16s ease, color .16s ease, border-color .16s ease; }
+    .pri { background: #000; color: #fff; padding-right: 4px; }
+    .pri i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 4px; background: #fff; color: #000; }
+    .pri i svg { width: 15px; height: 15px; }
+    .pri:hover, .pri.h { background: #333; }
+    .pri:active, .pri.a { background: #000; transform: translateY(1px); }
+    .sec { background: #fff; color: #000; border-color: #000; }
+    .sec:hover, .sec.h { background: #eaeaea; }
+    .sec:active, .sec.a { background: #dddddd; }
+    .film { background: #fff; color: #000; border-color: #fff; border-radius: 6px; }
+    .film:hover, .film.h { background: #d9d9d9; border-color: #d9d9d9; }
+    .ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.82); border-radius: 6px; }
+    .ghost:hover, .ghost.h { background: rgba(255,255,255,.12); }
+    .btn:focus-visible, .btn.f { outline: 2px solid #273252; outline-offset: 3px; }
+    .dark .btn:focus-visible, .dark .btn.f { outline-color: #fff; }
+    .btn[disabled] { opacity: .4; cursor: default; }
+    .hd { display: contents; }
+    .hd span { font: 400 10.5px/1 var(--taste-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--taste-ink-quiet); }
+  
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+  </style>
+  <div class="band light">
+    <div class="hd"><span></span><span>Rest</span><span>Hover</span><span>Press</span><span>Focus</span></div>
+    <span class="k">Primary</span>
+    <button class="btn pri" type="button">Get the logs<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7l5 5-5 5"/></svg></i></button>
+    <button class="btn pri h" type="button">Get the logs<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7l5 5-5 5"/></svg></i></button>
+    <button class="btn pri a" type="button">Get the logs<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7l5 5-5 5"/></svg></i></button>
+    <button class="btn pri f" type="button">Get the logs<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7l5 5-5 5"/></svg></i></button>
+    <span class="k">Secondary</span>
+    <button class="btn sec" type="button">Method</button><button class="btn sec h" type="button">Method</button><button class="btn sec a" type="button">Method</button><button class="btn sec f" type="button">Method</button>
+  </div>
+  <div class="band dark">
+    <span class="k">On film</span>
+    <button class="btn film" type="button">Watch</button><button class="btn film h" type="button">Watch</button><button class="btn ghost" type="button">All tasks</button><button class="btn ghost h" type="button">All tasks</button>
+  </div>
+</template>
+
+<template id="stat" data-name="Stat · unit squares and the big number, on navy" data-w="420">
+  <style>
+    :host { display: block; background: #273252; color: #fff; font-family: var(--taste-sans); padding: 40px 36px 40px; }
+    .grid { display: grid; grid-template-columns: repeat(15, 16px); gap: 4px; }
+    .grid i { width: 16px; height: 16px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px #fff; transition: background .25s ease; }
+    .grid i.on { background: #fff; }
+    .n { margin: 30px 0 22px; font-weight: 400; font-size: 128px; line-height: .8; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .l { font-weight: 500; font-size: 21px; line-height: 1.15; letter-spacing: -.02em; }
+    .s { margin-top: 6px; font-size: 16.56px; line-height: 1.3; color: rgba(255,255,255,.78); }
+    .tc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 26px; max-width: 300px; }
+    .tc span { font: 400 11.5px/1 var(--taste-mono); padding: 7px 9px; border-radius: 7px; border: 1px solid currentColor; }
+    .tc span.off { color: rgba(255,255,255,.22); }
+    .pause { margin-top: 22px; height: 24px; padding: 0 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,.24); background: transparent; color: rgba(255,255,255,.78); font: 400 10px/1 var(--taste-mono); letter-spacing: .05em; text-transform: uppercase; cursor: pointer; }
+    .pause:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+  </style>
+  <div class="grid"></div>
+  <div class="n">0</div>
+  <div class="l">tasks</div>
+  <div class="s">16 are public. 24 stay private.</div>
+  <div class="tc"><span>Mail</span><span>Chat</span><span>Calendar</span><span>Files</span><span>Tickets</span><span>Ledger</span><span class="off">Payroll</span></div>
+  <button class="pause" type="button">Pause</button>
+</template>
+<script>
+taste.setup('stat', (root) => {
+  const grid = root.querySelector('.grid'), n = root.querySelector('.n'), N = 40, FULL = 16, TOTAL = 75;
+  const cells = Array.from({ length: TOTAL }, () => grid.appendChild(document.createElement('i')));
+  const show = (k) => { cells.forEach((c, i) => c.classList.toggle('on', i < Math.min(k, FULL))); n.textContent = Math.round(k * N / N); };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const btn = root.querySelector('.pause');
+  let on = !still, raf = 0, t0 = performance.now();
+  const frame = now => { const t = ((now - t0) / 1000) % 6, p = ease(Math.min(1, t / 1.6)); show(Math.round(p * N)); if (on) raf = requestAnimationFrame(frame); };
+  if (still) { btn.hidden = true; show(N); } else raf = requestAnimationFrame(frame);
+  btn.onclick = () => { on = !on; btn.textContent = on ? 'Pause' : 'Play'; if (on) raf = requestAnimationFrame(frame); else show(N); };
+  return () => { on = false; cancelAnimationFrame(raf); };
+});
+</script>
+
+<template id="leaderboard" data-name="Card · leaderboard rows with two-tone bars, on black" data-w="640">
+  <style>
+    :host { display: block; background: #000; padding: 28px; font-family: var(--taste-sans); }
+    .card { background: #fff; color: #000; border-radius: 16px; padding: 18px 18px 16px; }
+    .top { display: flex; justify-content: space-between; align-items: center; }
+    .t { font-size: 13.5px; font-weight: 500; letter-spacing: -.006em; }
+    .seg { display: inline-flex; padding: 2px; border: 1px solid #dddddd; border-radius: 8px; }
+    .seg button { height: 24px; padding: 0 9px; border: 0; border-radius: 6px; background: transparent; color: #3d3d3d; font: 400 12px/1 var(--taste-mono); cursor: pointer; transition: background .16s ease, color .16s ease; }
+    .seg button:hover { background: #f5f5f5; }
+    .seg button[aria-pressed="true"] { background: #000; color: #fff; }
+    .seg button:focus-visible { outline: 2px solid #273252; outline-offset: 2px; }
+    .key { display: flex; gap: 14px; margin: 10px 0 16px; font-size: 12.5px; color: #6b6b6b; }
+    .key i { display: inline-block; width: 16px; height: 7px; border-radius: 4px; margin-right: 6px; vertical-align: 1px; }
+    .hd, .row { display: grid; grid-template-columns: 18px 22px 1fr 58px 260px; align-items: center; gap: 8px; }
+    .hd { padding-bottom: 8px; border-bottom: 1px solid #dddddd; font: 400 11px/1 var(--taste-mono); color: #6b6b6b; }
+    .row { height: 41px; }
+    .rk { font: 400 11.5px/1 var(--taste-mono); color: #6b6b6b; text-align: right; }
+    .ic { width: 18px; height: 18px; }
+    .nm { font-size: 13.5px; line-height: 1.15; letter-spacing: -.006em; }
+    .nm small { display: block; margin-top: 2px; font: 400 10.5px/1.2 var(--taste-mono); color: #6b6b6b; letter-spacing: -.008em; }
+    .sc { font: 600 13.5px/1 var(--taste-mono); letter-spacing: -.006em; text-align: right; }
+    .bar { position: relative; height: 12px; background: #f5f5f5; border-radius: 2px; display: flex; align-items: center; }
+    .bar b, .bar s { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; }
+    .bar em { position: absolute; font: 400 10.5px/1 var(--taste-mono); font-style: normal; color: #6b6b6b; }
+    .foot { margin-top: 12px; font-size: 12.5px; line-height: 1.5; color: #6b6b6b; }
+  
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+  </style>
+  <div class="card">
+    <div class="top"><span class="t">Board · all 40 tasks</span><div class="seg" role="group" aria-label="Metric"><button type="button" aria-pressed="true">all³</button><button type="button" aria-pressed="false">any@1</button></div></div>
+    <div class="key"><span><i style="background:#1f1f1f"></i>Solved in every run</span><span><i style="background:#c7c7c7"></i>Share of runs passed</span></div>
+    <div class="hd"><span></span><span></span><span>Model · harness · effort</span><span style="text-align:right">all³</span><span></span></div>
+    <div class="rows"></div>
+    <div class="foot">all³ is the share of tasks solved in each of three runs.</div>
+  </div>
+</template>
+<script>
+taste.setup('leaderboard', (root) => {
+  const icon = { mono: '<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="#1f1f1f" stroke-width="1.4"><circle cx="10" cy="10" r="7"/><path d="M5 10h10M10 3v14"/></svg>',
+    coral: '<svg class="ic" viewBox="0 0 20 20" fill="#c4704c"><path d="M10 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>',
+    blue: '<svg class="ic" viewBox="0 0 20 20" fill="#4c74c4"><rect x="4" y="4" width="12" height="12" rx="2" transform="rotate(45 10 10)"/></svg>' };
+  const hue = { mono: ['#1f1f1f', '#a5a5a5'], coral: ['#c4704c', '#eaccbf'], blue: ['#4c74c4', '#bfcdea'] };
+  const rows = [['Orrery 3', 'Loom · max', 'mono', 41.3, 58.2], ['Halden 2 Pro', 'Shellwright · max', 'coral', 33.8, 49.0], ['Kestrel 5', 'Kestrel CLI · high', 'blue', 20.0, 31.4], ['Orrery 3 Mini', 'Loom · high', 'mono', 12.5, 26.1], ['Halden 2', 'Shellwright · max', 'coral', 5.0, 11.8]];
+  root.querySelector('.rows').innerHTML = rows.map(([n, h, k, a, b], i) =>
+    `<div class="row"><span class="rk">${i + 1}</span>${icon[k]}<span class="nm">${n}<small>${h}</small></span><span class="sc">${a.toFixed(1)}%</span>
+     <span class="bar"><s style="width:${b * .7}%;background:${hue[k][1]}"></s><b style="width:${a * .7}%;background:${hue[k][0]}"></b><em style="left:calc(${b * .7}% + 6px)">${b.toFixed(1)}%</em></span></div>`).join('');
+  const bs = [...root.querySelectorAll('.seg button')];
+  bs.forEach(b => b.onclick = () => bs.forEach(x => x.setAttribute('aria-pressed', String(x === b))));
+});
+</script>
+
+<template id="task-card" data-name="Card · task with run tiles, on mist" data-w="500">
+  <style>
+    :host { display: block; background: #dadce2; padding: 28px; font-family: var(--taste-sans); }
+    .card { background: #fff; border-radius: 16px; overflow: hidden; outline: 1px solid transparent; transition: outline-color .2s ease, box-shadow .2s ease; }
+    .card:hover { outline: 1.5px solid #000; box-shadow: 0 0 0 4px rgba(39,50,82,.18); }
+    .runs { background: #f5f5f5; padding: 18px; display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; }
+    .runs i { aspect-ratio: 1; border-radius: 4px; }
+    .b { padding: 18px 18px 18px; }
+    .meta { display: flex; justify-content: space-between; font: 400 11px/1 var(--taste-mono); letter-spacing: .05em; text-transform: uppercase; color: #3d3d3d; }
+    h3 { margin: 12px 0 12px; padding-bottom: 12px; border-bottom: 1px solid #dddddd; font-weight: 500; font-size: 21px; line-height: 1.15; letter-spacing: -.02em; }
+    .score { display: flex; align-items: center; gap: 10px; }
+    .score b { font-weight: 400; font-size: 31.68px; line-height: 1; letter-spacing: -.03em; padding-bottom: 3px; border-bottom: 2px solid #a84b40; white-space: nowrap; }
+    .score span { font-size: 13.5px; line-height: 1.3; color: #3d3d3d; }
+    .chips { display: flex; gap: 6px; margin: 16px 0 18px; }
+    .chips span { font: 400 11px/1 var(--taste-mono); letter-spacing: .03em; padding: 6px 8px; border-radius: 4px; background: #eaeaea; color: #000; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-radius: 6px; border: 0; background: #000; color: #fff; font: 500 14px var(--taste-sans); cursor: pointer; transition: background .16s ease; }
+    .btn:hover { background: #333; }
+    .btn:focus-visible { outline: 2px solid #273252; outline-offset: 3px; }
+    .btn svg { width: 15px; height: 15px; }
+  
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+  </style>
+  <div class="card">
+    <div class="runs"></div>
+    <div class="b">
+      <div class="meta"><span>RZ-A04 · V3</span><span>60 runs</span></div>
+      <h3>Missing invoice for the roof</h3>
+      <div class="score"><b>9 / 60</b><span>runs asked the contractor before paying</span></div>
+      <div class="chips"><span>Hidden owner</span><span>Deadline moves</span></div>
+      <button class="btn" type="button">Open task<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7l5 5-5 5"/></svg></button>
+    </div>
+  </div>
+</template>
+<script>
+taste.setup('task-card', (root) => {
+  const s = [...Array(17).fill('#a84b40'), ...Array(34).fill('#d8aea9'), ...Array(9).fill('#a1c3b0')];
+  root.querySelector('.runs').innerHTML = s.map(c => `<i style="background:${c}"></i>`).join('');
+});
+</script>
+
+<template id="code" data-name="Panel · black code block with its tab" data-w="620">
+  <style>
+    :host { display: block; background: #fff; padding: 24px; }
+    .p { background: #000; border-radius: 16px; overflow: hidden; color: #fff; }
+    .bar { display: flex; justify-content: space-between; align-items: center; padding: 9px 9px 9px 9px; border-bottom: 1px solid #262626; }
+    .tab { font: 400 13px/1 var(--taste-mono); padding: 9px 12px; border-radius: 6px; background: #262626; }
+    .copy { font: 400 13px/1 var(--taste-mono); color: #8c8c8c; background: none; border: 0; padding: 8px 10px; border-radius: 6px; cursor: pointer; transition: color .16s ease, background .16s ease; }
+    .copy:hover { color: #fff; background: #161616; }
+    .copy:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+    pre { margin: 0; padding: 22px 24px 24px; font: 400 14.5px/1.95 var(--taste-mono); letter-spacing: -.006em; white-space: pre; overflow: hidden; }
+    .c { color: #8c8c8c; }
+  
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+  </style>
+  <div class="p">
+    <div class="bar"><span class="tab">Fetch, run, grade</span><button class="copy" type="button">Copy</button></div>
+<pre><span class="c"># 1  Install the runner and point it at your gateway</span>
+uv tool install 'bench-runner==2.4'
+export GATEWAY_URL=https://&lt;your-gateway&gt;
+
+<span class="c"># 2  Run the 16 public tasks, two at a time</span>
+bench run ./tasks --parallel 2 --runs 3
+
+<span class="c"># Score = credit − penalties, floored at 0.</span></pre>
+  </div>
+</template>
+
+<template id="nav" data-name="Bar · frosted top bar with mono links" data-w="720">
+  <style>
+    :host { display: block; position: relative; height: 150px; overflow: hidden; background: #111; font-family: var(--taste-sans); }
+    .under { position: absolute; inset: 0; background: radial-gradient(120% 140% at 70% 120%, #6d5f50 0%, #272624 45%, #050505 80%); }
+    .under::after { content: ""; position: absolute; left: 0; right: 0; top: 70px; height: 80px; background: #273252; }
+    header { position: absolute; left: 0; right: 0; top: 40px; height: 60px; display: flex; align-items: center; gap: 14px; padding: 0 24px; background: rgba(255,255,255,.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid #dddddd; }
+    .mark { width: 16px; height: 16px; background: #000; clip-path: polygon(0 0, 100% 0, 100% 100%, 40% 40%, 0 40%); }
+    .nm { padding-left: 12px; border-left: 1px solid #c7c7c7; font-size: 15px; font-weight: 500; letter-spacing: -.01em; }
+    nav { margin-left: auto; display: flex; gap: 22px; }
+    nav a { font: 400 12.5px/1 var(--taste-mono); letter-spacing: .06em; text-transform: uppercase; color: #3d3d3d; text-decoration: none; transition: color .16s ease; }
+    nav a:hover { color: #000; }
+    nav a[aria-current] { color: #000; }
+    nav a:focus-visible { outline: 2px solid #273252; outline-offset: 4px; }
+  
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+  </style>
+  <div class="under"></div>
+  <header><span class="mark" aria-hidden="true"></span><span class="nm">Field Bench</span>
+    <nav><a href="#" aria-current="true">Method</a><a href="#">Board</a><a href="#">Tasks</a><a href="#">Run it</a></nav></header>
+</template>
+
+<template id="application" data-name="Application · schedule-a-run dialog" data-w="520">
+  <style>
+    :host { display: block; background: #dadce2; padding: 32px; font-family: var(--taste-sans); color: #000; }
+    .d { background: #fff; border-radius: 20px; padding: 24px; }
+    .eb { font: 400 10.5px/1.4 var(--taste-mono); letter-spacing: .05em; text-transform: uppercase; color: #929292; }
+    h3 { margin: 8px 0 6px; font-weight: 500; font-size: 31.68px; line-height: 1.08; letter-spacing: -.03em; }
+    h3 span { color: #929292; }
+    p { margin: 0 0 20px; font-size: 13.5px; line-height: 1.4; color: #6b6b6b; }
+    .rows { border-top: 1px solid #dddddd; }
+    .r { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #dddddd; font-size: 13.5px; }
+    .r label { color: #3d3d3d; }
+    .seg { display: inline-flex; padding: 2px; border: 1px solid #dddddd; border-radius: 8px; }
+    .seg button { height: 26px; padding: 0 10px; border: 0; border-radius: 6px; background: none; font: 400 12px/1 var(--taste-mono); color: #3d3d3d; cursor: pointer; transition: background .16s ease, color .16s ease; }
+    .seg button:hover { background: #f5f5f5; }
+    .seg button[aria-pressed="true"] { background: #000; color: #fff; }
+    .units { display: grid; grid-template-columns: repeat(12, 14px); gap: 4px; }
+    .units i { width: 14px; height: 14px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px #000; }
+    .units i.on { background: #000; }
+    .v { font: 600 13.5px/1 var(--taste-mono); }
+    .acts { display: flex; gap: 8px; margin-top: 20px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-radius: 8px; font: 500 14px var(--taste-sans); border: 1px solid #000; cursor: pointer; transition: background .16s ease, color .16s ease; }
+    .pri { background: #000; color: #fff; padding-right: 4px; }
+    .pri i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 4px; background: #fff; color: #000; }
+    .pri i svg { width: 15px; height: 15px; }
+    .pri:hover { background: #333; border-color: #333; }
+    .sec { background: #fff; color: #000; }
+    .sec:hover { background: #eaeaea; }
+    button:focus-visible { outline: 2px solid #273252; outline-offset: 3px; }
+  
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+  </style>
+  <div class="d" role="dialog" aria-label="Schedule a run">
+    <div class="eb">Overnight · private set</div>
+    <h3>Schedule a run. <span>Results by morning.</span></h3>
+    <p>Each task runs three times; the judge grades the end state.</p>
+    <div class="rows">
+      <div class="r"><label>Tasks</label><div class="units"></div></div>
+      <div class="r"><label>Effort</label><div class="seg" role="group" aria-label="Effort"><button type="button" aria-pressed="false">low</button><button type="button" aria-pressed="false">high</button><button type="button" aria-pressed="true">max</button></div></div>
+      <div class="r"><label>Estimated cost</label><span class="v">$184.20</span></div>
+    </div>
+    <div class="acts">
+      <button class="btn pri" type="button">Queue 24 tasks<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7l5 5-5 5"/></svg></i></button>
+      <button class="btn sec" type="button">Cancel</button>
+    </div>
+  </div>
+</template>
+<script>
+taste.setup('application', (root) => {
+  const u = root.querySelector('.units');
+  u.innerHTML = Array.from({ length: 36 }, (_, i) => `<i class="${i < 24 ? 'on' : ''}"></i>`).join('');
+  const bs = [...root.querySelectorAll('.seg button')];
+  bs.forEach(b => b.onclick = () => bs.forEach(x => x.setAttribute('aria-pressed', String(x === b))));
+});
+</script>
+</body>
+</html>

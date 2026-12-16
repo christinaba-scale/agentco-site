@@ -4,3 +4,5 @@
 # The design before 2026-12-13, and the team preview builds; both are deleted before hand-off (CLAUDE.md)
 _archive/
 _share/
+# internal component gallery; delete before hand-off
+_gallery/

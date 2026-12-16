@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style · Wispr Notetaker taste</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Figtree:wght@400;500;600&display=swap">
+<!--
+STYLE BRIEF (for an agent): taken from wisprflow.ai/notetaker, 2026-12-15.
+Values below were read from its CSS (Webflow variables) and picked from screenshots taken while scrolling;
+layout notes are by eye.
+
+Feels:  an independent print magazine about a software product. Quiet luxury: buttery ivory paper,
+        a Garamond headline with one italic phrase, sparse asymmetric spreads, and warm film photographs
+        of people caught mid-thought. Human first, interface second.
+
+Type:   EB Garamond 400 (roman + italic) for every headline and quote; Figtree 500 for body and UI
+        (600 for buttons and names). One serif weight; emphasis is italic, never bold.
+        Headlines 75px / 1.0, tracking -0.03em (h1 ~96–120px); the italic phrase carries the point:
+        "Meeting notes that get *the details right.*", "Stop digging. *Just ask.*"
+        Quotes 32px / 0.95, tracking -0.03em: very tight leading, lines nearly touch.
+        Body 16–20px / 1.3, Figtree 500, ink #1A1A1A or #1A1A1A @70%.
+        Eyebrows 14px Figtree 500, uppercase, +0.08em, centred above the headline.
+Colour: paper "lumen" #FFFFEB, card "lumen-dark" #E4E4D0, ribbon #F8F5E2 (barely darker than the paper).
+        Ink "vast" #1A1A1A, at 70% and 50% for secondary text. Dark bands: #1A1A1A and evergreen
+        "fathom" #034F46 (inner card #07352F). Accents, used as whole fields, never as text on paper:
+        lavender "dawn" #F0D7FF (every button), orange "glow" #FFA946, coral "flare" #FF6C4C (the active
+        nav bar), mint #34D399, pink "signal" #FFBCF2.
+Shape:  soft and big. Bands open with 80px top corners (section-radius large); photos 32–36px; cards 16px
+        (feature card) or 48px (testimonial); buttons 8px with a 2px #1A1A1A border; chips and toggles are
+        pills. No drop shadows on photos or cards; one faint shadow under floating UI chips.
+Motion: hover is colour only, 0.3s ease. Reveals fade with opacity 0.6s cubic-bezier(.16,1,.3,1).
+        The feature section is sticky: the left nav's active item and the centre card change as you scroll;
+        the coral bar slides with transform 0.35s ease. The Ask card types its query letter by letter.
+Layout: content max 1240px; sections pad 96–128px. Hero centred; feature spreads asymmetric: cropped
+        serif nav far left, a portrait card (~28–36% of the width) left of centre, a ~300px text column
+        at right, its headline sitting on the card's lower third. The top bar floats as a framed box
+        (2px #E4E4D0 border, radius 4) 16px from the top, with a pill segmented toggle.
+
+Art:    two registers, both warm, neither "tech".
+        1) Photography: cinematic candid film stills. A person working (laptop, phone on a wooden table)
+           seen through café glass at golden hour: amber light raking across skin, shirt and tabletop;
+           near-black shadows; saturated cyan-blue sky and silhouetted trees mirrored in the window,
+           several reflection layers deep. Underexposed, shallow focus, directional motion blur on hands and
+           sleeves, 35mm grain, soft halation, gentle diffusion: Wong Kar-wai colour, Saul Leiter windows.
+           The subject never looks at the camera. Product UI (a white app window or phone) is laid on top
+           of the photo, sharp against the blur, so the tool reads as a quiet layer over real life.
+        2) Stickers: hand-drawn ink spot illustrations (a hand with a magnifier, a speech bubble on a stem)
+           in black line with flat lavender / orange fills, each with a thick white die-cut border, like
+           stickers on a notebook. Used small, one per card.
+        Unlike generic SaaS art there are no gradients-as-hero, no 3D blobs, no glowing UI, no isometrics:
+        warmth comes from film, paper and hand drawing.
+Avoid:  bold serif, sans headlines, centred body copy in spreads, drop shadows on images, cool greys,
+        accent colours used for text on the ivory, more than one italic phrase per headline.
+-->
+<style>
+  :root {
+    --paper: #ffffeb;
+    --paper-2: #e4e4d0;
+    --ribbon: #f8f5e2;
+    --ink: #1a1a1a;
+    --ink-70: rgba(26,26,26,.7);
+    --ink-50: rgba(26,26,26,.5);
+    --fathom: #034f46;
+    --fathom-2: #07352f;
+    --dawn: #f0d7ff;
+    --glow: #ffa946;
+    --flare: #ff6c4c;
+    --mint: #34d399;
+    --serif: "EB Garamond", Garamond, "Times New Roman", serif;
+    --sans: Figtree, "Helvetica Neue", Arial, sans-serif;
+    --r-band: 80px;
+    --r-photo: 36px;
+    --r-card: 16px;
+    --r-btn: 8px;
+    --hover: .3s ease;
+    --reveal: .6s cubic-bezier(.16,1,.3,1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 500 16px/1.3 var(--sans); }
+  .label { font: 500 12px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-50); padding: 40px 48px 0; }
+
+  /* Floating top bar */
+  .bar { margin: 16px auto 0; max-width: 912px; display: flex; align-items: center; gap: 24px; padding: 8px 8px 8px 20px; border: 2px solid var(--paper-2); border-radius: 4px; background: var(--paper); }
+  .logo { font: 600 20px var(--sans); letter-spacing: -.02em; display: flex; align-items: center; gap: 6px; }
+  .logo i { display: flex; gap: 2px; align-items: center; } .logo i b { width: 3px; background: var(--ink); border-radius: 1px; }
+  .seg { display: flex; padding: 2px; border-radius: 1600px; background: var(--paper-2); }
+  .seg button { border: 0; background: none; font: 500 16px var(--sans); padding: 7px 16px; border-radius: 1600px; color: var(--ink); cursor: pointer; transition: background-color .2s ease; }
+  .seg button.on { background: var(--paper); box-shadow: 0 0 0 2px var(--paper-2) inset; }
+  .links { margin-left: auto; display: flex; gap: 16px; }
+  .links a { color: var(--ink-70); text-decoration: none; transition: color var(--hover); }
+  .links a:hover { color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border: 2px solid var(--ink); border-radius: var(--r-btn); background: var(--dawn); color: var(--ink); font: 600 16px var(--sans); cursor: pointer; transition: background-color .2s ease; }
+  .btn:hover { background: #e6c3fb; }
+  .btn:focus-visible, .seg button:focus-visible { outline: 2px solid #2d62ff; outline-offset: 3px; }
+
+  /* Hero */
+  .hero { text-align: center; padding: 96px 24px 112px; }
+  .eyebrow { font: 500 14px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-70); }
+  .h1 { margin: 24px auto 40px; font: 400 clamp(56px, 7.5vw, 104px)/.95 var(--serif); letter-spacing: -.03em; max-width: 14ch; }
+  .h1 em, .h2 em, .h3 em { font-style: italic; }
+  .small { margin-top: 20px; font-size: 14px; color: var(--ink-70); }
+
+  /* Signature: the feature spread */
+  .spread { position: relative; overflow: hidden; height: 820px; }
+  .ribbon { position: absolute; inset: -120px -200px auto -200px; width: calc(100% + 400px); height: 1100px; pointer-events: none; }
+  .nav { position: absolute; left: -14px; top: 210px; list-style: none; margin: 0; padding: 0; }
+  .nav li { position: relative; padding: 4px 0 4px 32px; font: 400 21px/1.3 var(--serif); color: var(--ink-50); cursor: pointer; transition: color var(--hover); }
+  .nav::before { content: ""; position: absolute; left: 14px; top: 0; bottom: 0; width: 5px; background: var(--paper-2); }
+  .nav .rail { position: absolute; left: 14px; top: 0; width: 5px; height: 35px; background: var(--flare); transition: transform .35s ease; }
+  .nav li.on { color: var(--ink); }
+  .photo { position: absolute; left: 30%; top: 100px; width: 36%; height: 620px; border-radius: var(--r-photo); overflow: hidden; background: #2b1d14; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity var(--reveal); }
+  .side { position: absolute; left: calc(66% + 72px); right: 48px; bottom: 140px; max-width: 330px; }
+  .h3 { margin: 0 0 24px; font: 400 34px/1 var(--serif); letter-spacing: -.03em; }
+  .side p { margin: 0; font-size: 16px; line-height: 1.3; }
+
+  /* Evergreen band with rounded top */
+  .band { background: var(--fathom); color: var(--paper); border-radius: var(--r-band) var(--r-band) 0 0; padding: 128px 24px 112px; text-align: center; }
+  .band.ink { background: var(--ink); }
+  .h2 { margin: 0 auto; font: 400 clamp(44px, 5.2vw, 75px)/1 var(--serif); letter-spacing: -.03em; max-width: 16ch; }
+  .chat { margin: 72px auto 0; width: min(400px, 100%); padding: 32px; border-radius: 32px; background: var(--fathom-2); text-align: left; }
+  .who { font-size: 11.5px; margin: 14px 0 6px; }
+  .msg { display: inline-block; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,235,.08); font-size: 12.5px; transition: opacity var(--reveal), transform var(--reveal); }
+  .anim .msg { opacity: 0; transform: translateY(8px); }
+  .anim .msg.in { opacity: 1; transform: none; }
+
+  /* Testimonial cards on ink */
+  .quotes { display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; margin-top: 72px; }
+  .q { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: min(740px, 100%); padding: 16px; border-radius: 48px; text-align: left; color: var(--ink); transform: rotate(-1.2deg); }
+  .q:nth-child(2) { transform: rotate(1deg); }
+  .q blockquote { margin: 0; padding: 16px 8px 16px 16px; font: 400 30px/.95 var(--serif); letter-spacing: -.03em; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+  .q cite { font: 600 15px/1.3 var(--sans); font-style: normal; }
+  .q cite span { display: block; font-weight: 500; color: var(--ink-70); }
+  .q .face { border-radius: 32px; min-height: 340px; background: center/cover; }
+
+  /* Reference assets */
+  .refs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; padding: 24px 48px 80px; align-items: start; }
+  .refs figure { margin: 0; }
+  .refs .wide { grid-column: span 2; }
+  .refs img { display: block; width: 100%; height: auto; border-radius: 24px; }
+  .refs .stk img { border-radius: 0; background: var(--paper-2); padding: 32px; }
+  .refs figcaption { margin-top: 8px; font: 500 12px/1.4 var(--sans); color: var(--ink-70); }
+
+  @media (max-width: 760px) {
+    .links, .seg { display: none; }
+    .spread { height: auto; padding: 40px 16px 64px; }
+    .nav { display: none; }
+    .photo, .side { position: relative; left: auto; top: auto; bottom: auto; right: auto; width: 100%; max-width: none; }
+    .photo { height: 460px; margin-bottom: 32px; }
+    .q { grid-template-columns: 1fr; transform: none !important; }
+    .refs { grid-template-columns: 1fr; padding: 16px; } .refs .wide { grid-column: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="label">Reference assets · the source's own images, for reference only (in ref/, not committed)</div>
+<section class="refs">
+  <figure class="wide"><img src="ref/footer-cta.webp" alt="Film still: motion-blurred hands and a blue sleeve over a phone on a lit table"><figcaption>Footer CTA photo · 2880×1875 · motion blur, amber table light against cyan-blue cloth</figcaption></figure>
+  <figure><img src="ref/what-did-i-miss.webp" alt="Film still: a man with glasses on a laptop seen through a café window at golden hour"><figcaption>"What did I miss?" card · 800×888 · café glass, sky reflections, golden hour</figcaption></figure>
+  <figure><img src="ref/summary.webp" alt="Blurred warm café still used behind the summary window"><figcaption>"Summary" card · 800×888 · the same film look, blurred to sit behind UI</figcaption></figure>
+  <figure class="stk"><img src="ref/private-sticker.svg" alt="Hand-drawn sticker illustration with a white die-cut border"><figcaption>Sticker SVG · black ink line, flat fills, white die-cut edge</figcaption></figure>
+</section>
+
+<div class="label">Top bar + hero · ivory</div>
+<header class="bar">
+  <span class="logo"><i><b style="height:10px"></b><b style="height:18px"></b><b style="height:13px"></b><b style="height:20px"></b><b style="height:8px"></b></i>Ledger</span>
+  <div class="seg"><button type="button">Write</button><button type="button" class="on">Listen</button></div>
+  <nav class="links"><a href="#">Teams</a><a href="#">Pricing</a><a href="#">Journal</a></nav>
+  <button class="btn" type="button">Try it free</button>
+</header>
+<section class="hero">
+  <div class="eyebrow">Ledger Listen</div>
+  <h1 class="h1">Minutes that keep <em>the small print.</em></h1>
+  <button class="btn" type="button">Start listening</button>
+  <div class="small">Works on any laptop with a microphone</div>
+</section>
+
+<div class="label">Signature · the feature spread: cropped serif nav, film portrait, text column on its lower third, ribbon behind</div>
+<section class="spread" id="spread">
+  <svg class="ribbon" viewBox="0 0 1840 1100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-40 760 C 220 600, 420 980, 700 820 S 1000 300, 1180 420 S 1260 980, 1500 760 S 1700 180, 1900 260" fill="none" stroke="var(--ribbon)" stroke-width="150" stroke-linecap="round"/>
+  </svg>
+  <ul class="nav" id="nav">
+    <span class="rail" id="rail"></span>
+    <li class="on">Every name</li><li>Ask it</li><li>Zoned out?</li><li>The recap</li><li>Plug-ins</li>
+  </ul>
+  <div class="photo"><img id="photo" src="ref/what-did-i-miss.webp" alt=""></div>
+  <div class="side">
+    <h3 class="h3" id="h3">Lost the thread? <em>Pick it up.</em></h3>
+    <p id="p">Ledger keeps a running recap while the call goes on, so a glance tells you what was decided while you were away.</p>
+  </div>
+</section>
+
+<section class="band">
+  <h2 class="h2">It hears the <em>odd surnames</em> and the <em>quiet asides.</em></h2>
+  <div class="chat" id="chat">
+    <div class="who" style="color:var(--glow)">Ines</div><span class="msg">Rafa, where are we on the vendor list?</span>
+    <div class="who" style="color:var(--dawn)">Rafa</div><span class="msg">Down to Okonkwo &amp; Saar. Calling both Friday.</span>
+    <div class="who" style="color:#ffbcf2">Teo</div><span class="msg">Loop in Siobhán before you sign.</span>
+  </div>
+</section>
+
+<section class="band ink" style="border-radius:0">
+  <div class="eyebrow" style="color:rgba(255,255,235,.7)">Early readers</div>
+  <h2 class="h2" style="margin-top:24px">From the first <em>people to try it.</em></h2>
+  <div class="quotes">
+    <figure class="q" style="background:var(--glow);margin:0">
+      <blockquote>“I stopped typing in meetings. The notes are better than mine ever were.”<cite>Mara Lindqvist<span>Studio lead, Northfold</span></cite></blockquote>
+      <div class="face" style="background-image:url(ref/summary.webp)" role="img" aria-label="placeholder photo"></div>
+    </figure>
+    <figure class="q" style="background:var(--mint);margin:0">
+      <div class="face" style="background-image:url(ref/what-did-i-miss.webp)" role="img" aria-label="placeholder photo"></div>
+      <blockquote>“It caught a deadline nobody wrote down. That alone paid for it.”<cite>Joon Park<span>Partner, Halyard &amp; Co.</span></cite></blockquote>
+    </figure>
+  </div>
+</section>
+
+<script>
+  // Demo copy only: invented product, names and quotes.
+  const items = [...document.querySelectorAll('#nav li')];
+  const copy = [
+    ['Every name, <em>spelled right.</em>', 'Your contacts and calendar teach it the names and jargon your team actually uses.'],
+    ['Stop searching. <em>Ask.</em>', 'Ask across every past meeting and get the answer with a link to where it was said.'],
+    ['Lost the thread? <em>Pick it up.</em>', 'Ledger keeps a running recap while the call goes on, so a glance tells you what was decided while you were away.'],
+    ['A recap <em>worth reading.</em>', 'Decisions, owners and dates, sorted by topic instead of by timestamp.'],
+    ['Fits the tools <em>you keep.</em>', 'Send notes to your docs, tracker or chat without copying a line.'],
+  ];
+  const pick = (i) => {
+    items.forEach((li, j) => li.classList.toggle('on', i === j));
+    document.getElementById('rail').style.transform = `translateY(${items[i].offsetTop}px)`;
+    document.getElementById('h3').innerHTML = copy[i][0];
+    document.getElementById('p').textContent = copy[i][1];
+    document.getElementById('photo').src = i % 2 ? 'ref/summary.webp' : 'ref/what-did-i-miss.webp';
+  };
+  items.forEach((li, i) => li.addEventListener('click', () => pick(i)));
+  pick(2);
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.querySelectorAll('.msg').forEach((m, i) => setTimeout(() => m.classList.add('in'), i * 450));
+    io.unobserve(e.target);
+  }), { threshold: .4 });
+  const chat = document.getElementById('chat');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { chat.classList.add('anim'); io.observe(chat); }
+</script>
+</body>
+</html>
