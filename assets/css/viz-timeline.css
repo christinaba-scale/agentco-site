@@ -92,10 +92,18 @@
 .tlv .notch { position: absolute; top: 0; bottom: 0; z-index: 2; width: 0; pointer-events: none; }
 .tlv .notch::before, .tlv .notch::after { content: ''; position: absolute; left: -.5px; width: 1px; height: 7px; background: var(--grey-60); }
 .tlv .notch::before { top: 0; } .tlv .notch::after { bottom: 0; }
-.tlv .slm { position: relative; height: 22px; }
-.tlv .slm button { position: absolute; top: 4px; z-index: 6; transform: translateX(-50%); padding: 6px 0 0; border: 0; background: none; color: var(--grey-60); font: 400 12px/12px var(--body); cursor: pointer; }
-.tlv .slm button::before { content: ''; position: absolute; top: 0; left: 50%; width: 1px; height: 4px; background: currentColor; }
-.tlv .slm button:hover, .tlv .slm button[aria-pressed="true"] { color: var(--ink); }
+/* slice marks under the eras (Corey, 2026-12-16: more prominent): small pills on a tick, the pressed one slate with
+   cream text like the slice row above, so they read as the same buttons */
+.tlv .slm { position: relative; height: 30px; }
+.tlv .slm button { position: absolute; top: 6px; z-index: 6; transform: translateX(-50%); height: 22px; padding: 0 8px; border: 0; border-radius: 500px; background: var(--ink-12); color: var(--ink); font: 400 13px/22px var(--body); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.tlv .slm button::before { content: ''; position: absolute; top: -6px; left: 50%; width: 1px; height: 6px; background: var(--ink-soft); }
+.tlv .slm button:hover { background: var(--ink-20); }
+.tlv .slm button[aria-pressed="true"] { background: var(--ink); color: var(--cream); cursor: default; }
+.tlv .slm button[aria-pressed="true"]::before { background: var(--ink); }
+.tlv .slm button:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 640px) { .tlv .slm button { padding: 0 6px; font-size: 12px; } }
+/* the rail sits above the overlay so the Now line and the held-back hatch never cross the S5 mark */
+.tlv .tk-rail { z-index: 6; }
 
 .tlv .tk-vol { margin-top: 14px; }
 .tlv .tk-vol .tk-h { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding-bottom: 2px; }
