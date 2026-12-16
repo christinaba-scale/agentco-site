@@ -52,8 +52,9 @@
     back: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     play: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>',
     pause: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 4.5h4.2v15H6zm7.8 0H18v15h-4.2z" fill="currentColor"/></svg>',
-    met: '<svg class="t3-m met" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="m7 12.4 3.3 3.3L17 9"/></svg>',
-    miss: '<svg class="t3-m miss" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21"/><path d="m7.5 7.5 9 9m0-9-9 9"/></svg>',
+    // met is a thin tick in the text colour, missed a small terracotta square: no rings, boxes or crosses
+    met: '<svg class="t3-m met" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.6 5 5L19.5 7"/></svg>',
+    miss: '<svg class="t3-m miss" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14"/></svg>',
     none: '<svg class="t3-m none" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/></svg>',
     cursor: '<path d="M2 2l5.2 17 3-6.6 6.8-2.6z" class="t3-cur"/>',
     look: '<circle r="6" class="k-look"/>',
@@ -139,10 +140,9 @@
   const rest = () => STILL ? Math.max(0, (T().runs[S.run].steps || []).length - 1) : 0
 
   /* ---------------------------------------------------------------- the task cards */
-  // One tile per rubric check, missed first: a ring for met, a filled square for missed. No counts are written out.
-  const RANK = ['miss', 'met', 'none']
+  // One mark per rubric check, missed first: the same tick and square as the Rubric chapter. No counts are written out.
   const rank = (v) => v && v.met === false ? 0 : v && v.met === true ? 1 : 2
-  const tiles = (t, run) => prep(t).rows.map((r) => rank((run.verdicts || {})[r.id])).sort((a, b) => a - b).map((k) => `<i class="${RANK[k]}"></i>`).join('')
+  const tiles = (t, run) => prep(t).rows.map((r) => rank((run.verdicts || {})[r.id])).sort((a, b) => a - b).map((k) => [SVG.miss, SVG.met, SVG.none][k]).join('')
   const card = (t, i) => `<button type="button" class="t3-task" role="tab" id="t3-task-${i}" aria-controls="t3-stage" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-act="task" data-i="${i}">
       <small>${kind(t)} · ${esc(t.slice)}</small><b>${esc(t.title)}</b>${t.question ? `<span class="t3-task-q">${esc(t.question)}</span>` : ''}
       <span class="t3-strips">${(t.runs || []).map((run, k) => `<span class="t3-strip"><span class="t3-strip-l">Run ${esc(run.label)}</span><span class="t3-tiles" aria-hidden="true">${tiles(t, run)}</span><span class="t3-sr">: ${stampText(t, k).toLowerCase()}.</span></span>`).join('')}</span>
@@ -409,7 +409,7 @@
     return `<div class="t3-g t3-g-verdict">
       <div class="t3-col">
         <h3 class="t3-h a" style="--i:0">How it was graded.</h3>
-        <p class="t3-lead a" style="--i:1">A grader read each run against ${count(P.rows.length, 'check')}. Every tile is one check: a circle with a tick is met, a square with a cross is missed.</p>
+        <p class="t3-lead a" style="--i:1">A grader read each run against ${count(P.rows.length, 'check')}. Every column is one check: a tick is met, a square is missed.</p>
         <div class="t3-sum" role="group" aria-label="Result by run">${runs.map((run, k) => `<p class="t3-sum-c a" style="--i:${2 + k}"><span class="t3-lbl">Run ${esc(run.label)}</span><b>${P.runs[k].missed.length ? SVG.miss : SVG.met}${stampText(t, k)}</b></p>`).join('')}</div>
         <div class="t3-doms${S.only ? ' only' : ''}" role="group" aria-label="Rubric checks">
           ${P.groups.map((g) => `<div class="t3-dgrp"><h4 class="t3-lbl">${esc(g)}</h4><div class="t3-drow">${keyTile}${P.rows.map((r, i) => r.group === g ? dom(r, i) : '').join('')}</div></div>`).join('')}
@@ -447,7 +447,7 @@
   const AFTER = { ask: typeTurn, catch: reader, hunt: track, work: () => art(), verdict: detail }
   root.classList.add('t3')
   root.innerHTML = `
-    <p class="t3-key"><span>One tile per rubric check, missed first.</span><span><i class="miss"></i>Missed</span><span><i class="met"></i>Met</span></p>
+    <p class="t3-key"><span>One mark per rubric check, missed first.</span><span>${SVG.miss}Missed</span><span>${SVG.met}Met</span></p>
     <div class="t3-tasks" role="tablist" aria-label="Tasks">${D.tasks.map(card).join('')}</div>
     <div class="t3-stage" id="t3-stage" role="tabpanel" aria-labelledby="t3-task-0">
       <div class="t3-chs" role="tablist" aria-label="Chapters">${CH.map((c, i) => `<button type="button" class="t3-ch" role="tab" id="t3-ch-${i}" aria-controls="t3-scene" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-act="ch" data-i="${i}"><span class="t3-ch-n">0${i + 1}</span><span class="t3-ch-t">${c.name}</span></button>`).join('')}</div>
