@@ -113,7 +113,7 @@
 
 /* INTERACTION SPACE ("Real work is messy."): a slate panel, the Cam's own ground, so the Cam sits in it with no edge.
    The header follows the Cam's gallery page; the numbers follow the PY9 landing page's #numbers (knowledge-base/py9/landing). */
-.cz { border-top: 1px solid rgb(var(--fg) / .16); }  /* #results above is slate too */
+#task { border-top: 1px solid rgb(var(--fg) / .16); }  /* #tests above is slate too */
 .cz-hd { margin-bottom: 72px; }
 .cz-over { margin-bottom: 20px; font-size: 16px; line-height: 1.2; color: rgb(var(--fg) / .76); }
 .cz-hd .h2 { text-wrap: wrap; }

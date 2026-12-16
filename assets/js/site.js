@@ -250,7 +250,7 @@
   }, { threshold: [0, .3] }).observe(el);
 })();
 
-/* 8. Interaction space (#tests): the record count and its subline come from assets/py9/data.js (window.PY9), as the PY9 landing page's
+/* 8. Interaction space (#tests) and #universe: the record count and its subline come from assets/py9/data.js (window.PY9), as the PY9 landing page's
    figures do, so they can't drift from the viewer. Its unit squares are 100 squares of 1% each, filled for the share attributed to a person.
    Tasks and tools aren't computed here: they wait for the results owner. */
 (() => {
@@ -263,6 +263,9 @@
     recordsSub: fmt(D.total_records_dated) + ' dated, ' + fmt(P.undated) + ' undated contacts. ' + fmt(P.attributed) + ' (' + share + '%) are attributed to a named person: the filled squares, at 1% each.',
   };
   document.querySelectorAll('#tests [data-uni]').forEach(el => { el.textContent = set[el.dataset.uni]; });
+  // #universe's month count: the months up to the freeze, as the timeslices timeline counts them (90 in py9 v10, the no-JS text).
+  const months = document.querySelector('#universe [data-uni="months"]');
+  if (months && P.months) months.textContent = P.months.filter(m => m <= D.current_date.slice(0, 7)).length;
   const units = document.querySelector('#tests [data-units="records"]');
   if (units) units.innerHTML = Array.from({ length: 100 }, (_, i) => `<i${i < share ? ' class="on"' : ''}></i>`).join('');
 })();
