@@ -54,21 +54,30 @@
     s5: { era: 'The rebuild, now', h: 'An AI co-pilot for finance teams.',
       p: 'The universe’s “now”, and the rebuild’s smallest point: the two founders, four engineers (one on a work trial) and two design contractors. Only the founders and one engineer remain from the card years.',
       wk: 'In the cut week, the AI engineer ships streaming for the co-pilot’s agent while the CTO holds deploys for a customer demo.',
-      turns: [
-        { k: 'Pivot', when: '15 Apr 2024', h: 'Shutdown.', p: 'The CEO shuts the platform down, banking and charge card alike, and lays off most of the team the next day. Records per month fall ' + drop + '% within two months.',
-          why: 'In the CEO’s words, a decision “to pivot the business”. The records give no other reason.' },
-        { k: 'Pivot', when: 'Nov 2024', h: 'Rebuild.', p: 'The founders start again on AI: first a bookkeeper, then by May 2025 an FP&A co-pilot over customers’ accounting data.' },
-      ] },
+      // Shutdown and Rebuild share one card (Corey, 2026-12-16), which also keeps S5 from being the tallest chapter
+      turn: { k: 'Pivot', when: 'Apr–Nov 2024', h: 'Shutdown, then rebuild.',
+        p: 'On 15 Apr 2024 the CEO shuts the platform down, banking and card alike, and lays off most of the team; records per month fall ' + drop + '% within two months. In November the founders start again on AI, by May 2025 an FP&A co-pilot.',
+        why: 'In the CEO’s words, “to pivot the business”. The records give no other reason.' } },
   }
-  // several turns share one callout, as compact entries, so S5's two pivots don't make its chapter the tallest
   const turnHTML = (t) => '<div class="tls-t"><span class="mono">' + t.k + ' · ' + t.when + '</span><b>' + t.h + '</b><p>' + t.p + '</p>'
     + (t.why ? '<p class="tls-why' + (t.why[0] === '[' ? ' draft' : '') + '">' + (t.why[0] === '[' ? '' : '<span>Why: </span>') + t.why + '</p>' : '') + '</div>'
 
   const story = document.createElement('div')
   story.className = 'tls'
   story.setAttribute('aria-live', 'polite')
-  // the story sits above the filter row, which belongs with the chart below it
-  el.querySelector('#tlFl').before(story)
+  // story first, then one sticky head (readout + filters) over the chart, so the controls stay in reach while scrolling
+  const read = el.querySelector('#tlRead'), fl = el.querySelector('#tlFl')
+  read.before(story)
+  const head = document.createElement('div')
+  head.className = 'tlv-head'
+  read.before(head)
+  head.append(read, fl)
+  // Slice label above its row, no Apps label, both rows flush left (Corey, 2026-12-16); the .sep divider goes
+  fl.querySelector('.sep')?.remove()
+  const lab = el.querySelector('#tlSlice > .mono')
+  lab.className = 'mono tl-fl-l'
+  lab.setAttribute('aria-hidden', 'true')
+  fl.querySelector('#tlSlice').before(lab)
   // every chapter shares one grid cell and only the active one is visible, so the cell always takes the tallest
   // chapter at any width and the filters and chart never move when the slice changes
   story.innerHTML = D.slices.map((s, i) => {

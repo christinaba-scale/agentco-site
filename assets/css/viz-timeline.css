@@ -246,3 +246,44 @@
 /* #universe header: no hairline under the headline, so the headline and the aside read as one group */
 #universe .rule { display: none; }
 #universe .h2 + .rule + .row { margin-top: 28px; }
+
+/* ---- sticky head (viz-timeline.js wraps the readout and the filter row in .tlv-head, below the story): the
+   "Slice · cut" readout and both filter rows stay under the 64 px top bar until the component scrolls away ---- */
+.tlv .tlv-head { position: sticky; top: var(--head, 64px); z-index: 10; background: var(--cream); }
+/* the cream runs to the screen edges, so chart labels that overhang the column never show beside the stuck head */
+.tlv .tlv-head { box-shadow: 0 0 0 100vmax var(--cream); clip-path: inset(0 -100vmax); }
+.tlv .tlv-head .tl-read { position: static; border-top-color: var(--line); }
+.tlv .tls { border-top: 1px solid var(--ink); border-bottom: 0; }
+/* filters: "Slice" label on its own line, then the slice row and the app row, both flush left */
+.tlv .tl-fl { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 0 14px; }
+.tlv .tl-fl-l { margin-bottom: -2px; color: var(--ink-soft); }
+.tlv .tl-apps { align-self: stretch; width: 100%; min-width: 0; }
+/* one chip size for both rows (32 px, 14 px type); the slice cut stays one joined segmented pill (pick one), the apps
+   stay separate pills (filter any), so the shape tells the two jobs apart */
+.tlv .slc button, .tlv .tl-apps .chip { height: 32px; padding: 0 12px; font: 400 14px/1 var(--body); }
+.tlv .slc button:first-of-type { padding-left: 16px; }
+.tlv .slc button:last-of-type { padding-right: 16px; }
+.tlv .slc { justify-self: start; }
+@media (max-width: 640px) {
+  /* phones: the apps scroll sideways in their own row instead of wrapping to four lines under the sticky head */
+  .tlv .tl-apps { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: calc(100% + 24px); margin-right: -24px; padding-right: 24px; }
+  .tlv .tl-apps::-webkit-scrollbar { display: none; }
+  .tlv .tl-apps .chip { flex: none; }
+  /* compact readout so the sticky head stays near a quarter of the screen: three numbers on one line, the app mix
+     bar under them; the sublines and the top-three list drop (the app chips carry the same swatches) */
+  .tlv .tl-read { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.1fr) minmax(0, .85fr); column-gap: 12px; row-gap: 8px; padding: 10px 0 12px; }
+  .tlv .rd-m, .tlv .rd-e { grid-column: auto; }
+  .tlv .rd { gap: 2px; }
+  .tlv .rd b { font-size: 20px; }
+  .tlv .rd > .mono { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tlv .rd small, .tlv .rd-top, .tlv .rd-s > .mono { display: none; }
+  .tlv .rd-s { grid-column: 1 / -1; }
+  .tlv .rd-mix { margin-top: 0; }
+}
+@media (max-width: 360px) {
+  .tlv .slc button { padding: 0 9px; }
+  .tlv .slc button:first-of-type { padding-left: 12px; }
+  .tlv .slc button:last-of-type { padding-right: 12px; }
+}
+/* the By app list shows one to three rows depending on the hovered app: hold it at three so the head never reflows */
+.tlv .rd-top { height: 54px; align-content: start; overflow: hidden; }
