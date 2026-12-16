@@ -7,15 +7,22 @@
   const D = window.PY9, C = PY9C
   const SLATE = '#455666', CREAM = '#F7F4EB', tint = (t) => C.hexMix(CREAM, SLATE, t)
   // slate tints on cream; palette as one colour tells the apps apart by tint, so the lenses stay on-brand
+  // grey60 also paints the Total bars, so it sits at 72% (3.6:1 on cream). By app: two hues only, slate and #task's
+  // teal, in four separated steps; the small apps share one tint so they read as "Other" (palette is keyed by app)
+  const TEAL = '#1F7069', OTHER = C.hexMix(CREAM, TEAL, 0.4)
+  const palette = { slack: SLATE, gmail: tint(0.45), github: TEAL }
+  D.apps.forEach((a) => { if (!palette[a.name]) palette[a.name] = OTHER })
   const theme = {
-    ink: SLATE, ink80: tint(0.9), inkSoft: tint(0.72), grey60: tint(0.5), grey80: tint(0.3), line: tint(0.14),
-    ground: CREAM, paper: CREAM, data: SLATE, palette: SLATE,
+    ink: SLATE, ink80: tint(0.9), inkSoft: tint(0.72), grey60: tint(0.72), grey80: tint(0.3), line: tint(0.14),
+    ground: CREAM, paper: CREAM, data: SLATE, palette,
   }
   const tl = PY9C.timeline.render(el, D, { slice: 's5', theme })
   // with no person file to open, the people rows are read-only: keep them out of the tab order and drop "Open …"
   const quiet = () => el.querySelectorAll('.prow[data-id]').forEach((r) => { r.tabIndex = -1; r.removeAttribute('aria-label') })
   quiet()
   new MutationObserver(quiet).observe(el.querySelector('#plist'), { childList: true })
+  // each app chip carries its band's swatch, so the chips double as the chart's legend
+  el.querySelectorAll('#tlApps .chip[data-a]').forEach((b) => { if (b.dataset.a) b.style.setProperty('--sw', palette[b.dataset.a]) })
 
   // ---- the story ----
   const NOW_M = D.meta.current_date.slice(0, 7)

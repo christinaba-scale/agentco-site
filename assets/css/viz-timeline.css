@@ -238,3 +238,11 @@
    chart lines and the rail notch. Cut markers are .k; Now is always the last event (leaders are drawn in reverse) */
 .tlv .ev span:not(.k):not(:last-child), .tlv .lead-l path[stroke-dasharray]:not(:first-child),
 .tlv .tl-ov .evl:not(.k):not(:last-of-type), .tlv .notch { display: none; }
+/* app chip swatch: the colour of the app's band in "By app" and "Share" (set as --sw by viz-timeline.js) */
+.tlv .tl-apps .chip[data-a]:not([data-a=""])::after { content: ''; flex: none; width: 10px; height: 10px; margin-left: 2px; background: var(--sw); box-shadow: inset 0 0 0 1px rgb(247 244 235 / .6); }
+.tlv .tl-apps .chip.pin[data-a]::after { box-shadow: 0 0 0 1px var(--cream); }
+.tlv .tl-apps .chip.off[data-a]::after { opacity: .4; }
+
+/* #universe header: no hairline under the headline, so the headline and the aside read as one group */
+#universe .rule { display: none; }
+#universe .h2 + .rule + .row { margin-top: 28px; }
