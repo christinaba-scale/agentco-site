@@ -455,7 +455,7 @@
     <div class="t3-tasks" role="tablist" aria-label="Tasks">${D.tasks.map(card).join('')}</div>
     <div class="t3-stage" id="t3-stage" role="tabpanel" aria-labelledby="t3-task-0">
       <div class="t3-chs" role="tablist" aria-label="Chapters">${CH.map((c, i) => `<button type="button" class="t3-ch" role="tab" id="t3-ch-${i}" aria-controls="t3-scene" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-act="ch" data-i="${i}"><span class="t3-ch-n">0${i + 1}</span><span class="t3-ch-t">${c.name}</span></button>`).join('')}</div>
-      <div class="t3-scene" id="t3-scene" role="tabpanel" aria-labelledby="t3-ch-0" tabindex="-1"></div>
+      <div class="t3-win"><div class="t3-scene" id="t3-scene" role="tabpanel" aria-labelledby="t3-ch-0" tabindex="-1"></div></div>
       <div class="t3-foot">
         <button type="button" class="t3-back" data-act="back">${SVG.back}<span>Back</span></button>
         <p class="t3-where-am" aria-hidden="true"><span class="t3-where-n"></span><span class="t3-keyhint"><kbd>←</kbd><kbd>→</kbd></span></p>
@@ -464,12 +464,12 @@
     </div>
     <p class="t3-fine"></p>
     <p class="t3-sr" aria-live="polite"></p>`
-  const stage = $('#t3-stage'), scene = $('#t3-scene')
+  const stage = $('#t3-stage'), scene = $('#t3-scene'), win = scene.parentElement
 
   let enterT = 0
-  // A chapter change moves like one strip: a copy of the old chapter leaves to one side as the new one arrives from the other,
-  // both on the same curve (viz-task-v3.css), while the stage eases from the old chapter's height to the new one's.
-  const SLIDE = 560
+  // A chapter change: a copy of the old chapter eases a short way aside and fades, then the new one comes in the same short way
+  // from the other side (viz-task-v3.css), inside a window with fading edges; the stage eases to the new chapter's height.
+  const SLIDE = 500
   function swipe (dir) {
     if (ghost) ghost.remove()
     ghost = scene.cloneNode(true)
@@ -477,8 +477,9 @@
     ghost.className = `${scene.className.replace(/ t3-(enter|rerun|from-[lr])/g, '')} t3-ghost ${dir > 0 ? 't3-out-l' : 't3-out-r'}`
     ghost.style.top = scene.offsetTop + 'px'
     scene.after(ghost)
+    win.classList.add('t3-sliding')
     const mine = ghost
-    setTimeout(() => { mine.remove(); if (ghost === mine) ghost = null }, SLIDE + 40)
+    setTimeout(() => { mine.remove(); if (ghost === mine) { ghost = null; win.classList.remove('t3-sliding') } }, SLIDE + 40)
   }
   let sizeT = 0
   function resize (from) {
@@ -488,7 +489,7 @@
     if (Math.abs(to - from) < 2) return
     scene.style.height = from + 'px'
     void scene.offsetHeight
-    scene.style.transition = `height ${SLIDE}ms cubic-bezier(.32, .72, 0, 1)`
+    scene.style.transition = `height ${SLIDE}ms cubic-bezier(.2, .7, .2, 1)`
     scene.style.height = to + 'px'
     sizeT = setTimeout(() => { scene.style.transition = scene.style.height = '' }, SLIDE + 40)
   }
