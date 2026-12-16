@@ -317,6 +317,7 @@
     done.style.strokeDashoffset = geo.total - geo.len[i]
     $$('.t3-node').forEach((g, k) => { g.classList.toggle('now', k === i); g.classList.toggle('ahead', k > i) })
     range.value = i + 1
+    range.style.setProperty('--p', steps.length > 1 ? i / (steps.length - 1) : 0)
     range.setAttribute('aria-valuetext', `Step ${i + 1} of ${steps.length}: ${tidyStep(s)}`)
     $('#t3-count').textContent = i + 1
     const found = (s.recordIds || []).map((id) => (t.context || []).find((r) => r.id === id)).filter(Boolean)
