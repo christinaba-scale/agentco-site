@@ -53,24 +53,26 @@
         { k: 'Pivot', when: 'Nov 2024', h: 'Rebuild.', p: 'The founders start again on AI: first a bookkeeper, then by May 2025 an FP&A co-pilot over customers’ accounting data.' },
       ] },
   }
-  const turnHTML = (t) => '<div class="tls-turn' + (t.k === 'Pivot' ? ' pv' : '') + '"><span class="mono">' + t.k + ' · ' + t.when + '</span>'
-    + '<b>' + t.h + '</b><p>' + t.p + '</p>'
+  // several turns share one callout, as compact entries, so S5's two pivots don't make its chapter the tallest
+  const turnHTML = (t) => '<div class="tls-t"><span class="mono">' + t.k + ' · ' + t.when + '</span><b>' + t.h + '</b><p>' + t.p + '</p>'
     + (t.why ? '<p class="tls-why' + (t.why[0] === '[' ? ' draft' : '') + '">' + (t.why[0] === '[' ? '' : '<span>Why: </span>') + t.why + '</p>' : '') + '</div>'
 
   const story = document.createElement('div')
   story.className = 'tls'
   story.setAttribute('aria-live', 'polite')
-  el.querySelector('#tlFl').after(story)
-  let shown = null
-  function show(k) {
-    if (k === shown) return
-    shown = k
-    const s = D.slices.find((x) => x.k === k), c = CH[k], n = D.slices.indexOf(s) + 1
-    const turns = c.turns || (c.turn ? [c.turn] : [])
-    story.innerHTML = '<div class="tls-ch"><span class="mono">S' + n + ' · ' + c.era + '</span><h3 class="h3">' + c.h + '</h3><p>' + c.p + '</p>'
+  // the story sits above the filter row, which belongs with the chart below it
+  el.querySelector('#tlFl').before(story)
+  // every chapter shares one grid cell and only the active one is visible, so the cell always takes the tallest
+  // chapter at any width and the filters and chart never move when the slice changes
+  story.innerHTML = D.slices.map((s, i) => {
+    const c = CH[s.k], n = i + 1, turns = c.turns || (c.turn ? [c.turn] : [])
+    return '<div class="tls-slide" data-k="' + s.k + '"><div class="tls-ch"><span class="mono">S' + n + ' · ' + c.era + '</span><h3 class="h3">' + c.h + '</h3><p>' + c.p + '</p>'
       + '<p class="tls-wk"><span class="mono">The week of the cut</span>' + c.wk + '</p></div>'
-      + '<div class="tls-turns">' + (turns.length ? '<span class="mono tls-since">' + (n === 1 ? 'Before this slice' : 'Since S' + (n - 1)) + '</span>' + turns.map(turnHTML).join('') : '') + '</div>'
-  }
+      + '<div class="tls-turns">' + (turns.length ? '<span class="mono tls-since">' + (n === 1 ? 'Before this slice' : 'Since S' + (n - 1)) + '</span>'
+        + '<div class="tls-turn' + (turns.some((t) => t.k === 'Pivot') ? ' pv' : '') + '">' + turns.map(turnHTML).join('') + '</div>' : '') + '</div></div>'
+  }).join('')
+  const slides = [...story.children]
+  const show = (k) => slides.forEach((x) => { const on = x.dataset.k === k; x.classList.toggle('on', on); x.setAttribute('aria-hidden', String(!on)) })
   // the component has no slice-change callback: follow its pressed slice button
   const sync = () => show(tl.slice().k)
   new MutationObserver(sync).observe(el.querySelector('#tlSlice'), { attributes: true, subtree: true, attributeFilter: ['aria-pressed'] })

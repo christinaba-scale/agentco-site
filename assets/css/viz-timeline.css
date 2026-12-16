@@ -200,15 +200,19 @@
 .tlv .rd-e { display: none; }
 .tlv .tl-read { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1.6fr); }
 .tlv .slc button { padding-top: 8px; padding-bottom: 8px; font-size: 15px; }
-.tlv .tls { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 40px; padding: 28px 0 32px; border-bottom: 1px solid var(--line); }
+.tlv .tls { display: grid; padding: 28px 0 32px; border-bottom: 1px solid var(--line); }
+.tlv .tls-slide { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 40px; visibility: hidden; }
+.tlv .tls-slide.on { visibility: visible; }
 .tlv .tls .mono { color: var(--ink-soft); }
 .tlv .tls-ch .h3 { margin: 8px 0 14px; }
 .tlv .tls-ch p { margin: 0; font-size: 17px; line-height: 1.45; letter-spacing: -.01em; }
 .tlv .tls-ch .tls-wk { display: flex; flex-direction: column; gap: 4px; margin-top: 18px; padding-left: 14px; border-left: 1px solid var(--grey-80); font-size: 14px; line-height: 1.4; letter-spacing: 0; color: var(--ink-80); }
 .tlv .tls-turns { display: flex; flex-direction: column; gap: 10px; }
-.tlv .tls-turn { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; background: rgb(var(--fg) / .05); border-left: 2px solid var(--grey-80); }
+.tlv .tls-turn { display: flex; flex-direction: column; padding: 4px 16px; background: rgb(var(--fg) / .05); border-left: 2px solid var(--grey-80); }
+.tlv .tls-t { display: flex; flex-direction: column; gap: 3px; padding: 10px 0; }
+.tlv .tls-t + .tls-t { border-top: 1px solid var(--line); }
 .tlv .tls-turn.pv { background: rgb(var(--fg) / .08); border-left-color: var(--ink); }
-.tlv .tls-turn b { font: 400 22px/1.15 var(--display); letter-spacing: -.02em; }
+.tlv .tls-turn b { font: 400 20px/1.15 var(--display); letter-spacing: -.02em; }
 .tlv .tls-turn p { margin: 0; font-size: 14px; line-height: 1.4; color: var(--ink-80); }
 .tlv .tls-why { width: fit-content; margin-top: 4px !important; }
 .tlv .tls-why span { color: var(--ink-soft); }
@@ -216,7 +220,7 @@
   .tlv .tl-read { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 800px) {
-  .tlv .tls { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .tlv .tls-slide { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 }
 @media (max-width: 640px) {
   .tlv .tl-read { grid-template-columns: repeat(2, minmax(0, 1fr)); }
