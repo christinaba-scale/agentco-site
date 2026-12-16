@@ -140,12 +140,8 @@
   const rest = () => STILL ? Math.max(0, (T().runs[S.run].steps || []).length - 1) : 0
 
   /* ---------------------------------------------------------------- the task cards */
-  // One mark per rubric check, missed first: the same tick and square as the Rubric chapter. No counts are written out.
-  const rank = (v) => v && v.met === false ? 0 : v && v.met === true ? 1 : 2
-  const tiles = (t, run) => prep(t).rows.map((r) => rank((run.verdicts || {})[r.id])).sort((a, b) => a - b).map((k) => [SVG.miss, SVG.met, SVG.none][k]).join('')
   const card = (t, i) => `<button type="button" class="t3-task" role="tab" id="t3-task-${i}" aria-controls="t3-stage" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-act="task" data-i="${i}">
       <small>${kind(t)} · ${esc(t.slice)}</small><b>${esc(t.title)}</b>${t.question ? `<span class="t3-task-q">${esc(t.question)}</span>` : ''}
-      <span class="t3-strips">${(t.runs || []).map((run, k) => `<span class="t3-strip"><span class="t3-strip-l">Run ${esc(run.label)}</span><span class="t3-tiles" aria-hidden="true">${tiles(t, run)}</span><span class="t3-sr">: ${stampText(t, k).toLowerCase()}.</span></span>`).join('')}</span>
     </button>`
 
   /* ---------------------------------------------------------------- chapter 1: the ask */
@@ -451,7 +447,6 @@
   const AFTER = { ask: typeTurn, catch: reader, hunt: track, work: () => art(), verdict: detail }
   root.classList.add('t3')
   root.innerHTML = `
-    <p class="t3-key"><span>One mark per rubric check, missed first.</span><span>${SVG.miss}Missed</span><span>${SVG.met}Met</span></p>
     <div class="t3-tasks" role="tablist" aria-label="Tasks">${D.tasks.map(card).join('')}</div>
     <div class="t3-stage" id="t3-stage" role="tabpanel" aria-labelledby="t3-task-0">
       <div class="t3-chs" role="tablist" aria-label="Chapters">${CH.map((c, i) => `<button type="button" class="t3-ch" role="tab" id="t3-ch-${i}" aria-controls="t3-scene" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-act="ch" data-i="${i}"><span class="t3-ch-n">0${i + 1}</span><span class="t3-ch-t">${c.name}</span></button>`).join('')}</div>
