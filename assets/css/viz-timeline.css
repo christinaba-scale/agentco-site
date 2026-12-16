@@ -14,7 +14,8 @@
 /* pills: smaller than the page's .chip, same tints; pressed is slate with cream text */
 .tlv .chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .tlv .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; font: 400 14px/1.2 var(--body); color: var(--ink); background: var(--ink-12); }
-.tlv .chip:hover { background: var(--ink-20); }
+.tlv .chip:hover { background: rgb(var(--fg) / .22); }
+.tlv .chip[aria-pressed="true"]:hover { background: var(--slate-hover); }
 .tlv .chip[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
 .tlv .ai { display: inline-flex; width: 14px; height: 14px; flex: none; filter: grayscale(1); opacity: .85; }
 .tlv .ai img, .tlv .ai svg { width: 100%; height: 100%; object-fit: contain; }
@@ -44,20 +45,29 @@
 .tlv .tl-fl .sep { width: 1px; height: 20px; margin: 0 10px; background: var(--line); }
 .tlv .slc { display: flex; align-items: center; gap: 2px; }
 .tlv .slc > .mono { margin-right: 8px; color: var(--ink-soft); }
-.tlv .slc button { position: relative; padding: 6px 10px; border: 0; background: var(--ink-12); color: var(--ink-80); font: 400 14px/1.2 var(--body); cursor: pointer; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.tlv .slc button { position: relative; padding: 6px 10px; border: 0; background: var(--ink-12); color: var(--ink); font: 400 14px/1.2 var(--body); cursor: pointer; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
 .tlv .slc button:first-of-type { border-radius: 500px 0 0 500px; padding-left: 14px; }
 .tlv .slc button:last-of-type { border-radius: 0 500px 500px 0; padding-right: 14px; }
-.tlv .slc button:hover { background: var(--ink-20); }
+.tlv .slc button:hover { background: rgb(var(--fg) / .22); }
 .tlv .slc button[aria-pressed="true"] { background: var(--ink); color: var(--cream); cursor: default; }
 .tlv .slc .os { margin-left: 3px; font-size: 10px; line-height: 0; vertical-align: 1px; }
 .tlv .slc .os-tip { position: absolute; top: calc(100% + 6px); left: 50%; z-index: 9; transform: translateX(-50%); padding: 4px 8px; background: var(--slate); color: var(--cream); font-size: 12px; line-height: 16px; white-space: nowrap; pointer-events: none; visibility: hidden; }
 .tlv .slc button:hover .os-tip { visibility: visible; }
 .tlv .tl-apps { display: flex; flex-wrap: wrap; gap: 4px; }
-.tlv .tl-apps .chip.none { color: var(--grey-60); }
-.tlv .tl-apps .chip.off[data-a] { opacity: .45; text-decoration: line-through; }
-.tlv .tl-apps .chip.iso[data-a] { background: transparent; box-shadow: inset 0 0 0 1px var(--ink); opacity: 1; }
-.tlv .tl-apps .chip.pin[data-a] { background: var(--ink); color: var(--cream); opacity: 1; text-decoration: none; }
-.tlv .tl-apps .chip.pin .ai { filter: grayscale(1) brightness(3); }
+/* app chips. aria-pressed here means "included", which is every app by default, so it must not paint them all dark:
+   only the pinned app (and "All apps" while nothing is filtered) is solid. Contrast on cream, measured: rest 5.8:1,
+   hover 4.9:1, pressed 6.9:1, off 6.9:1, none 5.4:1 */
+.tlv .tl-apps .chip[aria-pressed] { background: var(--ink-12); color: var(--ink); cursor: pointer; }
+.tlv .tl-apps .chip:hover, .tlv .tl-apps .chip.iso[data-a] { background: rgb(var(--fg) / .22); color: var(--ink); }
+.tlv .tl-apps .chip.iso[data-a] { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.tlv .tl-apps .chip.none[data-a] { background: transparent; color: var(--ink-80); box-shadow: inset 0 0 0 1px var(--ink-20); }
+.tlv .tl-apps .chip.off[data-a] { background: transparent; color: var(--ink); text-decoration: line-through; box-shadow: inset 0 0 0 1px var(--grey-80); }
+.tlv .tl-apps .chip.off[data-a] .ai { opacity: .5; }
+.tlv .tl-apps .chip.pin[data-a], .tlv .tl-apps .chip[data-a=""][aria-pressed="true"] { background: var(--ink); color: var(--cream); box-shadow: none; text-decoration: none; }
+.tlv .tl-apps .chip.pin[data-a]:hover { background: var(--slate-hover); }
+.tlv .tl-apps .chip.pin .ai { filter: grayscale(1) brightness(3); opacity: 1; }
+/* the component's "pin" class collides with site.css .pin (the 250vh video panel): undo its height and position */
+.tlv .tl-apps .chip.pin { position: static; height: auto; }
 
 /* tracks: eras rail, records per month, axis; one overlay for the crosshair */
 .tlv .tl-tracks { position: relative; margin-top: 10px; touch-action: pan-y; }
@@ -81,14 +91,14 @@
 .tlv .tk-rail .tk-h { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 10px; padding-bottom: 6px; }
 .tlv .chip.clr { padding: 5px 12px; }
 .tlv .ev { position: relative; height: 28px; }
-.tlv .ev span { position: absolute; top: 0; padding: 5px 10px; border-radius: 500px; background: var(--ink-12); color: var(--ink-80); white-space: nowrap; font-size: 13px; line-height: 1.2; }
+.tlv .ev span { position: absolute; top: 0; padding: 5px 10px; border-radius: 500px; background: var(--ink-12); color: var(--ink); white-space: nowrap; font-size: 13px; line-height: 1.2; }
 .tlv .ev span.k { background: var(--ink); color: var(--cream); }
 .tlv .lead-l { display: block; width: 100%; height: 22px; overflow: visible; }
 .tlv .lead-l path { stroke: var(--ink); }
 .tlv .lead-l path[stroke-dasharray] { stroke: var(--grey-60); }
 .tlv .segs { position: relative; height: 30px; }
-.tlv .es { position: absolute; top: 0; bottom: 0; padding: 0 10px; border: 0; border-right: 2px solid var(--cream); background: var(--ink-12); color: var(--ink-80); font: 400 13px/30px var(--body); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: clip; cursor: pointer; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
-.tlv .es:hover, .tlv .es.cur { background: var(--ink-20); }
+.tlv .es { position: absolute; top: 0; bottom: 0; padding: 0 10px; border: 0; border-right: 2px solid var(--cream); background: var(--ink-12); color: var(--ink); font: 400 13px/30px var(--body); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: clip; cursor: pointer; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.tlv .es:hover, .tlv .es.cur { background: rgb(var(--fg) / .22); }
 .tlv .es[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
 .tlv .es.tight, .tlv .es.tight[aria-pressed="true"] { color: transparent; }
 .tlv .es.pre { cursor: default; background: transparent; border-bottom: 1px solid var(--grey-80); }
@@ -187,7 +197,7 @@
 
 /* ---- the story (viz-timeline.js): the slice's chapter and the turns since the last slice, between the slice row
    and the chart. It replaces the readout's slice column and the app filters, so the readout keeps four numbers. ---- */
-.tlv .rd-e, .tlv .tl-fl .sep, .tlv .tl-apps { display: none; }
+.tlv .rd-e { display: none; }
 .tlv .tl-read { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1.6fr); }
 .tlv .slc button { padding-top: 8px; padding-bottom: 8px; font-size: 15px; }
 .tlv .tls { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 40px; padding: 28px 0 32px; border-bottom: 1px solid var(--line); }
