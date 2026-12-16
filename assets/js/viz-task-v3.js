@@ -256,6 +256,7 @@
             <li><svg viewBox="-12 -12 24 24" aria-hidden="true">${SVG.look}</svg>looked around</li>
             <li><svg viewBox="-12 -12 24 24" aria-hidden="true">${SVG.find}</svg>found a record</li>
             <li><svg viewBox="-12 -12 24 24" aria-hidden="true">${SVG.write}</svg>wrote something</li>
+            ${(run.steps || []).some((s) => s.calls > 1) ? '<li><b class="t3-lg-n" aria-hidden="true">12</b>tool calls in that step</li>' : ''}
           </ul>
         </div>
         <div class="t3-side a" style="--i:3">
@@ -274,7 +275,7 @@
     const t = T(), box = $('#t3-track'), run = t.runs[S.run]
     if (!box || !run) return
     const steps = run.steps || [], n = steps.length, W = Math.max(280, box.clientWidth)
-    const cols = Math.max(5, Math.min(Math.floor((W - 60) / 42), Math.max(6, Math.ceil(n / 4)), 10)), rows = Math.ceil(n / cols), rh = Math.round(Math.max(58, Math.min(92, 252 / Math.max(1, rows - 1)))), top = 38, px = rh / 2 + 16, sx = (W - px * 2) / (cols - 1)
+    const cols = Math.max(5, Math.min(Math.floor((W - 60) / 42), Math.max(6, Math.ceil(n / 4)), 10)), rows = Math.ceil(n / cols), rh = Math.round(Math.max(steps.some((s) => s.calls > 1) ? 66 : 58, Math.min(92, 252 / Math.max(1, rows - 1)))), top = 38, px = rh / 2 + 16, sx = (W - px * 2) / (cols - 1)
     const k = sx > 90 ? 1.4 : sx > 64 ? 1.2 : 1
     const H = top + (rows - 1) * rh + 32
     const pts = steps.map((s, i) => { const r = Math.floor(i / cols), c = i % cols; return [px + (r % 2 ? cols - 1 - c : c) * sx, top + r * rh, r] })
@@ -287,12 +288,15 @@
     geo = { pts, len, total: len[n - 1] || 1, W }
     const multi = t.type === 'multi'
     const nodes = steps.map((s, i) => {
-      const c = +(/^(\d+)/.exec(s.summary) || /^Ran (\d+)/.exec(s.summary) || [0, 1])[1]
+      const c = s.calls || +(/^(\d+)/.exec(s.summary) || /^Ran (\d+)/.exec(s.summary) || [0, 1])[1]
+      const r = s.action === 'browse' ? Math.max(4, Math.min(12, 3 + Math.sqrt(c) * 0.9)) : 6.5
+      // a step that folds several tool calls carries their number under its mark (the step card has it for every step)
+      const calls = s.calls > 1 ? `<text class="t3-calls-n" text-anchor="middle" y="${(r * k + 13).toFixed(1)}">${s.calls}</text>` : ''
       const shape = s.action === 'write' ? SVG.write
         : (s.recordIds || []).length ? SVG.find
-          : `<circle r="${s.action === 'browse' ? Math.max(4, Math.min(12, 3 + Math.sqrt(c) * 0.9)).toFixed(1) : 5.5}" class="k-look"/>`
+          : `<circle r="${s.action === 'browse' ? r.toFixed(1) : 5.5}" class="k-look"/>`
       const flag = multi && (!i || steps[i - 1].turn !== s.turn) ? `<g class="t3-flag" transform="translate(0 ${-12 - 10 * k})"><path d="M0 4v${5 * k}"/><text text-anchor="middle">Turn ${esc(s.turn)}</text></g>` : ''
-      return `<g class="t3-node" data-act="node" data-i="${i}" transform="translate(${pts[i][0]} ${pts[i][1]})"><g class="t3-pop" style="--i:${i}"><g transform="scale(${k})">${shape}</g></g>${flag}<circle r="${17 * k}" class="t3-hit"/></g>`
+      return `<g class="t3-node" data-act="node" data-i="${i}" transform="translate(${pts[i][0]} ${pts[i][1]})"><g class="t3-pop" style="--i:${i}"><g transform="scale(${k})">${shape}</g></g>${flag}${calls}<circle r="${17 * k}" class="t3-hit"/></g>`
     }).join('')
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">
       <path d="${d}" class="t3-road"/><path d="${d}" class="t3-done" id="t3-done" style="stroke-dasharray:${geo.total} ${geo.total}"/>
@@ -316,7 +320,7 @@
     $('#t3-count').textContent = i + 1
     const found = (s.recordIds || []).map((id) => (t.context || []).find((r) => r.id === id)).filter(Boolean)
     $('#t3-step').innerHTML = `<div class="t3-stepcard${quiet ? '' : ' t3-swap'}">
-      <div class="t3-step-h"><span class="t3-step-n"><small>Step</small>${i + 1}</span><span class="t3-step-a">${icon(s.app)}<b>${app(s.app)}</b><em>${VERB[s.action] || cap(esc(s.action))}</em></span>${t.type === 'multi' ? `<span class="t3-pill">Turn ${esc(s.turn)}</span>` : ''}</div>
+      <div class="t3-step-h"><span class="t3-step-n"><small>Step</small>${i + 1}</span><span class="t3-step-a">${icon(s.app)}<b>${app(s.app)}</b><em>${VERB[s.action] || cap(esc(s.action))}</em>${s.calls ? `<span class="t3-calls">${s.calls} tool call${s.calls === 1 ? '' : 's'}</span>` : ''}</span>${t.type === 'multi' ? `<span class="t3-pill">Turn ${esc(s.turn)}</span>` : ''}</div>
       <p class="t3-step-s">${esc(tidyStep(s))}</p>
       ${found.length ? `<div class="t3-step-f"><span>Turned up</span>${found.map((r) => `<button type="button" class="t3-chip find" data-act="goto-rec" data-id="${esc(r.id)}">${icon(r.app)}${esc(r.title || r.where)}</button>`).join('')}</div>` : ''}
       ${s.action === 'write' ? `<div class="t3-step-f"><button type="button" class="t3-chip write" data-act="goto-out" data-step="${i}">See what it wrote ${SVG.next}</button></div>` : ''}

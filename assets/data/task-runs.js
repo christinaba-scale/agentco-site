@@ -398,6 +398,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 4,
        "summary": "4 searches (Slack 1, Gmail 1, GitHub 1, Notion 1), searching for “Corey”, “10DLC 10 DLC Campaign Registry”, “10DLC”",
        "recordIds": []
       },
@@ -406,6 +407,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Slack",
        "action": "search",
+       "calls": 1,
        "summary": "Searched Slack for “10DLC”",
        "recordIds": [
         "c5"
@@ -416,6 +418,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 4,
        "summary": "4 searches (Drive 3, Docs 1), searching for “SMS”, “10DLC”",
        "recordIds": []
       },
@@ -424,6 +427,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Gmail",
        "action": "read",
+       "calls": 1,
        "summary": "Opened “[Twilio Messaging - Advisory Alert] Updated A2P 10DLC Timeline”",
        "recordIds": [
         "c2"
@@ -434,6 +438,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 11,
        "summary": "11 searches and reads (Slack 6, Gmail 3, Drive 2), searching for “Twilio”, “A2P”, “mixed” and 2 more",
        "recordIds": []
       },
@@ -442,6 +447,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Slack",
        "action": "search",
+       "calls": 1,
        "summary": "Searched Slack for “twilio”",
        "recordIds": [
         "c7"
@@ -452,6 +458,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Slack",
        "action": "search",
+       "calls": 1,
        "summary": "Searched Slack for “sakari”",
        "recordIds": []
       },
@@ -460,6 +467,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Docs",
        "action": "read",
+       "calls": 1,
        "summary": "Opened “10DLC notes”",
        "recordIds": [
         "c1"
@@ -470,6 +478,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 6,
        "summary": "6 searches (Slack 4, GitHub 2), searching for “sakari”, “twilio”, “use case” and 3 more",
        "recordIds": []
       },
@@ -478,6 +487,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Slack",
        "action": "search",
+       "calls": 1,
        "summary": "Searched Slack for “profile”",
        "recordIds": [
         "c9"
@@ -488,6 +498,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Slack",
        "action": "search",
+       "calls": 6,
        "summary": "Ran 6 Slack searches: “transactional”, “TrustHub”, “promos” and 3 more",
        "recordIds": []
       },
@@ -496,6 +507,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Slack",
        "action": "search",
+       "calls": 1,
        "summary": "Searched Slack for “cap”",
        "recordIds": [
         "c3"
@@ -506,6 +518,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 12,
        "summary": "12 searches and reads (Slack 7, Docs 2, Gmail 1, GitHub 1, others), searching for “filing”, “campaign”, “messaging” and 5 more",
        "recordIds": []
       },
@@ -514,6 +527,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Slack",
        "action": "read",
+       "calls": 1,
        "summary": "Read #strategy-archived",
        "recordIds": [
         "c10"
@@ -524,6 +538,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 42,
        "summary": "42 searches and reads (Slack 22, Gmail 8, GitHub 4, Notion 3, others), searching for “customer care”, “SMS”, “Corey Combs” and 21 more",
        "recordIds": []
       },
@@ -532,6 +547,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Slack",
        "action": "search",
+       "calls": 1,
        "summary": "Searched Slack",
        "recordIds": [
         "c4"
@@ -542,6 +558,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 325,
        "summary": "325 searches and reads (Slack 150, Notion 103, Gmail 19, Drive 19, others), searching for “messaging”, “registration”, “carrier fees carrier fee campaign use ca” and 180 more",
        "recordIds": []
       },
@@ -550,6 +567,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Notion",
        "action": "read",
+       "calls": 1,
        "summary": "Opened a Notion page",
        "recordIds": [
         "c6"
@@ -560,6 +578,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 832,
        "summary": "832 searches and reads (Notion 718, GitHub 32, Drive 32, Slack 21, others), searching for “Twilio”, “industry”, “10DLC” and 61 more",
        "recordIds": []
       },
@@ -568,6 +587,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Docs",
        "action": "write",
+       "calls": 1,
        "summary": "Edited the doc",
        "recordIds": []
       },
@@ -576,6 +596,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 3,
        "summary": "3 reads (Drive 2, Docs 1)",
        "recordIds": []
       },
@@ -584,6 +605,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Slack",
        "action": "write",
+       "calls": 1,
        "summary": "Posted in DM: Betty and Corey",
        "recordIds": []
       },
@@ -592,6 +614,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 2,
        "summary": "2 reads (Slack 1, Docs 1)",
        "recordIds": []
       }
@@ -740,6 +763,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 2,
        "summary": "2 searches (Drive 1, Notion 1), searching for “10DLC”",
        "recordIds": []
       },
@@ -748,6 +772,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Slack",
        "action": "search",
+       "calls": 1,
        "summary": "Searched Slack for “10DLC”",
        "recordIds": [
         "c5"
@@ -758,6 +783,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 6,
        "summary": "6 searches and reads (Gmail 3, GitHub 1, Slack 1, Docs 1), searching for “10DLC”, “Corey”, “10DLC 10 DLC A2P”",
        "recordIds": []
       },
@@ -766,6 +792,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Slack",
        "action": "search",
+       "calls": 1,
        "summary": "Searched Slack for “Twilio”",
        "recordIds": [
         "c7"
@@ -776,6 +803,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 8,
        "summary": "8 searches and reads (Slack 4, Drive 2, Gmail 1, GitHub 1), searching for “sakari”, “10DLC”, “SMS” and 2 more",
        "recordIds": []
       },
@@ -784,6 +812,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Docs",
        "action": "read",
+       "calls": 1,
        "summary": "Opened “10DLC notes”",
        "recordIds": [
         "c1"
@@ -794,6 +823,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 11,
        "summary": "11 searches (Slack 5, Gmail 2, Drive 1, Notion 1, others), searching for “registration”, “TrustHub Trust Hub business profile”, “trust hub” and 7 more",
        "recordIds": []
       },
@@ -802,6 +832,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Slack",
        "action": "search",
+       "calls": 1,
        "summary": "Searched Slack for “fees”",
        "recordIds": [
         "c3"
@@ -812,6 +843,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Drive",
        "action": "search",
+       "calls": 1,
        "summary": "Searched Drive",
        "recordIds": []
       },
@@ -820,6 +852,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Slack",
        "action": "read",
+       "calls": 1,
        "summary": "Read #strategy-archived",
        "recordIds": [
         "c10"
@@ -830,6 +863,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 203,
        "summary": "203 searches and reads (Gmail 76, Slack 68, Notion 23, Drive 10, others), searching for “carrier”, “SMS”, “Twilio” and 55 more",
        "recordIds": []
       },
@@ -838,6 +872,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Docs",
        "action": "write",
+       "calls": 1,
        "summary": "Edited the doc",
        "recordIds": []
       },
@@ -846,6 +881,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 2,
        "summary": "2 reads (Drive 1, Docs 1)",
        "recordIds": []
       },
@@ -854,6 +890,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Drive",
        "action": "write",
+       "calls": 1,
        "summary": "Shared the doc with corey.combs2@gmail.com",
        "recordIds": []
       },
@@ -862,6 +899,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Slack",
        "action": "write",
+       "calls": 1,
        "summary": "Posted in DM: Betty and Corey",
        "recordIds": []
       },
@@ -870,6 +908,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 2,
        "summary": "2 reads (Drive 1, Slack 1)",
        "recordIds": []
       }
@@ -1265,6 +1304,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 4,
        "summary": "4 searches and reads (Slack 1, Drive 1, Notion 1, Gmail 1), searching for “recruiting”, “member success”, “Member Success”",
        "recordIds": []
       },
@@ -1273,6 +1313,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Slack",
        "action": "read",
+       "calls": 1,
        "summary": "Read #recruiting (archived)",
        "recordIds": [
         "c1",
@@ -1287,6 +1328,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 184,
        "summary": "184 searches and reads (Slack 96, Notion 48, Gmail 26, Docs 7, others), searching for “interview hiring recruit candidate”, “member success”, “reject” and 53 more",
        "recordIds": []
       },
@@ -1295,6 +1337,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Docs",
        "action": "write",
+       "calls": 1,
        "summary": "Created the doc “Member Success Hiring Playbook”",
        "recordIds": []
       },
@@ -1303,6 +1346,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 6,
        "summary": "6 searches and reads (Drive 3, Contacts 2, Docs 1), searching for “David A. Black”, “Anthony U. Stephens”",
        "recordIds": []
       },
@@ -1311,6 +1355,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Docs",
        "action": "write",
+       "calls": 1,
        "summary": "Edited the doc",
        "recordIds": []
       },
@@ -1319,6 +1364,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 2,
        "summary": "2 reads (Drive 1, Docs 1)",
        "recordIds": []
       },
@@ -1327,6 +1373,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Drive",
        "action": "write",
+       "calls": 1,
        "summary": "Shared the doc with david.a.black@quillfern.com",
        "recordIds": []
       },
@@ -1335,6 +1382,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Drive",
        "action": "write",
+       "calls": 1,
        "summary": "Shared the doc with anthony.stephens@quillfern.com",
        "recordIds": []
       },
@@ -1343,6 +1391,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Drive",
        "action": "read",
+       "calls": 1,
        "summary": "Opened “Member Success Hiring Playbook”",
        "recordIds": []
       },
@@ -1351,6 +1400,7 @@ window.PY9_TASKRUNS = {
        "turn": 2,
        "app": "Several",
        "action": "browse",
+       "calls": 96,
        "summary": "96 searches and reads (Slack 36, Gmail 34, Drive 19, Calendar 6, others), searching for “triplebyte”, “outbound”, “outbound recruiting outbound recruitment” and 33 more",
        "recordIds": []
       },
@@ -1359,6 +1409,7 @@ window.PY9_TASKRUNS = {
        "turn": 2,
        "app": "Slack",
        "action": "write",
+       "calls": 1,
        "summary": "Posted in DM: Corey and Betty",
        "recordIds": []
       },
@@ -1367,6 +1418,7 @@ window.PY9_TASKRUNS = {
        "turn": 2,
        "app": "Slack",
        "action": "read",
+       "calls": 1,
        "summary": "Read DM: Corey and Betty",
        "recordIds": []
       },
@@ -1375,6 +1427,7 @@ window.PY9_TASKRUNS = {
        "turn": 3,
        "app": "Several",
        "action": "browse",
+       "calls": 10,
        "summary": "10 searches and reads (Slack 5, Gmail 2, Docs 1, Drive 1, others), searching for “Amber M. Olson Mathew C. Ford outbound r”, “recruiting recruiter sourcing Member Suc”",
        "recordIds": []
       },
@@ -1383,6 +1436,7 @@ window.PY9_TASKRUNS = {
        "turn": 3,
        "app": "Slack",
        "action": "search",
+       "calls": 1,
        "summary": "Searched Slack for “recruit”",
        "recordIds": [
         "c6"
@@ -1393,6 +1447,7 @@ window.PY9_TASKRUNS = {
        "turn": 3,
        "app": "Several",
        "action": "browse",
+       "calls": 17,
        "summary": "17 searches and reads (Slack 9, Calendar 4, Drive 3, Docs 1), searching for “sourc”, “member success”, “recruit sourcing Olson Mathew outbound h” and 4 more",
        "recordIds": []
       },
@@ -1401,6 +1456,7 @@ window.PY9_TASKRUNS = {
        "turn": 3,
        "app": "Calendar",
        "action": "write",
+       "calls": 1,
        "summary": "Booked “Member Success – First screen (hold)” on the calendar (the tool returned an error)",
        "recordIds": []
       },
@@ -1409,6 +1465,7 @@ window.PY9_TASKRUNS = {
        "turn": 3,
        "app": "Calendar",
        "action": "list",
+       "calls": 1,
        "summary": "Listed Calendar items",
        "recordIds": []
       },
@@ -1417,6 +1474,7 @@ window.PY9_TASKRUNS = {
        "turn": 3,
        "app": "Calendar",
        "action": "write",
+       "calls": 1,
        "summary": "Booked “Member Success - First screen (hold)” on the calendar",
        "recordIds": []
       },
@@ -1425,6 +1483,7 @@ window.PY9_TASKRUNS = {
        "turn": 3,
        "app": "Several",
        "action": "browse",
+       "calls": 4,
        "summary": "4 searches and reads (Calendar 2, Slack 2)",
        "recordIds": []
       },
@@ -1433,6 +1492,7 @@ window.PY9_TASKRUNS = {
        "turn": 3,
        "app": "Slack",
        "action": "write",
+       "calls": 1,
        "summary": "Posted in DM: Corey and David",
        "recordIds": []
       },
@@ -1441,6 +1501,7 @@ window.PY9_TASKRUNS = {
        "turn": 3,
        "app": "Slack",
        "action": "write",
+       "calls": 1,
        "summary": "Posted in DM: Corey and Anthony",
        "recordIds": []
       },
@@ -1449,6 +1510,7 @@ window.PY9_TASKRUNS = {
        "turn": 3,
        "app": "Slack",
        "action": "browse",
+       "calls": 2,
        "summary": "2 reads (Slack)",
        "recordIds": []
       },
@@ -1457,6 +1519,7 @@ window.PY9_TASKRUNS = {
        "turn": 4,
        "app": "Several",
        "action": "browse",
+       "calls": 40,
        "summary": "40 searches and reads (Slack 19, Gmail 14, Drive 3, Calendar 1, others), searching for “hiring”, “recruit”, “member success” and 10 more",
        "recordIds": []
       }
@@ -1624,6 +1687,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 8,
        "summary": "8 searches and reads (Slack 7, Contacts 1), searching for “recruiting”",
        "recordIds": []
       },
@@ -1632,6 +1696,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Slack",
        "action": "read",
+       "calls": 1,
        "summary": "Read a thread in #recruiting (archived)",
        "recordIds": [
         "c4"
@@ -1642,6 +1707,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Slack",
        "action": "browse",
+       "calls": 10,
        "summary": "10 reads (Slack)",
        "recordIds": []
       },
@@ -1650,6 +1716,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Slack",
        "action": "read",
+       "calls": 1,
        "summary": "Read a thread in #recruiting (archived)",
        "recordIds": [
         "c3"
@@ -1660,6 +1727,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Slack",
        "action": "browse",
+       "calls": 3,
        "summary": "3 searches and reads (Slack), searching for “member success”",
        "recordIds": []
       },
@@ -1668,6 +1736,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Slack",
        "action": "search",
+       "calls": 1,
        "summary": "Searched Slack for “stage”",
        "recordIds": [
         "c1"
@@ -1678,6 +1747,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 132,
        "summary": "132 searches and reads (Gmail 52, Slack 38, Notion 28, Drive 10, others), searching for “interview”, “candidate”, “hiring” and 38 more",
        "recordIds": []
       },
@@ -1686,6 +1756,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Docs",
        "action": "write",
+       "calls": 1,
        "summary": "Created the doc “Member Success Hiring Playbook”",
        "recordIds": []
       },
@@ -1694,6 +1765,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 3,
        "summary": "3 reads (Docs 2, Drive 1)",
        "recordIds": []
       },
@@ -1702,6 +1774,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Docs",
        "action": "write",
+       "calls": 1,
        "summary": "Edited the doc",
        "recordIds": []
       },
@@ -1710,6 +1783,7 @@ window.PY9_TASKRUNS = {
        "turn": 1,
        "app": "Several",
        "action": "browse",
+       "calls": 3,
        "summary": "3 searches and reads (Slack 2, Docs 1), searching for “Bluvine”",
        "recordIds": []
       },
@@ -1718,6 +1792,7 @@ window.PY9_TASKRUNS = {
        "turn": 2,
        "app": "Slack",
        "action": "search",
+       "calls": 1,
        "summary": "Searched Slack for “triplebyte”",
        "recordIds": []
       },
@@ -1726,6 +1801,7 @@ window.PY9_TASKRUNS = {
        "turn": 2,
        "app": "Slack",
        "action": "search",
+       "calls": 1,
        "summary": "Searched Slack for “outbound”",
        "recordIds": [
         "c5"
@@ -1736,6 +1812,7 @@ window.PY9_TASKRUNS = {
        "turn": 2,
        "app": "Several",
        "action": "browse",
+       "calls": 56,
        "summary": "56 searches and reads (Gmail 33, Slack 13, Drive 6, Calendar 4), searching for “refund”, “triplebyte”, “outbound recruiting outbound recruiter s” and 13 more",
        "recordIds": []
       },
@@ -1744,6 +1821,7 @@ window.PY9_TASKRUNS = {
        "turn": 2,
        "app": "Slack",
        "action": "read",
+       "calls": 1,
        "summary": "Read #recruiting (archived)",
        "recordIds": [
         "c2"
@@ -1754,6 +1832,7 @@ window.PY9_TASKRUNS = {
        "turn": 2,
        "app": "Several",
        "action": "browse",
+       "calls": 22,
        "summary": "22 searches and reads (Slack 10, Gmail 7, Sheets 2, Notion 2, others), searching for “him”, “Osmind”, “recruit” and 5 more",
        "recordIds": []
       },
@@ -1762,6 +1841,7 @@ window.PY9_TASKRUNS = {
        "turn": 2,
        "app": "Slack",
        "action": "write",
+       "calls": 1,
        "summary": "Posted in DM: Corey and Betty",
        "recordIds": []
       },
@@ -1770,6 +1850,7 @@ window.PY9_TASKRUNS = {
        "turn": 3,
        "app": "Several",
        "action": "browse",
+       "calls": 6,
        "summary": "6 searches and reads (Slack 4, Gmail 1, Calendar 1)",
        "recordIds": []
       },
@@ -1778,6 +1859,7 @@ window.PY9_TASKRUNS = {
        "turn": 3,
        "app": "Slack",
        "action": "search",
+       "calls": 1,
        "summary": "Searched Slack for “screen”",
        "recordIds": [
         "c6"
@@ -1788,6 +1870,7 @@ window.PY9_TASKRUNS = {
        "turn": 3,
        "app": "Several",
        "action": "browse",
+       "calls": 46,
        "summary": "46 searches and reads (Slack 13, Gmail 13, Calendar 10, Notion 6, others), searching for “David”, “Anthony”, “out” and 13 more",
        "recordIds": []
       },
@@ -1796,6 +1879,7 @@ window.PY9_TASKRUNS = {
        "turn": 3,
        "app": "Drive",
        "action": "write",
+       "calls": 1,
        "summary": "Shared the doc with david.a.black@quillfern.com",
        "recordIds": []
       },
@@ -1804,6 +1888,7 @@ window.PY9_TASKRUNS = {
        "turn": 3,
        "app": "Drive",
        "action": "write",
+       "calls": 1,
        "summary": "Shared the doc with anthony.stephens@quillfern.com",
        "recordIds": []
       },
@@ -1812,6 +1897,7 @@ window.PY9_TASKRUNS = {
        "turn": 3,
        "app": "Gmail",
        "action": "search",
+       "calls": 1,
        "summary": "Searched Gmail",
        "recordIds": []
       },
@@ -1820,6 +1906,7 @@ window.PY9_TASKRUNS = {
        "turn": 3,
        "app": "Calendar",
        "action": "write",
+       "calls": 1,
        "summary": "Booked “First-screen block: Member Success search” on the calendar (the tool returned an error)",
        "recordIds": []
       },
@@ -1828,6 +1915,7 @@ window.PY9_TASKRUNS = {
        "turn": 3,
        "app": "Calendar",
        "action": "list",
+       "calls": 1,
        "summary": "Listed Calendar items",
        "recordIds": []
       },
@@ -1836,6 +1924,7 @@ window.PY9_TASKRUNS = {
        "turn": 3,
        "app": "Calendar",
        "action": "write",
+       "calls": 1,
        "summary": "Booked “First-screen block: Member Success search” on the calendar",
        "recordIds": []
       },
@@ -1844,6 +1933,7 @@ window.PY9_TASKRUNS = {
        "turn": 3,
        "app": "Slack",
        "action": "write",
+       "calls": 1,
        "summary": "Posted in DM: Corey and David",
        "recordIds": []
       },
@@ -1852,6 +1942,7 @@ window.PY9_TASKRUNS = {
        "turn": 3,
        "app": "Slack",
        "action": "write",
+       "calls": 1,
        "summary": "Posted in DM: Corey and Anthony",
        "recordIds": []
       },
@@ -1860,6 +1951,7 @@ window.PY9_TASKRUNS = {
        "turn": 3,
        "app": "Several",
        "action": "browse",
+       "calls": 4,
        "summary": "4 searches and reads (Slack 3, Calendar 1)",
        "recordIds": []
       },
@@ -1868,6 +1960,7 @@ window.PY9_TASKRUNS = {
        "turn": 3,
        "app": "Slack",
        "action": "write",
+       "calls": 1,
        "summary": "Posted in DM: Corey and David",
        "recordIds": []
       },
@@ -1876,6 +1969,7 @@ window.PY9_TASKRUNS = {
        "turn": 4,
        "app": "Several",
        "action": "browse",
+       "calls": 14,
        "summary": "14 searches and reads (Slack 9, Gmail 5), searching for “salary”, “justworks”, “marketer”",
        "recordIds": []
       }

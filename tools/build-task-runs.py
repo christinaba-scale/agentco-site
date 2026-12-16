@@ -360,7 +360,9 @@ def build_steps(calls, ctx_specs, chans):
     for n, s in enumerate(steps, 1):
         s.pop('q', None)
         s['n'] = n
-    return [dict(n=s['n'], turn=s['turn'], app=s['app'], action=s['action'], summary=s['summary'],
+        s['calls'] = len(s.get('parts') or [s])  # the raw tool calls folded into this step
+    assert sum(s['calls'] for s in steps) == len(raw), 'a tool call was lost or counted twice while grouping steps'
+    return [dict(n=s['n'], turn=s['turn'], app=s['app'], action=s['action'], calls=s['calls'], summary=s['summary'],
                  recordIds=s['recordIds']) for s in steps]
 
 # ---------------------------------------------------------------- outputs
