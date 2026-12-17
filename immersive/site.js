@@ -306,7 +306,7 @@ requestAnimationFrame(tick);setTimeout(ambient,1600);
 /* Security Cam: the page drives playback (its own autoplay never stops): play when 30% is in view; once fully out, pause and go back to 7:00 */
 (()=>{
   const el=document.querySelector('.cz-cam');if(!el||!window.CamFloor)return;
-  const cam=window.CamFloor.mount(el,{autoplay:false,rush:9.5*3600});
+  const cam=window.CamFloor.mount(el,{autoplay:false,rush:11*3600,rushEase:2.5*3600});
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const OPEN=7*3600;
   new IntersectionObserver(([e])=>{

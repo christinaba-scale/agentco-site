@@ -252,6 +252,10 @@ footer{padding:26px var(--m) 30px;display:flex;justify-content:space-between;gap
 .cam{margin:clamp(34px,4.5vw,64px) 0 0}
 .cam .cam-floor{--slate:#0b0b0a;--cream:#F4F2EC;--slate-hover:#1d1d1a;--well:#161614;--c:244 242 236;--display:Aeonik,sans-serif;--body:Aeonik,sans-serif;--ease:cubic-bezier(.2,.7,.2,1);font-feature-settings:"ss02" 1}
 .cam .cam-floor .tapes{margin-top:0}
+/* This page's .sec (section padding) and .r (leaderboard row grid) also match the Cam's side panels and tooltip lines */
+.cam .cam-floor .sec{padding:0}
+.cam .cam-floor .r{display:revert;grid-template-columns:none;gap:0;padding:0;font-size:inherit}
+@media (max-width:640px){.cam .cam-floor .side{display:none}}
 .camnote{margin-top:22px;opacity:.5}
 @media (max-width:640px){#bar nav button[data-go="day"]{display:none}}
 
