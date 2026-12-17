@@ -28,20 +28,37 @@
   <div id="wall"></div>
   <div id="veil"></div>
   <div id="head">
-   <h1 id="h1">Every decade brought new tools.<br><span class="dim">The work stayed the same.</span></h1>
-   <p>Now agents are taking on the work. Can they be trusted with it?</p>
+   <p class="kick mono"><i class="tri"></i>Enterprise Atlas: Agentic Co.</p>
+   <h1 id="h1"><span class="nw">Would you hire</span> <span class="nw">this agent?</span></h1>
+   <p>Benchmarking agents on real world enterprise workflows.</p>
+   <p class="from">Real enterprise RL from <a href="https://labs.scale.com/"><img src="../assets/brand/scale-logo-white.svg" width="77" height="15" alt="Scale Labs"></a></p>
   </div>
-  <div id="years" class="mono"><span>1910</span><span>Today</span></div>
+  <div id="years" class="mono"><span>1910</span><span class="now">Today</span><span>The agentic enterprise</span></div>
   <div id="agent" role="button" tabindex="0" aria-label="Open the results">
-   <div id="seed"><span class="ring"></span><i class="tri"></i><span class="lab mono">Today</span></div>
+   <div id="seed"><span class="ring"></span><i class="tri"></i><span class="lab mono">This agent</span></div>
    <div id="res">
     <div class="top mono"><b><i class="tri"></i>Enterprise Atlas: Agentic Co.</b><span id="lbMeta"></span></div>
-    <h2>How often each agent got the whole task right</h2>
+    <h2>Which agent would you hire?</h2>
     <div id="rows"></div>
-    <div class="foot mono"><span>Pass@1: share of runs with a perfect score</span><span>One real company, rebuilt from its own records</span></div>
+    <div class="foot mono"><span>Pass@1: how often each agent got the whole task right</span><span>One real company, rebuilt from its own records</span></div>
    </div>
   </div>
   <div id="cue"></div>
+ </div>
+</section>
+
+<!-- Seats flip to agents: everyone who worked at the company, one desk each, by team; the desks turn into agents as the section scrolls (seats.js) -->
+<section class="sec" id="seats">
+ <div class="track">
+  <div class="stage">
+   <div class="wrap">
+    <p class="eyebrow mono"><i class="tri"></i>The agentic enterprise</p>
+    <h2 class="h2">Seat by seat, companies are going agentic.</h2>
+    <p class="lede">Everyone who worked at the company, one seat each, by team. In every task, an agent takes one of these seats.</p>
+    <div id="floor" role="img" aria-label="Everyone who worked at the company, one desk each, grouped by team. As the page scrolls, every desk turns into an agent."></div>
+    <div class="seats-foot"><p class="cap mono" aria-hidden="true">People in every seat</p></div>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -136,5 +153,6 @@
 <script src="../assets/cam/meetings.js"></script>
 <script src="../assets/cam/floor.js"></script>
 <script src="site.js"></script>
+<script src="seats.js"></script>
 </body>
 </html>

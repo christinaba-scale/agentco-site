@@ -22,17 +22,26 @@ addEventListener('pointerdown',e=>{if(e.target===document.documentElement)stopGl
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- hero: the wall ---------- */
-const N=24;
+// The wall, left to right and top to bottom: a century of office work in one row, today's enterprise in the next two,
+// then the agentic enterprise: the same office, emptying, its screens still on (crops of Christina's clip2.mp4). CREDITS.md lists every source.
+// [clip and poster name, label, agent?]
+const TILES=[
+  ['s01','1910'],['s03','1932'],['s07','1951'],['s13','1986'],['s16','2002'],
+  ['s19','2019'],['s20','2020'],['s21','2020'],['s22','2020'],['s23','2020'],
+  ['s24','2022'],['n01','Today'],['n02','Today'],['n03','Today'],['n04','Today'],
+  ['a01','Agent',1],['a02','Agent',1],['a03','Agent',1],['a04','Agent',1],['a05','Agent',1],
+  ['a06','Agent',1],['a07','Agent',1],['a08','Agent',1],['a09','Agent',1]];
+const N=TILES.length, FIRST_AGENT=TILES.findIndex(t=>t[2]);
+const poster=id=>`assets/posters/${id}.${id[0]==='s'?'webp':'jpg'}`;
 // rows come from the repo's assets/data/leaderboard.js, which stays empty until results are locked
 const LBD=window.LEADERBOARD||{rows:[]},LBM=(LBD.metrics||['pass@1'])[0];
 const MODELS=(LBD.rows||[]).map(r=>[r.model,((r.scores||{})[LBM]||[0])[0]]).sort((x,y)=>y[1]-x[1]);
 const wall=$('#wall'),agent=$('#agent'),seed=$('#seed'),res=$('#res'),head=$('#head'),veil=$('#veil'),cue=$('#cue'),years=$('#years'),track=$('#track'),stage=$('#stage');
 splitWords($('#h1'));
-const YEARS=['1910','1910s','1932','1937','1939','1940','1951','1960s','1960s','1967','1970','1981','1986','1991','1996','2002','2002','2019','2019','2020','2020','2020','2020','2022'];
 const tiles=[];
 for(let i=0;i<N;i++){
-  const t=document.createElement('div');t.className='t';const id=String(i+1).padStart(2,'0');
-  t.innerHTML=`<div class="i" style="background-image:url(assets/posters/s${id}.webp)"><span class="y">${YEARS[i]}</span></div>`;
+  const [id,label,ag]=TILES[i],t=document.createElement('div');t.className=ag?'t ag':'t';
+  t.innerHTML=`<div class="i" style="background-image:url(${poster(id)})"><span class="y">${ag?'<i class="tri"></i>':''}${label}</span></div>`;
   wall.appendChild(t);tiles.push({el:t,inner:t.firstChild,id,video:null,a:null,b:null});
 }
 const rowEls=MODELS.map(([name,k,lg],i)=>{
@@ -59,6 +68,7 @@ function layout(){
   });
   const sb=sy+sh*sRows;
   years.style.left=m+'px';years.style.width=(W-2*m)+'px';years.style.top=(sb+10)+'px';
+  {const now=years.querySelector('.now');if(now){now.hidden=portrait;now.style.left=(FIRST_AGENT*sw)+'px'}}
   A0=portrait?{x:1,y:8*th+1,w:tw*cols-2,h:th-2}:{x:4*tw+1,y:4*th+1,w:tw-2,h:th-2};
   const py=sb+44;A1={x:m,y:py,w:W-2*m,h:H-py-Math.min(m,56)};
   res.style.width=A1.w+'px';res.style.height=A1.h+'px';
@@ -109,7 +119,7 @@ agent.addEventListener('click',openRes);
 agent.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&target<.98){e.preventDefault();openRes()}});
 let hovering=null,amb=-1;
 function play(t){
-  if(!t.video){const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.src=`assets/clips/s${t.id}.mp4`;v.addEventListener('playing',()=>t.el.classList.add('play'));t.inner.appendChild(v);t.video=v}
+  if(!t.video){const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.src=`assets/clips/${t.id}.mp4`;v.addEventListener('playing',()=>t.el.classList.add('play'));t.inner.appendChild(v);t.video=v}
   const pr=t.video.play();if(pr)pr.catch(()=>{});
 }
 function stop(t){if(t.video){t.video.pause();t.el.classList.remove('play')}}
@@ -257,7 +267,7 @@ const bar0=$('#bar'),setHead=()=>document.documentElement.style.setProperty('--h
 /* ---------- close ---------- */
 const closeH=$('#closeH');splitWords(closeH);once(closeH,()=>closeH.classList.add('in'),.5);
 const reelIn=$('#reelIn');let reelHTML='';
-for(let k=0;k<2;k++){for(let i=1;i<=N;i++)reelHTML+=`<div style="background-image:url(assets/posters/s${String(i).padStart(2,'0')}.webp)"></div>`;reelHTML+='<div class="ag"><i class="tri"></i></div>'}
+for(let k=0;k<2;k++){TILES.forEach(([id,,ag])=>{reelHTML+=`<div${ag?' class="a"':''} style="background-image:url(${poster(id)})"></div>`});reelHTML+='<div class="ag"><i class="tri"></i></div>'}
 reelIn.innerHTML=reelHTML;
 let reelX=0,reelHalf=0,lastY=scrollY,vel=0;
 $$('.btn').forEach(b=>{if(!fine)return;
@@ -272,7 +282,7 @@ let navY=scrollY;const bar=$('#bar');
 function navTick(){
   {const co=$('#company'),top=co.offsetTop-32;bar.classList.toggle('lite',scrollY>=top&&scrollY<top+co.offsetHeight)}
   const y=scrollY+innerHeight*.4,c=$('#company'),t=$('#task'),cl=$('#close'),dy=$('#day');
-  const on=y>=cl.offsetTop?'':y>=t.offsetTop?'task':y>=c.offsetTop?'company':y>=dy.offsetTop?'day':(target>.6&&y<$('#claim').offsetTop+innerHeight*.4)?'results':'';
+  const on=y>=cl.offsetTop?'':y>=t.offsetTop?'task':y>=c.offsetTop?'company':y>=dy.offsetTop?'day':(target>.6&&y<($('#seats')||$('#claim')).offsetTop+innerHeight*.4)?'results':'';
   navB.forEach(b=>b.classList.toggle('on',b.dataset.go===on));
   prog.style.transform=`scaleX(${clamp(scrollY/(document.documentElement.scrollHeight-innerHeight)).toFixed(4)})`;
 }

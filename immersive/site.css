@@ -38,11 +38,20 @@ a{color:inherit}
 .t.on .i::after{opacity:min(var(--dim,.55),.26)}.t.amb .i::after{opacity:min(var(--dim,.55),.32)}
 #veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 66% 50% at 50% 50%,rgba(11,11,10,.9),rgba(11,11,10,.55) 55%,rgba(11,11,10,0) 100%);will-change:opacity}
 #head{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;pointer-events:none;padding:0 6vw;z-index:5;will-change:transform,opacity;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.9),0 2px 14px rgba(0,0,0,.85),0 0 44px rgba(0,0,0,.8)}
-#head h1{font-size:clamp(34px,5.4vw,88px);line-height:1.02;margin:0 0 .32em}
+#head h1{font-size:clamp(34px,5.4vw,88px);line-height:1.02;margin:0 0 .32em;text-wrap:balance}
 #head h1 .w{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(8px);animation:wordin .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.25s + var(--i)*.09s)}
-#head h1 .dim{color:rgba(255,255,255,.84)}
+#head h1 .dim{color:rgba(255,255,255,.84)}#head h1 .nw{white-space:nowrap}
 .t .y{position:absolute;left:10px;top:9px;font-family:AeonikMono;font-size:10px;letter-spacing:.12em;color:rgba(244,242,236,.5);z-index:1;transition:color .3s,opacity .3s;opacity:var(--yo,1)}
 .t.on .y,.t.amb .y{color:#F4F2EC}
+/* the agentic enterprise: each tile carries the agent's mark and a hairline, like the agent tile it leads to */
+.t.ag .y{display:flex;align-items:center;gap:6px;color:rgba(244,242,236,.78)}.t.ag .y .tri{--s:7px}
+.t.ag::after{content:"";position:absolute;inset:1px;box-shadow:inset 0 0 0 1px rgba(244,242,236,.3);pointer-events:none;z-index:2;transition:opacity .3s}.t.ag.on::after{opacity:0}
+#years .now{position:absolute;top:0;padding-left:8px;border-left:1px solid rgba(244,242,236,.45);line-height:1}
+#head .kick{display:inline-flex;align-items:center;gap:12px;margin:0 0 clamp(16px,2.2vw,30px);font-size:clamp(12px,1.05vw,15px);letter-spacing:.16em;color:#F4F2EC;opacity:0;animation:fadein .9s .1s forwards}
+#head .kick .tri{--s:11px}
+/* the sign-off from the benchmark page's hero: "Real enterprise RL from" and the Scale logo, which links to labs.scale.com */
+#head .from{display:inline-flex;align-items:center;gap:8px;margin:clamp(18px,2.6vw,38px) 0 0;font-size:clamp(14px,1.15vw,17px);color:rgba(255,255,255,.82);opacity:0;animation:fadein 1s 1.25s forwards}
+#head .from a{pointer-events:auto;display:flex}#head .from img{width:77px;height:15px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.7))}
 #head p{font-size:clamp(17px,1.7vw,26px);line-height:1.3;color:#fff;opacity:0;animation:fadein 1s .95s forwards}
 @keyframes wordin{to{opacity:1;transform:none;filter:none}}
 @keyframes fadein{to{opacity:1}}
@@ -85,6 +94,28 @@ a{color:inherit}
 .lede{font-size:clamp(18px,1.7vw,25px);line-height:1.32;max-width:34em;margin-top:clamp(18px,2vw,28px);opacity:.86}
 [data-r]{opacity:0;transform:translateY(22px);filter:blur(3px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .5s;transition-delay:calc(var(--d,0)*90ms)}
 [data-r].in{opacity:1;transform:none;filter:none}
+
+/* seats flip to agents (seats.js) */
+#seats{padding-top:0;padding-bottom:0}
+#seats .track{position:relative;height:320vh}
+#seats .stage{position:sticky;top:0;height:100vh;min-height:560px;box-sizing:border-box;padding-top:64px;display:flex;flex-direction:column;justify-content:center}
+#seats .h2{max-width:13em}
+#seats .lede{max-width:30em}
+#floor{--d:clamp(28px,3.5vw,50px);display:flex;flex-wrap:wrap;align-items:flex-end;gap:clamp(16px,2.4vw,36px) clamp(20px,3vw,46px);margin-top:clamp(26px,5vh,56px)}
+.pod{display:flex;flex-direction:column;gap:10px}
+.pod .mono{opacity:.55;font-size:clamp(9px,.8vw,11px)}
+.pod .desks{display:grid;grid-template-rows:repeat(2,var(--d));grid-auto-flow:column;grid-auto-columns:var(--d);gap:4px}
+.pod.one .desks{grid-template-rows:var(--d)}
+.desk{position:relative;border:1px solid rgba(244,242,236,.22);display:flex;align-items:center;justify-content:center;transition:border-color .5s,background-color .5s}
+.desk b{font:400 calc(var(--d)*.26)/1 AeonikMono,monospace;letter-spacing:.06em;color:rgba(244,242,236,.75);transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .45s}
+.desk .tri{--s:calc(var(--d)*.34);position:absolute;left:50%;top:50%;margin:calc(var(--s)*-.75) 0 0 calc(var(--s)*-.5);color:#F4F2EC;opacity:0;transform:scale(.3);transition:opacity .4s,transform .55s cubic-bezier(.2,.7,.2,1)}
+.desk.ag{border-color:rgba(244,242,236,.85);background-color:rgba(244,242,236,.07)}
+.desk.ag .tri{opacity:1;transform:none}
+.desk.ag b{transform:translateY(calc(var(--d)*.3)) scale(.62);opacity:.5}
+.seats-foot{display:flex;align-items:baseline;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;margin-top:clamp(22px,4vh,44px);min-height:2.2em}
+#seats .cap{opacity:.7;margin:0}
+#seats.still .track{height:auto}#seats.still .stage{position:static;height:auto;min-height:0;padding:clamp(90px,14vh,170px) 0}
+@media (prefers-reduced-motion:reduce){.desk,.desk b,.desk .tri{transition:none}}
 
 /* claim */
 #claim{padding-top:clamp(90px,14vh,150px);padding-bottom:clamp(110px,18vh,200px)}
@@ -185,6 +216,7 @@ a{color:inherit}
 #reel{margin:clamp(60px,8vw,110px) calc(var(--m)*-1) 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 #reelIn{display:flex;gap:2px;width:max-content;will-change:transform}
 #reelIn div{width:clamp(190px,22vw,380px);aspect-ratio:16/9;background:#161614 center/cover;position:relative;flex:none;filter:brightness(.6)}
+#reelIn .a{box-shadow:inset 0 0 0 1px rgba(244,242,236,.35)}
 #reelIn .ag{background:#171715;filter:none;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(244,242,236,.7)}
 footer{padding:26px var(--m) 30px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:rgba(244,242,236,.55)}
 

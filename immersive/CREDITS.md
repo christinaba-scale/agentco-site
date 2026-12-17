@@ -4,6 +4,11 @@ Licences are as stated on each source page on 16 December 2026.
 
 ## Film tiles (`assets/clips`, `assets/posters`)
 
+On the wall since 17 December 2026, in order: s01, s03, s07, s13, s16 (a century of office work); s19 to s24 and
+n01 to n04 (today's enterprise); a01 to a09 (the agentic enterprise). The other s tiles are no longer used, which takes
+the five US National Archives tiles with an "Undetermined" use restriction off the page; their files are still in
+`assets/` until this direction is settled.
+
 | Tile | Year shown | Source | Licence as stated |
 |---|---|---|---|
 | s01 | 1910 | *The Stenographer's Friend* (Edison, 1910), Library of Congress via Wikimedia Commons | Public domain (US, published before 1931) |
@@ -28,8 +33,12 @@ Licences are as stated on each source page on 16 December 2026.
 | s22 | 2020 | Mixkit 4938, hands of a girl working on a computer | Mixkit Stock Video Free License |
 | s23 | 2020 | Mixkit 4809, business people at a work meeting | Mixkit Stock Video Free License |
 | s24 | 2022 | Mixkit 42664, professional woman working in an office | Mixkit Stock Video Free License |
+| n01 | Today | Mixkit 221, reflection of a screen in glasses | Mixkit Stock Video Free License |
+| n02 | Today | Mixkit 1781, typing on a laptop, close-up | Mixkit Stock Video Free License |
+| n03 | Today | Mixkit 21740, businessman texting on a cell phone | Mixkit Stock Video Free License |
+| n04, a01–a09 | Today, Agent | `clip2.mp4`, supplied by Christina on 17 December 2026: an edit of Mixkit 914 (the office in s19) in which the people disappear and the screens stay on. n04 is from its first seconds; a01–a05 loop the office emptying; a06–a09 are the empty office. All are cropped clear of the edit's burned-in captions and years. | Mixkit Stock Video Free License for the source footage; who made the edit, and its rights, to confirm |
 
-All clips are cropped, graded and re-encoded at 640×360 without sound. NASA material is used without any claim of
+All clips are cropped, graded and re-encoded at 640×360 without sound. The n and a tiles were graded by script to match (monochrome, slightly warm, a little contrast); their posters are JPEG, not WebP. NASA material is used without any claim of
 NASA endorsement.
 
 ## Fonts (`assets/fonts`)
