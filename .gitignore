@@ -9,3 +9,6 @@ _gallery/
 
 # scratch pages for iterating on one section; never committed
 scratch/
+
+# Python bytecode from tools/
+__pycache__/

@@ -1,0 +1,492 @@
+[
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t0",
+"name": "slack_read_channel",
+"input": {
+"channel_id": "DQA2YRQGL",
+"oldest": "1653499400",
+"limit": 20,
+"response_format": "detailed"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t0",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1653499528.000000\", \"type\": \"message\", \"text\": \"Anthony confirmed it himself: out Fri 5/27 through Fri 6/10 with no Slack, and he can't sit on any screens before Mon 6/13. Next week's sourcing plan is yours.\", \"channel\": \"DQA2YRQGL\", \"user\": \"UMQQFP6BKKN\", \"channel_info\": {\"id\": \"DQA2YRQGL\", \"name\": null, \"is_private\": false, \"is_im\": true, \"is_mpim\": false}, \"use\n{\"…\"}\n\"id\": \"UMQQFP6BKKN\", \"name\": \"\", \"real_name\": \"Corey I. Combs\"\n{\"…\"}\n\"id\": \"UMQQFP6BKKN\", \"name\": \"\", \"real_name\": \"Corey I. Combs\"\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t1",
+"name": "slack_read_thread",
+"input": {
+"channel_id": "DQA2YRQGL",
+"message_ts": "1653499528.000000",
+"response_format": "concise"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t1",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1653499528.000000\", \"type\": \"message\", \"text\": \"Anthony confirmed it himself: out Fri 5/27 through Fri 6/10 with no Slack, and he can't sit on any screens before Mon 6/13. Next week's sourcing plan is yours.\", \"channel\": \"DQA2YRQGL\", \"user\": \"UMQQFP6BKKN\"}], \"has_more\": false, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t2",
+"name": "slack_read_thread",
+"input": {
+"channel_id": "D01BA7AENMV",
+"message_ts": "1653499466.000000",
+"response_format": "concise"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t2",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1653499466.000000\", \"type\": \"message\", \"text\": \"Handing the member success search over to you and David. The playbook is here and you both have edit access: https://docs.google.com/document/d/c056c7f0d48aa72b1d168350/edit\\nIt's the spring process stage by stage: who sits on each stage and what we do when we pass on someone there. The share email has the same link.\\n\\nThe outbound recruiting offer is a no for this round, so nobody holds a slot for it. Betty has already told them no, and they had never actually started.\\n\\nBetty tells me you're out from Fri 5/27 through Fri 6/10 with no Slack. If that's right, David starts our own outreach next week without you and you join screens from Mon 6/13. Tell me if those dates are off.\", \"channel\": \"D01BA7AENMV\", \"user\": \"UMQQFP6BKKN\"}, {\"ts\": \"1653499466.000001\", \"type\": \"message\", \"text\": \"thanks! heads up though, I'm out from Friday 5/27 through Friday 6/10 with no Slack, so I can't sit on any screens before Monday 6/13\", \"channel\": \"D01BA7AENMV\", \"user\": \"U7DLO2Z0RZ5\", \"thread_ts\": \"1653499466.000000\"}], \"has_more\": false, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t3",
+"name": "slack_read_thread",
+"input": {
+"channel_id": "DU6RY8X4H",
+"message_ts": "1653498671.000000",
+"oldest": "1653498671.000001",
+"response_format": "concise"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t3",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1653498671.000000\", \"type\": \"message\", \"text\": \"Where the two paid sourcing items stand, so we can settle spend for this round. Neither has produced a candidate we took forward, and neither is closed out.\\n\\n**TripleByte** (engineers only)\\n- **Cost:** $15,000 for 12 months (to Feb 2023), 2 seats, 100 candidate messages a month. I signed the order form on Feb 18. \n{\"…\"}\n \"fyi on the outbound recruiting offer: I already told the firm no, so it's off for this round. and heads up for the search next week: anthony's out from friday 5/27 through friday 6/10 with no slack, so anthony can't sit on any screens before monday 6/13\",\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t4",
+"name": "slack_read_channel",
+"input": {
+"channel_id": "D039XP5UMV5",
+"oldest": "1652300000",
+"limit": 25,
+"response_format": "concise"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t4",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1653065875.266189\", \"type\": \"message\", \"text\": \"5/30\", \"channel\": \"D039XP5UMV5\", \"user\": \"UMQQFP6BKKN\"}, {\"ts\": \"1653063284.559609\", \"type\": \"message\", \"text\": \"Always like to check in to see how things are going after start date :slightly_smiling_face:\", \"channel\": \"D039XP5UMV5\", \"user\": \"UMPPSK8JOA9\"}, {\"ts\": \"1653063267.332569\", \"type\": \"message\", \"text\": \"QQ, \n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t5",
+"name": "gmail_get_thread",
+"input": {
+"thread_id": "1733633000461752098",
+"format": "metadata"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t5",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"corey.combs2@gmail.com/1733633000461752098\", \"snippet\": \"Dear Quillfern Systems, Your invoice is attached. Please remit payment at your earliest convenience.\", \"messages\": [{\"id\": \"corey.combs2@gmail.com/<XxAW_rh5QFS4aNblSqQzHQ@geopod-ismtpd-2-1>\", \"threadId\": \"corey.combs2@gmail.com/1733633000461752098\", \"labelIds\": [\"IMPORTANT\", \"Label_b19fb8d1b3\", \"CATEGORY_UPDATES\", \"Label_29a5aabf34\"], \"snippet\": \"Dear Quillfern Systems, Your invoice is attached. Please remit payment at your earliest convenience.\", \"internalDate\": \"1653321264000\", \"sizeEstimate\": 5684, \"payload\": {\"partId\": \"\", \"mimeType\": \"multipart/mixed\", \"filename\": \"\", \"headers\": [{\"name\": \"Date\", \"value\": \"Mon, 23 May 2022 15:54:24 +0000 (UTC)\"}, {\"name\": \"From\", \"value\": \"Chen and Sons <team@chensons.com>\"}, {\"name\": \"Subject\", \"value\": \"Facet LLC - Invoice INV-6866\"}, {\"name\": \"Reply-To\", \"value\": \"info@sextonfrazier.com\"}, {\"name\": \"To\", \"value\": \"corey.combs2@gmail.com\"}, {\"name\": \"Cc\", \"value\": \"info@sextonfrazier.com\"}], \"body\": {\"size\": 0}}}]}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t6",
+"name": "gmail_get_thread",
+"input": {
+"thread_id": "1732465321856517314",
+"format": "minimal"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t6",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"corey.combs2@gmail.com/1732465321856517314\", \"snippet\": \"Hi Corey I. Combs, Hope all is well! Just following up to get an update on your plans to join cord? \", \"messages\": [{\"id\": \"corey.combs2@gmail.com/<CAA4U0u38rweuA_ROGUZGD5C-+GhxevQ0OrAZfgjdkfquWgjtnA@mail.gmail.com>\", \"threadId\": \"corey.combs2@gmail.com/1732465321856517314\", \"labelIds\": [\"CATEGORY_PERSONAL\", \"Label_29a5aabf34\"], \"snippet\": \"Hi Corey I. Combs , Great to speak just now, thanks for taking the time. I really enjoyed learning m\", \"internalDate\": \"1652207679000\", \"sizeEstimate\": 8289}, {\"id\": \"corey.combs2@gmail.com/<CAA4U0u1V6S7bMCOvC9YAkdE8r=william76@yahoo.com>\", \"threadId\": \"corey.combs2@gmail.com/1732465321856517314\", \"labelIds\": [\"Label_b19fb8d1b3\", \"CATEGORY_PERSONAL\", \"Label_29a5aabf34\"], \"snippet\": \"Hi Corey I. Combs , Hope all's well on your end! Just following up after our demo to see if you'd li\", \"internalDate\": \"1652367114000\", \"sizeEstimate\": 10682}, {\"id\": \"corey.combs2@gmail.com/<karencrawford@hotmail.com>\", \"threadId\": \"corey.combs2@gmail.com/1732465321856517314\", \"labelIds\": [\"Label_b19fb8d1b3\", \"CATEGORY_PERSONAL\", \"Label_29a5aabf34\"], \"snippet\": \"Hi Corey I. Combs, Hope all is well! Just following up to get an update on your plans to join cord? \", \"internalDate\": \"1653409781000\", \"sizeEstimate\": 13322}]}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t7",
+"name": "gmail_search_messages",
+"input": {
+"query": "(from:ryan.liu@gmail.com OR from:brian.morgan@yahoo.com OR to:ryan.liu@gmail.com) after:2022/04/07",
+"max_results": 10
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t7",
+"content": [
+{
+"type": "text",
+"text": "{\"messages\": [], \"resultSizeEstimate\": 0, \"nextPageToken\": null}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t8",
+"name": "slack_search_public_and_private",
+"input": {
+"keywords": [
+"salary"
+],
+"filters": "after:2022-05-01",
+"limit": 12,
+"sort": "timestamp",
+"sort_dir": "desc",
+"response_format": "concise"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t8",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1652492190.598319\", \"type\": \"message\", \"text\": \"yes we'll wait until he's settled. The formal offer has some sensitive areas, but the salary is $170k. Happy to send a screenshot of the salary section once he signs the offer\", \"channel\": \"D039XP5UMV5\", \"user\": \"UMQQFP6BKKN\"}, {\"ts\": \"1652445304.707299\", \"type\": \"message\", \"text\": \"Re: Michael A. Gonzales - background check link sent from Checkr and Quillfern Systems account created. Pls let her know, see if she has any questions and if she needs anything ahead of start date (haven't forgotten about salary)\", \"channel\": \"DQA2YRQGL\", \"user\": \"UMQQFP6BKKN\"}, {\"ts\": \"1652137366.743129\", \"type\": \"message\", \"text\": \"But we could prob get her $5-7k on salary if that works? I'll have to do the exact math with just works but it will be in that range\", \"channel\": \"DQA2YRQGL\", \"user\": \"UMQQFP6BKKN\"}, {\"ts\": \"1652137020.625719\", \"type\": \"message\", \"text\": \"Question: She has 100% coverage through her husbands company and was wondering if she could scratch the benefits in exchange for a larger salary\", \"channel\": \"DQA2YRQGL\", \"user\": \"UFFHG1MGS6T\"}], \"has_more\": false, \"total_count\": 4, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t9",
+"name": "gmail_get_thread",
+"input": {
+"thread_id": "1731376808206890194",
+"format": "minimal"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t9",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"corey.combs2@gmail.com/1731376808206890194\", \"snippet\": \"Not a problem; just moved. Corey I. Combs Co-founder & CEO @ Quillfern Systems 100-332-6886 On May 5\", \"messages\": [{\"id\": \"corey.combs2@gmail.com/<yavery@yahoo.com>\", \"threadId\": \"corey.combs2@gmail.com/1731376808206890194\", \"labelIds\": [\"IMPORTANT\", \"CATEGORY_PERSONAL\", \"Label_29a5aabf34\"], \"snippet\": \"Hi Janice F. Ellis, Thanks so\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t10",
+"name": "slack_search_public_and_private",
+"input": {
+"keywords": [
+"justworks"
+],
+"filters": "after:2022-05-10",
+"limit": 10,
+"sort": "timestamp",
+"sort_dir": "desc",
+"response_format": "concise"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t10",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1652743811.776209\", \"type\": \"message\", \"text\": \"btw I'm guessing you're setting up Justworks for Melissa O. Smith?\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}], \"has_more\": false, \"total_count\": 1, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t11",
+"name": "gmail_read_message",
+"input": {
+"thread_id": "1733633000461752098"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t11",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"corey.combs2@gmail.com/1733633000461752098\", \"messages\": [{\"id\": \"corey.combs2@gmail.com/<XxAW_rh5QFS4aNblSqQzHQ@geopod-ismtpd-2-1>\", \"threadId\": \"corey.combs2@gmail.com/1733633000461752098\", \"labelIds\": [\"IMPORTANT\", \"Label_b19fb8d1b3\", \"CATEGORY_UPDATES\", \"Label_29a5aabf34\"], \"date\": \"2022-05-23T15:54:24+00:00\", \"from\": \"Chen and Sons <team@chensons.com>\", \"to\": [\"corey.combs2@gmail.com\"], \"cc\": [\"info@sextonfrazier.com\"], \"subject\": \"Facet LLC - Invoice INV-6866\", \"body\": \"Dear Quillfern Systems,\\r\\n\\r\\nYour invoice is attached.  Please remit payment at your earliest convenience. \\r\\n\\r\\nAny mailed payments will need to go to the following address:\\r\\n\\r\\n43220 Townsend Ports Apt. 216\\r\\n\\r\\nThank you for your business. We appreciate it very much!\\r\\n\\r\\nSincerely,\\r\\n\\r\\nKatherine S. Strong\\r\\nFacet LLC \\r\\nwesley11@hotmail.com\\r\\n107-546-9461\\r\\n\\r\\n\\r\\n\\r\\n\\r\\n\\r\\n\\r\\n---------------------------------- Invoice ---------------------------------\\r\\n\\r\\n\\r\\n71139 Reed Views Apt. 272\\r\\n725-364-0255\\r\\nhttps://www.facet.net\\r\\n\\r\\nInvoice #:    INV-6866\\r\\nDate:         05/20/2022\\r\\nDue Date:     06/04/2022\\r\\nTerms:        Net 15\\r\\nAmount Due:   USD 42,500.00\\r\\n\\r\\n----------------------------------------------------------------------------\\r\\nBill To:\\r\\n\\r\\nQuillfern Systems Co\\r\\n\\r\\n----------------------------------------------------------------------------\\r\\n\\r\\n<u>    Activity    </u><u>        Qty       </u><u>       Rate       </u><u>     Amount (USD)     </u>\\r\\nConversion Fee           1           42,500.00      42,500.00\\r\\n____________________________________________________________________________\\r\\n--------------------------------------\\r\\nTotal:                   USD 42,500.00\", \"attachments\": [{\"attachmentId\": \"att_0001\", \"filename\": \"Invoice_INV6866_from_Facet_LLC.pdf\", \"mimeType\": \"application/pdf\", \"size\": 15345}]}]}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t12",
+"name": "slack_search_public_and_private",
+"input": {
+"keywords": [
+"marketer"
+],
+"filters": "after:2022-04-25",
+"limit": 8,
+"sort": "timestamp",
+"sort_dir": "desc",
+"response_format": "concise"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t12",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1652909936.220359\", \"type\": \"message\", \"text\": \"Week in the life\\n\\u2022 Monday\\n    \\u25e6 Weekend review\\n        \\u25aa\\ufe0e Spending\\n        \\u25aa\\ufe0e Cohere\\n        \\u25aa\\ufe0e New Customer review/outreach\\n    \\u25e6 Update spending spreadsheet\\n        \\u25aa\\ufe0e Merchant names\\n    \\u25e6 KPI Meeting Prep\\n\\u2022 Tuesday\\n    \\u25e6 Copywriting Sy\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t13",
+"name": "slack_read_channel",
+"input": {
+"channel_id": "D03D6LQKJ01",
+"oldest": "1652128900",
+"latest": "1652480000",
+"limit": 15,
+"response_format": "concise"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t13",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1652478976.989879\", \"type\": \"message\", \"text\": \"Awesome thanks! Happy to chauffeur around too\", \"channel\": \"D03D6LQKJ01\", \"user\": \"UZ4JJZHFUD0\"}, {\"ts\": \"1652478729.656929\", \"type\": \"message\", \"text\": \"nvmd - Tara U. Davis just mentioned you have some discount that makes the whole thing more worth it than an uber -- your call then\", \"channel\": \"D03D6LQKJ01\", \"user\n{\"…\"}\n"
+}
+]
+}
+]
+}
+}
+]

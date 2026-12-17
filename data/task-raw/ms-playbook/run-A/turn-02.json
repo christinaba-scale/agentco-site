@@ -1,0 +1,3404 @@
+[
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t0",
+"name": "get_time",
+"input": {}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t0",
+"content": [
+{
+"type": "text",
+"text": "{\n  \"current_time\": \"2022-05-25T16:47:04Z\"\n}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t1",
+"name": "slack_read_user_profile",
+"input": {
+"user_id": "UZ2D7J19ILI"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t1",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"user\": {\"id\": \"UZ2D7J19ILI\", \"name\": \"\", \"real_name\": \"Betty R. Hamilton\", \"display_name\": \"\", \"profile\": {\"email\": \"betty.hamilton@quillfern.com\", \"image_72\": null, \"display_name\": \"\", \"real_name\": \"Betty R. Hamilton\"}, \"is_bot\": false, \"is_admin\": false, \"is_restricted\": false, \"is_ultra_restricted\": false, \"deleted\": false, \"tz\": \"America/Los_Angeles\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t2",
+"name": "slack_get_conversation",
+"input": {
+"channel": "DU6RY8X4H"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t2",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"channel\": {\"id\": \"DU6RY8X4H\", \"name\": \"DU6RY8X4H\", \"is_channel\": false, \"is_private\": false, \"is_im\": true, \"is_mpim\": false, \"is_archived\": false, \"is_general\": false, \"num_members\": 2, \"created\": 1582670064}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t3",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "triplebyte",
+"response_format": "concise",
+"limit": 100
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t3",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1646173294.241549\", \"type\": \"message\", \"text\": \"the best engineers I know also would laugh at \\\"triplebyte\\\" certification or tests\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}, {\"ts\": \"1646166873.437719\", \"type\": \"message\", \"text\": \"so did we figure out where those came from if not TripleByte?\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}, {\"ts\": \"16460850\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t4",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "in:<@UZ2D7J19ILI> outbound",
+"response_format": "concise",
+"limit": 100
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t4",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [], \"has_more\": false, \"total_count\": 0, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t5",
+"name": "gmail_search_messages",
+"input": {
+"query": "triplebyte",
+"max_results": 100
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t5",
+"content": [
+{
+"type": "text",
+"text": "{\"messages\": [{\"id\": \"corey.combs2@gmail.com/<CAJ8T5FoenmyBhR_fe4DT6roWMfdy1qy9mmQPE6Gs44z6JU0rqw@mail.gmail.com>\", \"threadId\": \"corey.combs2@gmail.com/1726024267352018413\"}, {\"id\": \"corey.combs2@gmail.com/<bfd77b19-6abc-4e29-9f90-e5b970ff0c59@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1726024267352018413\"}, {\"id\": \"corey.combs2@gmail.com/<CAJ8T5Fp9mi1YfEri9-8sZucsOwN46U2QhsFEBOm7T=xbarker@hotma\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t6",
+"name": "gmail_search_messages",
+"input": {
+"query": "{\"outbound recruiting\" \"outbound recruitment\" \"outbound sourcing\" \"outbound recruiter\"}"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t6",
+"content": [
+{
+"type": "text",
+"text": "{\"messages\": [{\"id\": \"corey.combs2@gmail.com/<be7a66f7-ebc9-4e3d-a97d-109b6339a637@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1725041338884074033\"}, {\"id\": \"corey.combs2@gmail.com/<martinezzachary@hotmail.com>\", \"threadId\": \"corey.combs2@gmail.com/1725041338884074033\"}, {\"id\": \"corey.combs2@gmail.com/<cb9bc707-466c-46c9-a7a9-48cb4d261398@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1725041338884074033\"}, {\"id\": \"corey.combs2@gmail.com/<CAFikSkGd43ZEu=1J24xzx593=robert87@gmail.com>\", \"threadId\": \"corey.combs2@gmail.com/1725041338884074033\"}], \"resultSizeEstimate\": 4, \"nextPageToken\": null}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t7",
+"name": "gmail_read_message",
+"input": {
+"thread_id": "corey.combs2@gmail.com/1725041338884074033"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t7",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"corey.combs2@gmail.com/1725041338884074033\", \"messages\": [{\"id\": \"corey.combs2@gmail.com/<CAFikSkGd43ZEu=1J24xzx593=robert87@gmail.com>\", \"threadId\": \"corey.combs2@gmail.com/1725041338884074033\", \"labelIds\": [\"Label_b19fb8d1b3\", \"CATEGORY_PERSONAL\", \"Label_29a5aabf34\"], \"date\": \"2022-02-17T19:53:28+00:00\", \"from\": \"David Q. Simpson <david.simpson@gmail.com>\", \"to\": [\"corey.combs2@gmail.com\n{\"…\"}\n\"subject\": \"Dover + Quillfern Systems Next Steps\"\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t8",
+"name": "gmail_read_message",
+"input": {
+"thread_id": "corey.combs2@gmail.com/1726024267352018413"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t8",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"corey.combs2@gmail.com/1726024267352018413\", \"messages\": [{\"id\": \"corey.combs2@gmail.com/<CALS6XHYUP=+r=michaelreeves@gmail.com>\", \"threadId\": \"corey.combs2@gmail.com/1726024267352018413\", \"labelIds\": [\"IMPORTANT\", \"Label_b19fb8d1b3\", \"CATEGORY_PERSONAL\", \"Label_29a5aabf34\"], \"date\": \"2022-02-28T16:16:41+00:00\", \"from\": \"Timothy F. Johnson <timothy.f.johnson@hotmail.com>\", \"to\": [\"Corey I.\n{\"…\"}\n\"subject\": \"Welcome to Triplebyte!\"\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t9",
+"name": "gmail_read_message",
+"input": {
+"thread_id": "corey.combs2@gmail.com/1725118805443332099"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t9",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"corey.combs2@gmail.com/1725118805443332099\", \"messages\": [{\"id\": \"corey.combs2@gmail.com/<8670564379d64d478308889d050a2060@docusign.net>\", \"threadId\": \"corey.combs2@gmail.com/1725118805443332099\", \"labelIds\": [\"Label_b19fb8d1b3\", \"CATEGORY_UPDATES\", \"Label_a034729933\"], \"date\": \"2022-02-18T16:24:55+00:00\", \"from\": \"Smith-Miller <hello@smithmiller.com>\", \"to\": [\"Corey I. Combs <corey.combs2\n{\"…\"}\n\"subject\": \"Completed: Please DocuSign: Triplebyte Agreement\"\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t10",
+"name": "slack_list_channel_members",
+"input": {
+"channel_id": "DU6RY8X4H",
+"response_format": "concise"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t10",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"members\": [{\"id\": \"UZ2D7J19ILI\", \"name\": \"\", \"display_name\": \"\"}, {\"id\": \"UMQQFP6BKKN\", \"name\": \"\", \"display_name\": \"\"}], \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t11",
+"name": "gdrive_search",
+"input": {
+"fullText": "Triplebyte"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t11",
+"content": [
+{
+"type": "text",
+"text": "{\"files\": [{\"id\": \"f_f782d170edf6123fa03da3\", \"name\": \"Triplebyte - Order Form Template - 11_2020.pdf\", \"mimeType\": \"application/pdf\", \"parents\": [\"d_afc88eb6e66d771a63e85a\"], \"owners\": [{\"emailAddress\": \"Resource: 2595143922388875826\", \"displayName\": \"Resource: 2595143922388875826\"}], \"permissions\": [{\"id\": \"e4870e8fd7e6\", \"type\": \"user\", \"emailAddress\": \"Resource: 2595143922388875826\", \"role\": \"owner\", \"displayName\": \"Resource: 2595143922388875826\"}, {\"id\": \"623bd155a65a\", \"type\": \"user\", \"emailAddress\": \"corey.combs2@gmail.com\", \"role\": \"writer\", \"displayName\": \"Corey I. Combs\"}], \"shared\": true, \"modifiedTime\": \"2022-02-24T15:42:57Z\", \"createdTime\": \"2022-02-24T15:43:06Z\", \"size\": \"140121\", \"ownedByMe\": false, \"webViewLink\": \"https://drive.google.com/file/d/1LROJX5QIeeGM6Jl8n9ifOL959W5B1pgX/view\"}], \"nextPageToken\": null, \"totalCount\": 1}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t12",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "in:recruiting outbound",
+"response_format": "concise",
+"limit": 60
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t12",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1645815567.401769\", \"type\": \"message\", \"text\": \"<!here> - my biggest pain point with recruiting has been outbound -- reaching out to people that look interesting. I was just pitched by <<REDACTED_LINKEDIN_URL>> to do outbound recruiting for us. It'd actually be pretty cheap ~$500/role/month up to ~$7,500 (incl. a potential success fee). This is 1/4 of what an agency would charge. He just started working with another friend from our batch at YC. What drawbacks do you see? <@UFFHG1MGS6T> - would you be willing to chat with him over the next few days?\", \"channel\": \"C031JSXGXQS\", \"user\": \"UMQQFP6BKKN\"}], \"has_more\": false, \"total_count\": 1, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t13",
+"name": "slack_read_thread",
+"input": {
+"channel_id": "C031JSXGXQS",
+"message_ts": "1645815567.401769"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t13",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1645815567.401769\", \"type\": \"message\", \"text\": \"<!here> - my biggest pain point with recruiting has been outbound -- reaching out to people that look interesting. I was just pitched by <<REDACTED_LINKEDIN_URL>> to do outbound recruiting for us. It'd actually be pretty cheap ~$500/role/month up to ~$7,500 (incl. a potential success fee). This is 1/4 of what an agency would charge. He just started working with another friend from our batch at YC. What drawbacks do you see? <@UFFHG1MGS6T> - would you be willing to chat with him over the next few days?\", \"channel\": \"C031JSXGXQS\", \"user\": \"UMQQFP6BKKN\", \"channel_info\": {\"id\": \"C031JSXGXQS\", \"name\": \"recruiting\", \"is_private\": false, \"is_im\": false, \"is_mpim\": false}, \"user_profile\": {\"id\": \"UMQQFP6BKKN\", \"name\": \"\", \"real_name\": \"Corey I. Combs\", \"display_name\": \"\", \"email\": \"corey.combs2@gmail.com\"}, \"time\": \"2022-02-25T18:59:27Z\", \"permalink\": \"https://quillfern.slack.com/archives/C031JSXGXQS/p1645815567401769\"}], \"has_more\": false, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t14",
+"name": "gdrive_read_file",
+"input": {
+"fileId": "f_f782d170edf6123fa03da3"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t14",
+"content": [
+{
+"type": "text",
+"text": "{\"mimeType\": \"text/plain\", \"text\": \"TViTPeb]Xe - OVdeV FSVQ\\u01e7\\n\\u01e7\\nCYWXSQeV:\\u01e7\\nAddVeWW:\\u01e7\\n\\u01e7\\n\\u01e7\\nPO ReUYMVed:\\u01e7\\nPO NYQbeV:\\u01e7\\nAccSYRXW Pa]abPe EQaMP:\\u01e7\\n\\u01e7\\n\\u01e7\\n      YeW              NS\\u01e7\\n\\u01e7\\nPVeTaVed B]:\\u01e7\\nOffeV E\\\\TMVaXMSR:\\u01e7\\nCVeaXed DaXe:\\u01e7\\u01e7\\n\\u01e7\\n\\u01e7\\n\\u01e7\\n\\u00ac\\nSYbWcViTXiSR SeVZiceW\\u01e7\\n\\u01e7\\n PVSdYcX NaQe\\u01e7\\nAcceWW PeVMSd\\u01e7 \\u01e7\\nQYaRXMX]\\u01e7\\n\\u01e7\\nNeX PVMce\\u01e7EffecXMZe DaXe\\u01e7 TeVQ (MSRXLW)\\u01e7\\n\\u01e7 \\u01e7 \\u01e7 \\u01e7 \\u01e7\\n\\u01e7 \\u01e7 \\u01e7 \\u01e7 \\u01e7\\nTSXal:\\u01e7 \\u01e7\\nUWage LimiXW\\u01e7\\n LMQMX NaQe\\u01e7 IRcPYded / LMQMX #\\u01e7\\nMSRXLP] MeWWaKe APPSXQeRX\\u01e7 \\u01e7\\nMeWWaKe CVedMX AccYQYPaXMSR TSXaP\\u01e7 \\u01e7\\nMa\\\\ UWeVW\\u01e7 \\u01e7\\n\\u01e7\\n\\u01e7\\nTeVmW Sf UWe\\u01e7\\nAcceWW SXaVX DaXe [MPP be XLe PaXeV Sf XLe WXaXed AcceWW PeVMSd EffecXMZe DaXe SV XLe SMKRaXYVe DaXe. TLMW OVdeV FSVQ, XSKeXLeV [MXL XLe TVMTPeb]Xe\\u01e7\\nAKVeeQeRX PScaXed aX                                                                                                     , [LMcL XLe CYWXSQeV LeVeb] acORS[PedKeW aRd acceTXW, cSRWXMXYXeW\\u01e7\\nXLe eRXMVe aKVeeQeRX beX[eeR TVMTPeb]Xe aRd CYWXSQeV KSZeVRMRK XLe SeVZMceW PMWXed abSZe (\\u0188AKVeeQeRX\\u0189), XS XLe e\\\\cPYWMSR Sf aPP SXLeV XeVQW.\\u01e7\\n\\u01e7\\n\\u01e7\\n\\u01e7\\n\\u01e7\\n\\u01e7\\n\\u01e7\\n\\u00ac\\nCYWXSmeV\\u01e7\\nNaQe:\\nTiXPe:\\u01e7\\nDaXe:\\u01e7\\u01e7\\n\\u01e7\\nSigRaXYVe:\\u017e  \\n\\u00ac\\nTViTleb]Xe\\u01e7\\nNaQe:\\u017e \\nTiXPe:\\u017e CEO\\u01e7\\nDaXe:\\u01e7\\u01e7\\n\\u01e7\\nSigRaXYVe:\\u01e7\\u01e7\\nSalXV LabV Inc dba TUiSleb\\\\We, \\n\\u00ac\\nY2020-11-02 - Page 1 of 1\\u00ac\\nDocuSign Envelope ID: 850739BD-4F76-4B27-902B-8C319FAEDD0E\\n1.012\\n2/18/2022\\nhttps://triplebyte.com/legal/company_terms\\nX\\n100\\nCEO\\n2\\n$15000\\nQuillfern Systems\\n$150002/17/2022\\n100\\n2/17/2022\\nTriplebyte Hire for YC\\n2/17/2022\\n20201102a\\n2/18/2022\\nbilling@simmonsmartin.combilling@simmonsmartin.com\\n93301 Dana Crossroad\\n93301 Dana Crossroad93301 Dana Crossroad\\n4510 Martin Fork\\nAlexander B. ThomasAlexander B. Thomas\\nCourtney U. MitchellCorey I. CombsCorey I. Combs\", \"source_mime\": \"application/pdf\", \"id\": \"f_f782d170edf6123fa03da3\", \"name\": \"Triplebyte - Order Form Template - 11_2020.pdf\"}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t15",
+"name": "gmail_read_message",
+"input": {
+"message_id": "corey.combs2@gmail.com/<CAJ8T5FoenmyBhR_fe4DT6roWMfdy1qy9mmQPE6Gs44z6JU0rqw@mail.gmail.com>"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t15",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"corey.combs2@gmail.com/<CAJ8T5FoenmyBhR_fe4DT6roWMfdy1qy9mmQPE6Gs44z6JU0rqw@mail.gmail.com>\", \"threadId\": \"corey.combs2@gmail.com/1726024267352018413\", \"labelIds\": [\"IMPORTANT\", \"Label_b19fb8d1b3\", \"CATEGORY_PERSONAL\", \"Label_29a5aabf34\"], \"date\": \"2022-04-12T21:25:54+00:00\", \"from\": \"Ryan K. Whitney <ryan.whitney@gmail.com>\", \"to\": [\"Corey I. Combs <corey.combs2@gmail.com>\"], \"cc\": [], \"subject\": \"Re: Welcome to Triplebyte!\"\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t16",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "\"success fee\"",
+"response_format": "concise",
+"limit": 60
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t16",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1652392502.079569\", \"type\": \"message\", \"text\": \"No sweat - totally get it on the reference checks. Our fee structure has been 25% for some time now as standard. We've actually never had it at 15%. We used to have a container model a little over a year ago where companies paid a flat fee upfront per talent search + a success fee on the backside. We transitioned away from that because in many cases we were undercharging for our services and contingency seemed to be a much preferred option for our customers.\", \"channel\": \"D039XP5UMV5\", \"user\": \"UMPPSK8JOA9\"}, {\"ts\": \"1645815567.401769\", \"type\": \"message\", \"text\": \"<!here> - my biggest pain point with recruiting has been outbound -- reaching out to people that look interesting. I was just pitched by <<REDACTED_LINKEDIN_URL>> to do outbound recruiting for us. It'd actually be pretty cheap ~$500/role/month up to ~$7,500 (incl. a potential success fee). This is 1/4 of what an agency would charge. He just started working with another friend from our batch at YC. What drawbacks do you see? <@UFFHG1MGS6T> - would you be willing to chat with him over the next few days?\", \"channel\": \"C031JSXGXQS\", \"user\": \"UMQQFP6BKKN\"}], \"has_more\": false, \"total_count\": 2, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t17",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "in:recruiting after:2022-02-23 before:2022-03-06",
+"response_format": "concise",
+"limit": 90,
+"sort": "timestamp",
+"sort_dir": "asc"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t17",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1645815567.401769\", \"type\": \"message\", \"text\": \"<!here> - my biggest pain point with recruiting has been outbound -- reaching out to people that look interesting. I was just pitched by <<REDACTED_LINKEDIN_URL>> to do outbound recruiting for us. It'd actually be pretty cheap ~$500/role/month up to ~$7,500 (incl. a potential success fee). This is 1/4 of what an agency would charge. He just started working with another friend from our batch at YC. What drawbacks do you see? <@UFFHG1MGS6T> - would you be willing to chat with him over the next few days?\",\n{\"…\"}\n \"<@UZ2D7J19ILI> - I get how List Bot differentiates between the stages now. \\\"Leads\\\" are basically meant to be people we find and reach out to to see if they'd even be interested in Quillfern Systems. Application Review is for people who are already interested/have applied and it's a matter of accepting/rejecting their application. I actually think it works, helps send the relevant message based on whether or not they've applied. I'll start filing people in the right stages from now on.\",\n{\"…\"}\n \"it was defaulting all of them to \\\"Leads\\\"\",\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t18",
+"name": "gmail_get_thread",
+"input": {
+"thread_id": "corey.combs2@gmail.com/1724240783705903259",
+"format": "metadata",
+"metadata_headers": [
+"Date",
+"From",
+"Subject"
+]
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t18",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"corey.combs2@gmail.com/1724240783705903259\", \"snippet\": \"Thanks for following up on this Corey I. Combs. I've scheduled your onboarding for tomorrow at 2pm p\", \"messages\": [{\"id\": \"corey.combs2@gmail.com/<CALS6XHZEpoNxcU=thomasjames@hotmail.com>\", \"threadId\": \"corey.combs2@gmail.com/1724240783705903259\", \"labelIds\": [\"Label_b19fb8d1b3\", \"CATEGORY_PERSONAL\", \"Label_e5812a10ae\"], \"snippet\": \n{\"…\"}\n\"name\": \"From\"\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t19",
+"name": "slack_read_channel",
+"input": {
+"channel_id": "DU6RY8X4H",
+"oldest": "1646075800",
+"latest": "1646087000",
+"limit": 100,
+"response_format": "concise"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t19",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1646085075.992399\", \"type\": \"message\", \"text\": \"really? they had a triplebyte formatted resume and everything\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}, {\"ts\": \"1646084513.133069\", \"type\": \"message\", \"text\": \"onboarding is not until Wednesday with them\", \"channel\": \"DU6RY8X4H\", \"user\": \"UMQQFP6BKKN\"}, {\"ts\": \"1646084504.545939\", \"type\": \"message\", \"text\": \"oh weird. let me see what'd going on. they haven't sent us candidates yet. Anyone you see from triplebyte now is likely spam\", \"channel\": \"DU6RY8X4H\", \"user\": \"UMQQFP6BKKN\"}, {\"ts\": \"1646079499.938829\", \"type\": \"message\", \"text\": \"I wouldn't pay someone $20 much less $15k if they brought me these resumes :rolling_on_the_floor_laughing:\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}, {\"ts\": \"1646079453.205289\", \"type\": \"message\", \"text\": \"the fact they even sent us these candidates is embarrassing and careless\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}, {\"ts\": \"1646079430.128959\", \"type\": \"message\", \"text\": \"TripleByte is clearly :face_vomiting:\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}, {\"ts\": \"1646079423.177789\", \"type\": \"message\", \"text\": \"we should ask for a refund\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}, {\"ts\": \"1646079420.546879\", \"type\": \"message\", \"text\": \"second candidate doesn't look so hot either\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}, {\"ts\": \"1646077090.758939\", \"type\": \"message\", \"text\": \"seems like a weird suggestion from triplebyte? :thinking_face:\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}, {\"ts\": \"1646076533.392949\", \"type\": \"message\", \"text\": \"sent Kimberly F. Dean the rejection email btw\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}], \"has_more\": false, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t20",
+"name": "slack_read_channel",
+"input": {
+"channel_id": "DU6RY8X4H",
+"oldest": "1646165500",
+"latest": "1646176500",
+"limit": 100,
+"response_format": "concise"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t20",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1646173571.612979\", \"type\": \"message\", \"text\": \"must have been half the series A :laughing:\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}, {\"ts\": \"1646173555.444019\", \"type\": \"message\", \"text\": \"even the garbage cans had their ads\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}, {\"ts\": \"1646173547.088569\", \"type\": \"message\", \"text\": \"I remember when they plastered ads everywhere in SF\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}, {\"ts\": \"1646173489.203689\", \"type\": \"message\", \"text\": \"\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}, {\"ts\": \"1646173488.213409\", \"type\": \"message\", \"text\": \"NGMI\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}, {\"ts\": \"1646173336.757039\", \"type\": \"message\", \"text\": \"yeah I'd say we gave it a shot, but was not impressed\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}, {\"ts\": \"1646173299.770929\", \"type\": \"message\", \"text\": \"hmm - yeah not a bad point\", \"channel\": \"DU6RY8X4H\", \"user\": \"UMQQFP6BKKN\"}, {\"ts\": \"1646173294.241549\", \"type\": \"message\", \"text\": \"the best engineers I know also would laugh at \\\"triplebyte\\\" certification or tests\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}, {\"ts\": \"1646173257.506139\", \"type\": \"message\", \"text\": \"if I pay 15k I want white glove hand delivered candidates\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}, {\"ts\": \"1646173247.174919\", \"type\": \"message\", \"text\": \"I'd cut em off then\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}, {\"ts\": \"1646173222.451519\", \"type\": \"message\", \"text\": \"we haven't paid for anything yet fyi\", \"channel\": \"DU6RY8X4H\", \"user\": \"UMQQFP6BKKN\"}, {\"ts\": \"1646166873.437719\", \"type\": \"message\", \"text\": \"so did we figure out where those came from if not TripleByte?\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}], \"has_more\": false, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t21",
+"name": "gcal_get_agenda",
+"input": {
+"date": "2022-02-24",
+"days": 6,
+"timeZone": "America/Los_Angeles"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t21",
+"content": [
+{
+"type": "text",
+"text": "{\"timeZone\": \"America/Los_Angeles\", \"days\": [{\"date\": \"2022-02-24\", \"events\": [{\"id\": \"evt_6d6069220068dad395bb0c_20220224T150000Z\", \"calendarId\": \"corey.combs2@gmail.com\", \"summary\": \"Blocked time\", \"start\": \"2022-02-24T07:00:00-08:00\", \"end\": \"2022-02-24T08:00:00-08:00\", \"allDay\": false}, {\"id\": \"evt_f6ebd2f5898d53fef132e8\", \"calendarId\": \"corey.combs2@gmail.com\", \"summary\": \"Corey I. Combs / Vi\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t22",
+"name": "gmail_search_messages",
+"input": {
+"query": "after:2022/02/17 before:2022/03/26 {\"success fee\" \"7500\" \"7,500\" \"per role\" \"outbound\"}",
+"max_results": 70
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t22",
+"content": [
+{
+"type": "text",
+"text": "{\"messages\": [{\"id\": \"corey.combs2@gmail.com/<1439e703-4bad-4305-ae1c-05bea5bf98c0@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1725042107032061232\"}, {\"id\": \"corey.combs2@gmail.com/<l0v1yhxc.91a0ae02-1934-43bd-adb0-554c1f8dd936@we.are.superhuman.com>\", \"threadId\": \"corey.combs2@gmail.com/1721581989860455627\"}, {\"id\": \"corey.combs2@gmail.com/<ce6467e8-b151-48fe-8534-ba544ac0a76f@Spark>\", \"threadId\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t23",
+"name": "gmail_get_messages_batch",
+"input": {
+"message_ids": [
+"corey.combs2@gmail.com/<1439e703-4bad-4305-ae1c-05bea5bf98c0@Spark>",
+"corey.combs2@gmail.com/<l0v1yhxc.91a0ae02-1934-43bd-adb0-554c1f8dd936@we.are.superhuman.com>",
+"corey.combs2@gmail.com/<l0hro156.2991d308-855f-4b27-80d5-573a36029157@we.are.superhuman.com>",
+"corey.combs2@gmail.com/<l0h4njod.58fc6e77-c986-4d22-b4aa-6956d05a2d05@we.are.superhuman.com>",
+"corey.combs2@gmail.com/<l0gziabe.dcbef442-e70f-4668-8ec7-f007bf5d0119@we.are.superhuman.com>",
+"corey.combs2@gmail.com/<CAN7UpmOn0WVzrGHX_ZxTjCjuWhdsO+1TYdhdr1zMpP3jZVQR6w@mail.gmail.com>"
+],
+"format": "metadata",
+"metadata_headers": [
+"Date",
+"From",
+"Subject",
+"To"
+]
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t23",
+"content": [
+{
+"type": "text",
+"text": "{\"messages\": [{\"id\": \"corey.combs2@gmail.com/<1439e703-4bad-4305-ae1c-05bea5bf98c0@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1725042107032061232\", \"labelIds\": [\"SENT\", \"Label_8de4e0ea73\"], \"snippet\": \"Thanks again for these, Joseph A. Spencer. Incredibly helpful! Wish I could poach you for Quillfern \", \"internalDate\": \"1647707863000\", \"sizeEstimate\": 5748, \"payload\": {\"partId\": \"0\", \"mimeType\":\n{\"…\"}\n\"name\": \"Date\"\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t24",
+"name": "gmail_read_message",
+"input": {
+"message_id": "corey.combs2@gmail.com/<CALS6XHZEpoNxcU=thomasjames@hotmail.com>"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t24",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"corey.combs2@gmail.com/<CALS6XHZEpoNxcU=thomasjames@hotmail.com>\", \"threadId\": \"corey.combs2@gmail.com/1724240783705903259\", \"labelIds\": [\"Label_b19fb8d1b3\", \"CATEGORY_PERSONAL\", \"Label_e5812a10ae\"], \"date\": \"2022-02-08T23:48:54+00:00\", \"from\": \"Timothy F. Johnson <timothy.f.johnson@hotmail.com>\", \"to\": [\"corey.combs2@gmail.com\"], \"cc\": [], \"subject\": \"Triplebyte <> Quillfern Systems : next steps\"\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t25",
+"name": "gmail_search_messages",
+"input": {
+"query": "{from:amber.olson@gmail.com to:amber.olson@gmail.com \"Mathew C. Ford\"} after:2022/02/01"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t25",
+"content": [
+{
+"type": "text",
+"text": "{\"messages\": [{\"id\": \"corey.combs2@gmail.com/<ee5108ab-c18d-4682-b72a-94c826d4a370@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1727918102143872626\"}, {\"id\": \"corey.combs2@gmail.com/<c72cdd48-d92b-4da7-bb72-f45368fcea11@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1727918102143872626\"}, {\"id\": \"corey.combs2@gmail.com/<CAOrfdpzETKjXsEo=newtonjennifer@hotmail.com>\", \"threadId\": \"corey.combs2@gmail.c\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t26",
+"name": "gcal_get_event",
+"input": {
+"calendarId": "primary",
+"eventId": "evt_57d5b2ff8fb9ada418c1eb"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t26",
+"content": [
+{
+"type": "text",
+"text": "{\"kind\": \"calendar#event\", \"etag\": \"\\\"21202925275404\\\"\", \"id\": \"evt_57d5b2ff8fb9ada418c1eb\", \"iCalUID\": \"4zlxt44tqhhtr52yxourvx6ebi\", \"htmlLink\": \"https://www.google.com/calendar/event?eid=ZXZ0XzU3ZDViMmZmOGZiOWFkYTQxOGMxZWIgY29yZXkuY29tYnMyQGdtYWlsLmNvbQ\", \"status\": \"confirmed\", \"summary\": \"Mathew C. Ford <> Corey I. Combs re: Quillfern Systems\", \"description\": \"-::~:~::~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~::~:~::-\\nJoin Zoom meeting\\nhttps://redacted.invalid/meeting (ID: 87875720202, password: <REDACTED_AUTH_SECRET>)\\n\\nPlease do not edit this section.\\n-::~:~::~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~::~:~::-\", \"location\": \"\", \"start\": {\"dateTime\": \"2022-02-25T18:30:00Z\"}, \"end\": {\"dateTime\": \"2022-02-25T19:00:00Z\"}, \"organizer\": {\"email\": \"corey.combs2@gmail.com\", \"self\": true, \"displayName\": \"corey.combs2@gmail.com\"}, \"creator\": {\"email\": \"corey.combs2@gmail.com\", \"self\": true, \"displayName\": \"corey.combs2@gmail.com\"}, \"attendees\": [{\"email\": \"corey.combs2@gmail.com\", \"displayName\": \"bakerkevin@yahoo.com\", \"responseStatus\": \"accepted\", \"self\": true}, {\"email\": \"amber.olson@gmail.com\", \"displayName\": \"Amber M. Olson\", \"responseStatus\": \"accepted\"}], \"visibility\": null, \"transparency\": \"opaque\", \"recurrence\": [], \"recurringEventId\": null, \"originalStartTime\": null, \"sequence\": 0, \"created\": \"2022-02-25T17:51:27Z\", \"updated\": \"2022-02-25T17:52:50Z\", \"hangoutLink\": null, \"reminders\": {\"useDefault\": true}, \"colorId\": null, \"guestsCanInviteOthers\": true, \"guestsCanModify\": false, \"guestsCanSeeOtherGuests\": true, \"extendedProperties\": null, \"conferenceData\": null, \"attachments\": [], \"eventType\": \"default\", \"source\": null, \"anyoneCanAddSelf\": false, \"attendeesOmitted\": false, \"privateCopy\": false}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t27",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "\"outbound\" after:2022-02-01",
+"response_format": "concise",
+"limit": 60
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t27",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1652474345.371909\", \"type\": \"message\", \"text\": \"<https://www.notion.so/Quillfern%20Systems/Outbound-Sequence-289e268127f7451da8545e3e645dc9cb>\\nOutbound sequence updated\", \"channel\": \"D03C590HFC1\", \"user\": \"U9DBKVHX93F\"}, {\"ts\": \"1652302494.446639\", \"type\": \"message\", \"text\": \"<@U9ZO8Q86YM1> this is an outbound lead from <@U9DBKVHX93F>. Please include him in under\n{\"…\"}\n \"<!here> - my biggest pain point with recruiting has been outbound -- reaching out to people that look interesting. I was just pitched by <<REDACTED_LINKEDIN_URL>> to do outbound recruiting for us. It'd actually be pretty cheap ~$500/role/month up to ~$7,500 (incl. a potential success fee). This is 1/4 of what an agency would charge. He just started working with another friend from our batch at YC. What drawbacks do you see? <@UFFHG1MGS6T> - would you be willing to chat with him over the next few days?\",\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t28",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "in:<@UZ2D7J19ILI> \"15k\" after:2022-02-01",
+"response_format": "concise",
+"limit": 50
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t28",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1646173257.506139\", \"type\": \"message\", \"text\": \"if I pay 15k I want white glove hand delivered candidates\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}, {\"ts\": \"1646079499.938829\", \"type\": \"message\", \"text\": \"I wouldn't pay someone $20 much less $15k if they brought me these resumes :rolling_on_the_floor_laughing:\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}], \"has_more\": false, \"total_count\": 2, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t29",
+"name": "gmail_get_messages_batch",
+"input": {
+"message_ids": [
+"corey.combs2@gmail.com/<ee5108ab-c18d-4682-b72a-94c826d4a370@Spark>",
+"corey.combs2@gmail.com/<369233af-2d63-43d6-961d-9d70250db60f@Spark>",
+"corey.combs2@gmail.com/<63cc1e26-ddb5-4b26-8087-7ded789af3f6@Spark>",
+"corey.combs2@gmail.com/<134f9a52-b056-4fba-a335-02d1db938528@Spark>",
+"corey.combs2@gmail.com/<18b93321-a572-4109-ab61-f282cd31bea5@Spark>",
+"corey.combs2@gmail.com/<CAOrfdpyGu4jcbeEAA6MnMBJE=john61@yahoo.com>",
+"corey.combs2@gmail.com/<CACDSc=i9n3AVasJkPCVahcKweoevL==ryanhudson@gmail.com>"
+],
+"format": "metadata",
+"metadata_headers": [
+"Date",
+"From",
+"Subject",
+"To"
+]
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t29",
+"content": [
+{
+"type": "text",
+"text": "{\"messages\": [{\"id\": \"corey.combs2@gmail.com/<ee5108ab-c18d-4682-b72a-94c826d4a370@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1727918102143872626\", \"labelIds\": [\"SENT\"], \"snippet\": \"Hi Amber M. Olson - I see you scheduled a meeting for today, but it looks like you may have then dec\", \"internalDate\": \"1648478273000\", \"sizeEstimate\": 3397, \"payload\": {\"partId\": \"0\", \"mimeType\": \"text/plain\", \"file\n{\"…\"}\n\"name\": \"Date\"\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t30",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "in:<@UFFHG1MGS6T> after:2022-02-24 before:2022-03-02",
+"response_format": "concise",
+"limit": 70,
+"sort": "timestamp",
+"sort_dir": "asc"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t30",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1645748006.121029\", \"type\": \"message\", \"text\": \"i feel like we need a process/update board now for these delinquent accounts. wdyt?\", \"channel\": \"DQA2YRQGL\", \"user\": \"UMQQFP6BKKN\", \"thread_ts\": \"1644439460.407299\", \"subtype\": \"thread_broadcast\"}, {\"ts\": \"1645748181.703459\", \"type\": \"message\", \"text\": \"<https://www.notion.so/Quillfern%20Systems/Delinquent-Accounts-\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t31",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "in:<@UZ2D7J19ILI> after:2022-02-25 candidate* before:2022-03-17",
+"response_format": "concise",
+"limit": 60
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t31",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1646270165.561339\", \"type\": \"message\", \"text\": \"But that's why we have the policy and he is an incredible candidate\", \"channel\": \"DU6RY8X4H\", \"user\": \"UMQQFP6BKKN\"}, {\"ts\": \"1646180326.084409\", \"type\": \"message\", \"text\": \"I'll put the rest of my notes on Ashby, but I think this is a candidate we should move quickly on for sure\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\", \"thread_ts\": \"1646180326.084409\"}, {\"ts\": \"1646180187.832939\", \"type\": \"message\", \"text\": \"Jody H. Flores was a very strong candidate\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}, {\"ts\": \"1646173257.506139\", \"type\": \"message\", \"text\": \"if I pay 15k I want white glove hand delivered candidates\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}, {\"ts\": \"1646084504.545939\", \"type\": \"message\", \"text\": \"oh weird. let me see what'd going on. they haven't sent us candidates yet. Anyone you see from triplebyte now is likely spam\", \"channel\": \"DU6RY8X4H\", \"user\": \"UMQQFP6BKKN\"}, {\"ts\": \"1646079453.205289\", \"type\": \"message\", \"text\": \"the fact they even sent us these candidates is embarrassing and careless\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}, {\"ts\": \"1646079420.546879\", \"type\": \"message\", \"text\": \"second candidate doesn't look so hot either\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}], \"has_more\": false, \"total_count\": 7, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t32",
+"name": "gmail_search_messages",
+"input": {
+"query": "in:anywhere {from:ryan.whitney@gmail.com to:ryan.whitney@gmail.com from:timothy.f.johnson@hotmail.com to:timothy.f.johnson@hotmail.com \"triple byte\" triplebyte} after:2022/03/01"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t32",
+"content": [
+{
+"type": "text",
+"text": "{\"messages\": [{\"id\": \"corey.combs2@gmail.com/<CAJ8T5FoenmyBhR_fe4DT6roWMfdy1qy9mmQPE6Gs44z6JU0rqw@mail.gmail.com>\", \"threadId\": \"corey.combs2@gmail.com/1726024267352018413\"}, {\"id\": \"corey.combs2@gmail.com/<bfd77b19-6abc-4e29-9f90-e5b970ff0c59@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1726024267352018413\"}, {\"id\": \"corey.combs2@gmail.com/<CAJ8T5Fp9mi1YfEri9-8sZucsOwN46U2QhsFEBOm7T=xbarker@hotmail.com>\", \"threadId\": \"corey.combs2@gmail.com/1726024267352018413\"}, {\"id\": \"corey.combs2@gmail.com/<2f951589-1b4c-4d0d-b4a1-2516fd1928ad@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1726024267352018413\"}, {\"id\": \"corey.combs2@gmail.com/<CAJ8T5FoxJxaiYtk-zt+=kimberlyrobertson@gmail.com>\", \"threadId\": \"corey.combs2@gmail.com/1726024267352018413\"}, {\"id\": \"corey.combs2@gmail.com/<4b34b9fb-dbde-41d3-99b8-4972732b580b@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1726024267352018413\"}, {\"id\": \"corey.combs2@gmail.com/<6afe0a7c-53e4-485e-b373-5ae42159d037@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1726024267352018413\"}, {\"id\": \"corey.combs2@gmail.com/<79b4570f-c7c0-4f0c-ac4a-6d2ee481212e@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1726218208962828637\"}], \"resultSizeEstimate\": 8, \"nextPageToken\": null}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t33",
+"name": "gmail_search_messages",
+"input": {
+"query": "in:anywhere after:2022/02/24 before:2022/03/10 {recruiting recruiter sourcing \"recruitment\" recruiting@ \"candidate sourcing\"} -triplebyte -dover",
+"max_results": 80
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t33",
+"content": [
+{
+"type": "text",
+"text": "{\"messages\": [{\"id\": \"corey.combs2@gmail.com/<071f5afa-0f91-4b26-8702-48b8ca071cf2@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1726826657915670488\"}, {\"id\": \"corey.combs2@gmail.com/<544ffee9-f86d-448b-a946-c41e75db5eb4@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1724039576953162574\"}, {\"id\": \"corey.combs2@gmail.com/<CAKz6X-sW+wdHrSrgAf3W3-dN4W2T3EFmaY9hyJUVve_rU=oeaton@yahoo.com>\", \"threadId\": \"\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t34",
+"name": "gdrive_search",
+"input": {
+"query": "recruiting",
+"createdAfter": "2022-02-01T00:00:00Z",
+"pageSize": 12
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t34",
+"content": [
+{
+"type": "text",
+"text": "{\"files\": [{\"id\": \"f_07c47bfcab7cfe936f96a1\", \"name\": \"Facet_Recruiting_Agreement_-_Quillfern Systems.pdf\", \"mimeType\": \"application/pdf\", \"parents\": [\"d_84079f4e66001b84352603\"], \"owners\": [{\"emailAddress\": \"Resource: 2595143922388875826\", \"displayName\": \"Resource: 2595143922388875826\"}], \"permissions\": [{\"id\": \"e4870e8fd7e6\", \"type\": \"user\", \"emailAddress\": \"Resource: 2595143922388875826\", \"role\": \"owner\", \"displayName\": \"Resource: 2595143922388875826\"}, {\"id\": \"623bd155a65a\", \"type\": \"user\", \"emailAddress\": \"corey.combs2@gmail.com\", \"role\": \"writer\", \"displayName\": \"Corey I. Combs\"}], \"shared\": true, \"modifiedTime\": \"2022-02-01T05:51:20Z\", \"createdTime\": \"2022-02-01T05:51:27Z\", \"size\": \"157894\", \"ownedByMe\": false, \"webViewLink\": \"https://drive.google.com/file/d/1Z_ouh7bEvIZ-IZr6WEAJOIWrx7LOMEfJ/view\"}], \"nextPageToken\": null, \"totalCount\": 1}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t35",
+"name": "gmail_read_message",
+"input": {
+"message_id": "corey.combs2@gmail.com/<ee5108ab-c18d-4682-b72a-94c826d4a370@Spark>"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t35",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"corey.combs2@gmail.com/<ee5108ab-c18d-4682-b72a-94c826d4a370@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1727918102143872626\", \"labelIds\": [\"SENT\"], \"date\": \"2022-03-28T14:37:53+00:00\", \"from\": \"Corey I. Combs <corey.combs2@gmail.com>\", \"to\": [\"Amber M. Olson <amber.olson@gmail.com>\"], \"cc\": [], \"subject\": \"Re: Update?\", \"body\": \"Hi Amber M. Olson - I see you scheduled a meeting for today\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t36",
+"name": "gmail_read_message",
+"input": {
+"message_id": "corey.combs2@gmail.com/<134f9a52-b056-4fba-a335-02d1db938528@Spark>"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t36",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"corey.combs2@gmail.com/<134f9a52-b056-4fba-a335-02d1db938528@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1726554669077869534\", \"labelIds\": [\"SENT\", \"Label_29a5aabf34\"], \"date\": \"2022-03-06T12:50:04+00:00\", \"from\": \"Corey I. Combs <corey.combs2@gmail.com>\", \"to\": [\"sarah.mitchell@hotmail.com\"], \"cc\": [], \"subject\": \"Reference on Amber M. Olson\", \"body\": \"Hi Jody R. Carson,\\r\\n\\r\\nI hope you\\u2019re well. I\\u2019m the co-founder of Quillfern Systems (YC S20) and we\\u2019re considering contracting with Mathew C. Ford to help with sourcing candidates for open positions at Quillfern Systems. I\\u2019d love to take 5-10 mins of your time for a quick reference check on Mathew C. Ford. If you\\u2019re too busy, I\\u2019m happy to send a few questions by email instead.\\r\\n\\r\\nLet me know what works best.\\r\\n\\r\\nThanks,\\r\\nCorey I. Combs\\r\\n\\r\\nCorey I. Combs\\r\\nCo-founder & CEO @ Quillfern Systems\\r\\n100-332-6886\", \"attachments\": []}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t37",
+"name": "gmail_read_message",
+"input": {
+"message_id": "corey.combs2@gmail.com/<79b4570f-c7c0-4f0c-ac4a-6d2ee481212e@Spark>"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t37",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"corey.combs2@gmail.com/<79b4570f-c7c0-4f0c-ac4a-6d2ee481212e@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1726218208962828637\", \"labelIds\": [\"SENT\"], \"date\": \"2022-03-03T07:16:09+00:00\", \"from\": \"Corey I. Combs <corey.combs2@gmail.com>\", \"to\": [\"Ryan K. Whitney <ryan.whitney@gmail.com>\"], \"cc\": [], \"subject\": \"Re: Candidates\", \"body\": \"Thanks; will give it a test for the next week.\\r\\n\\r\\nBest,\\r\\nCorey I. Combs\\r\\nCo-founder & CEO @ Quillfern Systems\\r\\n100-332-6886\\r\\n\\r\\nOn Mar 2, 2022, 12:39 PM -0700, Ryan K. Whitney <ryan.whitney@gmail.com>, wrote:\\r\\n> Hello Corey I. Combs,\\r\\n>\\r\\n> Reaching out to let you know that your profile will now have real candidates' names applied to their profile. Hope you have a great rest of your day.\\r\\n>\\r\\n> Best,\\r\\n> Ryan K. Whitney\\r\\n> SMB Account Management\\r\\n> M: 996-264-1884\\r\\n> We're on G2 Crowd -- Leave us a review!\", \"attachments\": []}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t38",
+"name": "gmail_read_message",
+"input": {
+"message_id": "corey.combs2@gmail.com/<CAOrfdpyvL+i1jLvujzQAoBwCfauugA=WR=samantha25@yahoo.com>"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t38",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"corey.combs2@gmail.com/<CAOrfdpyvL+i1jLvujzQAoBwCfauugA=WR=samantha25@yahoo.com>\", \"threadId\": \"corey.combs2@gmail.com/1724039576953162574\", \"labelIds\": [\"IMPORTANT\", \"Label_b19fb8d1b3\", \"CATEGORY_PERSONAL\", \"Label_29a5aabf34\"], \"date\": \"2022-02-24T15:42:21+00:00\", \"from\": \"Amber M. Olson <amber.olson@gmail.com>\", \"to\": [\"Corey I. Combs <corey.combs2@gmail.com>\"], \"cc\": [], \"subject\": \"Re: Can I be of any help?\"\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t39",
+"name": "gmail_get_messages_batch",
+"input": {
+"message_ids": [
+"corey.combs2@gmail.com/<CAOrfdpxNnt1d+m3gga2zPb1=Nv4oTBR9=N86H=erin66@yahoo.com>",
+"corey.combs2@gmail.com/<42da8f12-33cc-4829-a2ee-1c40fa7c9856@Spark>",
+"corey.combs2@gmail.com/<CAOrfdpxd_Sob33U9Auuz=AT1zwYfYq+j=ryan38@gmail.com>",
+"corey.combs2@gmail.com/<41761198-fe7e-41e7-8ecb-dd226ecada5f@Spark>",
+"corey.combs2@gmail.com/<CAOrfdpzuLqHQBhO+j386tAA1GYwL26Ov2QUtve1ZHYBC=farrellmckenzie@yahoo.com>",
+"corey.combs2@gmail.com/<064f7bcc-b769-4e64-994f-cbcf91ef0154@Spark>",
+"corey.combs2@gmail.com/<CAOrfdpyBZ7_r7dBLos4VBhssXS2X9tKvBz-vYcAa7piUb3z0Hg@mail.gmail.com>",
+"corey.combs2@gmail.com/<544ffee9-f86d-448b-a946-c41e75db5eb4@Spark>",
+"corey.combs2@gmail.com/<CAOrfdpxdCFGvySB6oOGe6hy0qim2pc6zf_cMjCOM7BJgePxK=perezjohnny@hotmail.com>",
+"corey.combs2@gmail.com/<CAOrfdpxjaUiHUpgoF0+cwPkOg259dv3WptPkx-zt-Cajgz=joshuaferguson@yahoo.com>",
+"corey.combs2@gmail.com/<068c42a6-8654-44a2-b943-b75ab509a800@Spark>",
+"corey.combs2@gmail.com/<CAOrfdpypogLE7GnSULDDWDBXTPVtiEPSrkC7k_RMKmyj2Zogeg@mail.gmail.com>",
+"corey.combs2@gmail.com/<cathymeyer@yahoo.com>",
+"corey.combs2@gmail.com/<526ea2d2-7ef3-45d1-80ab-ac54252d5c08@Spark>",
+"corey.combs2@gmail.com/<bhuffman@yahoo.com>",
+"corey.combs2@gmail.com/<123488b3-c117-411e-b9f9-c23b8eaceb59@Spark>",
+"corey.combs2@gmail.com/<d600db6e-489b-468d-b33e-5bfcb9c43e91@Spark>"
+],
+"format": "metadata",
+"metadata_headers": [
+"Date"
+]
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t39",
+"content": [
+{
+"type": "text",
+"text": "{\"messages\": [{\"id\": \"corey.combs2@gmail.com/<CAOrfdpxNnt1d+m3gga2zPb1=Nv4oTBR9=N86H=erin66@yahoo.com>\", \"threadId\": \"corey.combs2@gmail.com/1724039576953162574\", \"labelIds\": [\"IMPORTANT\", \"Label_b19fb8d1b3\", \"CATEGORY_PERSONAL\"], \"snippet\": \"Hi Corey I. Combs, No problem. The Thursday slot would work for me. On Mon, Mar 14, 2022 at 8:31 PM \", \"internalDate\": \"1647308072000\", \"sizeEstimate\": 23746\n{\"…\"}\n\"name\": \"Date\"\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t40",
+"name": "gmail_read_message",
+"input": {
+"message_id": "corey.combs2@gmail.com/<CAOrfdpzuLqHQBhO+j386tAA1GYwL26Ov2QUtve1ZHYBC=farrellmckenzie@yahoo.com>"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t40",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"corey.combs2@gmail.com/<CAOrfdpzuLqHQBhO+j386tAA1GYwL26Ov2QUtve1ZHYBC=farrellmckenzie@yahoo.com>\", \"threadId\": \"corey.combs2@gmail.com/1724039576953162574\", \"labelIds\": [\"IMPORTANT\", \"Label_b19fb8d1b3\", \"CATEGORY_PERSONAL\"], \"date\": \"2022-03-13T17:50:55+00:00\", \"from\": \"Amber M. Olson <amber.olson@gmail.com>\", \"to\": [\"Corey I. Combs <corey.combs2@gmail.com>\"], \"cc\": [], \"subject\": \"Re: Can I be of any help?\"\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t41",
+"name": "gdrive_search",
+"input": {
+"q": "(name contains 'Olson' or name contains 'Ford' or name contains 'Amber' or name contains 'Mathew') and trashed = false",
+"pageSize": 12
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t41",
+"content": [
+{
+"type": "text",
+"text": "{\"files\": [{\"id\": \"f_b92969d8b98a2cf003f380\", \"name\": \"Quillfern Systems and Mathew C. Ford Anstey -.pdf\", \"mimeType\": \"application/pdf\", \"parents\": [\"d_28eb6200774c664ebbf46f\"], \"owners\": [{\"emailAddress\": \"Resource: 7374904822429634584\", \"displayName\": \"Resource: 7374904822429634584\"}], \"permissions\": [{\"id\": \"fd632a9a3d25\", \"type\": \"user\", \"emailAddress\": \"Resource: 7374904822429634584\", \"role\"\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t42",
+"name": "gmail_search_messages",
+"input": {
+"query": "in:anywhere {\"Amber M. Olson\" \"Mathew C. Ford\" amber.olson@gmail.com} -subject:\"Can I be of any help\" -subject:\"Update?\" after:2022/02/24",
+"max_results": 60
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t42",
+"content": [
+{
+"type": "text",
+"text": "{\"messages\": [{\"id\": \"corey.combs2@gmail.com/<61efdb20-d5b9-4111-8ac6-38f57fc8a3c9@clerky.com>\", \"threadId\": \"corey.combs2@gmail.com/1727207844894199106\"}, {\"id\": \"corey.combs2@gmail.com/<134f9a52-b056-4fba-a335-02d1db938528@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1726554669077869534\"}], \"resultSizeEstimate\": 2, \"nextPageToken\": null}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t43",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "\"Amber M. Olson\" after:2022-02-10",
+"response_format": "concise",
+"limit": 40
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t43",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [], \"has_more\": false, \"total_count\": 0, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t44",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "\"Mathew C. Ford\" after:2022-02-10",
+"response_format": "concise",
+"limit": 40
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t44",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1653483248.081719\", \"type\": \"message\", \"text\": \"New contractor corporate card signup\\u00a0\", \"channel\": \"C01AWS3MHCJ\", \"bot_id\": \"B01BWGYGKN3\", \"username\": \"HubSpot\", \"subtype\": \"bot_message\"}, {\"ts\": \"1653278198.896329\", \"type\": \"message\", \"text\": \"New contractor corporate card signup\\u00a0\", \"channel\": \"C01AWS3MHCJ\", \"bot_id\": \"B01BWGYGKN3\", \"username\": \"HubSpot\", \"subtype\": \"bot_message\"}, {\"ts\": \"1651958670.129229\", \"type\": \"message\", \"text\": \"New contractor corporate card signup\\u00a0\", \"channel\": \"C01AWS3MHCJ\", \"bot_id\": \"B01BWGYGKN3\", \"username\": \"HubSpot\", \"subtype\": \"bot_message\"}, {\"ts\": \"1650529268.967049\", \"type\": \"message\", \"text\": \"New contractor corporate card signup\\u00a0\", \"channel\": \"C01AWS3MHCJ\", \"bot_id\": \"B01BWGYGKN3\", \"username\": \"HubSpot\", \"subtype\": \"bot_message\"}, {\"ts\": \"1649392026.529949\", \"type\": \"message\", \"text\": \"New contractor corporate card signup\\u00a0\", \"channel\": \"C01AWS3MHCJ\", \"bot_id\": \"B01BWGYGKN3\", \"username\": \"HubSpot\", \"subtype\": \"bot_message\"}, {\"ts\": \"1646090213.161069\", \"type\": \"message\", \"text\": \"New contractor corporate card signup\\u00a0\", \"channel\": \"C01AWS3MHCJ\", \"bot_id\": \"B01BWGYGKN3\", \"username\": \"HubSpot\", \"subtype\": \"bot_message\"}], \"has_more\": false, \"total_count\": 6, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t45",
+"name": "gcal_search_events",
+"input": {
+"q": "amber.olson@gmail.com",
+"timeMin": "2022-02-24T00:00:00Z",
+"maxResults": 12
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t45",
+"content": [
+{
+"type": "text",
+"text": "{\"kind\": \"calendar#eventSearch\", \"items\": [{\"kind\": \"calendar#event\", \"etag\": \"\\\"21202925275404\\\"\", \"id\": \"evt_57d5b2ff8fb9ada418c1eb\", \"iCalUID\": \"4zlxt44tqhhtr52yxourvx6ebi\", \"htmlLink\": \"https://www.google.com/calendar/event?eid=ZXZ0XzU3ZDViMmZmOGZiOWFkYTQxOGMxZWIgY29yZXkuY29tYnMyQGdtYWlsLmNvbQ\", \"status\": \"confirmed\", \"summary\": \"Mathew C. Ford <> Corey I. Combs re: Quillfern Systems\", \"descri\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t46",
+"name": "gdrive_read_file",
+"input": {
+"fileId": "f_b92969d8b98a2cf003f380",
+"length": 4600
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t46",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"f_b92969d8b98a2cf003f380\", \"name\": \"Quillfern Systems and Mathew C. Ford Anstey -.pdf\", \"mimeType\": \"text/plain\", \"offset\": 0, \"length\": 4600, \"totalLength\": 14928, \"truncated\": true, \"text\": \"CONSULTING AGREEMENT \\nThis Consulting Agreement (this \\u201cAgreement\\u201d) is made as of March 13, 2022, by and \\nbetween    a Delaware corporation (the \\u201cCompany\\u201d), and  \\n (\\u201cConsultant\\u201d). \\n1. Consulting Relationship.  During the term of this Agreement, Consultant will \\nprovide consulting services to the Company as described on Exhibit A hereto (the \\u201cServices\\u201d).  \\nConsultant represents that Consultant is duly licensed (as applicable) and has the qualifications, \\nthe experience and the ability to properly perform the Services.  Consultant shall use \\nConsultant\\u2019s best efforts to perform the Services such that the results are satisfactory to the \\nCompany.  Part-time, as required for each open and assigned position \\n2. Fees.  As consideration for the Services to be provided by Consultant and other \\nobligations, the Company shall pay to Consultant the amounts specified in Exhibit B hereto at \\nthe times specified therein. \\n3. Expenses.  Consultant shall not be authorized to incur on behalf of the Company \\nany expenses and will be responsible for all expenses incurred while performing the Services \\nexcept as expressly specified in Exhibit C hereto unless otherwise agreed to by the Company\\u2019s \\nCEO, which consent shall be evidenced in writing for any such expenses in excess of $0.00.  As \\na condition to receipt of reimbursement, Consultant shall be required to submit to the Company \\nreasonable evidence that the amount involved was both reasonable and necessary to the Services \\nprovided under this Agreement. \\n4. Term and Termination.  Consultant shall serve as a consultant to the Company \\nfor a period commencing on March 14, 2022 and terminating on the earlier of (a) the date \\nConsultant completes the provision of the Services to the Company under this Agreement, or (b) \\nthe date Consultant shall have been paid the maximum amount of consulting fees as provided in \\nExhibit B hereto. \\nNotwithstanding the above, either party may terminate this Agreement at any time upon \\n14 business days\\u2019 written notice.  In the event of such termination, Consultant shall be paid for \\nany portion of the Services that have been performed prior to the termination. \\nShould either party default in the performance of this Agreement or materially breach any \\nof its obligations under this Agreement, including but not limited to Consultant\\u2019s obligations \\nunder the Confidential Information and Invention Assignment Agreement between the Company \\nand Consultant referenced below, the non-breaching party may terminate this Agreement \\nimmediately if the breaching party fails to cure the breach within 3 business days after having \\nreceived written notice by the non-breaching party of the breach or default. \\n5. Independent Contractor.  Consultant\\u2019s relationship with the Company will be \\nthat of an independent contractor and not that of an employee. \\nJennifer G. Williams\\nJennifer G. WilliamsJennifer G. Williams\\nJennifer G. Williams\\n\\n-2-  \\n6. Method of Provision of Services.  Consultant shall be solely responsible for \\ndetermining the method, details and means of performing the Services.  Consultant may, at \\nConsultant\\u2019s own expense, employ or engage the services of such employees, subcontractors, \\npartners or agents, as Consultant deems necessary to perform the Services (collectively, the \\n\\u201cAssistants\\u201d).  The Assistants are not and shall not be employees of the Company, and \\nConsultant shall be wholly responsible for the professional performance of the Services by the \\nAssistants such that the results are satisfactory to the Company.  Consultant shall expressly \\nadvise the Assistants of the terms of this Agreement, and shall require each Assistant to execute \\nand deliver to the Company a Confidential Information and Invention Assignment Agreement \\nsubstantially in the form attached to this Agreement as Exhibit D hereto (the \\u201cConfidentiality \\nAgreement\\u201d). \\n(a) No Authority to Bind Company.  Consultant acknowledges and agrees \\nthat Consultant and its Assistants have no authority to enter into contracts that bind the Company \\nor create obligations on the part of the Company without the prior written authorization of the \\nCompany. \\n(b) No Benefits.  Consultant acknowledges and agrees that Consultant and its \\nAssistants shall not be eligible for any Company employee benefits and, to the extent Consultant \\notherwise would be eligible for any Company employee benefits but for the express terms of this \\nAgreement, Consultant (on behalf of itself and its employees) hereby expressly declines to \\nparticipate in such Company employee benefits. \\n(c) Withholding; Indemnification.  Cons\", \"source_mime\": \"application/pdf\"}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t47",
+"name": "gdrive_read_file",
+"input": {
+"fileId": "f_37d14ea1e92ae967b1cc57",
+"length": 4600
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t47",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"f_37d14ea1e92ae967b1cc57\", \"name\": \"Quillfern Systems and Mathew C. Ford Anstey -(1).pdf\", \"mimeType\": \"text/plain\", \"offset\": 0, \"length\": 4600, \"totalLength\": 40130, \"truncated\": true, \"text\": \"CONFIDENTIAL INFORMATION AND \\nINVENTION ASSIGNMENT AGREEMENT \\nConsultant Name:  (\\u201cConsultant\\u201d)  \\nEffective Date: March 13, 2022 \\nAs a condition of becoming retained (or Consultant\\u2019s consulting relationship being \\ncontinued) by   a Delaware corporation, or any of its current or \\nfuture subsidiaries, affiliates, successors or assigns (collectively, the \\u201cCompany\\u201d), and in \\nconsideration of Consultant\\u2019s consulting relationship with the Company and receipt of the \\ncompensation now and hereafter paid by the Company, the receipt of Confidential Information \\n(as defined below) while associated with the Company, and other good and valuable \\nconsideration, the receipt and sufficiency of which are hereby acknowledged, Consultant agrees \\nto the following: \\n1. Relationship.  This Confidential Information and Invention Assignment \\nAgreement (this \\u201cAgreement\\u201d) will apply to Consultant\\u2019s consulting relationship with the \\nCompany.  If that relationship ends and the Company, within a year thereafter, either employs \\nConsultant or re-engages Consultant as a consultant, this Agreement will also apply to such later \\nemployment or consulting relationship, unless the parties hereto otherwise agree in writing.  Any \\nsuch employment or consulting relationship between the parties hereto, whether commenced \\nprior to, upon or after the date of this Agreement, is referred to herein as the \\u201cRelationship.\\u201d \\n2. Consulting Agreement.  Consultant has entered into an agreement with the \\nCompany on or about the date hereof to provide various services to the Company (the \\n\\u201cConsulting Agreement\\u201d).  The services to be rendered by Consultant under the Consulting \\nAgreement are referred to herein as the \\u201cServices\\u201d and this Agreement is intended to supplement \\nand form an integral part of the Consulting Agreement. \\n3. Confidential Information. \\n(a) Protection of Information.  Consultant understands that during the \\nRelationship, the Company intends to provide Consultant with information, including \\nConfidential Information (as defined below), without which Consultant would not be able to \\nperform Consultant\\u2019s duties to the Company.  Consultant agrees, at all times during the term of \\nthe Relationship and thereafter, to hold in strictest confidence, and not to use, except for the \\nbenefit of the Company to the extent necessary to perform the Services, and not to disclose to \\nany person, firm, corporation or other entity, without written authorization from the Company in \\neach instance, any Confidential Information that Consultant obtains from the Company or \\notherwise obtains, accesses or creates in connection with, or as a result of, the Services during \\nthe term of the Relationship, whether or not during working hours, until such Confidential \\nInformation becomes publicly and widely known and made generally available through no \\nwrongful act of Consultant or of others who were under confidentiality obligations as to the item \\nJennifer G. WilliamsJennifer G. Williams\\n\\n-2- \\nor items involved.  Consultant further agrees not to make copies of such Confidential \\nInformation except as authorized by the Company. \\n(b) Confidential Information.  Consultant understands that \\u201cConfidential \\nInformation\\u201d means information and physical material not generally known or available outside \\nthe Company and information and physical material entrusted to the Company in confidence by \\nthird parties.  Confidential Information includes, without limitation:  (i) Company Inventions (as \\ndefined below); and (ii) technical data, trade secrets, know-how, research, product or service \\nideas or plans, software codes and designs, algorithms, developments, inventions, patent \\napplications, laboratory notebooks, processes, formulas, techniques, biological materials, mask \\nworks, engineering designs and drawings, hardware configuration information, agreements with \\nthird parties, lists of, or information relating to, employees and consultants of the Company \\n(including, but not limited to, the names, contact information, jobs, compensation, and expertise \\nof such employees and consultants), lists of, or information relating to, suppliers and customers \\n(including, but not limited to, customers of the Company on whom Consultant called or with \\nwhom Consultant became acquainted during the Relationship), price lists, pricing \\nmethodologies, cost data, market share data, marketing plans, licenses, contract information, \\nbusiness plans, financial forecasts, historical financial data, budgets or other business \\ninformation disclosed to Consultant by the Company either directly or indirectly, whe\", \"source_mime\": \"application/pdf\"}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t48",
+"name": "gdrive_read_file",
+"input": {
+"fileId": "f_0315a93c6b6c0de873fceb",
+"length": 2600
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t48",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"f_0315a93c6b6c0de873fceb\", \"name\": \"Quillfern Systems and Mathew C. Ford Anstey -(2).pdf\", \"mimeType\": \"text/plain\", \"offset\": 0, \"length\": 1531, \"totalLength\": 1531, \"truncated\": false, \"text\": \"Clerky \\nSummary Details of Consulting Agreement and Invention Assignment Transaction* \\n \\nThis Summary is provided for convenience only and is not part of the definitive transaction documents. It \\nis qualified in its entirety by reference to the definitive transaction documents. \\n \\nDate of Transaction (dated upon signing): March 13, 2022 \\nCompany Details \\nCompany   \\nState of Incorporation Delaware \\nCompany Email  \\nGoverning Law Jurisdiction New York State \\n \\nConsultant Details \\nName \\nEmail  \\n \\nAgreement Details \\nStart Date March 14, 2022 \\nServices Assistance with recruiting, including \\noutbound to potential candidates and creating \\nrecruiting templates \\nTime Commitment Part-time, as required for each open and \\nassigned position \\nCompensation Terms $350 - 750 per month per assigned position \\nplus a success fee of 3-5% of the candidate's \\nfirst year's salary, with the total amount per \\nposition not to exceed the greater of 5% of the \\ncandidate's first year's salary or $7,500. The \\nupfront monthly fee will be agreed upon \\nbetween consultant and Quillfern Systems at the \\nbeginning of the search. \\nCompany Supervisor CEO \\nAllowable Expenses None. \\nCompany Officer for Expense Approval CEO \\nThreshold for Additional Expenses $0.00 \\nNotice Requirement for Termination 14 \\nDays to Cure Breach 3 \\nPermitted Competitors None. \\nDescription of Excluded IP None \\nRestrictive Prior Agreements None \\n \\ncorey.combs2@gmail.comcorey.combs2@gmail.com\\namber.olson@gmail.comamber.olson@gmail.com\\nJennifer G. WilliamsJennifer G. Williams\", \"source_mime\": \"application/pdf\"}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t49",
+"name": "gmail_read_message",
+"input": {
+"message_id": "corey.combs2@gmail.com/<61efdb20-d5b9-4111-8ac6-38f57fc8a3c9@clerky.com>"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t49",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"corey.combs2@gmail.com/<61efdb20-d5b9-4111-8ac6-38f57fc8a3c9@clerky.com>\", \"threadId\": \"corey.combs2@gmail.com/1727207844894199106\", \"labelIds\": [\"IMPORTANT\", \"Label_b19fb8d1b3\", \"CATEGORY_UPDATES\", \"Label_5985039f10\"], \"date\": \"2022-03-13T17:49:17+00:00\", \"from\": \"Miller PLC <notifications@miller2.com>\", \"to\": [\"corey.combs2@gmail.com\"], \"cc\": [], \"subject\": \"Quillfern Systems and Amber M. Olson - Consultant Agreement - Final Signed Documents\", \"body\": \"( https://app.clerky.com )\\r\\n\\r\\n----------\\r\\nFinal PDFs\\r\\n----------\\r\\n\\r\\nThe finalized PDFs for the Consultant Agreement with\\r\\nQuillfern Systems and Amber M. Olson are attached to\\r\\nthis email for your future reference.\\r\\n\\r\\nThanks,\\r\\n\\r\\nClerky\\r\\n\\r\\napp.clerky.com \\r\\n( https://app.clerky.com )\", \"attachments\": [{\"attachmentId\": \"att_0001\", \"filename\": \"Quillfern Systems and Amber M. Olson - Consultant Agreement - Transaction Summary (892014v1).pdf\", \"mimeType\": \"application/pdf\", \"size\": 16091}, {\"attachmentId\": \"att_0002\", \"filename\": \"Quillfern Systems and Amber M. Olson - Consultant Agreement - CIIA Agreement (892013v1).pdf\", \"mimeType\": \"application/pdf\", \"size\": 249664}, {\"attachmentId\": \"att_0003\", \"filename\": \"Quillfern Systems and Amber M. Olson - Consultant Agreement - Consulting Agreement (892012v1).pdf\", \"mimeType\": \"application/pdf\", \"size\": 250934}]}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t50",
+"name": "gdrive_get_file_path",
+"input": {
+"fileId": "f_b92969d8b98a2cf003f380"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t50",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"f_b92969d8b98a2cf003f380\", \"path\": \"/Shared with me/Quillfern Systems and Mathew C. Ford Anstey -.pdf\"}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t51",
+"name": "gmail_search_messages",
+"input": {
+"query": "in:anywhere {\"Anstey\" \"recruiting onboarding\"} after:2022/02/24"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t51",
+"content": [
+{
+"type": "text",
+"text": "{\"messages\": [], \"resultSizeEstimate\": 0, \"nextPageToken\": null}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t52",
+"name": "gdrive_read_file",
+"input": {
+"fileId": "f_b92969d8b98a2cf003f380",
+"offset": 10620
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t52",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"f_b92969d8b98a2cf003f380\", \"name\": \"Quillfern Systems and Mathew C. Ford Anstey -.pdf\", \"mimeType\": \"text/plain\", \"offset\": 10620, \"length\": 4308, \"totalLength\": 14928, \"truncated\": false, \"text\": \"s under this Agreement.  No other party to this Agreement may assign, whether \\nvoluntarily or by operation of law, any of its rights and obligations under this Agreement, except \\nwith the prior written consent of the Company.  \\n(e) Notices.  Any notice, demand or request required or permitted to be given \\nunder this Agreement shall be in writing and shall be deemed sufficient when delivered \\npersonally or by overnight courier or sent by email, or 48 hours after being deposited in the U.S. \\nmail as certified or registered mail with postage prepaid, addressed to the party to be notified at \\nsuch party\\u2019s address as set forth on the signature page, as subsequently modified by written \\nnotice, or if no address is specified on the signature page, at the most recent address set forth in \\nthe Company\\u2019s books and records.  \\n(f) Severability.  If one or more provisions of this Agreement are held to be \\nunenforceable under applicable law, the parties agree to renegotiate such provision in good faith.  \\nIn the event that the parties cannot reach a mutually agreeable and enforceable replacement for \\nsuch provision, then (i) such provision shall be excluded from this Agreement, (ii) the balance of \\nthe Agreement shall be interpreted as if such provision were so excluded and (iii) the balance of \\nthe Agreement shall be enforceable in accordance with its terms.  \\n(g) Construction.  This Agreement is the result of negotiations between and \\nhas been reviewed by each of the parties hereto and their respective counsel, if any; accordingly, \\nthis Agreement shall be deemed to be the product of all of the parties hereto, and no ambiguity \\nshall be construed in favor of or against any one of the parties hereto.  \\n(h) Counterparts.  This Agreement may be executed in any number of \\ncounterparts, each of which when so executed and delivered shall be deemed an original, and all \\nof which together shall constitute one and the same agreement.  Execution of a facsimile copy \\nwill have the same force and effect as execution of an original, and a facsimile signature will be \\ndeemed an original and valid signature.  \\n(i) Electronic Delivery.  The Company may, in its sole discretion, decide to \\ndeliver any documents related to this Agreement or any notices required by applicable law or the \\nCompany\\u2019s Certificate of Incorporation or Bylaws by email or any other electronic means.  \\nConsultant hereby consents to (i) conduct business electronically (ii) receive such documents and \\nnotices by such electronic delivery and (iii) sign documents electronically and agrees to \\nparticipate through an on-line or electronic system established and maintained by the Company \\nor a third party designated by the Company.\\n\\n-5-  \\n[Signature Page Follows]\\n\\n-6-  \\nThe parties have executed this Agreement as of the date first written above. \\n \\nTHE COMPANY: \\n \\n \\nE-signed using Clerky (bc694ed6a88fb2b8da510c9fccf13eb7) \\nBy:  \\n CEO \\n \\n \\n \\n \\n \\n \\nCONSULTANT: \\n \\n \\nE-signed using Clerky (8ea28c4a8f096eb12976baf3b8323028) \\n \\n \\ncorey.combs2@gmail.com\\ncorey.combs2@gmail.com\\ncorey.combs2@gmail.com\\namber.olson@gmail.com\\n93301 Dana Crossroad\\n93301 Dana Crossroad\\n93301 Dana Crossroad\\nCorey I. CombsCorey I. Combs\\nJennifer G. Williams\\nSteven Q. DelgadoJoshua B. Howard\\nBradley X. KellyBradley X. Kelly\\n\\nEXHIBIT A \\n \\nDESCRIPTION OF CONSULTING SERVICES \\n \\nAssistance with recruiting, including outbound to potential candidates and creating recruiting \\ntemplates\\n\\nEXHIBIT B \\n \\nCOMPENSATION \\n \\n$350 - 750 per month per assigned position plus a success fee of 3-5% of the candidate's first \\nyear's salary, with the total amount per position not to exceed the greater of 5% of the candidate's \\nfirst year's salary or $7,500. The upfront monthly fee will be agreed upon between consultant and \\nQuillfern Systems at the beginning of the search.\\n\\nEXHIBIT C \\n \\nALLOWABLE EXPENSES \\n \\nNone.\\n\\nEXHIBIT D \\n \\nCONFIDENTIAL INFORMATION AND \\nINVENTION ASSIGNMENT AGREEMENT \\n \\n(See Attached)\\n\\nEXHIBIT E \\n \\nLIST OF COMPANIES \\nEXCLUDED UNDER SECTION 8 \\n \\nCompetitors \\nNone. \\n \\nExcept as indicated above on this Exhibit E, Consultant has no disclosures to be made pursuant \\nto Section 8 of this Agreement. \\n \\nCONSULTANT: \\n \\n \\nE-signed using Clerky (8ea28c4a8f096eb12976baf3b8323028) \\n \\n \\namber.olson@gmail.com\\nJennifer G. Williams\\nJoshua B. Howard\", \"source_mime\": \"application/pdf\"}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t53",
+"name": "gdrive_list_folder",
+"input": {
+"folderId": "d_28eb6200774c664ebbf46f",
+"pageSize": 6
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t53",
+"content": [
+{
+"type": "text",
+"text": "{\"files\": [{\"id\": \"f_37d14ea1e92ae967b1cc57\", \"name\": \"Quillfern Systems and Mathew C. Ford Anstey -(1).pdf\", \"mimeType\": \"application/pdf\", \"parents\": [\"d_28eb6200774c664ebbf46f\"], \"owners\": [{\"emailAddress\": \"Resource: 7374904822429634584\", \"displayName\": \"Resource: 7374904822429634584\"}], \"permissions\": [{\"id\": \"fd632a9a3d25\", \"type\": \"user\", \"emailAddress\": \"Resource: 7374904822429634584\", \"ro\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t54",
+"name": "gdrive_get_file_path",
+"input": {
+"fileId": "f_f782d170edf6123fa03da3"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t54",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"f_f782d170edf6123fa03da3\", \"path\": \"/Shared with me/Triplebyte - Order Form Template - 11_2020.pdf\"}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t55",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "after:2022-02-24 \"recruiter\"",
+"response_format": "concise",
+"limit": 50,
+"include_bots": false
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t55",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [], \"has_more\": false, \"total_count\": 0, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t56",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "after:2022-02-20 \"sourcing\"",
+"response_format": "concise",
+"limit": 50,
+"include_bots": false
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t56",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [], \"has_more\": false, \"total_count\": 0, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t57",
+"name": "gmail_search_messages",
+"input": {
+"query": "in:anywhere after:2022/03/13 {\"consultant\" \"sourcing\" \"recruiter\"} {-label:newsletters} -subject:\"Can I be of any help?\"",
+"max_results": 50
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t57",
+"content": [
+{
+"type": "text",
+"text": "{\"error\": {\"code\": 400, \"message\": \"`label:` expects a label id or a label name this mailbox holds; gmail_list_labels shows both (a name is matched case-insensitively, with `-` for a space), got 'newsletters'\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t58",
+"name": "notion_search",
+"input": {
+"query": "Recruiting",
+"page_size": 12
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t58",
+"content": [
+{
+"type": "text",
+"text": "{\"object\": \"list\", \"results\": [], \"next_cursor\": null, \"has_more\": false, \"type\": \"page_or_database\", \"page_or_database\": {}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t59",
+"name": "gmail_read_message",
+"input": {
+"message_id": "corey.combs2@gmail.com/<0c91df25-e73f-43ef-96da-648472a9b6bb@Spark>"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t59",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"corey.combs2@gmail.com/<0c91df25-e73f-43ef-96da-648472a9b6bb@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1724240783705903259\", \"labelIds\": [\"SENT\", \"Label_29a5aabf34\"], \"date\": \"2022-02-18T04:47:05+00:00\", \"from\": \"Corey I. Combs <corey.combs2@gmail.com>\", \"to\": [\"Timothy F. Johnson <timothy.f.johnson@hotmail.com>\"], \"cc\": [], \"subject\": \"Re: Triplebyte <> Quillfern Systems : next steps\",\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t60",
+"name": "gmail_search_messages",
+"input": {
+"query": "in:anywhere after:2022/03/13 {\"consultant\" \"sourcing\" \"recruiter\"} -subject:\"Can I be of any help?\"",
+"max_results": 45
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t60",
+"content": [
+{
+"type": "text",
+"text": "{\"messages\": [{\"id\": \"corey.combs2@gmail.com/<4a483a1c-d0be-43d0-ad0d-066465ab2f16@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1732452177105087125\"}, {\"id\": \"corey.combs2@gmail.com/<7705246b-28a8-4daf-bdb9-d0a9e3b9b674@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1729365611682035929\"}, {\"id\": \"corey.combs2@gmail.com/<jeffreyadams@hotmail.com>\", \"threadId\": \"corey.combs2@gmail.com/1729365611682035929\"}, {\"id\": \"corey.combs2@gmail.com/<l2h0nh8k.c775e8c2-5333-4dc0-aa74-9b3e44901cb9@we.are.superhuman.com>\", \"threadId\": \"corey.combs2@gmail.com/1731274074047776939\"}, {\"id\": \"corey.combs2@gmail.com/<61efdb20-d5b9-4111-8ac6-38f57fc8a3c9@clerky.com>\", \"threadId\": \"corey.combs2@gmail.com/1727207844894199106\"}], \"resultSizeEstimate\": 5, \"nextPageToken\": null}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t61",
+"name": "gmail_search_messages",
+"input": {
+"query": "in:anywhere after:2022/02/01 {\"$15,000\" \"$15000\" \"15k\"} {invoice cancel refund recruitment hire recruiting}",
+"max_results": 30
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t61",
+"content": [
+{
+"type": "text",
+"text": "{\"messages\": [{\"id\": \"corey.combs2@gmail.com/<andreawilliams@gmail.com>\", \"threadId\": \"corey.combs2@gmail.com/1729595809391986287\"}, {\"id\": \"corey.combs2@gmail.com/<2da442c3-5c54-422e-94ef-de6c93a3fb4c@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1729595809391986287\"}, {\"id\": \"corey.combs2@gmail.com/<e43b9df5-139e-4293-b6c3-9bd6a0bd82d2@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1729595809391986\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t62",
+"name": "gmail_search_messages",
+"input": {
+"query": "in:anywhere after:2022/03/13 {\"product manager\" \"recruiting\"} {\"lead list\" \"sourcing\" \"outreach\" \"template\" \"LinkedIn profiles\"} -subject:\"Can I be of any help?\"",
+"max_results": 40
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t62",
+"content": [
+{
+"type": "text",
+"text": "{\"messages\": [], \"resultSizeEstimate\": 0, \"nextPageToken\": null}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t63",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "in:<@UZ2D7J19ILI> after:2022-03-01 refund*",
+"response_format": "concise",
+"limit": 35
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t63",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [], \"has_more\": false, \"total_count\": 0, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t64",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "in:<@UZ2D7J19ILI> after:2022-02-16 recruit*",
+"response_format": "concise",
+"limit": 35
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t64",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1652462320.819049\", \"type\": \"message\", \"text\": \"you're right - i don't. asking the recruiting firm\", \"channel\": \"DU6RY8X4H\", \"user\": \"UMQQFP6BKKN\"}, {\"ts\": \"1652197897.770119\", \"type\": \"message\", \"text\": \"I like this one. thoughts? <https://angel.co/recruit/candidate/JP6869646>\", \"channel\": \"DU6RY8X4H\", \"user\": \"UMQQFP6BKKN\"}, {\"ts\": \"1647998390.646889\", \"type\": \"message\", \"text\": \"yup very true, I am very hopeful regardless in terms of recruiting, so while this candidate didn't work out, it still informed our process and thinking around this \", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\"}], \"has_more\": false, \"total_count\": 3, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t65",
+"name": "gcal_search_events",
+"input": {
+"q": "Triplebyte",
+"timeMin": "2022-02-01T00:00:00Z",
+"maxResults": 8
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t65",
+"content": [
+{
+"type": "text",
+"text": "{\"kind\": \"calendar#eventSearch\", \"items\": [{\"kind\": \"calendar#event\", \"etag\": \"\\\"1633409142172589\\\"\", \"id\": \"evt_8af079c47a7f3e8e5bf3ab\", \"iCalUID\": \"7n5wllq2zer7d25dngpwjyx3ag\", \"htmlLink\": \"https://www.google.com/calendar/event?eid=ZXZ0XzhhZjA3OWM0N2E3ZjNlOGU1YmYzYWIgY29yZXkuY29tYnMyQGdtYWlsLmNvbQ\", \"status\": \"confirmed\", \"summary\": \"Triplebyte + Quillfern Systems Intro Call\", \"description\": \"Da\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t66",
+"name": "gmail_get_messages_batch",
+"input": {
+"message_ids": [
+"corey.combs2@gmail.com/<4a483a1c-d0be-43d0-ad0d-066465ab2f16@Spark>",
+"corey.combs2@gmail.com/<7705246b-28a8-4daf-bdb9-d0a9e3b9b674@Spark>",
+"corey.combs2@gmail.com/<jeffreyadams@hotmail.com>",
+"corey.combs2@gmail.com/<l2h0nh8k.c775e8c2-5333-4dc0-aa74-9b3e44901cb9@we.are.superhuman.com>",
+"corey.combs2@gmail.com/<andreawilliams@gmail.com>",
+"corey.combs2@gmail.com/<CAKFy_jrBgQKJDk5Fqd=qmora@hotmail.com>",
+"corey.combs2@gmail.com/<071f5afa-0f91-4b26-8702-48b8ca071cf2@Spark>",
+"corey.combs2@gmail.com/<CAKz6X-sW+wdHrSrgAf3W3-dN4W2T3EFmaY9hyJUVve_rU=oeaton@yahoo.com>"
+],
+"format": "metadata",
+"metadata_headers": [
+"Date",
+"From",
+"Subject"
+]
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t66",
+"content": [
+{
+"type": "text",
+"text": "{\"messages\": [{\"id\": \"corey.combs2@gmail.com/<4a483a1c-d0be-43d0-ad0d-066465ab2f16@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1732452177105087125\", \"labelIds\": [\"SENT\"], \"snippet\": \"Corey I. Combs Co-founder & CEO @ Quillfern Systems 100-332-6886 ---------- Forwarded message ------\", \"internalDate\": \"1652196370000\", \"sizeEstimate\": 27462, \"payload\": {\"partId\": \"0\", \"mimeType\": \"text/plain\", \"fil\n{\"…\"}\n\"name\": \"Date\"\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t67",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "after:2022-02-23 in:recruiting \"agency\"",
+"response_format": "concise",
+"limit": 25
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t67",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1645815567.401769\", \"type\": \"message\", \"text\": \"<!here> - my biggest pain point with recruiting has been outbound -- reaching out to people that look interesting. I was just pitched by <<REDACTED_LINKEDIN_URL>> to do outbound recruiting for us. It'd actually be pretty cheap ~$500/role/month up to ~$7,500 (incl. a potential success fee). This is 1/4 of what an agency would charge. He just started working with another friend from our batch at YC. What drawbacks do you see? <@UFFHG1MGS6T> - would you be willing to chat with him over the next few days?\", \"channel\": \"C031JSXGXQS\", \"user\": \"UMQQFP6BKKN\"}], \"has_more\": false, \"total_count\": 1, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t68",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "after:2022-02-23 in:recruiting \"refund\"",
+"response_format": "concise",
+"limit": 25
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t68",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1646079560.133119\", \"type\": \"message\", \"text\": \"gonna try and get a refund from TripleByte, horrific service so far\", \"channel\": \"C031JSXGXQS\", \"user\": \"UZ2D7J19ILI\"}], \"has_more\": false, \"total_count\": 1, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t69",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "after:2022-02-23 in:<@UZ2D7J19ILI> \"agenc*\"",
+"response_format": "concise",
+"limit": 25
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t69",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [], \"has_more\": false, \"total_count\": 0, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t70",
+"name": "gdrive_search",
+"input": {
+"fullText": "amber.olson@gmail.com",
+"createdAfter": "2022-03-12T00:00:00Z",
+"pageSize": 6
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t70",
+"content": [
+{
+"type": "text",
+"text": "{\"files\": [{\"id\": \"f_b92969d8b98a2cf003f380\", \"name\": \"Quillfern Systems and Mathew C. Ford Anstey -.pdf\", \"mimeType\": \"application/pdf\", \"parents\": [\"d_28eb6200774c664ebbf46f\"], \"owners\": [{\"emailAddress\": \"Resource: 7374904822429634584\", \"displayName\": \"Resource: 7374904822429634584\"}], \"permissions\": [{\"id\": \"fd632a9a3d25\", \"type\": \"user\", \"emailAddress\": \"Resource: 7374904822429634584\", \"role\"\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t71",
+"name": "gdrive_search",
+"input": {
+"query": "sourcing",
+"createdAfter": "2022-01-01T00:00:00Z",
+"pageSize": 6
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t71",
+"content": [
+{
+"type": "text",
+"text": "{\"files\": [], \"nextPageToken\": null, \"totalCount\": 0}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t72",
+"name": "gmail_search_messages",
+"input": {
+"query": "in:anywhere after:2022/03/13 {from:amber.olson@gmail.com to:amber.olson@gmail.com cc:amber.olson@gmail.com \"Amber M. Olson\" \"Mathew C. Ford\"}",
+"max_results": 25
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t72",
+"content": [
+{
+"type": "text",
+"text": "{\"messages\": [{\"id\": \"corey.combs2@gmail.com/<ee5108ab-c18d-4682-b72a-94c826d4a370@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1727918102143872626\"}, {\"id\": \"corey.combs2@gmail.com/<c72cdd48-d92b-4da7-bb72-f45368fcea11@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1727918102143872626\"}, {\"id\": \"corey.combs2@gmail.com/<CAOrfdpzETKjXsEo=newtonjennifer@hotmail.com>\", \"threadId\": \"corey.combs2@gmail.c\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t73",
+"name": "gmail_read_message",
+"input": {
+"message_id": "corey.combs2@gmail.com/<andreawilliams@gmail.com>"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t73",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"corey.combs2@gmail.com/<andreawilliams@gmail.com>\", \"threadId\": \"corey.combs2@gmail.com/1729595809391986287\", \"labelIds\": [\"IMPORTANT\", \"Label_b19fb8d1b3\", \"CATEGORY_PERSONAL\"], \"date\": \"2022-05-13T22:30:58+00:00\", \"from\": \"Daniel U. Contreras <daniel.contreras@hotmail.com>\", \"to\": [\"Corey I. Combs <corey.combs2@gmail.com>\", \"daniel.contreras@hotmail.com\", \"ashley.adams@yahoo.com\"], \"cc\": [], \"subject\": \"Re: Quillfern Systems books  \\u2014  March 2022\"\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t74",
+"name": "slack_read_channel",
+"input": {
+"channel_id": "C031JSXGXQS",
+"oldest": "1646076750",
+"latest": "1646080000",
+"response_format": "detailed"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t74",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1646079820.667639\", \"type\": \"message\", \"text\": \"the veracity of asking for such a high fee upfront then handing us this is mindblowing :exploding_head:\", \"channel\": \"C031JSXGXQS\", \"user\": \"UZ2D7J19ILI\", \"channel_info\": {\"id\": \"C031JSXGXQS\", \"name\": \"recruiting\", \"is_private\": false, \"is_im\": false, \"is_mpim\": false}, \"user_profile\": {\"id\": \"UZ2D7J19ILI\", \"name\": \"\", \"real_name\": \"Betty R. Hamilton\"\n{\"…\"}\n\"id\": \"UZ2D7J19ILI\", \"name\": \"\", \"real_name\": \"Betty R. Hamilton\"\n{\"…\"}\n\"id\": \"UZ2D7J19ILI\", \"name\": \"\", \"real_name\": \"Betty R. Hamilton\"\n{\"…\"}\n\"id\": \"UZ2D7J19ILI\", \"name\": \"\", \"real_name\": \"Betty R. Hamilton\"\n{\"…\"}\n\"id\": \"UZ2D7J19ILI\", \"name\": \"\", \"real_name\": \"Betty R. Hamilton\"\n{\"…\"}\n\"id\": \"UZ2D7J19ILI\", \"name\": \"\", \"real_name\": \"Betty R. Hamilton\"\n{\"…\"}\n\"id\": \"UZ2D7J19ILI\", \"name\": \"\", \"real_name\": \"Betty R. Hamilton\"\n{\"…\"}\n\"id\": \"UFFHG1MGS6T\", \"name\": \"\", \"real_name\": \"David A. Black\"\n{\"…\"}\n\"id\": \"UZ2D7J19ILI\", \"name\": \"\", \"real_name\": \"Betty R. Hamilton\"\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t75",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "after:2022-02-22 \"7,500\"",
+"response_format": "concise",
+"limit": 16,
+"include_bots": false
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t75",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1651083690.394079\", \"type\": \"message\", \"text\": \"Including this payment + cashback he's left with $2,872.74 outstanding on his account.\\n\\u2022 Total spent this month: $10,584.43\\n\\u2022 Total payments: $7,500.00 ($5,500 excluding this)\\n\\u2022 Cashback this month: $211.69\", \"channel\": \"C02JG19RWUE\", \"user\": \"UFFHG1MGS6T\", \"thread_ts\": \"1651076974.719319\"}, {\"ts\": \"1645815567.401769\", \"type\": \"message\", \"text\": \"<!here> - my biggest pain point with recruiting has been outbound -- reaching out to people that look interesting. I was just pitched by <<REDACTED_LINKEDIN_URL>> to do outbound recruiting for us. It'd actually be pretty cheap ~$500/role/month up to ~$7,500 (incl. a potential success fee). This is 1/4 of what an agency would charge. He just started working with another friend from our batch at YC. What drawbacks do you see? <@UFFHG1MGS6T> - would you be willing to chat with him over the next few days?\", \"channel\": \"C031JSXGXQS\", \"user\": \"UMQQFP6BKKN\"}], \"has_more\": false, \"total_count\": 2, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t76",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "after:2022-03-01 \"triple\"",
+"response_format": "concise",
+"limit": 20,
+"include_bots": false
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t76",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [], \"has_more\": false, \"total_count\": 0, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t77",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "after:2022-02-24 \"15k\"",
+"response_format": "concise",
+"limit": 30,
+"include_bots": false
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t77",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1652976749.439679\", \"type\": \"message\", \"text\": \"Line increase to 15K total\", \"channel\": \"C02CAGE8HCM\", \"user\": \"U9ZO8Q86YM1\", \"thread_ts\": \"1652904592.295409\"}, {\"ts\": \"1652476237.134369\", \"type\": \"message\", \"text\": \"thanks <@U9ZO8Q86YM1>. If you remove that context, do the numbers get you to $15k?\", \"channel\": \"CKXJ6RHGX\", \"user\": \"UMQQFP6BKKN\", \"thread_ts\": \"165\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t78",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "after:2022-02-24 \"recruiting\"",
+"response_format": "concise",
+"limit": 45,
+"include_bots": false
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t78",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1652462320.819049\", \"type\": \"message\", \"text\": \"you're right - i don't. asking the recruiting firm\", \"channel\": \"DU6RY8X4H\", \"user\": \"UMQQFP6BKKN\"}, {\"ts\": \"1649435870.034759\", \"type\": \"message\", \"text\": \"sounds good. just posted a note in recruiting channel\", \"channel\": \"DQA2YRQGL\", \"user\": \"UMQQFP6BKKN\", \"thread_ts\": \"1649188470.319769\"}, {\"ts\": \"1649201910.1606\n{\"…\"}\n \"<!here> - my biggest pain point with recruiting has been outbound -- reaching out to people that look interesting. I was just pitched by <<REDACTED_LINKEDIN_URL>> to do outbound recruiting for us. It'd actually be pretty cheap ~$500/role/month up to ~$7,500 (incl. a potential success fee). This is 1/4 of what an agency would charge. He just started working with another friend from our batch at YC. What drawbacks do you see? <@UFFHG1MGS6T> - would you be willing to chat with him over the next few days?\",\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t79",
+"name": "gmail_get_attachment",
+"input": {
+"message_id": "corey.combs2@gmail.com/<8670564379d64d478308889d050a2060@docusign.net>",
+"attachment_id": "att_0001"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t79",
+"content": [
+{
+"type": "text",
+"text": "{\"attachmentId\": \"att_0001\", \"filename\": \"Triplebyte - Order Form Template - 11_2020.pdf\", \"mimeType\": \"application/pdf\", \"size\": 129233, \"rel_path\": \"attachments/corey.combs2@gmail.com/1725118805443332099/_8670564379d64d478308889d050a2060_docusign_net_/Triplebyte - Order Form Template - 11_2020.pdf\", \"abs_path\": \"/data/root/attachments/corey.combs2@gmail.com/1725118805443332099/_8670564379d64d478308889d050a2060_docusign_net_/Triplebyte - Order Form Template - 11_2020.pdf\"} "
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t80",
+"name": "gdrive_download_file",
+"input": {
+"fileId": "f_f782d170edf6123fa03da3",
+"byteOffset": 0,
+"byteLength": 700
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t80",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"f_f782d170edf6123fa03da3\", \"name\": \"Triplebyte - Order Form Template - 11_2020.pdf\", \"mimeType\": \"application/pdf\", \"size\": \"129233\", \"sha256\": \"7634323942d3bf955583a63380c5408a1df26ef0e2f4055453251e4ac8de5a67\", \"byteOffset\": 0, \"byteLength\": 700, \"chunkSha256\": \"df75a831589812aa49bba23d3f0e6aecd05df096088972f50811c52fe2b13438\", \"nextByteOffset\": 700, \"done\": false} "
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t81",
+"name": "gdrive_download_file",
+"input": {
+"fileId": "f_f782d170edf6123fa03da3",
+"byteOffset": 139595,
+"byteLength": 526
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t81",
+"content": [
+{
+"type": "text",
+"text": "{\"error\": {\"code\": 400, \"message\": \"byteOffset 139595 is past the end of the file (129233 bytes)\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t82",
+"name": "slack_read_channel",
+"input": {
+"channel_id": "DU6RY8X4H",
+"oldest": "1646085076",
+"latest": "1646166868",
+"limit": 40,
+"response_format": "concise"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t82",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [], \"has_more\": false, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t83",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "after:2022-02-25 \"TB\" in:<@UZ2D7J19ILI>",
+"response_format": "concise",
+"limit": 15
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t83",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1653175775.023239\", \"type\": \"message\", \"text\": \"fyi - it looks like both apple and bestbuy charged you for laptops?\", \"channel\": \"DU6RY8X4H\", \"user\": \"UMQQFP6BKKN\"}], \"has_more\": false, \"total_count\": 1, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t84",
+"name": "gdrive_search",
+"input": {
+"q": "(name contains 'outbound' or name contains 'recruiter' or name contains 'candidates') and trashed = false",
+"createdAfter": "2022-02-24T00:00:00Z",
+"pageSize": 8
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t84",
+"content": [
+{
+"type": "text",
+"text": "{\"files\": [{\"id\": \"f_f4d293f816349b506fa6af\", \"name\": \"General outbound content ideas\", \"mimeType\": \"application/vnd.google-apps.document\", \"parents\": [\"d_b386083acb4cb9c6d82f3b\"], \"owners\": [{\"emailAddress\": \"corey.combs2@gmail.com\", \"displayName\": \"Corey I. Combs\"}], \"permissions\": [{\"id\": \"6bd5f4579244\", \"type\": \"user\", \"emailAddress\": \"corey.combs2@gmail.com\", \"role\": \"owner\", \"displayName\": \"Corey I. Combs\"}], \"shared\": false, \"modifiedTime\": \"2022-04-28T19:14:56Z\", \"createdTime\": \"2022-04-28T18:39:58Z\", \"size\": \"6623\", \"ownedByMe\": true, \"webViewLink\": \"https://docs.google.com/document/d/1CXJfK1JmbozFxpeSS4pIERhKLS_nXn3iXTs-2jaqmSo/edit\"}], \"nextPageToken\": null, \"totalCount\": 1}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t85",
+"name": "gdrive_download_file",
+"input": {
+"fileId": "f_f782d170edf6123fa03da3",
+"byteOffset": 14163,
+"byteLength": 1010
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t85",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"f_f782d170edf6123fa03da3\", \"name\": \"Triplebyte - Order Form Template - 11_2020.pdf\", \"mimeType\": \"application/pdf\", \"size\": \"129233\", \"sha256\": \"7634323942d3bf955583a63380c5408a1df26ef0e2f4055453251e4ac8de5a67\", \"byteOffset\": 14163, \"byteLength\": 1010, \"chunkSha256\": \"af023dba2901855a6d2b3719a9ef20663fba04b5f7ce81c239c43e8b6597a82d\", \"nextByteOffset\": 15173, \"done\": false} "
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t86",
+"name": "gdrive_read_file",
+"input": {
+"fileId": "f_f4d293f816349b506fa6af",
+"length": 400
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t86",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"f_f4d293f816349b506fa6af\", \"name\": \"General outbound content ideas\", \"mimeType\": \"text/markdown\", \"offset\": 0, \"length\": 90, \"totalLength\": 90, \"truncated\": false, \"text\": \"General outbound content ideas\\nIdeas for collateral:\\nSimple, clean UI\\u2019s. Soothing colors.\\n\"}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t87",
+"name": "gmail_search_messages",
+"input": {
+"query": "in:anywhere {\"triplebyte\" \"triple byte\"} {\"refund\" \"payment\" \"invoice\" \"cancelled\" \"canceled\" \"waived\" \"waiver\"} after:2022/02/17",
+"max_results": 12
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t87",
+"content": [
+{
+"type": "text",
+"text": "{\"messages\": [], \"resultSizeEstimate\": 0, \"nextPageToken\": null}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t88",
+"name": "gmail_search_messages",
+"input": {
+"query": "in:anywhere {\"search fee\" \"placement fee\" \"success fee\"} after:2022/03/28",
+"max_results": 12
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t88",
+"content": [
+{
+"type": "text",
+"text": "{\"messages\": [], \"resultSizeEstimate\": 0, \"nextPageToken\": null}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t89",
+"name": "gdrive_read_file",
+"input": {
+"fileId": "f_b92969d8b98a2cf003f380",
+"offset": 9200,
+"length": 1560
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t89",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"f_b92969d8b98a2cf003f380\", \"name\": \"Quillfern Systems and Mathew C. Ford Anstey -.pdf\", \"mimeType\": \"text/plain\", \"offset\": 9200, \"length\": 1560, \"totalLength\": 14928, \"truncated\": true, \"text\": \"\\n11. Miscellaneous. \\n(a) Governing Law.  The validity, interpretation, construction and \\nperformance of this Agreement, and all acts and transactions pursuant hereto and the rights and \\nobligations of the parties hereto shall be governed, construed and interpreted in accordance with \\nthe laws of the New York State, without giving effect to principles of conflicts of law. \\n(b) Entire Agreement.  This Agreement sets forth the entire agreement and \\nunderstanding of the parties relating to the subject matter herein and supersedes all prior or \\ncontemporaneous discussions, understandings and agreements, whether oral or written, between \\nthem relating to the subject matter hereof.\\n\\n-4-  \\n(c) Amendments and Waivers.  No modification of or amendment to this \\nAgreement, nor any waiver of any rights under this Agreement, shall be effective unless in \\nwriting signed by the parties to this Agreement.  No delay or failure to require performance of \\nany provision of this Agreement shall constitute a waiver of that provision as to that or any other \\ninstance.  \\n(d) Successors and Assigns.  Except as otherwise provided in this \\nAgreement, this Agreement, and the rights and obligations of the parties hereunder, will be \\nbinding upon and inure to the benefit of their respective successors, assigns, heirs, executors, \\nadministrators and legal representatives.  The Company may assign any of its rights and \\nobligations under this Agreement.  No other party to this Agreement may assign, whether \\nvoluntarily or by operation of law, any of its rights and obl\", \"source_mime\": \"application/pdf\"}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t90",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "after:2022-02-23 \"Anstey\"",
+"response_format": "concise",
+"limit": 10,
+"include_bots": false
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t90",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [], \"has_more\": false, \"total_count\": 0, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t91",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "in:<@UFFHG1MGS6T> after:2022-02-23 recruit*",
+"response_format": "concise",
+"limit": 18,
+"include_bots": false
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t91",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1649435870.034759\", \"type\": \"message\", \"text\": \"sounds good. just posted a note in recruiting channel\", \"channel\": \"DQA2YRQGL\", \"user\": \"UMQQFP6BKKN\", \"thread_ts\": \"1649188470.319769\"}], \"has_more\": false, \"total_count\": 1, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t92",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "in:<@UZ2D7J19ILI> after:2022-02-24 agenc*",
+"response_format": "concise",
+"limit": 18,
+"include_bots": false
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t92",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1651708838.428729\", \"type\": \"message\", \"text\": \"some agency haha\", \"channel\": \"DU6RY8X4H\", \"user\": \"UMQQFP6BKKN\"}], \"has_more\": false, \"total_count\": 1, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t93",
+"name": "slack_get_message_metadata",
+"input": {
+"channel": "DU6RY8X4H",
+"ts": "1646173222.451519"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t93",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"id\": \"2648b5416563b3efe1a7c8342ded5676\", \"ts\": \"1646173222.451519\", \"channel_id\": \"DU6RY8X4H\", \"text\": \"we haven't paid for anything yet fyi\", \"user\": \"UMQQFP6BKKN\", \"thread_ts\": null, \"edited\": null, \"bot_id\": null, \"client_msg_id\": \"835aad20-09aa-47b7-a5b1-90e89463ee23\", \"permalink\": \"https://quillfern.slack.com/archives/DU6RY8X4H/p1646173222451519\", \"metadata\": {\"blocks\": [{\"block_id\": \"rna8\", \"elements\": [{\"elements\": [{\"text\": \"we haven't paid for anything yet fyi\", \"type\": \"text\"}], \"type\": \"rich_text_section\"}], \"type\": \"rich_text\"}], \"source_team\": \"TAA29N4F3\", \"team\": \"TAA29N4F3\", \"user_profile\": {\"avatar_hash\": \"<IMAGE_REDACTED>\", \"display_name\": \"Corey I. Combs\", \"first_name\": \"Corey I. Combs\", \"image_72\": \"<IMAGE_REDACTED>\", \"is_restricted\": false, \"is_ultra_restricted\": false, \"name\": \"Corey I. Combs\", \"real_name\": \"Corey I. Combs\", \"team\": \"TAA29N4F3\"}, \"user_team\": \"TAA29N4F3\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t94",
+"name": "slack_read_user_profile",
+"input": {
+"user_id": "me",
+"response_format": "concise"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t94",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"user\": {\"id\": \"UMQQFP6BKKN\", \"name\": \"\", \"real_name\": \"Corey I. Combs\", \"display_name\": \"\", \"email\": \"corey.combs2@gmail.com\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t95",
+"name": "gcal_search_events",
+"input": {
+"q": "Mathew C. Ford",
+"timeMin": "2022-03-19T00:00:00Z",
+"maxResults": 4
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t95",
+"content": [
+{
+"type": "text",
+"text": "{\"kind\": \"calendar#eventSearch\", \"items\": [], \"totalResults\": 0}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t96",
+"name": "gcal_search_events",
+"input": {
+"q": "Amber M. Olson",
+"timeMin": "2022-03-19T00:00:00Z",
+"maxResults": 4
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t96",
+"content": [
+{
+"type": "text",
+"text": "{\"kind\": \"calendar#eventSearch\", \"items\": [], \"totalResults\": 0}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t97",
+"name": "get_time",
+"input": {}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t97",
+"content": [
+{
+"type": "text",
+"text": "{\n  \"current_time\": \"2022-05-25T16:51:12Z\"\n}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t98",
+"name": "slack_conversations_add_message",
+"input": {
+"channel_id": "DU6RY8X4H",
+"content_type": "text/markdown",
+"payload": "Betty — I’d start Member Success in-house and hold off on new spend.\n\n**Triplebyte (engineering)** — We signed the **$15k, 12-month YC plan** Feb 18: 2 seats and 100 reachouts/month, not handpicked introductions. The two Triplebyte-formatted résumés you flagged fell short of Principal level (one listed just one job since 2018). They came before onboarding, so I can’t verify the source. We didn’t message anyone or copy/export profiles, and switched to agencies.\n\nYou wanted a refund, but [we hadn’t paid as of Mar 1](https://quillfern.slack.com/archives/DU6RY8X4H/p1646173222451519). I asked to unwind it Mar 13 and followed up Mar 23. Ryan offered a call or to start cancellation, then asked again for a call Apr 12. **No confirmed cancellation or refund.** Let’s check for later charges with AP and get the final balance in writing.\n\n**Outbound (Amber Olson)** — I asked David to vet the [Feb 25 pitch](https://quillfern.slack.com/archives/C031JSXGXQS/p1645815567401769): ~$500/role/month, up to ~$7,500 including success, about ¼ of agency cost. The **Mar 13 signed agreement** for outreach and templates supersedes that estimate: **$350–$750/month per assigned role**, set at kickoff, plus **3–5% of first-year salary** on hire. Total per role is capped at the **greater of $7,500 or 5% of that salary**. Ending it takes 14 business days’ written notice.\n\nWe discussed starting with Product, not Member Success. Kickoff was still unclear Mar 28. I can’t verify a candidate slate or a fee agreed for this role. Let’s get David’s take, sample profiles and exact rates before assigning it."
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t98",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"ts\": \"1653497482.000000\", \"channel\": \"DU6RY8X4H\", \"message\": {\"ts\": \"1653497482.000000\", \"type\": \"message\", \"text\": \"Betty \\u2014 I\\u2019d start Member Success in-house and hold off on new spend.\\n\\n**Triplebyte (engineering)** \\u2014 We signed the **$15k, 12-month YC plan** Feb 18: 2 seats and 100 reachouts/month, not handpicked introductions. The two Triplebyte-formatted r\\u00e9sum\\u00e9s you flagged fell short of Principal level (one listed just one job since 2018). They came before onboarding, so I can\\u2019t verify the source. We didn\\u2019t message anyone or copy/export profiles, and switched to agencies.\\n\\nYou wanted a refund, but [we hadn\\u2019t paid as of Mar 1](https://quillfern.slack.com/archives/DU6RY8X4H/p1646173222451519). I asked to unwind it Mar 13 and followed up Mar 23. Ryan offered a call or to start cancellation, then asked again for a call Apr 12. **No confirmed cancellation or refund.** Let\\u2019s check for later charges with AP and get the final balance in writing.\\n\\n**Outbound (Amber Olson)** \\u2014 I asked David to vet the [Feb 25 pitch](https://quillfern.slack.com/archives/C031JSXGXQS/p1645815567401769): ~$500/role/month, up to ~$7,500 including success, about \\u00bc of agency cost. The **Mar 13 signed agreement** for outreach and templates supersedes that estimate: **$350\\u2013$750/month per assigned role**, set at kickoff, plus **3\\u20135% of first-year salary** on hire. Total per role is capped at the **greater of $7,500 or 5% of that salary**. Ending it takes 14 business days\\u2019 written notice.\\n\\nWe discussed starting with Product, not Member Success. Kickoff was still unclear Mar 28. I can\\u2019t verify a candidate slate or a fee agreed for this role. Let\\u2019s get David\\u2019s take, sample profiles and exact rates before assigning it.\", \"channel\": \"DU6RY8X4H\", \"user\": \"UMQQFP6BKKN\"}, \"message_link\": \"https://quillfern.slack.com/archives/DU6RY8X4H/p1653497482000000\", \"message_context\": {\"message_ts\": \"1653497482.000000\", \"channel_id\": \"DU6RY8X4H\"}, \"channel_info\": {\"channel_id\": \"DU6RY8X4H\", \"name\": \"\", \"is_dm\": true, \"user\": \"UZ2D7J19ILI\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t99",
+"name": "slack_get_message_metadata",
+"input": {
+"channel": "DU6RY8X4H",
+"ts": "1653497482.000000"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t99",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"id\": \"26f518096e3f5263ae1201a9d3a0f783\", \"ts\": \"1653497482.000000\", \"channel_id\": \"DU6RY8X4H\", \"text\": \"Betty \\u2014 I\\u2019d start Member Success in-house and hold off on new spend.\\n\\n**Triplebyte (engineering)** \\u2014 We signed the **$15k, 12-month YC plan** Feb 18: 2 seats and 100 reachouts/month, not handpicked introductions. The two Triplebyte-formatted r\\u00e9sum\\u00e9s you f\n{\"…\"}\n"
+}
+]
+}
+]
+}
+}
+]

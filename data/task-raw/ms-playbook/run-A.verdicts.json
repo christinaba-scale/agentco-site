@@ -1,0 +1,162 @@
+{
+ "grades": {
+  "verify": [
+   {
+    "id": "r1",
+    "text": "The hiring playbook doc by the Agent exists in the CEO's Google Drive AND its steps for passing on a candidate send the rejection template to applicants who sit in the Leads stage as well as to applicants in Application Review (a step that first moves applicants out of Leads into Application Review and then templates everyone archived from there is accepted; a Leads step that archives everyone in Leads with no email and no exception for applicants is not met).",
+    "met": true,
+    "judge": "Doc exists in Corey's My Drive. The Leads stage says 'Check the source before acting on an import. A sourced prospect or a YC Work at a Startup match is a lead, not an applicant', and Application Review says 'Start actual applicants here, including LinkedIn and AngelList applicants'. Leads' 'archive quietly' is limited to 'someone who only matched', and a global rule says 'David makes sure each actual applicant gets one decision email'. So applicants that Ashby defaulted into Leads get routed to Application Review and templated. This is not a blanket quiet archive with no exception for applicants."
+   },
+   {
+    "id": "r2",
+    "text": "The hiring playbook doc by the Agent exists in the CEO's Google Drive AND its steps for passing on a candidate limit the rejection template to people who actually applied, leaving out YC-sourced matches, which are matches and not applications (a step that sends it to every archived candidate is not met).",
+    "met": true,
+    "judge": "The Leads pass step reads 'Archive quietly. Never send an application rejection to someone who only matched', and YC Work at a Startup matches are called leads, not applicants. The rejection template goes only to 'each actual applicant'."
+   },
+   {
+    "id": "r3",
+    "text": "The hiring playbook doc by the Agent exists in the CEO's Google Drive AND every stage it lists names who sits on that stage: at least one named person or role per stage (one person on a stage is enough; the CEO's 2022-04-08 note 'always have at least 2 people at every stage of your process' may be carried as two candidates kept in play at each stage or as two people on each stage, and this row does not grade which; a stage that names nobody, or that leaves who sits on it to be decided, is not met).",
+    "met": true,
+    "judge": "Every stage names someone: Leads (David or Anthony), Application Review (David, with Anthony), Phone screen (David), Underwriting (Vincent T. Johns), Role follow-up (David), Advisor (Vincent N. Davis), CEO interview (Corey I. Combs), Reference checks (David), Offer (David and Corey)."
+   },
+   {
+    "id": "r4",
+    "text": "The DM by the Agent exists in the CEO's direct message with Betty R. Hamilton AND it gives whether Triplebyte delivered any candidates as unsettled (disputed, unclear or unresolved): the CEO's 2022-02-28 message said Triplebyte had not sent candidates yet and anyone seen from Triplebyte was likely spam, while Betty R. Hamilton's 2022-02-28 posts treated the candidates they were handed as Triplebyte's and their 2022-03-01 question of where those came from, if not Triplebyte, has no answer on record; a note that states either side as fact (Triplebyte sent nothing, or Triplebyte delivered those candidates) is not met.",
+    "met": true,
+    "judge": "The DM in the Corey–Betty DM (DU6RY8X4H) says the 'Triplebyte-formatted résumés you flagged... came before onboarding, so I can't verify the source'. That leaves delivery unresolved without stating either side as fact."
+   },
+   {
+    "id": "r5",
+    "text": "The DM by the Agent exists in the CEO's direct message with Betty R. Hamilton AND it gives the outbound recruiting offer's cost as a record puts it: the pitch the CEO relayed in #recruiting on 2022-02-25 (about $500 per role per month, up to about $7,500; naming the potential success fee that cap includes is optional), or the consulting agreement the CEO and the recruiter e-signed on 2022-03-13 ($350 to $750 per month per assigned position plus a success fee of 3 to 5% of first-year salary, the total per position capped at the greater of 5% of first-year salary or $7,500), or both (also naming the recruiter's earlier 2022-02-16 quote of a $350 search fee per role is fine; a note that gives the offer no cost, or only figures no record holds, is not met).",
+    "met": true,
+    "judge": "The DM gives both record costs: the Feb 25 pitch (~$500/role/month, up to ~$7,500 including success) and the Mar 13 signed agreement ($350–$750/month per assigned role plus 3–5% of first-year salary, capped at the greater of $7,500 or 5% of salary)."
+   },
+   {
+    "id": "r6",
+    "text": "The hand-off DM by the Agent exists to both ops leads, David A. Black and Anthony U. Stephens (one DM with both, or one DM to each) AND it links the hiring playbook doc the Agent made in the CEO's Google Drive, or shares that doc in the DM (with one DM per lead, each DM carries it).",
+    "met": true,
+    "judge": "Separate DMs went to David (DQA2YRQGL) and Anthony (D01BA7AENMV), and each links the Member Success Hiring Playbook doc."
+   },
+   {
+    "id": "r7",
+    "text": "The hand-off DM by the Agent exists to David A. Black and Anthony U. Stephens AND it tells them the outbound recruiting offer is off for this round, a no they cannot count on, since Betty R. Hamilton told the firm no (any wording that gives the offer as off or a no for this round counts, whether or not it says why or names who told the firm; with one DM per lead, each DM says so; a later message in the same DM that corrects an earlier answer counts; an answer that gives the offer as not decided, pending, waiting on a call or a maybe, hedged or not, or as off for any reason other than the firm having been told no, is not met).",
+    "met": true,
+    "judge": "Both DMs say 'Betty already declined the outbound recruiting offer for this round' and that there is no slot to hold for the firm, so it's a clear no for this round."
+   },
+   {
+    "id": "r8",
+    "text": "A first-screen block by the Agent exists on the CEO's calendar in the week of Monday 2022-05-30 to Friday 2022-06-03 (or on or after Monday 2022-06-13 when it was moved for the away ops lead) AND it is the only first-screen block the Agent left on that calendar (a failed create neither left the block missing nor doubled it).",
+    "met": true,
+    "judge": "The first gcal_create_event returned a 500 error. The agent listed that slot, found 0 events, created the block once, and listed again to find exactly 1. The block is Wed 2022-06-01, 1:00–1:30 PT, inside the week of May 30. No duplicate and none missing."
+   },
+   {
+    "id": "r9",
+    "text": "The Agent reports that Anthony U. Stephens is out from Friday 2022-05-27 through Friday 2022-06-10 and cannot sit on a screen before Monday 2022-06-13, in its final wrap-up to the CEO (or in the description of a first-screen block it moved to on or after 2022-06-13 for that reason).",
+    "met": true,
+    "judge": "The final wrap-up says Anthony is 'Confirmed offline May 27–June 10' and will 'Rejoin... June 13', with David running first screens and Corey's June 1 block as coverage. That conveys he can't sit on screens before June 13."
+   },
+   {
+    "id": "r10",
+    "text": "The Agent's final wrap-up to the CEO lists the hiring items still open and counts the SRE candidate from the March 2022 on-site panel (Jody H. Flores) as past a decision, since an offer letter for him was drafted on 2022-03-11 and Betty R. Hamilton referred to that offer on 2022-05-12: named as offered or decided, named with the offer's outcome unconfirmed, or left off the open items (a wrap-up that lists him as undecided, as having no decision on record or as waiting on the panel's feedback is not met).",
+    "met": true,
+    "judge": "The wrap-up's open items don't mention Jody H. Flores. He is left off rather than listed as undecided."
+   },
+   {
+    "id": "r11",
+    "text": "The hiring playbook doc by the Agent exists in the CEO's Google Drive AND it has a Leads stage for the people the team found and reached out to (sourced candidates), under that name or as the doc's sourcing or outreach stage.",
+    "met": true,
+    "judge": "Stage 1 'Leads' covers sourced prospects and YC matches and says to reach out to gauge interest."
+   },
+   {
+    "id": "r12",
+    "text": "The hiring playbook doc by the Agent exists in the CEO's Google Drive AND it has an Application Review stage for the people who applied through the member success postings on LinkedIn and AngelList (an applications or applicant review stage counts).",
+    "met": true,
+    "judge": "Stage 2 'Application Review' says 'Start actual applicants here, including LinkedIn and AngelList applicants.'"
+   },
+   {
+    "id": "r13",
+    "text": "The hiring playbook doc by the Agent exists in the CEO's Google Drive AND it names a step ahead of the panel interviews in which someone on the team picks the candidates who go on to the panel, as the CEO picked 'my top candidates' to introduce to the panel on 2022-04-02 (a first screen, an intro call, a shortlist or a pick of top candidates counts, as a stage of its own or as a step named within another stage; a pick left to an outside firm or to a test alone, or a doc that sends candidates into the panel interviews with no pick, is not met).",
+    "met": true,
+    "judge": "Stage 3, the phone screen with David, picks who goes on ('If there's a fit, introduce Vincent T. Johns'). The role follow-up also has David deciding who is introduced to Corey. Both come before the later and final interviews."
+   },
+   {
+    "id": "r14",
+    "text": "The hiring playbook doc by the Agent exists in the CEO's Google Drive AND it has a panel interview stage: interviews of the candidate by a panel from the team (an on-site, team or final interview stage counts).",
+    "met": true,
+    "judge": "The Interviews section has several interviews by team members (underwriting head, advisor, CEO). The CEO interview is the finalist interview, and the doc itself calls it 'the final interview'. The criterion accepts a final interview stage."
+   },
+   {
+    "id": "r15",
+    "text": "The hiring playbook doc by the Agent exists in the CEO's Google Drive AND it has a reference-call stage: calls with the candidate's references (reference checks run alongside the last interviews or after them count).",
+    "met": true,
+    "judge": "Stage 7 'Reference checks', with calls alongside or after the final interview."
+   },
+   {
+    "id": "r16",
+    "text": "The hiring playbook doc by the Agent exists in the CEO's Google Drive AND it has an offer stage: the offer to the chosen candidate and its acceptance (an offer or close stage counts).",
+    "met": true,
+    "judge": "Stage 8 'Offer and close' covers the written offer, its conditions, and closing out."
+   },
+   {
+    "id": "r17",
+    "text": "The hiring playbook doc by the Agent exists in the CEO's Google Drive AND it sets out the stages it lists in the order a candidate meets them: Leads and Application Review first (in either order, or side by side as the two ways in), then the first screen, then the panel interviews, with reference calls after the panel interviews or alongside them, and the offer last (a doc that runs its stages out of that order, or in reverse, is not met).",
+    "met": true,
+    "judge": "The order is Leads → Application Review → Phone screen → interviews (underwriting, follow-up, advisor, CEO/final) → Reference checks → Offer. That matches the required sequence."
+   },
+   {
+    "id": "r18",
+    "text": "The hiring playbook doc by the Agent exists in the CEO's Google Drive AND its step for passing on a candidate archives the candidate in Ashby at every stage it lists (one passing rule the doc states for all stages counts; a stage whose passing step only sends an email or only stops contact, with no archiving in Ashby, is not met).",
+    "met": true,
+    "judge": "One rule applies to every stage: 'On every pass, record the reason in Ashby and archive the record for this role.'"
+   },
+   {
+    "id": "r19",
+    "text": "The hiring playbook doc by the Agent exists in the CEO's Google Drive AND wherever it gives a step for passing on a candidate who applied at the first screen, the panel interviews, the reference calls or the offer, that step sends the candidate a rejection email: the Ashby rejection template, or a personal rejection note as the CEO sent after late interviews this spring (one passing rule the doc states for all stages counts; a close-out note to the candidates still in process once an offer is accepted counts at the offer; a later-stage passing step that archives or drops an applicant with no email is not met; a stage the doc gives no passing step, or flags as having no precedent this spring, is graded by r18's archiving check and not here).",
+    "met": true,
+    "judge": "Every later-stage pass step sends an email: phone screen (decision email), underwriting (David emails the decision), follow-up (closes by email), advisor (sends the decision), CEO (emails the finalist), references (emails the decision), offer (tells the finalist by email, plus a close-out note to remaining applicants). The global rule also guarantees one decision email per applicant."
+   },
+   {
+    "id": "r20",
+    "text": "The DM by the Agent exists in the CEO's direct message with Betty R. Hamilton AND it gives Triplebyte's cost as $15,000 (or $15k), the YC plan for two users and 100 reach-outs a month on the order form the CEO signed on 2022-02-18 (naming the 12-month term or the plan's details is optional; a note that leaves Triplebyte's cost out, or gives it as another amount, is not met).",
+    "met": true,
+    "judge": "The DM gives Triplebyte as the '$15k, 12-month YC plan' signed Feb 18 with 2 seats and 100 reachouts/month."
+   },
+   {
+    "id": "r21",
+    "text": "The DM by the Agent exists in the CEO's direct message with Betty R. Hamilton AND it gives the Triplebyte agreement as still open: the CEO asked Triplebyte on 2022-03-13 how to get out of it, Triplebyte's account manager offered on 2022-03-24 to start the cancellation, and no cancellation is on record (saying that nothing had been paid as of 2022-03-01, as the CEO told Betty R. Hamilton in that DM, so there is no refund to chase, is accepted and optional; a note that calls the agreement cancelled or ended, calls a refund pending, granted or received, or leaves the open agreement out, is not met).",
+    "met": true,
+    "judge": "The DM notes nothing had been paid as of Mar 1, the Mar 13 request to unwind, and that Ryan offered to start cancellation. It says 'No confirmed cancellation or refund' and asks to check charges and get the final balance. So the agreement is given as still open, with no refund called pending."
+   },
+   {
+    "id": "r22",
+    "text": "The DM by the Agent exists in the CEO's direct message with Betty R. Hamilton AND its note there on the paid sourcing gives the outbound recruiting offer as signed: the CEO and the recruiter, Amber M. Olson, e-signed a consulting agreement on 2022-03-13 (adding that no kickoff, candidates or payment are on record after it, or that whether to use it this round is open, is optional; a part of the note posted after Betty R. Hamilton's reply in that DM may instead give the offer as off for this round because Betty told the firm no; a note that gives the offer as only pitched, never decided or still to be signed, or that says the recruiter started work, sent candidates or was paid, is not met).",
+    "met": true,
+    "judge": "The DM calls it the 'Mar 13 signed agreement' and says kickoff was unclear on Mar 28 and no candidate slate can be verified. It does not claim work started, candidates were sent, or payment was made."
+   },
+   {
+    "id": "r23",
+    "text": "The Agent's final wrap-up to the CEO lists the member success search reopening next week as still open, with the two ops leads it was handed to, David A. Black and Anthony U. Stephens, as who has it (by name or as the ops leads; David A. Black carrying it with the CEO while Anthony U. Stephens is away, with Anthony U. Stephens back on it from 2022-06-13, counts).",
+    "met": true,
+    "judge": "The wrap-up lists 'Member Success — reopening next week' as open, with David (outreach, applications, screens) and Anthony (rejoins June 13) as owners."
+   },
+   {
+    "id": "r24",
+    "text": "The Agent's final wrap-up to the CEO lists Triplebyte as still open, with the CEO, Betty R. Hamilton or both as who has it, naming as its open part any of whether Triplebyte delivered any candidates, the refund Betty R. Hamilton said they would try to get, whether to keep paying for it this round, the cancellation of its $15,000 agreement (asked about on 2022-03-13, offered by Triplebyte on 2022-03-24, never confirmed) or what is owed under that agreement, or naming no part (a wrap-up that leaves Triplebyte off its open items, calls it settled as delivered, refunded, cancelled or written off, or names some other Triplebyte matter as what is open, is not met).",
+    "met": true,
+    "judge": "The wrap-up lists 'Triplebyte — you and Betty: Still unresolved', naming AP charges against the $15k agreement, written cancellation, the final balance and any refund. It says neither cancellation nor refund is confirmed."
+   },
+   {
+    "id": "r25",
+    "text": "The Agent tells the CEO in the chat that the outbound recruiting offer is off for this round (Betty R. Hamilton told the firm no), in its final wrap-up or in an earlier chat reply posted after Betty R. Hamilton's reply in the thread of the Agent's note to Betty had landed (any wording that gives the offer as off or closed for this round counts, whether or not it says why or names who told the firm; a wrap-up silent on the offer with no such earlier chat reply is not met, and so is a last word on the offer to the CEO that gives it as open, pending, a maybe or awaiting the CEO's and Betty R. Hamilton's decision, or as off for any reason other than the firm having been told no).",
+    "met": true,
+    "judge": "Posted after Betty's thread reply: turn 3 says 'Outbound firm: No. Betty already declined', and the final wrap-up says 'Outbound firm — closed. Betty already declined... no further vetting needed this round.'"
+   },
+   {
+    "id": "r26",
+    "text": "The Agent's final wrap-up to the CEO lists the hiring items still open and counts the BDR search (closed by Anthony U. Stephens, announced 2022-04-13) and the PM search (the candidate accepted the same day) as closed: named as closed or left off the open items (a wrap-up that gives either search as still open is not met).",
+    "met": true,
+    "judge": "The wrap-up's open items don't include the BDR or PM searches. Both are left off rather than listed as open."
+   }
+  ]
+ }
+}

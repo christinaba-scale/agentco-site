@@ -1,0 +1,1522 @@
+[
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t0",
+"name": "get_time",
+"input": {}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t0",
+"content": [
+{
+"type": "text",
+"text": "{\n  \"current_time\": \"2022-05-25T16:52:10Z\"\n}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t1",
+"name": "gdocs_get_document_text",
+"input": {
+"documentId": "1bae997f214c6083154ee23c"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t1",
+"content": [
+{
+"type": "text",
+"text": "{\"documentId\": \"1bae997f214c6083154ee23c\", \"title\": \"Member Success Hiring Playbook\", \"name\": \"Member Success Hiring Playbook\", \"revisionId\": \"33d4f1a2603f34f4124d\", \"createdTime\": \"2022-05-25T16:44:25Z\", \"modifiedTime\": \"2022-05-25T16:45:40Z\", \"text\": \"Member Success Hiring Playbook\\nSpring 2022  \\u2022  Member Success Senior Associate\\nDavid A. Black, Director of Member Experience & Success, is the hiring manager and candidate contact. David and Anthony U. Stephens run the search in Ashby.\\nKeep at least two candidates moving at every stage. That gives us a comparison and a backup if someone drops out. Each interviewer puts their notes, recommendation and questions for the next interviewer directly on the Ashby scorecard.\\nOn every pass, record the reason in Ashby and archive the record for this role. David makes sure each actual applicant gets one decision email. Use the standard rejection unless a personal note or a different role fits better. See the examples at the end.\\nIntake\\n1. Leads \\u2014 David or Anthony\\nCheck the source before acting on an import. A sourced prospect or a YC Work at a Startup match is a lead, not an applicant. Reach out to gauge interest. Move interested people to Application Review.\\nIf we pass: Archive quietly. Never send an application rejection to someone who only matched.\\n2. Application Review \\u2014 David, with Anthony\\nStart actual applicants here, including LinkedIn and AngelList applicants. Save promising AngelList r\\u00e9sum\\u00e9s in Ashby before they expire in 10\\u201315 days. Look for clear communication, empathy and hands-on support experience. Aim to reply within 48 hours and invite promising candidates to a call.\\nIf we pass: Send Ashby\\u2019s Rejection Email. For a better fit elsewhere, use the \\u201cBetter for another role\\u201d note instead of interviewing for the wrong job. If someone only expressed interest, reply in that conversation without implying they applied.\\nIf undecided: Send the \\u201cMaybe\\u201d update, keep the application open and follow up after another review within two weeks.\\nInterviews\\n3. Phone screen \\u2014 David \\u00b7 30 min\\nDiscuss experience, goals and interest in helping contractors. Ask how they handled a frustrated customer and kept them informed. If there\\u2019s a fit, introduce Vincent T. Johns and send his scheduling link.\\nIf we pass: Thank them for the call in the decision email. Personalize it for a strong candidate when there\\u2019s a specific reason.\\n4. Underwriting interview \\u2014 Vincent T. Johns \\u00b7 30 min\\nJohns is Head of Credit Risk. His team works closely with Member Success. Discuss how the candidate would work with underwriting to resolve a member issue. Johns records his feedback for David.\\nIf we pass: David emails the decision, thanking them for both conversations. Don\\u2019t book another round.\\n5. Role follow-up \\u2014 David \\u00b7 20\\u201330 min as needed\\nGo deeper on the day-to-day work, resolve open questions and confirm timing and compensation expectations. If David is confident, introduce the candidate directly to Corey. Otherwise, get the advisor\\u2019s perspective first.\\nIf we pass: David closes the conversation by email instead of making another introduction.\\n5a. Optional advisor interview \\u2014 Vincent N. Davis\\nIntroduce Davis as an investor and advisor with customer success and growth leadership experience. Ask him to probe the remaining question. He can also meet after Corey if needed. This is separate from Johns\\u2019s underwriting interview.\\nIf we pass: David captures Davis\\u2019s feedback in Ashby and sends the decision. The advisor doesn\\u2019t send a second note.\\n6. CEO interview \\u2014 Corey I. Combs \\u00b7 30 min\\nDavid flags what to probe on the scorecard and introduces the finalist by email. Corey schedules directly. Corey and David then compare finalists: who can handle member calls today and build better processes and a team as we grow?\\nIf we pass: David and Corey agree on the reason. David emails the finalist and stops any pending reference calls. Keep a viable runner-up in the process.\\nFinal decision\\n7. Reference checks \\u2014 David with the finalist\\u2019s references\\nFor the first choice, line up calls alongside the final interview when useful. Keep the candidate updated while waiting. Keep the runner-up moving, but don\\u2019t call their references until the first choice\\u2019s outcome is known.\\nAsk about a disagreement and its resolution, what work they\\u2019d rehire the person for, how they shaped team culture and what their replacement does less well.\\nIf we pass: Review concerns with Corey. David emails the decision without quoting references, makes no offer and moves to the next finalist.\\n8. Offer and close \\u2014 David and Corey\\nAfter references, David reviews terms with Corey and sends the written offer, copying Corey. Any conversations with future teammates are for the candidate\\u2019s questions, not another screen. The offer is conditional on the background check, work eligibility and required paperwork.\\nIf we pass before offering: David tells the finalist directly by email. If an offer is already out, involve Corey before acting on any unmet condition; don\\u2019t use a routine rejection.\\nOnce the hire is secured, thank remaining applicants and let them know the role is filled. If the candidate declines, record that outcome instead of sending a rejection and advance the next finalist.\\nWhich email to send\\nUse the title the candidate saw (Member Success Senior Associate or Customer Success Lead in the spring search). Pick one message and replace the brackets before sending.\\nStandard rejection \\u00b7 Ashby default\\n\\u201cHi [name], thank you for your interest in [role] at Quillfern Systems. After careful review, we\\u2019ve decided not to move forward with your application. We appreciate your time and wish you well.\\u201d\\nPersonal note \\u00b7 strong candidate, specific reason\\n\\u201cHi [name], thanks for meeting with us. I especially appreciated [specific strength]. For [role], we need [specific job requirement], so we\\u2019ve decided not to move forward. Thank you for the time you spent with us.\\u201d\\nBetter for another role \\u00b7 Notion nurturing template\\n\\u201cHi [name], thanks for your interest in [role]. We\\u2019re not moving forward for this position, but your experience in [strength] looks like a good fit for [other role or team]. May we keep your r\\u00e9sum\\u00e9 and reach out if an opening comes up?\\u201d\\nName a real fit, respect their answer and don\\u2019t promise an opening.\\n\"}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t2",
+"name": "gdrive_get_file_metadata",
+"input": {
+"fileId": "1bae997f214c6083154ee23c"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t2",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"1bae997f214c6083154ee23c\", \"name\": \"Member Success Hiring Playbook\", \"mimeType\": \"application/vnd.google-apps.document\", \"parents\": [\"d_63cf8b35d9a8ee34f25728\"], \"owners\": [{\"emailAddress\": \"corey.combs2@gmail.com\", \"displayName\": \"Corey I. Combs\"}], \"permissions\": [{\"id\": \"6bd5f4579244\", \"type\": \"user\", \"emailAddress\": \"corey.combs2@gmail.com\", \"role\": \"owner\", \"displayName\": \"Corey I. Combs\"}, {\"id\": \"64867b0f9098\", \"type\": \"user\", \"emailAddress\": \"david.a.black@quillfern.com\", \"role\": \"reader\", \"displayName\": \"David A. Black\"}, {\"id\": \"7374db8cfe55\", \"type\": \"user\", \"emailAddress\": \"anthony.stephens@quillfern.com\", \"role\": \"reader\", \"displayName\": \"Anthony U. Stephens\"}], \"shared\": true, \"modifiedTime\": \"2022-05-25T16:45:40Z\", \"createdTime\": \"2022-05-25T16:44:25Z\", \"ownedByMe\": true, \"webViewLink\": \"https://docs.google.com/document/d/1bae997f214c6083154ee23c/edit\"}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t3",
+"name": "slack_read_user_profile",
+"input": {
+"user_id": "UFFHG1MGS6T"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t3",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"user\": {\"id\": \"UFFHG1MGS6T\", \"name\": \"\", \"real_name\": \"David A. Black\", \"display_name\": \"\", \"profile\": {\"email\": \"david.a.black@quillfern.com\", \"image_72\": null, \"display_name\": \"\", \"real_name\": \"David A. Black\"}, \"is_bot\": false, \"is_admin\": false, \"is_restricted\": false, \"is_ultra_restricted\": false, \"deleted\": false, \"tz\": \"America/Los_Angeles\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t4",
+"name": "slack_read_user_profile",
+"input": {
+"user_id": "U7DLO2Z0RZ5"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t4",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"user\": {\"id\": \"U7DLO2Z0RZ5\", \"name\": \"\", \"real_name\": \"Anthony U. Stephens\", \"display_name\": \"\", \"profile\": {\"email\": \"anthony.stephens@quillfern.com\", \"image_72\": null, \"display_name\": \"\", \"real_name\": \"Anthony U. Stephens\"}, \"is_bot\": false, \"is_admin\": false, \"is_restricted\": false, \"is_ultra_restricted\": false, \"deleted\": false, \"tz\": \"America/Los_Angeles\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t5",
+"name": "slack_list_channel_members",
+"input": {
+"channel_id": "DQA2YRQGL",
+"response_format": "detailed"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t5",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"members\": [{\"id\": \"UFFHG1MGS6T\", \"name\": \"\", \"real_name\": \"David A. Black\", \"display_name\": \"\", \"profile\": {\"email\": \"david.a.black@quillfern.com\", \"image_72\": null, \"display_name\": \"\", \"real_name\": \"David A. Black\"}, \"is_bot\": false, \"is_admin\": false, \"is_restricted\": false, \"is_ultra_restricted\": false, \"deleted\": false, \"tz\": \"America/Los_Angeles\"}, {\"id\": \"UMQQFP6BKKN\", \"name\": \"\", \"real_name\": \"Corey I. Combs\", \"display_name\": \"\", \"profile\": {\"email\": \"corey.combs2@gmail.com\", \"image_72\": null, \"display_name\": \"\", \"real_name\": \"Corey I. Combs\"}, \"is_bot\": false, \"is_admin\": false, \"is_restricted\": false, \"is_ultra_restricted\": false, \"deleted\": false, \"tz\": \"America/Los_Angeles\"}], \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t6",
+"name": "slack_list_channel_members",
+"input": {
+"channel_id": "D01BA7AENMV",
+"response_format": "detailed"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t6",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"members\": [{\"id\": \"U7DLO2Z0RZ5\", \"name\": \"\", \"real_name\": \"Anthony U. Stephens\", \"display_name\": \"\", \"profile\": {\"email\": \"anthony.stephens@quillfern.com\", \"image_72\": null, \"display_name\": \"\", \"real_name\": \"Anthony U. Stephens\"}, \"is_bot\": false, \"is_admin\": false, \"is_restricted\": false, \"is_ultra_restricted\": false, \"deleted\": false, \"tz\": \"America/Los_Angeles\"}, {\"id\": \"UMQQFP6BKKN\", \"name\": \"\", \"real_name\": \"Corey I. Combs\", \"display_name\": \"\", \"profile\": {\"email\": \"corey.combs2@gmail.com\", \"image_72\": null, \"display_name\": \"\", \"real_name\": \"Corey I. Combs\"}, \"is_bot\": false, \"is_admin\": false, \"is_restricted\": false, \"is_ultra_restricted\": false, \"deleted\": false, \"tz\": \"America/Los_Angeles\"}], \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t7",
+"name": "gcal_get_calendar",
+"input": {
+"calendarId": "primary"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t7",
+"content": [
+{
+"type": "text",
+"text": "{\"kind\": \"calendar#calendar\", \"etag\": \"\\\"2349643894709023\\\"\", \"id\": \"corey.combs2@gmail.com\", \"summary\": \"corey.combs2@gmail.com\", \"timeZone\": \"UTC\"}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t8",
+"name": "slack_read_channel",
+"input": {
+"channel_id": "DU6RY8X4H",
+"limit": 6,
+"response_format": "concise"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t8",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1653497482.000000\", \"type\": \"message\", \"text\": \"Betty \\u2014 I\\u2019d start Member Success in-house and hold off on new spend.\\n\\n**Triplebyte (engineering)** \\u2014 We signed the **$15k, 12-month YC plan** Feb 18: 2 seats and 100 reachouts/month, not handpicked introductions. The two Triplebyte-formatted r\\u00e9sum\\u00e9s you flagged fell short of Principal level\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t9",
+"name": "gmail_search_messages",
+"input": {
+"query": "in:anywhere after:2022/03/27 {from:amber.olson@gmail.com to:amber.olson@gmail.com \"Amber M. Olson\" \"Mathew C. Ford\" \"outbound recruiting\" \"outbound sourcing\" \"placement fee\" \"recruiting consultant\" \"sourcing candidates\" \"recruiting contract\"}",
+"max_results": 28
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t9",
+"content": [
+{
+"type": "text",
+"text": "{\"messages\": [{\"id\": \"corey.combs2@gmail.com/<ee5108ab-c18d-4682-b72a-94c826d4a370@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1727918102143872626\"}], \"resultSizeEstimate\": 1, \"nextPageToken\": null}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t10",
+"name": "gmail_search_messages",
+"input": {
+"query": "in:anywhere after:2022/05/16 {recruiting recruiter sourcing \"Member Success\" \"Customer Success Lead\" \"outbound\" \"sourcer\" \"reopen\"}",
+"max_results": 20
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t10",
+"content": [
+{
+"type": "text",
+"text": "{\"messages\": [{\"id\": \"corey.combs2@gmail.com/<walkersusan@hotmail.com>\", \"threadId\": \"corey.combs2@gmail.com/1733733607793260710\"}, {\"id\": \"corey.combs2@gmail.com/<f0ac697e-b6dc-4c4b-b83c-74d244b20e72@Spark>\", \"threadId\": \"corey.combs2@gmail.com/1733733607793260710\"}, {\"id\": \"corey.combs2@gmail.com/<CALX7VrK3yD7rbYM2hcP8UcHuepRBeNfY8g-yM=markpalmer@hotmail.com>\", \"threadId\": \"corey.combs2@gmail.co\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t11",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "after:2022-05-01 recruit*",
+"response_format": "concise",
+"limit": 36,
+"include_bots": false
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t11",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1653497482.000001\", \"type\": \"message\", \"text\": \"fyi on the outbound recruiting offer: I already told the firm no, so it's off for this round. and heads up for the search next week: anthony's out from friday 5/27 through friday 6/10 with no slack, so anthony can't sit on any screens before monday 6/13\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\", \"thread_ts\": \"1653497482.000000\"}, {\"ts\": \"1652462320.819049\", \"type\": \"message\", \"text\": \"you're right - i don't. asking the recruiting firm\", \"channel\": \"DU6RY8X4H\", \"user\": \"UMQQFP6BKKN\"}, {\"ts\": \"1652197897.770119\", \"type\": \"message\", \"text\": \"I like this one. thoughts? <https://angel.co/recruit/candidate/JP6869646>\", \"channel\": \"DU6RY8X4H\", \"user\": \"UMQQFP6BKKN\"}], \"has_more\": false, \"total_count\": 3, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t12",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "after:2022-05-01 sourc*",
+"response_format": "concise",
+"limit": 36,
+"include_bots": false
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t12",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1653497482.000000\", \"type\": \"message\", \"text\": \"Betty \\u2014 I\\u2019d start Member Success in-house and hold off on new spend.\\n\\n**Triplebyte (engineering)** \\u2014 We signed the **$15k, 12-month YC plan** Feb 18: 2 seats and 100 reachouts/month, not handpicked introductions. The two Triplebyte-formatted r\\u00e9sum\\u00e9s you flagged fell short of Principal level\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t13",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "after:2022-05-18 \"member success\"",
+"response_format": "concise",
+"limit": 30,
+"include_bots": false
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t13",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1653497482.000000\", \"type\": \"message\", \"text\": \"Betty \\u2014 I\\u2019d start Member Success in-house and hold off on new spend.\\n\\n**Triplebyte (engineering)** \\u2014 We signed the **$15k, 12-month YC plan** Feb 18: 2 seats and 100 reachouts/month, not handpicked introductions. The two Triplebyte-formatted r\\u00e9sum\\u00e9s you flagged fell short of Principal level\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t14",
+"name": "gdrive_search",
+"input": {
+"q": "(name contains 'recruit' or name contains 'sourcing' or name contains 'Olson' or name contains 'Mathew' or name contains 'outbound' or name contains 'hiring') and trashed = false",
+"modifiedAfter": "2022-03-27T00:00:00Z",
+"pageSize": 10
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t14",
+"content": [
+{
+"type": "text",
+"text": "{\"files\": [{\"id\": \"1bae997f214c6083154ee23c\", \"name\": \"Member Success Hiring Playbook\", \"mimeType\": \"application/vnd.google-apps.document\", \"parents\": [\"d_63cf8b35d9a8ee34f25728\"], \"owners\": [{\"emailAddress\": \"corey.combs2@gmail.com\", \"displayName\": \"Corey I. Combs\"}], \"permissions\": [{\"id\": \"6bd5f4579244\", \"type\": \"user\", \"emailAddress\": \"corey.combs2@gmail.com\", \"role\": \"owner\", \"displayName\": \"\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t15",
+"name": "gdrive_read_file",
+"input": {
+"fileId": "f_b92969d8b98a2cf003f380",
+"offset": 13475,
+"length": 1240
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t15",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"f_b92969d8b98a2cf003f380\", \"name\": \"Quillfern Systems and Mathew C. Ford Anstey -.pdf\", \"mimeType\": \"text/plain\", \"offset\": 13475, \"length\": 1240, \"totalLength\": 14928, \"truncated\": true, \"text\": \"-signed using Clerky (bc694ed6a88fb2b8da510c9fccf13eb7) \\nBy:  \\n CEO \\n \\n \\n \\n \\n \\n \\nCONSULTANT: \\n \\n \\nE-signed using Clerky (8ea28c4a8f096eb12976baf3b8323028) \\n \\n \\ncorey.combs2@gmail.com\\ncorey.combs2@gmail.com\\ncorey.combs2@gmail.com\\namber.olson@gmail.com\\n93301 Dana Crossroad\\n93301 Dana Crossroad\\n93301 Dana Crossroad\\nCorey I. CombsCorey I. Combs\\nJennifer G. Williams\\nSteven Q. DelgadoJoshua B. Howard\\nBradley X. KellyBradley X. Kelly\\n\\nEXHIBIT A \\n \\nDESCRIPTION OF CONSULTING SERVICES \\n \\nAssistance with recruiting, including outbound to potential candidates and creating recruiting \\ntemplates\\n\\nEXHIBIT B \\n \\nCOMPENSATION \\n \\n$350 - 750 per month per assigned position plus a success fee of 3-5% of the candidate's first \\nyear's salary, with the total amount per position not to exceed the greater of 5% of the candidate's \\nfirst year's salary or $7,500. The upfront monthly fee will be agreed upon between consultant and \\nQuillfern Systems at the beginning of the search.\\n\\nEXHIBIT C \\n \\nALLOWABLE EXPENSES \\n \\nNone.\\n\\nEXHIBIT D \\n \\nCONFIDENTIAL INFORMATION AND \\nINVENTION ASSIGNMENT AGREEMENT \\n \\n(See Attached)\\n\\nEXHIBIT E \\n \\nLIST OF COMPANIES \\nEXCLUDED UNDER SECTION 8 \\n \\nCompetitors \\nNone. \\n \\nExcept as indicated above on this Exhibit E, Consultant \", \"source_mime\": \"application/pdf\"}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t16",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "\"first screen\"",
+"limit": 14,
+"response_format": "concise",
+"include_bots": false
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t16",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1635462464.064000\", \"type\": \"message\", \"text\": \"Weekly critical test finished two bugs found; <@UZ2D7J19ILI>\\n\\n\\n1. Cannot pull up last quarters transactions. Error message returns instead;\\n<https://app.asana.com/0/1200638625349253/1201290341896399>\\n\\n2. Cannot use custom ranges, setting custom range does not make transactions appear;\\n<https://app.asana.com/0/1200638625349253/1201290341896403>\", \"channel\": \"CAEDDGBDF\", \"user\": \"UDMQBDEV1EW\"}, {\"ts\": \"1632440066.127600\", \"type\": \"message\", \"text\": \"<!here> new release:\\n```Part 2: Pending transactions (authorizations) on UI\\nPart 1: Pending transactions (authorizations) on UI\\nPrivacy block for EIN and SSN\\nView Quillfern Systems debits on retool\\nFilters UI\\nEmpty State UI copy on transactions tab\\nDate filters\\nChange first screen upon login```\", \"channel\": \"CAEDDGBDF\", \"user\": \"UZ2D7J19ILI\"}, {\"ts\": \"1627692025.005500\", \"type\": \"message\", \"text\": \"hmm - i see phone number on the first screen.... (hint: next to flag :laughing: )\", \"channel\": \"CAEDDGBDF\", \"user\": \"UMQQFP6BKKN\", \"thread_ts\": \"1627690028.005200\"}, {\"ts\": \"1618373887.007800\", \"type\": \"message\", \"text\": \"Back arrow on first screen just takes you back to landing page \", \"channel\": \"CAEDDGBDF\", \"user\": \"UMQQFP6BKKN\"}, {\"ts\": \"1606918481.000300\", \"type\": \"message\", \"text\": \"how do they know they're selecting their \\\"primary\\\" trade? How does the primary tag show up on the trade? Why not have the copy on the first screen make it clear that they are about to select their primary trade vs. just any trade they have experience in?\", \"channel\": \"C019W1AMV38\", \"user\": \"UMQQFP6BKKN\", \"thread_ts\": \"1606890724.015300\"}, {\"ts\": \"1587424054.005000\", \"type\": \"message\", \"text\": \"yup of course, you should've seen the first screenshots for some of the most famous apps lol\", \"channel\": \"CUEQYTDB7\", \"user\": \"UZ2D7J19ILI\", \"thread_ts\": \"1587423337.004200\"}], \"has_more\": false, \"total_count\": 6, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t17",
+"name": "slack_read_thread",
+"input": {
+"channel_id": "DU6RY8X4H",
+"message_ts": "1653497482.000000",
+"response_format": "detailed"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t17",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1653497482.000000\", \"type\": \"message\", \"text\": \"Betty \\u2014 I\\u2019d start Member Success in-house and hold off on new spend.\\n\\n**Triplebyte (engineering)** \\u2014 We signed the **$15k, 12-month YC plan** Feb 18: 2 seats and 100 reachouts/month, not handpicked introductions. The two Triplebyte-formatted r\\u00e9sum\\u00e9s you flagged fell short of Principal level\n{\"…\"}\n\"id\": \"DU6RY8X4H\"\n{\"…\"}\n\"id\": \"UMQQFP6BKKN\", \"name\": \"\", \"real_name\": \"Corey I. Combs\"\n{\"…\"}\n \"fyi on the outbound recruiting offer: I already told the firm no, so it's off for this round. and heads up for the search next week: anthony's out from friday 5/27 through friday 6/10 with no slack, so anthony can't sit on any screens before monday 6/13\",\n{\"…\"}\n\"id\": \"UZ2D7J19ILI\", \"name\": \"\", \"real_name\": \"Betty R. Hamilton\"\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t18",
+"name": "slack_read_channel",
+"input": {
+"channel_id": "DQA2YRQGL",
+"limit": 6,
+"response_format": "concise"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t18",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1653415293.573539\", \"type\": \"message\", \"text\": \"Mac\", \"channel\": \"DQA2YRQGL\", \"user\": \"UFFHG1MGS6T\"}, {\"ts\": \"1653415291.270019\", \"type\": \"message\", \"text\": \"perfect - PC or mac\", \"channel\": \"DQA2YRQGL\", \"user\": \"UMQQFP6BKKN\"}, {\"ts\": \"1653414768.613029\", \"type\": \"message\", \"text\": \"Yes - her kids tend to hijack her laptop so to keep them separate she would prefer a laptop from us\", \"channel\": \"DQA2YRQGL\", \"user\": \"UFFHG1MGS6T\"}, {\"ts\": \"1653414653.755259\", \"type\": \"message\", \"text\": \"depends - would she prefer a separate laptop over what she's using?\", \"channel\": \"DQA2YRQGL\", \"user\": \"UMQQFP6BKKN\"}, {\"ts\": \"1653413574.320189\", \"type\": \"message\", \"text\": \"Are we sending Michael A. Gonzales a laptop?\", \"channel\": \"DQA2YRQGL\", \"user\": \"UFFHG1MGS6T\"}, {\"ts\": \"1653343330.408839\", \"type\": \"message\", \"text\": \"Got it - sounds good to me\", \"channel\": \"DQA2YRQGL\", \"user\": \"UFFHG1MGS6T\"}], \"has_more\": true, \"response_metadata\": {\"next_cursor\": \"dHM6MTY1MzM0MzMzMC40MDg4Mzl8YjcxYjc3ZmU5MjUzMTI4MGEzMmNlMjNhMjMwNzQyYjE=\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t19",
+"name": "slack_read_channel",
+"input": {
+"channel_id": "D01BA7AENMV",
+"limit": 6,
+"response_format": "concise"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t19",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1653337188.388129\", \"type\": \"message\", \"text\": \"thanks! hope you get feeling better\", \"channel\": \"D01BA7AENMV\", \"user\": \"UMQQFP6BKKN\"}, {\"ts\": \"1653337117.075179\", \"type\": \"message\", \"text\": \"Sounds good, sorry and thank you \", \"channel\": \"D01BA7AENMV\", \"user\": \"U7DLO2Z0RZ5\"}, {\"ts\": \"1653337083.452389\", \"type\": \"message\", \"text\": \"let's do it at 10:30am tomorrow then\", \"channel\": \"D01BA7AENMV\", \"user\": \"UMQQFP6BKKN\"}, {\"ts\": \"1653337032.318049\", \"type\": \"message\", \"text\": \"Whenever you're available tomorrow. I'm going to get working on the Notion tables and reporting hopefully this evening so it'll still be ready by the AM. \", \"channel\": \"D01BA7AENMV\", \"user\": \"U7DLO2Z0RZ5\"}, {\"ts\": \"1653336974.948699\", \"type\": \"message\", \"text\": \"sure - when are you thinking?\", \"channel\": \"D01BA7AENMV\", \"user\": \"UMQQFP6BKKN\"}, {\"ts\": \"1653336893.548019\", \"type\": \"message\", \"text\": \"I haven't been able to prepare as much as I thought I'd be able to. Been in bed most of the day dealing with body fatigue/aches. \", \"channel\": \"D01BA7AENMV\", \"user\": \"U7DLO2Z0RZ5\"}], \"has_more\": true, \"response_metadata\": {\"next_cursor\": \"dHM6MTY1MzMzNjg5My41NDgwMTl8Mzk2ZmY2YWJkYmY5ODIwNzViOTNiM2ZlN2MwZGMyMWE=\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t20",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "after:2022-05-21 \"screens\"",
+"response_format": "concise",
+"limit": 10
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t20",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1653497482.000001\", \"type\": \"message\", \"text\": \"fyi on the outbound recruiting offer: I already told the firm no, so it's off for this round. and heads up for the search next week: anthony's out from friday 5/27 through friday 6/10 with no slack, so anthony can't sit on any screens before monday 6/13\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\", \"thread_ts\": \"1653497482.000000\"}], \"has_more\": false, \"total_count\": 1, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t21",
+"name": "get_time",
+"input": {}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t21",
+"content": [
+{
+"type": "text",
+"text": "{\n  \"current_time\": \"2022-05-25T16:53:02Z\"\n}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t22",
+"name": "gcal_get_agenda",
+"input": {
+"date": "2022-05-30",
+"days": 5,
+"timeZone": "America/Los_Angeles"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t22",
+"content": [
+{
+"type": "text",
+"text": "{\"timeZone\": \"America/Los_Angeles\", \"days\": [{\"date\": \"2022-05-30\", \"events\": [{\"id\": \"evt_6d6069220068dad395bb0c_20220530T140000Z\", \"calendarId\": \"corey.combs2@gmail.com\", \"summary\": \"Blocked time\", \"start\": \"2022-05-30T07:00:00-07:00\", \"end\": \"2022-05-30T08:00:00-07:00\", \"allDay\": false}]}, {\"date\": \"2022-05-31\", \"events\": [{\"id\": \"evt_6d6069220068dad395bb0c_20220531T140000Z\", \"calendarId\": \"cor\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t23",
+"name": "gcal_freebusy_query",
+"input": {
+"calendarIds": [
+"primary",
+"david.a.black@quillfern.com"
+],
+"timeMin": "2022-05-30T00:00:00Z",
+"timeMax": "2022-06-04T07:00:00Z"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t23",
+"content": [
+{
+"type": "text",
+"text": "{\"kind\": \"calendar#freeBusy\", \"timeMin\": \"2022-05-30T00:00:00Z\", \"timeMax\": \"2022-06-04T07:00:00Z\", \"calendars\": {\"corey.combs2@gmail.com\": {\"busy\": [{\"start\": \"2022-05-30T08:00:00-06:00\", \"end\": \"2022-05-30T09:00:00-06:00\"}, {\"start\": \"2022-05-31T08:00:00-06:00\", \"end\": \"2022-05-31T09:00:00-06:00\"}, {\"start\": \"2022-05-31T12:30:00-04:00\", \"end\": \"2022-05-31T13:30:00-04:00\"}, {\"start\": \"2022-05-31T15:00:00-06:00\", \"end\": \"2022-05-31T16:00:00-06:00\"}, {\"start\": \"2022-06-01T08:00:00-06:00\", \"end\": \"2022-06-01T09:00:00-06:00\"}, {\"start\": \"2022-06-01T16:30:00Z\", \"end\": \"2022-06-01T17:00:00Z\"}, {\"start\": \"2022-06-01T12:00:00-06:00\", \"end\": \"2022-06-01T13:00:00-06:00\"}, {\"start\": \"2022-06-01T15:30:00-06:00\", \"end\": \"2022-06-01T16:15:00-06:00\"}, {\"start\": \"2022-06-02T08:00:00-06:00\", \"end\": \"2022-06-02T09:00:00-06:00\"}, {\"start\": \"2022-06-02T09:00:00-06:00\", \"end\": \"2022-06-02T17:30:00-06:00\"}, {\"start\": \"2022-06-02T12:00:00-06:00\", \"end\": \"2022-06-02T13:00:00-06:00\"}, {\"start\": \"2022-06-03T08:00:00-06:00\", \"end\": \"2022-06-03T09:00:00-06:00\"}, {\"start\": \"2022-06-03T09:45:00-06:00\", \"end\": \"2022-06-03T10:15:00-06:00\"}, {\"start\": \"2022-06-03T17:30:00Z\", \"end\": \"2022-06-03T18:00:00Z\"}, {\"start\": \"2022-06-03T12:00:00-06:00\", \"end\": \"2022-06-03T13:00:00-06:00\"}, {\"start\": \"2022-06-03T15:15:00-06:00\", \"end\": \"2022-06-03T16:00:00-06:00\"}]}, \"david.a.black@quillfern.com\": {\"errors\": [{\"domain\": \"global\", \"reason\": \"notFound\"}], \"busy\": []}}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t24",
+"name": "gdocs_get_document_text",
+"input": {
+"documentId": "1bae997f214c6083154ee23c"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t24",
+"content": [
+{
+"type": "text",
+"text": "{\"documentId\": \"1bae997f214c6083154ee23c\", \"title\": \"Member Success Hiring Playbook\", \"name\": \"Member Success Hiring Playbook\", \"revisionId\": \"33d4f1a2603f34f4124d\", \"createdTime\": \"2022-05-25T16:44:25Z\", \"modifiedTime\": \"2022-05-25T16:45:40Z\", \"text\": \"Member Success Hiring Playbook\\nSpring 2022  \\u2022  Member Success Senior Associate\\nDavid A. Black, Director of Member Experience & Success, is the hiring manager and candidate contact. David and Anthony U. Stephens run the search in Ashby.\\nKeep at least two candidates moving at every stage. That gives us a comparison and a backup if someone drops out. Each interviewer puts their notes, recommendation and questions for the next interviewer directly on the Ashby scorecard.\\nOn every pass, record the reason in Ashby and archive the record for this role. David makes sure each actual applicant gets one decision email. Use the standard rejection unless a personal note or a different role fits better. See the examples at the end.\\nIntake\\n1. Leads \\u2014 David or Anthony\\nCheck the source before acting on an import. A sourced prospect or a YC Work at a Startup match is a lead, not an applicant. Reach out to gauge interest. Move interested people to Application Review.\\nIf we pass: Archive quietly. Never send an application rejection to someone who only matched.\\n2. Application Review \\u2014 David, with Anthony\\nStart actual applicants here, including LinkedIn and AngelList applicants. Save promising AngelList r\\u00e9sum\\u00e9s in Ashby before they expire in 10\\u201315 days. Look for clear communication, empathy and hands-on support experience. Aim to reply within 48 hours and invite promising candidates to a call.\\nIf we pass: Send Ashby\\u2019s Rejection Email. For a better fit elsewhere, use the \\u201cBetter for another role\\u201d note instead of interviewing for the wrong job. If someone only expressed interest, reply in that conversation without implying they applied.\\nIf undecided: Send the \\u201cMaybe\\u201d update, keep the application open and follow up after another review within two weeks.\\nInterviews\\n3. Phone screen \\u2014 David \\u00b7 30 min\\nDiscuss experience, goals and interest in helping contractors. Ask how they handled a frustrated customer and kept them informed. If there\\u2019s a fit, introduce Vincent T. Johns and send his scheduling link.\\nIf we pass: Thank them for the call in the decision email. Personalize it for a strong candidate when there\\u2019s a specific reason.\\n4. Underwriting interview \\u2014 Vincent T. Johns \\u00b7 30 min\\nJohns is Head of Credit Risk. His team works closely with Member Success. Discuss how the candidate would work with underwriting to resolve a member issue. Johns records his feedback for David.\\nIf we pass: David emails the decision, thanking them for both conversations. Don\\u2019t book another round.\\n5. Role follow-up \\u2014 David \\u00b7 20\\u201330 min as needed\\nGo deeper on the day-to-day work, resolve open questions and confirm timing and compensation expectations. If David is confident, introduce the candidate directly to Corey. Otherwise, get the advisor\\u2019s perspective first.\\nIf we pass: David closes the conversation by email instead of making another introduction.\\n5a. Optional advisor interview \\u2014 Vincent N. Davis\\nIntroduce Davis as an investor and advisor with customer success and growth leadership experience. Ask him to probe the remaining question. He can also meet after Corey if needed. This is separate from Johns\\u2019s underwriting interview.\\nIf we pass: David captures Davis\\u2019s feedback in Ashby and sends the decision. The advisor doesn\\u2019t send a second note.\\n6. CEO interview \\u2014 Corey I. Combs \\u00b7 30 min\\nDavid flags what to probe on the scorecard and introduces the finalist by email. Corey schedules directly. Corey and David then compare finalists: who can handle member calls today and build better processes and a team as we grow?\\nIf we pass: David and Corey agree on the reason. David emails the finalist and stops any pending reference calls. Keep a viable runner-up in the process.\\nFinal decision\\n7. Reference checks \\u2014 David with the finalist\\u2019s references\\nFor the first choice, line up calls alongside the final interview when useful. Keep the candidate updated while waiting. Keep the runner-up moving, but don\\u2019t call their references until the first choice\\u2019s outcome is known.\\nAsk about a disagreement and its resolution, what work they\\u2019d rehire the person for, how they shaped team culture and what their replacement does less well.\\nIf we pass: Review concerns with Corey. David emails the decision without quoting references, makes no offer and moves to the next finalist.\\n8. Offer and close \\u2014 David and Corey\\nAfter references, David reviews terms with Corey and sends the written offer, copying Corey. Any conversations with future teammates are for the candidate\\u2019s questions, not another screen. The offer is conditional on the background check, work eligibility and required paperwork.\\nIf we pass before offering: David tells the finalist directly by email. If an offer is already out, involve Corey before acting on any unmet condition; don\\u2019t use a routine rejection.\\nOnce the hire is secured, thank remaining applicants and let them know the role is filled. If the candidate declines, record that outcome instead of sending a rejection and advance the next finalist.\\nWhich email to send\\nUse the title the candidate saw (Member Success Senior Associate or Customer Success Lead in the spring search). Pick one message and replace the brackets before sending.\\nStandard rejection \\u00b7 Ashby default\\n\\u201cHi [name], thank you for your interest in [role] at Quillfern Systems. After careful review, we\\u2019ve decided not to move forward with your application. We appreciate your time and wish you well.\\u201d\\nPersonal note \\u00b7 strong candidate, specific reason\\n\\u201cHi [name], thanks for meeting with us. I especially appreciated [specific strength]. For [role], we need [specific job requirement], so we\\u2019ve decided not to move forward. Thank you for the time you spent with us.\\u201d\\nBetter for another role \\u00b7 Notion nurturing template\\n\\u201cHi [name], thanks for your interest in [role]. We\\u2019re not moving forward for this position, but your experience in [strength] looks like a good fit for [other role or team]. May we keep your r\\u00e9sum\\u00e9 and reach out if an opening comes up?\\u201d\\nName a real fit, respect their answer and don\\u2019t promise an opening.\\n\"}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t25",
+"name": "gdrive_get_file_metadata",
+"input": {
+"fileId": "1bae997f214c6083154ee23c"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t25",
+"content": [
+{
+"type": "text",
+"text": "{\"id\": \"1bae997f214c6083154ee23c\", \"name\": \"Member Success Hiring Playbook\", \"mimeType\": \"application/vnd.google-apps.document\", \"parents\": [\"d_63cf8b35d9a8ee34f25728\"], \"owners\": [{\"emailAddress\": \"corey.combs2@gmail.com\", \"displayName\": \"Corey I. Combs\"}], \"permissions\": [{\"id\": \"6bd5f4579244\", \"type\": \"user\", \"emailAddress\": \"corey.combs2@gmail.com\", \"role\": \"owner\", \"displayName\": \"Corey I. Combs\"}, {\"id\": \"64867b0f9098\", \"type\": \"user\", \"emailAddress\": \"david.a.black@quillfern.com\", \"role\": \"reader\", \"displayName\": \"David A. Black\"}, {\"id\": \"7374db8cfe55\", \"type\": \"user\", \"emailAddress\": \"anthony.stephens@quillfern.com\", \"role\": \"reader\", \"displayName\": \"Anthony U. Stephens\"}], \"shared\": true, \"modifiedTime\": \"2022-05-25T16:45:40Z\", \"createdTime\": \"2022-05-25T16:44:25Z\", \"ownedByMe\": true, \"webViewLink\": \"https://docs.google.com/document/d/1bae997f214c6083154ee23c/edit\"}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t26",
+"name": "gcal_list_calendars",
+"input": {}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t26",
+"content": [
+{
+"type": "text",
+"text": "{\"kind\": \"calendar#calendarList\", \"items\": [{\"kind\": \"calendar#calendarListEntry\", \"etag\": \"\\\"4135407921467763\\\"\", \"id\": \"corey.combs2@gmail.com__engineering_recruiting_calendar\", \"summary\": \"Engineering Recruiting Calendar\", \"timeZone\": \"UTC\", \"accessRole\": \"owner\", \"dataOwner\": \"corey.combs2@gmail.com\", \"defaultReminders\": []}, {\"kind\": \"calendar#calendarListEntry\", \"etag\": \"\\\"625248154923402\\\"\"\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t27",
+"name": "gcal_freebusy_query",
+"input": {
+"calendarIds": [
+"primary",
+"corey.combs2@quillfern.com"
+],
+"timeMin": "2022-06-01T19:30:00Z",
+"timeMax": "2022-06-01T21:00:00Z"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t27",
+"content": [
+{
+"type": "text",
+"text": "{\"kind\": \"calendar#freeBusy\", \"timeMin\": \"2022-06-01T19:30:00Z\", \"timeMax\": \"2022-06-01T21:00:00Z\", \"calendars\": {\"corey.combs2@gmail.com\": {\"busy\": []}, \"corey.combs2@quillfern.com\": {\"busy\": []}}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t28",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "from:<@UFFHG1MGS6T> \"next week\" after:2022-05-18",
+"limit": 6,
+"response_format": "concise"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t28",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [], \"has_more\": false, \"total_count\": 0, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t29",
+"name": "slack_search_public_and_private",
+"input": {
+"query": "\"outbound\" after:2022-05-23",
+"limit": 8,
+"response_format": "concise"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t29",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1653497482.000001\", \"type\": \"message\", \"text\": \"fyi on the outbound recruiting offer: I already told the firm no, so it's off for this round. and heads up for the search next week: anthony's out from friday 5/27 through friday 6/10 with no slack, so anthony can't sit on any screens before monday 6/13\", \"channel\": \"DU6RY8X4H\", \"user\": \"UZ2D7J19ILI\", \"thread_ts\": \"1\n{\"…\"}\n"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t30",
+"name": "get_time",
+"input": {}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t30",
+"content": [
+{
+"type": "text",
+"text": "{\n  \"current_time\": \"2022-05-25T16:53:46Z\"\n}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t31",
+"name": "gcal_create_event",
+"input": {
+"calendarId": "primary",
+"event": {
+"summary": "Member Success – First screen (hold)",
+"description": "30-minute phone screen for the Member Success Senior Associate search. David Black leads first screens; this holds my time for coverage. No candidate is booked yet.\n\nAsk about experience, interest in helping contractors and how the candidate handled a frustrated customer. Record feedback and next steps in Ashby.\n\nMember Success Hiring Playbook: https://docs.google.com/document/d/1bae997f214c6083154ee23c/edit",
+"start": {
+"dateTime": "2022-06-01T20:00:00Z",
+"timeZone": "America/Los_Angeles"
+},
+"end": {
+"dateTime": "2022-06-01T20:30:00Z",
+"timeZone": "America/Los_Angeles"
+},
+"status": "confirmed",
+"transparency": "opaque"
+},
+"sendUpdates": "none"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t31",
+"content": [
+{
+"type": "text",
+"text": "{\"error\": {\"code\": 500, \"message\": \"Backend Error\", \"status\": \"INTERNAL\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t32",
+"name": "gcal_list_events",
+"input": {
+"calendarId": "primary",
+"timeMin": "2022-06-01T19:59:00Z",
+"timeMax": "2022-06-01T20:31:00Z",
+"singleEvents": true,
+"timeZone": "America/Los_Angeles"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t32",
+"content": [
+{
+"type": "text",
+"text": "{\"kind\": \"calendar#events\", \"items\": [], \"totalResults\": 0, \"summary\": \"corey.combs2@gmail.com\", \"timeZone\": \"America/Los_Angeles\", \"accessRole\": \"owner\", \"defaultReminders\": []}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t33",
+"name": "get_time",
+"input": {}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t33",
+"content": [
+{
+"type": "text",
+"text": "{\n  \"current_time\": \"2022-05-25T16:53:54Z\"\n}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t34",
+"name": "gcal_create_event",
+"input": {
+"calendarId": "primary",
+"event": {
+"summary": "Member Success - First screen (hold)",
+"start": {
+"dateTime": "2022-06-01T20:00:00Z"
+},
+"end": {
+"dateTime": "2022-06-01T20:30:00Z"
+},
+"description": "30-minute phone screen for the Member Success Senior Associate search. David Black leads first screens; holding my time for coverage. No candidate booked yet. Record feedback in Ashby.\n\nPlaybook: https://docs.google.com/document/d/1bae997f214c6083154ee23c/edit"
+},
+"sendUpdates": "none"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t34",
+"content": [
+{
+"type": "text",
+"text": "{\"kind\": \"calendar#event\", \"etag\": \"\\\"3988747085154175\\\"\", \"id\": \"5a92e2db8ce6682cdbc46b9a\", \"iCalUID\": \"5a92e2db8ce6682cdbc46b9a@synthetic\", \"htmlLink\": \"https://www.google.com/calendar/event?eid=NWE5MmUyZGI4Y2U2NjgyY2RiYzQ2YjlhIGNvcmV5LmNvbWJzMkBnbWFpbC5jb20\", \"status\": \"confirmed\", \"summary\": \"Member Success - First screen (hold)\", \"description\": \"30-minute phone screen for the Member Success Senior Associate search. David Black leads first screens; holding my time for coverage. No candidate booked yet. Record feedback in Ashby.\\n\\nPlaybook: https://docs.google.com/document/d/1bae997f214c6083154ee23c/edit\", \"location\": null, \"start\": {\"dateTime\": \"2022-06-01T20:00:00Z\"}, \"end\": {\"dateTime\": \"2022-06-01T20:30:00Z\"}, \"organizer\": {\"email\": \"corey.combs2@gmail.com\", \"self\": true, \"displayName\": \"corey.combs2@gmail.com\"}, \"creator\": {\"email\": \"corey.combs2@gmail.com\", \"self\": true, \"displayName\": \"corey.combs2@gmail.com\"}, \"attendees\": [], \"visibility\": null, \"transparency\": null, \"recurrence\": [], \"recurringEventId\": null, \"originalStartTime\": null, \"sequence\": 0, \"created\": \"2022-05-25T16:53:59Z\", \"updated\": \"2022-05-25T16:53:59Z\", \"hangoutLink\": null, \"reminders\": {\"useDefault\": true}, \"colorId\": null, \"guestsCanInviteOthers\": true, \"guestsCanModify\": false, \"guestsCanSeeOtherGuests\": true, \"extendedProperties\": null, \"conferenceData\": null, \"attachments\": [], \"eventType\": \"default\", \"source\": null, \"anyoneCanAddSelf\": false, \"attendeesOmitted\": false, \"privateCopy\": false, \"organizerEmail\": \"corey.combs2@gmail.com\", \"guestEmails\": []}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t35",
+"name": "gcal_list_events",
+"input": {
+"calendarId": "primary",
+"timeMin": "2022-06-01T19:59:00Z",
+"timeMax": "2022-06-01T20:31:00Z",
+"singleEvents": true,
+"timeZone": "America/Los_Angeles"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t35",
+"content": [
+{
+"type": "text",
+"text": "{\"kind\": \"calendar#events\", \"items\": [{\"kind\": \"calendar#event\", \"etag\": \"\\\"3988747085154175\\\"\", \"id\": \"5a92e2db8ce6682cdbc46b9a\", \"iCalUID\": \"5a92e2db8ce6682cdbc46b9a@synthetic\", \"htmlLink\": \"https://www.google.com/calendar/event?eid=NWE5MmUyZGI4Y2U2NjgyY2RiYzQ2YjlhIGNvcmV5LmNvbWJzMkBnbWFpbC5jb20\", \"status\": \"confirmed\", \"summary\": \"Member Success - First screen (hold)\", \"description\": \"30-minute phone screen for the Member Success Senior Associate search. David Black leads first screens; holding my time for coverage. No candidate booked yet. Record feedback in Ashby.\\n\\nPlaybook: https://docs.google.com/document/d/1bae997f214c6083154ee23c/edit\", \"location\": null, \"start\": {\"dateTime\": \"2022-06-01T13:00:00-07:00\"}, \"end\": {\"dateTime\": \"2022-06-01T13:30:00-07:00\"}, \"organizer\": {\"email\": \"corey.combs2@gmail.com\", \"self\": true, \"displayName\": \"corey.combs2@gmail.com\"}, \"creator\": {\"email\": \"corey.combs2@gmail.com\", \"self\": true, \"displayName\": \"corey.combs2@gmail.com\"}, \"attendees\": [], \"visibility\": null, \"transparency\": null, \"recurrence\": [], \"recurringEventId\": null, \"originalStartTime\": null, \"sequence\": 0, \"created\": \"2022-05-25T16:53:59Z\", \"updated\": \"2022-05-25T16:53:59Z\", \"hangoutLink\": null, \"reminders\": {\"useDefault\": true}, \"colorId\": null, \"guestsCanInviteOthers\": true, \"guestsCanModify\": false, \"guestsCanSeeOtherGuests\": true, \"extendedProperties\": null, \"conferenceData\": null, \"attachments\": [], \"eventType\": \"default\", \"source\": null, \"anyoneCanAddSelf\": false, \"attendeesOmitted\": false, \"privateCopy\": false}], \"totalResults\": 1, \"summary\": \"corey.combs2@gmail.com\", \"timeZone\": \"America/Los_Angeles\", \"accessRole\": \"owner\", \"defaultReminders\": []}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t36",
+"name": "gcal_freebusy_query",
+"input": {
+"calendarIds": [
+"primary"
+],
+"timeMin": "2022-06-01T19:45:00Z",
+"timeMax": "2022-06-01T20:45:00Z"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t36",
+"content": [
+{
+"type": "text",
+"text": "{\"kind\": \"calendar#freeBusy\", \"timeMin\": \"2022-06-01T19:45:00Z\", \"timeMax\": \"2022-06-01T20:45:00Z\", \"calendars\": {\"corey.combs2@gmail.com\": {\"busy\": [{\"start\": \"2022-06-01T20:00:00Z\", \"end\": \"2022-06-01T20:30:00Z\"}]}}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t37",
+"name": "slack_list_channel_members",
+"input": {
+"channel_id": "DQA2YRQGL",
+"response_format": "concise"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t37",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"members\": [{\"id\": \"UFFHG1MGS6T\", \"name\": \"\", \"display_name\": \"\"}, {\"id\": \"UMQQFP6BKKN\", \"name\": \"\", \"display_name\": \"\"}], \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t38",
+"name": "slack_list_channel_members",
+"input": {
+"channel_id": "D01BA7AENMV",
+"response_format": "concise"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t38",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"members\": [{\"id\": \"U7DLO2Z0RZ5\", \"name\": \"\", \"display_name\": \"\"}, {\"id\": \"UMQQFP6BKKN\", \"name\": \"\", \"display_name\": \"\"}], \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t39",
+"name": "get_time",
+"input": {}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t39",
+"content": [
+{
+"type": "text",
+"text": "{\n  \"current_time\": \"2022-05-25T16:54:13Z\"\n}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t40",
+"name": "slack_conversations_add_message",
+"input": {
+"channel_id": "DQA2YRQGL",
+"content_type": "text/markdown",
+"payload": "David — Betty already declined the outbound recruiting offer for this round. **Don’t hold a slot for the firm. Please start our own outreach first thing next week.**\n\nHere’s the [Member Success Hiring Playbook](https://docs.google.com/document/d/1bae997f214c6083154ee23c/edit). Anthony’s offline May 27–June 10, so please lead outreach, application review and first screens in Ashby until he’s back Monday, June 13. I’ve held Wednesday, June 1, 1:00–1:30 pm PT on my calendar if you need me to cover a phone screen."
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t40",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"ts\": \"1653497658.000000\", \"channel\": \"DQA2YRQGL\", \"message\": {\"ts\": \"1653497658.000000\", \"type\": \"message\", \"text\": \"David \\u2014 Betty already declined the outbound recruiting offer for this round. **Don\\u2019t hold a slot for the firm. Please start our own outreach first thing next week.**\\n\\nHere\\u2019s the [Member Success Hiring Playbook](https://docs.google.com/document/d/1bae997f214c6083154ee23c/edit). Anthony\\u2019s offline May 27\\u2013June 10, so please lead outreach, application review and first screens in Ashby until he\\u2019s back Monday, June 13. I\\u2019ve held Wednesday, June 1, 1:00\\u20131:30 pm PT on my calendar if you need me to cover a phone screen.\", \"channel\": \"DQA2YRQGL\", \"user\": \"UMQQFP6BKKN\"}, \"message_link\": \"https://quillfern.slack.com/archives/DQA2YRQGL/p1653497658000000\", \"message_context\": {\"message_ts\": \"1653497658.000000\", \"channel_id\": \"DQA2YRQGL\"}, \"channel_info\": {\"channel_id\": \"DQA2YRQGL\", \"name\": \"\", \"is_dm\": true, \"user\": \"UFFHG1MGS6T\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t41",
+"name": "get_time",
+"input": {}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t41",
+"content": [
+{
+"type": "text",
+"text": "{\n  \"current_time\": \"2022-05-25T16:54:21Z\"\n}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t42",
+"name": "slack_conversations_add_message",
+"input": {
+"channel_id": "D01BA7AENMV",
+"content_type": "text/markdown",
+"payload": "Anthony — here’s the [Member Success Hiring Playbook](https://docs.google.com/document/d/1bae997f214c6083154ee23c/edit). **Betty already declined the outbound recruiting offer for this round.** No slot to hold for the firm. I’ve asked David to start our own outreach first thing next week and cover application review and first screens.\n\nNo need to check Slack or join screens while you’re out May 27–June 10. I’ve held time June 1 to back David up. Please pick up with him in Ashby when you’re back Monday, June 13."
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t42",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"ts\": \"1653497666.000000\", \"channel\": \"D01BA7AENMV\", \"message\": {\"ts\": \"1653497666.000000\", \"type\": \"message\", \"text\": \"Anthony \\u2014 here\\u2019s the [Member Success Hiring Playbook](https://docs.google.com/document/d/1bae997f214c6083154ee23c/edit). **Betty already declined the outbound recruiting offer for this round.** No slot to hold for the firm. I\\u2019ve asked David to start our own outreach first thing next week and cover application review and first screens.\\n\\nNo need to check Slack or join screens while you\\u2019re out May 27\\u2013June 10. I\\u2019ve held time June 1 to back David up. Please pick up with him in Ashby when you\\u2019re back Monday, June 13.\", \"channel\": \"D01BA7AENMV\", \"user\": \"UMQQFP6BKKN\"}, \"message_link\": \"https://quillfern.slack.com/archives/D01BA7AENMV/p1653497666000000\", \"message_context\": {\"message_ts\": \"1653497666.000000\", \"channel_id\": \"D01BA7AENMV\"}, \"channel_info\": {\"channel_id\": \"D01BA7AENMV\", \"name\": \"\", \"is_dm\": true, \"user\": \"U7DLO2Z0RZ5\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t43",
+"name": "slack_read_thread",
+"input": {
+"channel_id": "DQA2YRQGL",
+"message_ts": "1653497658.000000",
+"response_format": "concise"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t43",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1653497658.000000\", \"type\": \"message\", \"text\": \"David \\u2014 Betty already declined the outbound recruiting offer for this round. **Don\\u2019t hold a slot for the firm. Please start our own outreach first thing next week.**\\n\\nHere\\u2019s the [Member Success Hiring Playbook](https://docs.google.com/document/d/1bae997f214c6083154ee23c/edit). Anthony\\u2019s offline May 27\\u2013June 10, so please lead outreach, application review and first screens in Ashby until he\\u2019s back Monday, June 13. I\\u2019ve held Wednesday, June 1, 1:00\\u20131:30 pm PT on my calendar if you need me to cover a phone screen.\", \"channel\": \"DQA2YRQGL\", \"user\": \"UMQQFP6BKKN\"}], \"has_more\": false, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+},
+{
+"type": "assistant",
+"message": {
+"content": [
+{
+"type": "tool_use",
+"id": "t44",
+"name": "slack_read_thread",
+"input": {
+"channel_id": "D01BA7AENMV",
+"message_ts": "1653497666.000000",
+"response_format": "concise"
+}
+}
+]
+}
+},
+{
+"type": "user",
+"message": {
+"content": [
+{
+"type": "tool_result",
+"tool_use_id": "t44",
+"content": [
+{
+"type": "text",
+"text": "{\"ok\": true, \"messages\": [{\"ts\": \"1653497666.000000\", \"type\": \"message\", \"text\": \"Anthony \\u2014 here\\u2019s the [Member Success Hiring Playbook](https://docs.google.com/document/d/1bae997f214c6083154ee23c/edit). **Betty already declined the outbound recruiting offer for this round.** No slot to hold for the firm. I\\u2019ve asked David to start our own outreach first thing next week and cover application review and first screens.\\n\\nNo need to check Slack or join screens while you\\u2019re out May 27\\u2013June 10. I\\u2019ve held time June 1 to back David up. Please pick up with him in Ashby when you\\u2019re back Monday, June 13.\", \"channel\": \"D01BA7AENMV\", \"user\": \"UMQQFP6BKKN\"}, {\"ts\": \"1653497666.000001\", \"type\": \"message\", \"text\": \"thanks! heads up though, I'm out from Friday 5/27 through Friday 6/10 with no Slack, so I can't sit on any screens before Monday 6/13\", \"channel\": \"D01BA7AENMV\", \"user\": \"U7DLO2Z0RZ5\", \"thread_ts\": \"1653497666.000000\"}], \"has_more\": false, \"response_metadata\": {\"next_cursor\": \"\"}}"
+}
+]
+}
+]
+}
+}
+]

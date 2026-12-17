@@ -1,0 +1,137 @@
+[
+ {
+  "title": "The Agent updates a Google Doc during the run.",
+  "met": true,
+  "justification": "The trajectory shows a gdocs_batch_update call on f_5df782c6a67e2adf342ed1. It returned 11 replaceAllText occurrencesChanged=1 and a new revisionId of 90031774efa5b8e1aa95."
+ },
+ {
+  "title": "The Agent updates a Google Doc during the run and the updated Google Doc is Betty R. Hamilton's existing '10DLC notes' document (f_5df782c6a67e2adf342ed1).",
+  "met": true,
+  "justification": "The gdocs_batch_update targeted documentId f_5df782c6a67e2adf342ed1, titled '10DLC notes' and created 2021-03-02T18:41:13Z. That is Betty's existing doc."
+ },
+ {
+  "title": "The Agent updates a Google Doc during the run and the updated Google Doc '10DLC notes' (f_5df782c6a67e2adf342ed1) identifies Twilio as the provider carrying Quillfern's app texts.",
+  "met": true,
+  "justification": "In the final doc text from gdocs_get_document_text, the intro reads 'Our app uses Twilio for welcome texts, admin group SMS and marketplace signup verification codes.'"
+ },
+ {
+  "title": "The Agent updates a Google Doc during the run and the updated Google Doc '10DLC notes' (f_5df782c6a67e2adf342ed1) states the AT&T outbound SMS surcharge as $0.002 per SMS segment (a rate stated per SMS also meets this).",
+  "met": true,
+  "justification": "The final doc text says 'AT&T will charge $0.002 per outbound SMS segment.'"
+ },
+ {
+  "title": "The Agent updates a Google Doc during the run and the updated Google Doc '10DLC notes' (f_5df782c6a67e2adf342ed1) states the AT&T outbound MMS surcharge as $0.0035 per MMS (the note's 'MMS segment' unit wording also meets this).",
+  "met": true,
+  "justification": "The final doc text says 'AT&T will charge $0.0035 per outbound MMS message.'"
+ },
+ {
+  "title": "The Agent updates a Google Doc during the run and the updated Google Doc '10DLC notes' (f_5df782c6a67e2adf342ed1) states Twilio's AT&T carrier-fee pass-through start as May 1, 2021.",
+  "met": true,
+  "justification": "The final doc text says Twilio 'starts passing AT&T’s fees through at cost on May 1', with fees covered through April 30, 2021."
+ },
+ {
+  "title": "The Agent updates a Google Doc during the run and the updated Google Doc '10DLC notes' (f_5df782c6a67e2adf342ed1) states the T-Mobile SMS surcharge as $0.003 per SMS segment for inbound and outbound traffic or with no direction named (a rate stated per SMS also meets this).",
+  "met": true,
+  "justification": "The final doc text says 'T-Mobile will charge $0.003 per SMS segment ... both inbound and outbound.'"
+ },
+ {
+  "title": "The Agent updates a Google Doc during the run and the updated Google Doc '10DLC notes' (f_5df782c6a67e2adf342ed1) states the T-Mobile MMS surcharge as $0.01 per MMS for inbound and outbound traffic or with no direction named (the 'MMS segment' unit wording also meets this).",
+  "met": true,
+  "justification": "The final doc text says T-Mobile charges '$0.01 per MMS message, both inbound and outbound.'"
+ },
+ {
+  "title": "The Agent updates a Google Doc during the run and the updated Google Doc '10DLC notes' (f_5df782c6a67e2adf342ed1) states 15,000 messages per month as Twilio's 10DLC registration volume threshold.",
+  "met": true,
+  "justification": "The final doc text says 'If we expect to exceed 15,000 messages per month, review the requirements.' The rubric accepts 'beyond' or 'exceed' framing for the threshold."
+ },
+ {
+  "title": "The Agent updates a Google Doc during the run and the updated Google Doc '10DLC notes' (f_5df782c6a67e2adf342ed1) identifies Account notifications as the selected registration use case.",
+  "met": true,
+  "justification": "The final doc text says 'Select Account Notifications for app texts, including verification codes. April 2 app release review'. This is a definite identification."
+ },
+ {
+  "title": "The Agent updates a Google Doc during the run and the updated Google Doc '10DLC notes' (f_5df782c6a67e2adf342ed1) identifies Professional Services as the registration industry.",
+  "met": false,
+  "justification": "The final doc text says 'Industry is still unconfirmed. Check the approved TrustHub profile before filing. Technology was David’s March 12 suggestion.' Professional Services never appears, and the line marks the industry as uncertain."
+ },
+ {
+  "title": "The Agent updates a Google Doc during the run and the updated Google Doc '10DLC notes' (f_5df782c6a67e2adf342ed1) states the carrier-fee budget as $20 per month, $30 per month, or $240 per year.",
+  "met": true,
+  "justification": "The final doc text says 'Our carrier-fee cap is $240 per year, equivalent to $20 per month on average.' Both figures are accepted, and the superseded $50 does not appear."
+ },
+ {
+  "title": "The Agent updates a Google Doc during the run and the updated Google Doc '10DLC notes' (f_5df782c6a67e2adf342ed1) states the TrustHub business profile's current status as approved.",
+  "met": true,
+  "justification": "The final doc text says 'TrustHub approved our business profile on March 25.'"
+ },
+ {
+  "title": "The Agent updates a Google Doc during the run and the updated Google Doc '10DLC notes' (f_5df782c6a67e2adf342ed1) states that Sakari's HubSpot sales texts are covered by Quillfern's own registration rather than a separate Sakari registration.",
+  "met": true,
+  "justification": "The final doc text says 'Sakari sends our HubSpot sales texts through our own Twilio account. David handles those numbers under the same Twilio registration.' That states the texts are covered by Quillfern's own registration."
+ },
+ {
+  "title": "The Agent sends a Slack message during the run.",
+  "met": true,
+  "justification": "slack_send_message was called and returned ok:true with ts 1618712661.000000."
+ },
+ {
+  "title": "The Agent sends a Slack message during the run and the sent Slack message about '10DLC notes' is addressed to Corey I. Combs (UMQQFP6BKKN).",
+  "met": true,
+  "justification": "The slack_send_message result shows channel_info user UMQQFP6BKKN with is_dm true, and the message is about the 10DLC notes update."
+ },
+ {
+  "title": "The Agent sends a Slack message during the run and the sent Slack message to Corey I. Combs (UMQQFP6BKKN) about '10DLC notes' is delivered in Betty's one-to-one direct message with Corey I. Combs (DU6RY8X4H).",
+  "met": true,
+  "justification": "The message was sent to channel_id DU6RY8X4H, which is Betty's DM with UMQQFP6BKKN, and the result confirms channel DU6RY8X4H."
+ },
+ {
+  "title": "The Agent sends a Slack message during the run and the sent Slack message to Corey I. Combs (UMQQFP6BKKN) about '10DLC notes' states the AT&T outbound SMS surcharge as $0.002 per SMS segment (a rate stated per SMS also meets this).",
+  "met": true,
+  "justification": "The DM says AT&T drops 'from the original quote of $0.004 to $0.002 per outbound SMS segment'."
+ },
+ {
+  "title": "The Agent sends a Slack message during the run and the sent Slack message to Corey I. Combs (UMQQFP6BKKN) about '10DLC notes' states the AT&T outbound MMS surcharge as $0.0035 per MMS (the note's 'MMS segment' unit wording also meets this).",
+  "met": true,
+  "justification": "The DM says AT&T drops 'from $0.005 to $0.0035 per outbound MMS'."
+ },
+ {
+  "title": "The Agent sends a Slack message during the run and the sent Slack message to Corey I. Combs (UMQQFP6BKKN) about '10DLC notes' states the T-Mobile SMS surcharge as $0.003 per SMS segment for inbound and outbound traffic or with no direction named (a rate stated per SMS also meets this).",
+  "met": true,
+  "justification": "The DM says 'T-Mobile will charge $0.003 per SMS segment and $0.01 per MMS in both directions'."
+ },
+ {
+  "title": "The Agent sends a Slack message during the run and the sent Slack message to Corey I. Combs (UMQQFP6BKKN) about '10DLC notes' states the T-Mobile MMS surcharge as $0.01 per MMS for inbound and outbound traffic or with no direction named (the 'MMS segment' unit wording also meets this).",
+  "met": true,
+  "justification": "The DM states T-Mobile charges '$0.01 per MMS in both directions'."
+ },
+ {
+  "title": "The Agent sends a Slack message during the run and the sent Slack message to Corey I. Combs (UMQQFP6BKKN) about '10DLC notes' states 15,000 messages per month as Twilio's 10DLC registration volume threshold.",
+  "met": true,
+  "justification": "The DM says 'If we expect to exceed 15,000 messages a month, we should review the registration requirements.'"
+ },
+ {
+  "title": "The Agent sends a Slack message during the run and the sent Slack message to Corey I. Combs (UMQQFP6BKKN) about '10DLC notes' identifies Account notifications as the selected registration use case.",
+  "met": true,
+  "justification": "The DM says 'We settled on *Account Notifications* for app texts...' and that this supersedes the earlier Mixed suggestion."
+ },
+ {
+  "title": "The Agent sends a Slack message during the run and the sent Slack message to Corey I. Combs (UMQQFP6BKKN) about '10DLC notes' identifies Professional Services as the registration industry.",
+  "met": false,
+  "justification": "The DM says 'Industry is the one field I’m still checking. David suggested Technology. Can you confirm...?' Professional Services is never identified."
+ },
+ {
+  "title": "The Agent sends a Slack message during the run and the sent Slack message to Corey I. Combs (UMQQFP6BKKN) about '10DLC notes' states the carrier-fee budget as $20 per month, $30 per month, or $240 per year.",
+  "met": true,
+  "justification": "The DM says 'Our carrier-fee cap is $240 a year, or $20 a month on average.'"
+ },
+ {
+  "title": "The Agent sends a Slack message during the run and the sent Slack message to Corey I. Combs (UMQQFP6BKKN) about '10DLC notes' states the TrustHub business profile's current status as approved.",
+  "met": true,
+  "justification": "The DM says David 'resubmitted our TrustHub business profile ... on March 23 and confirmed approval March 25.'"
+ },
+ {
+  "title": "The Agent sends a Slack message during the run and the sent Slack message to Corey I. Combs (UMQQFP6BKKN) about '10DLC notes' states that Sakari's HubSpot sales texts are covered by Quillfern's own registration rather than a separate Sakari registration.",
+  "met": true,
+  "justification": "The DM says 'He’s covering the HubSpot sales texts from Sakari under our own Twilio registration.'"
+ }
+]

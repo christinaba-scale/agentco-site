@@ -1,0 +1,8 @@
+{
+ "steps": [
+  {
+   "type": "prompt_agent",
+   "prompt": "My 10DLC notes doc in drive is out of date, I wrote it at the start of march. before I start on our registration can you update it so every line in it is right as of now, then DM corey what changed"
+  }
+ ]
+}
