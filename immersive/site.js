@@ -32,7 +32,7 @@ const TILES=[
   ['a01','Agent',1],['a02','Agent',1],['a03','Agent',1],['a04','Agent',1],['a05','Agent',1],
   ['a06','Agent',1],['a07','Agent',1],['a08','Agent',1],['a09','Agent',1]];
 const N=TILES.length, FIRST_AGENT=TILES.findIndex(t=>t[2]);
-const poster=id=>`assets/posters/${id}.${id[0]==='s'?'webp':'jpg'}`;
+const poster=id=>`immersive/assets/posters/${id}.${id[0]==='s'?'webp':'jpg'}`;
 // rows come from the repo's assets/data/leaderboard.js, which stays empty until results are locked
 const LBD=window.LEADERBOARD||{rows:[]},LBM=(LBD.metrics||['pass@1'])[0];
 const MODELS=(LBD.rows||[]).map(r=>[r.model,((r.scores||{})[LBM]||[0])[0]]).sort((x,y)=>y[1]-x[1]);
@@ -46,7 +46,7 @@ for(let i=0;i<N;i++){
 }
 const rowEls=MODELS.map(([name,k,lg],i)=>{
   const r=document.createElement('div');r.className='r';
-  r.innerHTML=`<span class="n">${String(i+1).padStart(2,'0')}</span><span class="nm">${lg?`<img class="lg" src="assets/logos/${lg}.svg" alt="">`:`<i class="lg">${name[0]}</i>`}${name}</span><span class="tr"><i class="b"></i></span><span class="v">0.0%</span>`;
+  r.innerHTML=`<span class="n">${String(i+1).padStart(2,'0')}</span><span class="nm">${lg?`<img class="lg" src="immersive/assets/logos/${lg}.svg" alt="">`:`<i class="lg">${name[0]}</i>`}${name}</span><span class="tr"><i class="b"></i></span><span class="v">0.0%</span>`;
   $('#rows').appendChild(r);
   return {el:r,bar:r.querySelector('.b'),val:r.querySelector('.v'),pct:k,last:-1};
 });
@@ -119,7 +119,7 @@ agent.addEventListener('click',openRes);
 agent.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&target<.98){e.preventDefault();openRes()}});
 let hovering=null,amb=-1;
 function play(t){
-  if(!t.video){const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.src=`assets/clips/${t.id}.mp4`;v.addEventListener('playing',()=>t.el.classList.add('play'));t.inner.appendChild(v);t.video=v}
+  if(!t.video){const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.src=`immersive/assets/clips/${t.id}.mp4`;v.addEventListener('playing',()=>t.el.classList.add('play'));t.inner.appendChild(v);t.video=v}
   const pr=t.video.play();if(pr)pr.catch(()=>{});
 }
 function stop(t){if(t.video){t.video.pause();t.el.classList.remove('play')}}

@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Design: the Figma frame "Desktop" (file Z8NmkZyeA615COq6UnBkTN, node 1:88), read on 13 Dec 2026.
+     The top bar, hero, pinned video panel and welcome section follow that frame. The scroll behaviour of the pinned panel
+     (the second sentence lighting up as the video grows to full screen) comes from the HTML prototype ~/Downloads/ent-atlas-homepage-1.html.
+     Everything from Results down holds this project's content in Figma's patterns, because the frame still shows its template's filler there. -->
+<title>Enterprise Atlas — Agentic Co.</title>
+<meta name="description" content="Benchmarking agents on real world enterprise workflows.">
+<!-- SHARE CARD: assets/img/share-card.png, 1200×630. Before launch, make og:image an absolute URL on the launch domain. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Enterprise Atlas — Agentic Co.">
+<meta property="og:description" content="Benchmarking agents on real world enterprise workflows.">
+<meta property="og:image" content="assets/img/share-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<!-- FONTS: the three families the Figma frame uses, loaded from Google Fonts. Before launch, self-host them in assets/fonts/ and drop these three lines. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/scale.css?v=20261216-15"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
+<link rel="stylesheet" href="assets/css/site.css?v=20261216-15">
+<link rel="stylesheet" href="assets/cam/floor.css?v=20261216-15">
+<link rel="stylesheet" href="assets/css/viz.css?v=20261216-15"><!-- shared layer for the PY9 components in assets/py9/ -->
+<!-- VIZ: timeline (CSS) -->
+<link rel="stylesheet" href="assets/css/viz-timeline.css?v=20261216-15">
+<!-- the example task (#task): the storybook, v3 -->
+<link rel="stylesheet" href="assets/css/viz-task-v3.css?v=20261216-15">
+<script>
+  document.documentElement.classList.add('js');
+  // ?still in the URL: every animation in its finished state, for screenshots (scale.css, site.js, viz-task-v3.js).
+  if (/[?&]still\b/.test(location.search)) document.documentElement.classList.add('still');
+  // Media slots call this from onerror when their file is missing, so the slot shows its label instead.
+  function slotEmpty(el) { var s = el.closest('.slot'); if (s) s.classList.add('empty'); }
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============================================================ TOP BAR (Figma 10:57 "Group 2 · White" and the link line 19:66).
+     On a white fade, 35% at the top to clear below (Christina, 2026-12-14; Figma has no fill): the mark left, the links right, slate or white by the section under them. Fixed over every panel. -->
+<header class="top">
+  <a class="top-home" href="https://labs.scale.com/" aria-label="Scale Labs"><span class="mark"></span></a>
+  <nav class="top-links" aria-label="Sections">
+    <a href="#results">Leaderboard</a>
+    <a class="ext" href="#">Blog</a><!-- TODO: blog URL -->
+    <a href="#findings">Results</a>
+    <a class="ext" href="#">Paper</a><!-- TODO: paper URL -->
+    <a href="#task">Tasks</a>
+    <a href="universe/index.html">Universe</a><!-- not in Figma: Christina, 2026-12-14 -->
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ============================================================ HERO (Figma 1:89 "Header section") -->
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <!-- The photo from the Figma frame, resized to 2560 px wide. Shown with reduced motion, or if the load-in video can't play. -->
+    <img src="assets/img/hero.jpg" alt="">
+    <!-- Load-in motion (Christina's ent_atlas_video.mp4: sound track removed, upscaled to 1920×1080 and sharpened): plays once on load and stops on its last frame.
+         The title and lines fade in as the video brightens to the photo. site.js section 6. -->
+    <video class="hero-intro" autoplay muted playsinline preload="auto" disablepictureinpicture>
+      <source src="assets/video/hero-intro.mp4" type="video/mp4">
+    </video>
+  </div>
+  <h1 class="hero-title">Enterprise Atlas <span>Agentic Co.</span></h1>
+  <div class="hero-foot">
+    <div>
+      <p class="voice">Would you hire this agent?</p>
+      <p class="voice">Benchmarking agents on real world enterprise workflows.</p>
+    </div>
+    <p class="hero-from">Real enterprise RL from <a href="https://labs.scale.com/"><img src="assets/brand/scale-logo-white.svg" width="77" height="15" alt="Scale Labs"></a></p>
+  </div>
+</section>
+
+<!-- ============================================================ PINNED VIDEO PANEL (Figma 1:97 "Offering section"). As the page scrolls, site.js grows the video and lights the second sentence, together. -->
+<section class="pin" id="pin">
+  <div class="pin-view">
+    <div class="pin-stage">
+      <div class="pin-copy">
+        <!-- The 41% figure and its source come from the design. Confirm both before launch.
+             The first sentence is plain, lit text that never animates. Only the line marked data-light lights up with the scroll.
+             Copy and layout follow Figma's redrawn Offering section (node 1:97, 2026-12-13). -->
+        <h2 class="typed">
+          <span class="line">Agents are now deployed</span>
+          <span class="line">in 41% of real companies.</span>
+          <span class="line l3" data-light>They’re tested in fake ones.</span>
+        </h2>
+      </div>
+      <div class="pin-slot">
+        <div class="pin-card">
+          <!-- The clip in Figma's "enterprise 1" layer: 1280×720, 10 s, H.264. The poster is its first frame. -->
+          <video autoplay loop muted playsinline preload="metadata" poster="assets/video/enterprise-poster.jpg">
+            <source src="assets/video/enterprise.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <p class="pin-src draft">From a Dec 2026 EY Survey</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ WELCOME (Figma 1:103 "Welcome section", redrawn 2026-12-14) -->
+<section class="panel welcome" id="welcome">
+  <div class="wrap">
+    <h2 class="welcome-h">Real work. Real failures.</h2>
+    <hr class="rule">
+    <div class="welcome-cols">
+      <div>
+        <p>With AI agents quickly becoming core infrastructure inside companies, how do we know we can trust an agent with all the end-to-end work of an actual employee?</p>
+        <p>Today’s benchmarks evaluate agents in simulated sandboxes or reconstructed worlds meant to serve as a proxy for real life. We treat those scores as a measure of confidence and deploy agents into production — even though nothing inside a real company is ever that clean, self-contained, or neatly defined.</p>
+        <p>Put that same agent inside a real company, and it stalls.</p>
+      </div>
+      <div>
+        <p>Real enterprise work is not a clean chain of API calls. In most companies, the answer sits in a thread reply three pages deep: the spreadsheet was wrong last quarter, the person who knew the rule left in March, sources disagree, and someone still has to track down a receipt across three Slack threads. Ambiguity and sprawling, long-horizon context aren’t edge cases — they are native to how real organizations actually run.</p>
+        <p>Agents are being deployed into these exact workspaces, yet enterprises have no way of measuring how they hold up under real-world complexity. Simulated tests mask the failure modes that matter most: losing the thread across months of scattered history, acting on stale records, or missing conflicting information.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ RESULTS -->
+<section class="panel" id="results">
+  <div class="wrap">
+    <h2 class="h2 reveal">Leaderboard.</h2>
+    <hr class="rule">
+    <div class="row">
+      <p class="aside draft">[One line on the metric: what a score of 50% means.]</p>
+      <div>
+        <!-- Rendered by assets/js/site.js from assets/data/leaderboard.js. Empty until results are locked. -->
+        <div class="lb-tabs" id="lbTabs" role="group" aria-label="Metric" hidden></div>
+        <div class="lb reveal" id="lb" aria-live="polite"></div>
+        <p class="lb-note small dim" id="lbNote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ THE BAND (Figma's "Image breaker section"): the universe still, full width. Clicks through to the viewer. -->
+<!-- SLOT universe-still: a still (or short loop) of the viewer's ridgeline. -->
+<a class="slot band" href="universe/index.html#world" aria-label="Explore the universe">
+  <img src="assets/img/universe-still.webp" alt="Ridgeline of records per person per month in the universe" loading="lazy" onerror="slotEmpty(this)">
+  <span class="slot-l"><b>Universe still</b><span>assets/img/universe-still.webp</span><span>1280:625 (about 2:1) · 2560×1250 · screenshot of universe/#world</span></span>
+</a>
+
+<!-- ============================================================ UNIVERSE -->
+<section class="panel cream" id="universe">
+  <div class="wrap">
+    <h2 class="h2 reveal">A company, frozen <span class="tail">in time.</span></h2>
+    <hr class="rule">
+    <!-- The numbers (moved here from #tests on 2026-12-16, Corey): records (the headline) plus the two counts stated nowhere else on the page.
+         People, apps and months are left to the timeline below, which shows each in full. Records, its subline and its unit squares come from
+         assets/py9/data.js (site.js section 8); tasks and tools keep their brackets until the results owner confirms them (hard rule 1). -->
+    <div class="cz-figs reveal">
+      <p class="cz-src">Counted from the published universe, frozen at 14 Jul 2025, 14:21 UTC</p>
+      <ul class="cz-stats">
+        <li class="cz-hero"><span class="cz-l">Records</span><b data-uni="records">[—]</b><span class="cz-units" data-units="records" aria-hidden="true"></span><small data-uni="recordsSub">[Dated and undated records, and the share attributed to a person.]</small></li>
+        <li><span class="cz-l">Tasks</span><b>[83]</b><small>[One line on the tasks.]</small></li>
+        <li><span class="cz-l">Tools</span><b>[~284]</b><small>[One line on the tools.]</small></li>
+      </ul>
+    </div>
+    <div class="row">
+      <p class="aside">A real company's workspace across <span data-uni="months">90</span> months, with consistent fake identities throughout. Every task runs inside it.</p>
+      <div class="tlv-how">
+        <p class="tlv-arc">It began with tradespeople, became a charge-card company, shut down in April 2024 and was rebuilt as an AI co-pilot for finance teams. The universe is cut at five moments along the way.</p>
+        <p class="dim">Pick a slice to see where the company stood then and what changed since the last one.</p>
+        <p class="small draft">[Story copy drafted from the records; data/legal review pending]</p>
+      </div>
+    </div>
+    <!-- TIMESLICES: the landing timeline (assets/py9/timeline.js), mounted hover-only by viz-timeline.js; it spans the full column below the aside. viz-timeline.js also adds the story panel (the active slice's chapter and the turns since the last slice) after the slice row. Records, tasks and tools sit above it (since 2026-12-16); people, months and apps are the timeline's own. -->
+    <div class="viz tlv" id="timeslices"></div>
+  </div>
+</section>
+
+<!-- ============================================================ INTERACTION SPACE ("what it tests"; its numbers moved to #universe on 2026-12-16)
+     The header, then the Cam at the content column's width. No scroll effect (dropped 2026-12-15, Corey). -->
+<section class="panel cz" id="tests">
+  <div class="wrap">
+    <!-- Header after the Cam's gallery page (eyebrow, headline, lede). -->
+    <div class="cz-hd">
+      <p class="cz-over">Interaction space</p>
+      <h2 class="h2 reveal">Real work <span class="tail">is messy.</span></h2>
+      <hr class="rule">
+      <p class="cz-lead">One day at the company, replayed. Every square is a real message, ticket or commit. Agents have to find their task inside all of this.</p>
+    </div>
+  </div>
+
+    <!-- The Security Cam (office floor), its files in assets/cam/ are the original, edited in place (assets/cam/README.md); mounted by site.js section 7. It replaces the planned what-it-tests diagram. -->
+    <figure class="slot cam empty">
+      <div class="cz-cam" role="region" aria-label="One real day at the company, replayed"></div>
+      <figcaption class="slot-l"><b>Security Cam</b><span>assets/cam/</span><span>the Cam files in assets/cam/ are missing</span></figcaption>
+    </figure>
+    <p class="cz-note draft">One real day of the company, replayed; names and companies are pseudonymised.</p>
+
+  <div class="wrap cz-more">
+    <div class="row">
+      <p class="aside draft">[Two sentences: what an agent is handed, and what counts as finishing the job.]</p>
+      <div>
+        <div class="points reveal">
+          <div><span class="small dim">01</span><h3 class="h3">One frozen workspace.</h3><p>Each task is cut at a fixed moment. Records after it don't exist for the agent.</p></div>
+          <div><span class="small dim">02</span><h3 class="h3 draft">Work that crosses apps.</h3><p class="draft">[What a typical task asks for, and how many apps and people it touches.]</p></div>
+          <div><span class="small dim">03</span><h3 class="h3 draft">[Graded against what.]</h3><p class="draft">[How grading works: rubric, checks, judges.]</p></div>
+        </div>
+        <div class="uni-cta reveal">
+          <a class="btn light" href="universe/index.html">Explore the universe</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ EXAMPLE TASK -->
+<section class="panel task-v3" id="task">
+  <div class="wrap">
+    <h2 class="h2 reveal">Two tasks, <span class="tail">start to finish.</span></h2>
+    <hr class="rule">
+    <div class="row">
+      <p class="aside">Real requests, the company’s own records, two runs each.</p>
+      <p class="t3-intro reveal">Each task is told in five chapters: what was asked, where the answer hid, what the agent did, what it handed in and how it was graded.</p>
+    </div>
+  </div>
+  <!-- task cards and the five-chapter stage (assets/js/viz-task-v3.js mounts window.PY9_TASKRUNS here). Runs are "Run A" / "Run B": no model names or scores until results lock. -->
+  <div class="reveal" id="t3Mount"></div>
+  <div class="t3-notes">
+    <p>[todo] Sample records; data/legal clearance pending.</p>
+    <p>[todo] Questions, tags and summaries are draft copy.</p>
+  </div>
+</section>
+
+<!-- ============================================================ METHOD -->
+<section class="panel cream" id="method">
+  <div class="wrap">
+    <h2 class="h2 reveal">How it's built.</h2>
+    <hr class="rule">
+    <div class="row">
+      <p class="aside draft">[One line on what makes the method credible.]</p>
+      <div>
+        <article class="m reveal">
+          <div class="m-h"><span class="small dim">01</span><h3 class="h3">The universe.</h3></div>
+          <div class="m-b">
+            <div class="prose draft"><p>[How records were collected, tokenized and rehydrated with consistent fake identities. What was withheld and why.]</p></div>
+            <div>
+              <!-- SLOT fig-1 -->
+              <figure class="slot" style="aspect-ratio: 16/9">
+                <img class="contain" src="assets/img/fig-1.svg" alt="[Figure 1 description]" loading="lazy" onerror="slotEmpty(this)">
+                <figcaption class="slot-l"><b>Figure 1</b><span>assets/img/fig-1.svg</span><span>16:9 · chart in tints of one colour</span></figcaption>
+              </figure>
+              <p class="fig-cap small dim draft">Figure 1. [Caption.]</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="m reveal">
+          <div class="m-h"><span class="small dim">02</span><h3 class="h3">The tasks.</h3></div>
+          <div class="m-b">
+            <div class="prose draft"><p>[How tasks were written, reviewed and cut at a moment. Task areas and counts.]</p></div>
+            <div>
+              <!-- SLOT fig-2 -->
+              <figure class="slot" style="aspect-ratio: 16/9">
+                <img class="contain" src="assets/img/fig-2.svg" alt="[Figure 2 description]" loading="lazy" onerror="slotEmpty(this)">
+                <figcaption class="slot-l"><b>Figure 2</b><span>assets/img/fig-2.svg</span><span>16:9 · chart in tints of one colour</span></figcaption>
+              </figure>
+              <p class="fig-cap small dim draft">Figure 2. [Caption.]</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="m reveal">
+          <div class="m-h"><span class="small dim">03</span><h3 class="h3">Grading.</h3></div>
+          <div class="m-b">
+            <div class="prose draft"><p>[Rubric size, judges, agreement with human reviewers.]</p></div>
+            <div>
+              <!-- SLOT fig-3 -->
+              <figure class="slot" style="aspect-ratio: 16/9">
+                <img class="contain" src="assets/img/fig-3.svg" alt="[Figure 3 description]" loading="lazy" onerror="slotEmpty(this)">
+                <figcaption class="slot-l"><b>Figure 3</b><span>assets/img/fig-3.svg</span><span>16:9 · chart in tints of one colour</span></figcaption>
+              </figure>
+              <p class="fig-cap small dim draft">Figure 3. [Caption.]</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ FINDINGS (publish with results) -->
+<section class="panel" id="findings">
+  <div class="wrap">
+    <h2 class="h2 reveal">What we found.</h2>
+    <hr class="rule">
+    <div class="row">
+      <p class="aside">Findings publish with the results.</p>
+      <ol class="finds">
+        <li class="reveal">
+          <div><span class="idx small dim">01</span><h3 class="h3 draft">[Finding, stated as a sentence.]</h3><p class="draft">[Two or three sentences of evidence.]</p></div>
+          <!-- SLOT finding-1 (optional) -->
+          <figure class="slot" style="aspect-ratio: 4/3">
+            <video autoplay muted loop playsinline preload="none" poster="assets/video/finding-1-poster.jpg">
+              <source src="assets/video/finding-1.webm" type="video/webm">
+              <source src="assets/video/finding-1.mp4" type="video/mp4" onerror="slotEmpty(this)">
+            </video>
+            <figcaption class="slot-l"><b>Finding 1 loop</b><span>assets/video/finding-1.webm + .mp4</span><span>4:3 · ≤6 s · ≤2 MB · optional</span></figcaption>
+          </figure>
+        </li>
+        <li class="reveal">
+          <div><span class="idx small dim">02</span><h3 class="h3 draft">[Finding, stated as a sentence.]</h3><p class="draft">[Two or three sentences of evidence.]</p></div>
+          <!-- SLOT finding-2 (optional) -->
+          <figure class="slot" style="aspect-ratio: 4/3">
+            <video autoplay muted loop playsinline preload="none" poster="assets/video/finding-2-poster.jpg">
+              <source src="assets/video/finding-2.webm" type="video/webm">
+              <source src="assets/video/finding-2.mp4" type="video/mp4" onerror="slotEmpty(this)">
+            </video>
+            <figcaption class="slot-l"><b>Finding 2 loop</b><span>assets/video/finding-2.webm + .mp4</span><span>4:3 · ≤6 s · ≤2 MB · optional</span></figcaption>
+          </figure>
+        </li>
+        <li class="reveal">
+          <div><span class="idx small dim">03</span><h3 class="h3 draft">[Finding, stated as a sentence.]</h3><p class="draft">[Two or three sentences of evidence.]</p></div>
+          <!-- SLOT finding-3 (optional) -->
+          <figure class="slot" style="aspect-ratio: 4/3">
+            <video autoplay muted loop playsinline preload="none" poster="assets/video/finding-3-poster.jpg">
+              <source src="assets/video/finding-3.webm" type="video/webm">
+              <source src="assets/video/finding-3.mp4" type="video/mp4" onerror="slotEmpty(this)">
+            </video>
+            <figcaption class="slot-l"><b>Finding 3 loop</b><span>assets/video/finding-3.webm + .mp4</span><span>4:3 · ≤6 s · ≤2 MB · optional</span></figcaption>
+          </figure>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================ FOOTER (layout of Figma 1:122 "Footer section", with this project's content in place of the template's) -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="ft-top">
+      <a class="ft-logo" href="https://labs.scale.com/" aria-label="Scale Labs"></a>
+      <p class="ft-name">Enterprise Atlas Agentic Co.</p>
+    </div>
+    <p class="ft-sub">Would you hire this agent?</p>
+    <div class="ft-cols">
+      <div>
+        <span class="ft-h">Links</span>
+        <nav class="ft-links" aria-label="Links">
+          <a href="#">Paper</a>
+          <a href="#">Blog</a>
+          <a href="universe/index.html">Universe</a>
+          <a href="mailto:[contact]">Contact</a>
+        </nav>
+      </div>
+      <div><span class="ft-h">Authors</span><p class="draft">[Names, in agreed order]</p></div>
+      <div><span class="ft-h">Cite</span><pre class="cite draft">[BibTeX entry]</pre></div>
+    </div>
+    <hr class="rule">
+    <div class="ft-bot">
+      <span><span class="draft">Every person and company shown is simulated.</span> Withheld labels stay withheld.</span>
+      <span>© 2026 Scale AI</span>
+    </div>
+  </div>
+</footer>
+
+<!-- PY9 data and component core (assets/py9/, copied by tools/sync-py9.py). data.js sets window.PY9 (#tests numbers, site.js section 8);
+     core.js sets window.PY9C; app-icons.js sets PY9C.ICONS for both the components and the Cam: the Cam uses these shared icons. -->
+<script src="assets/py9/data.js?v=20261216-15"></script>
+<script src="assets/py9/core.js?v=20261216-15"></script>
+<script src="assets/py9/app-icons.js?v=20261216-15"></script>
+<!-- VIZ: timeline (JS) -->
+<script src="assets/py9/timeline.js?v=20261216-15"></script>
+<script src="assets/js/viz-timeline.js?v=20261216-15"></script>
+<!-- the example task: its data (window.PY9_TASKRUNS, built by tools/build-task-runs.py), then the section -->
+<script src="assets/data/task-runs.js?v=20261216-15"></script>
+<script src="assets/js/viz-task-v3.js?v=20261216-15"></script>
+<!-- the Security Cam: data, meetings, then the component -->
+<script src="assets/cam/cam.js?v=20261216-15"></script>
+<script src="assets/cam/meetings.js?v=20261216-15"></script>
+<script src="assets/cam/floor.js?v=20261216-15"></script>
+<script src="assets/data/leaderboard.js?v=20261216-15"></script>
+<script src="assets/js/site.js?v=20261216-15"></script>
+</body>
+</html>
