@@ -29,8 +29,8 @@ const TILES=[
   ['s01','1910'],['s03','1932'],['s07','1951'],['s13','1986'],['s16','2002'],
   ['s19','2019'],['s20','2020'],['s21','2020'],['s22','2020'],['s23','2020'],
   ['s24','2022'],['n01','Today'],['n02','Today'],['n03','Today'],['n04','Today'],
-  ['a01','Agent',1],['a02','Agent',1],['a03','Agent',1],['a04','Agent',1],['a05','Agent',1],
-  ['a06','Agent',1],['a07','Agent',1],['a08','Agent',1],['a09','Agent',1]];
+  ['a10','Agent',1],['a16','Agent',1],['a12','Agent',1],['a17','Agent',1],['a11','Agent',1],
+  ['a15','Agent',1],['a18','Agent',1],['a01','Agent',1],['a05','Agent',1]];
 const N=TILES.length, FIRST_AGENT=TILES.findIndex(t=>t[2]);
 const poster=id=>`immersive/assets/posters/${id}.${id[0]==='s'?'webp':'jpg'}`;
 // rows come from the repo's assets/data/leaderboard.js, which stays empty until results are locked

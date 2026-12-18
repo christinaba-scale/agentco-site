@@ -39,5 +39,5 @@ the task viewer keeps its teal and terracotta in their light variants (`#1F7069`
   story text and needs the same data and legal review.
 - The chart drives the timeline component by pressing its slice buttons, which are hidden on this page. A change to
   that markup would break the link; a small public hook on the component would be sturdier.
-- The five US National Archives tiles whose use restriction is "Undetermined" are off the wall since 17 December 2026 (see `CREDITS.md`); the agentic tiles come from `clip2.mp4`, whose maker and rights need confirming.
+- The five US National Archives tiles whose use restriction is "Undetermined" are off the wall since 17 December 2026 (see `CREDITS.md`); two of the nine agentic tiles (a01, a05) and n04 come from `clip2.mp4`, whose maker and rights need confirming; the other seven are Mixkit 4547, 4813, 4938, 4835, 914 and 42664 (17 December 2026, for variety).
 - The page no longer uses Aeonik: `assets/fonts/` can be deleted. Inter loads from Google Fonts; self-host it before launch.
