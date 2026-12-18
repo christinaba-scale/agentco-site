@@ -9,12 +9,13 @@
 
    `metrics`: the first ranks the rows and is the solid bar; on the front page the second is the faint bar behind it
    and its own column. classic.html shows one at a time, with tabs.
-   `scale`: the score at the end of each bar's track on the front page (40 draws the bars on a 0–40% scale); classic.html ignores it. */
+   `scale`: the score at the end of each bar's track on the front page: 100, so a full-width bar is 100% (Christina, 18 Dec 2026;
+   it was 40 for a day). classic.html ignores it and always uses 0–100%. */
 
 window.LEADERBOARD = {
   updated: "",                    // e.g. "15 Jan 2027"
   metrics: ["pass@1", "pass@3"],
-  scale: 40,
+  scale: 100,
   interval: "",                   // label for the thin line under each bar; "" when there are no intervals
   rows: [
     { model: "Gemini 4 Neon",         scores: { "pass@1": [23.3], "pass@3": [36.4] } },

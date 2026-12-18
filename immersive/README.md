@@ -10,7 +10,7 @@ repo root is untouched.
 | Section | Code |
 |---|---|
 | Hero: "Enterprise Atlas: Agentic Co.", the question "Would you hire this agent?" and a wall of 24 film tiles: a century of office work in the top row, today's enterprise in the next two, then the agentic enterprise (the same office emptying, its screens on, each tile marked as an agent). One short scroll opens the leaderboard. | `site.js`, `site.css` |
-| Leaderboard | Reads `../assets/data/leaderboard.js`: 14 models since 18 Dec 2026. Ranked by the first metric (pass@1, the solid bar); the second (pass@3) is the faint bar behind it and the last column; `scale` (40) sets the end of the track. While `rows` is empty it shows "Results publish at launch." |
+| Leaderboard | Reads `../assets/data/leaderboard.js`: 14 models since 18 Dec 2026. Ranked by the first metric (pass@1, the solid bar); the second (pass@3) is the faint bar behind it and the last column; `scale` (100: a full-width bar is 100%) sets the end of the track. While `rows` is empty it shows "Results publish at launch." |
 | Seats flip to agents | Everyone who worked at the company, one desk each, by team, from `../assets/py9/data.js`; as the section scrolls, the desks turn into agents team by team. With reduced motion, one still floor with every seat an agent. | `seats.js`, `site.css` |
 | One day | The Security Cam, loaded from `../assets/cam/` as is |
 | The company | This page's chart of records per month, placed inside the timeline component (`../assets/py9/timeline.js`), which supplies the readout, the app filter and the people rows |
