@@ -12,7 +12,16 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
   const NOW = '2025-07-14', NOW_M = '2025-07'
 
-  // One fixed Scale Labs colour per app, in categorical order by record count.
+  // Chrome follows the page's tokens (black on white); charts use the Scale Labs data-viz palette, apps in its categorical order.
+  const tok = (el, n, f) => { const v = getComputedStyle(el).getPropertyValue(n).trim(); return /^#[0-9a-f]{6}$/i.test(v) ? v : f }
+  const de = document.documentElement
+  const GROUND = tok(de, '--ground', '#FFFFFF'), INK = tok(de, '--ink', '#000000')
+  const BLUE = '#598DD2', TERRA = '#E27553', TEAL = '#65C2B9'
+  const MONO = '"Inter", system-ui, sans-serif'
+  const hx = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
+  const mixHex = (a, b, t) => '#' + hx(a).map((v, i) => Math.round(v + (hx(b)[i] - v) * t).toString(16).padStart(2, '0')).join('')
+  const over = (a) => mixHex(GROUND, INK, a)
+  const inkA = (a) => 'rgba(' + hx(INK).join(',') + ',' + a + ')'
   const PALETTE = ['#E27553', '#65C2B9', '#598DD2', '#D1B745', '#A37CAD', '#E072AF', '#6FCBEF', '#79C96E', '#8D86E8', '#E09A3B', '#E39CAB']
   const NAME = { slack: 'Slack', gmail: 'Gmail', github: 'GitHub', gdrive: 'Drive', gcal: 'Calendar', notion: 'Notion', linear: 'Linear', contacts: 'Contacts', gsheets: 'Sheets', gdocs: 'Docs', gslides: 'Slides' }
   const APPS = D.apps.slice().sort((a, b) => b.total_records - a.total_records)
@@ -61,7 +70,7 @@
   const peopleRows = P.filter((p) => p.top12 && p.monthly).sort((a, b) => a.first.localeCompare(b.first))
     .map((p) => ({ name: p.name, values: p.monthly, raw: p.monthly, id: p.id }))
   const appRows = DATED.map((a) => ({ name: NAME[a], app: a, raw: D.series[a], values: D.series[a].map(Math.sqrt) }))
-  let ridge = null, mode = 'people', selApp = 'slack', timer = 0, paused = false, inView = true
+  let ridge = null, mode = 'apps', selApp = 'slack', timer = 0, paused = false, inView = true
   function tipFor(row, i) {
     const raw = row.raw[i] || 0, pk = Math.max(...row.raw), partial = months[i] === NOW_M ? ' · to 14 Jul' : ''
     const p = row.id && PID[row.id]
@@ -83,13 +92,13 @@
     clearTimeout(timer)
     let rows, opts
     if (mode === 'people') {
-      rows = peopleRows.map((r) => Object.assign({}, r, { highlight: false }))
-      opts = { pin: { row: 'Corey I. Combs', month: 'peak' }, labelEvery: 1, height: 3.6, depth: 1.05, thickness: 0.3 }
-      ridgeKey.innerHTML = '<span><i style="background:rgba(255,255,255,.3)"></i>Quiet</span><span><i style="background:#fff"></i>Busy</span><span>12 busiest people · back row joined first · height: records per month</span>'
+      rows = peopleRows.map((r) => Object.assign({}, r, { highlight: r.name === 'Corey I. Combs' }))
+      opts = { pin: { row: 'Corey I. Combs', month: 'peak' }, labelEvery: 1, highlight: '#193A29', height: 3.6, depth: 1.05, thickness: 0.3 }
+      ridgeKey.innerHTML = '<span><i style="background:#193A29"></i>Corey I. Combs</span><span><i style="background:#C7C7C7"></i>Other people</span><span>12 busiest people · back row joined first · height: records per month</span>'
     } else {
       rows = appRows.map((r) => Object.assign({}, r, { highlight: r.app === selApp }))
       opts = { pin: { row: NAME[selApp], month: 'peak' }, labelEvery: 1, highlight: COL[selApp], height: 3.4, depth: 0.95, thickness: 0.32 }
-      ridgeKey.innerHTML = '<span><i style="background:' + COL[selApp] + '"></i>' + NAME[selApp] + '</span><span><i style="background:rgba(255,255,255,.5)"></i>Other apps</span><span>Height: √ records per month, so small apps show</span>'
+      ridgeKey.innerHTML = '<span><i style="background:' + COL[selApp] + '"></i>' + NAME[selApp] + '</span><span><i style="background:#C7C7C7"></i>Other apps</span><span>Height: √ records per month, so small apps show</span>'
     }
     const narrow = innerWidth < 640
     if (narrow) {
@@ -99,13 +108,52 @@
       rows = rows.map((r) => Object.assign({}, r, { label: r.name, name: '' }))
     }
     ridge = drawRidgeline(ridgeCv, Object.assign({
-      rows, months, unit: 'records', tooltip: ridgeTip, animate: false,
+      rows, months, unit: 'records', tooltip: ridgeTip, animate: false, band: GROUND, ink: INK, font: MONO,
+      light: true, solid: true, label: '#575757', hot: mode === 'people' ? '#193A29' : '#575757',
       tip: (row, i) => tipFor(row, i),
     }, opts))
     if (!narrow) ridge.pin(true)
     if (animate && !reduce) intro(); else schedule()
     $$('.ridge-bar [data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)))
+    retitle(animate)
     $$('#ridgeApps .chip').forEach((b) => b.setAttribute('aria-pressed', String(mode === 'apps' && b.dataset.app === selApp)))
+  }
+  const WORD = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve']
+  const word = (n) => WORD[n] || String(n)
+  const span = mLabel(months[0]) + ' to ' + mLabel(months[NM - 1])
+  const COPY = {
+    apps: [word(DATED.length) + ' apps',
+      'Every dated app, ' + span + ': each ribbon rises with that app’s records per month, on a square-root scale so the small ones still show. Pick an app to light it up, or switch to People.'],
+    people: [word(peopleRows.length) + ' people',
+      'The ' + word(peopleRows.length).toLowerCase() + ' busiest people, ' + span + ': each ribbon rises with that person’s records per month, and the back row joined first. Switch to Apps for one ridge per app.'],
+  }
+  const whoEl = $('#worldWho'), ledeEl = $('#worldLede'), titleEl = $('#worldT')
+  const tail = titleEl.textContent.slice(whoEl.textContent.length)
+  const letters = (t) => { const s = document.createElement('span'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = [...t].map((c) => '<i>' + esc(c) + '</i>').join(''); return s }
+  function retitle(animate) {
+    if (whoEl.dataset.v === mode) return
+    const first = !whoEl.dataset.v, [who, lede] = COPY[mode]
+    whoEl.dataset.v = mode
+    titleEl.setAttribute('aria-label', who + tail)
+    if (first || !animate || reduce) { whoEl.replaceChildren(letters(who)); ledeEl.textContent = lede; return }
+    // Old letters tip up and away, new ones bounce up from below; the tail slides as the lead's width eases.
+    whoEl.querySelectorAll('.out').forEach((n) => n.remove())
+    const old = whoEl.firstElementChild, w0 = whoEl.getBoundingClientRect().width, nu = letters(who)
+    old.classList.add('out'); whoEl.append(nu)
+    const w1 = nu.getBoundingClientRect().width
+    whoEl.animate([{ width: w0 + 'px' }, { width: w1 + 'px' }], { duration: 460, easing: 'cubic-bezier(.5,0,.2,1)' })
+    ;[...old.children].forEach((c, i) => c.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-.55em) rotate(-14deg)', opacity: 0 }],
+      { duration: 240, delay: i * 14, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }))
+    setTimeout(() => old.remove(), old.children.length * 14 + 260)
+    ;[...nu.children].forEach((c, i) => c.animate([{ transform: 'translateY(.7em) rotate(12deg)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+      { duration: 520, delay: 120 + i * 28, easing: 'cubic-bezier(.34,1.7,.5,1)', fill: 'backwards' }))
+    const away = [{ opacity: 1, filter: 'none', transform: 'none' }, { opacity: 0, filter: 'blur(6px)', transform: 'translateY(-6px)' }]
+    const back = [{ opacity: 0, filter: 'blur(6px)', transform: 'translateY(6px)' }, { opacity: 1, filter: 'none', transform: 'none' }]
+    ledeEl.getAnimations().forEach((an) => an.cancel())
+    ledeEl.animate(away, { duration: 200, easing: 'ease-in', fill: 'forwards' }).onfinish = (e) => {
+      ledeEl.textContent = lede; e.target.cancel()
+      ledeEl.animate(back, { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' })
+    }
   }
   function intro() {
     clearTimeout(timer)
@@ -143,403 +191,9 @@
   ]
   $('#figGrid').innerHTML = figs.map(([v, l, s]) => '<div><span class="fig-l mono">' + l + '</span><b class="num">' + v + '</b><small>' + s + '</small></div>').join('')
   $('#recordDef').innerHTML = '<b>A record</b> is one item an app serves: a Slack message (join and topic events excluded), a unique email, a calendar event, a Drive file or folder, a doc, sheet or slide, a Linear issue, a GitHub commit, PR, review or comment, a Notion page or database, or a contact.'
-  const yrs = Object.entries(D.extras.records_by_year), ymax = Math.max(...yrs.map((y) => y[1]))
-  $('#years').innerHTML = yrs.map(([y, v]) => '<div class="' + (v === ymax ? 'pk' : '') + '" data-y="' + y + '" data-v="' + v + '"><em>' + kfmt(v) + '</em><i style="height:' + Math.max(1, v / ymax * 100) + '%"></i><span class="mono">' + (y === '2026' ? "'26*" : "'" + y.slice(2)) + '</span></div>').join('')
-  bindTip($('#years'), (e) => { const d = e.target.closest('[data-y]'); if (!d) return null; return '<span class="m">' + d.dataset.y + '</span><b>' + fmt(+d.dataset.v) + '</b> records' + (d.dataset.y === '2026' ? '<br>* recurring calendar instances only' : d.dataset.y === '2025' ? '<br>to 14 Jul (plus a few later calendar instances)' : '') })
-
-  // ---------- timeline: eras, volume and people on one shared month axis ----------
-  const tailMonths = D.tail.months.filter((m) => m <= '2026-03')
-  const SM = months.concat(tailMonths), SN = SM.length
-  const at = (d) => { const y = +d.slice(0, 4), m = +d.slice(5, 7), dd = d.length > 7 ? +d.slice(8, 10) : 1; return Math.max(0, Math.min(SN, (y - 2018) * 12 + m - 2 + (dd - 1) / 31)) }
-  const seenEnd = (p) => (p.last > NOW ? NOW : p.last)
-  const activeIn = (p, a, b) => !!p.first && p.first.slice(0, 7) <= b && seenEnd(p).slice(0, 7) >= a
-  const tenureIn = (p, a, b) => !!p.start && p.start.slice(0, 7) <= b && (p.end || '9').slice(0, 7) >= a
-  const head = SM.map((m) => (m > NOW_M ? 0 : P.filter((p) => activeIn(p, m, m)).length))
-  const headMax = Math.max(...head), seenN = P.filter((p) => p.first).length
-  const nowX = at(NOW)
-  const ERAS = [
-    { k: 'pre', name: 'Before the card era', a: '2018-02', b: '2018-03', x0: 0, x1: at('2018-04'), range: 'Feb – Mar 2018', text: 'The first records, two months before the card product starts.' },
-    { k: 'card', name: 'Card era', a: '2018-04', b: '2024-03', x0: at('2018-04'), x1: at('2024-04-15'), range: 'Apr 2018 – Mar 2024', short: 'Apr 2018 – Mar 2024', text: 'A small remote fintech builds a corporate charge-card and banking product. Slack carries 5–7k messages a month at the peak, and 2022–23 are the busiest years in the data.' },
-    { k: 'wind', name: 'Wind-down', a: '2024-04', b: '2024-10', x0: at('2024-04-15'), x1: at('2024-11'), range: '15 Apr – Oct 2024', short: 'Apr – Oct 2024', text: 'The CEO shuts the card platform down on 15 April and lays off most of the team the next day. Monthly volume falls by more than half; the two founders and one engineer stay.' },
-    { k: 'rebuild', name: 'Rebuild', a: '2024-11', b: '2025-07', x0: at('2024-11'), x1: nowX, range: 'Nov 2024 – 14 Jul 2025', short: 'Nov 2024 – Jul 2025', text: 'First an AI bookkeeper, then by May 2025 an AI FP&A co-pilot over customers\' accounting data. New engineers arrive and the CEO runs outbound from extra mailboxes.' },
-    { k: 'after', name: 'Held back', a: '2025-08', b: '2026-03', x0: nowX, x1: SN, range: 'After 14 Jul 2025', short: 'Aug 2025 on', text: 'The universe stops at now, at the rebuild\'s smallest point: eight people, six employees and two design contractors. Everything after this moment is cut.' },
-  ]
-  const ERA = Object.fromEntries(ERAS.map((e) => [e.k, e]))
-  // S1–S4 are the published slice universes py9-s1..s4; S5 is py9 itself. Persona lists are each slice's own.
-  const SLICE_TXT = {
-    s1: ['Early card era', 'Three years in, a six-person core runs the charge-card product: the CEO, two engineers, a product and operations lead, growth and support. Linear is not in use yet.'],
-    s2: ['Near the card-era peak', 'The team is close to its largest, with 14 people posting in Slack that month. Underwriting, sales and risk, and growth hires have joined the founding core.'],
-    s3: ['Just past the peak', 'Three months after the busiest month in the data (Jan 2023). The CTO and a CRO work alongside the CEO, with underwriting and customer success on the card product.'],
-    s4: ['Eve of the shutdown', 'Eight days before the card platform is shut down: the two founders, the CRO, the product and operations lead and three engineers, two of whom have just sent their last records.'],
-    s5: ['The rebuild, now', 'The main universe. The AI FP&A co-pilot at the rebuild\'s smallest point: the two founders, four engineers (one on a work trial) and two design contractors.'],
-  }
-  const SLICES = D.slices.map((x, i) => Object.assign({}, x, { label: 'S' + (i + 1), day: x.cut.slice(0, 10), x: at(x.cut.slice(0, 10)), name: SLICE_TXT[x.k][0], text: SLICE_TXT[x.k][1], set: new Set(x.personas) }))
-  const SL = Object.fromEntries(SLICES.map((x) => [x.k, x]))
-  let slice = SL.s5
-  const hereAt = (p) => slice.set.has(p.id)
-  const eraOf = (m) => ERAS.find((e) => m >= e.a && m <= e.b)
-  const EVENTS = [
-    { x: at('2024-04-15'), label: 'Shutdown · 15 Apr 2024' },
-    { x: at('2024-11'), label: 'Rebuild · Nov 2024' },
-    { x: at('2025-05'), label: 'FP&A co-pilot · May 2025' },
-    { x: nowX, label: 'Now · 14 Jul 2025', k: true, now: true },
-  ]
-  function syncEvents() {
-    EVENTS.splice(4)
-    EVENTS[3].k = slice.k === 's5'
-    if (slice.k !== 's5') EVENTS.push({ x: slice.x, label: slice.label + ' cut · ' + dLabel(slice.day), k: true })
-    EVENTS.sort((a, b) => a.x - b.x)
-  }
-  syncEvents()
-  const tl = $('#tl'), tracks = $('#tlTracks'), under = $('#tlUnder'), ov = $('#tlOv'), xh = $('#xh')
-  const vis = new Set(DATED)
-  let lens = 'total', hov = -1, sel = null, story = null
-  const pct = (x) => (x / SN * 100) + '%'
-  const visApps = () => DATED.filter((a) => vis.has(a))
-
-  // structure that only depends on the axis: year lines, hatch, event lines, axis labels, era segments
-  under.innerHTML = SM.map((m, i) => (m.endsWith('-01') ? '<span class="yr" style="left:' + pct(i) + '"></span>' : '')).join('')
-  const evLines = () => { $$('#tlOv .evl').forEach((x) => x.remove()); $('#cutH').insertAdjacentHTML('afterend', EVENTS.map((e) => '<span class="evl' + (e.k ? ' k' : '') + '" style="left:' + pct(e.x) + '"></span>').join('')) }
-  evLines()
-  $$('[data-axis]').forEach((el) => { el.innerHTML = SM.map((m, i) => (m.endsWith('-01') ? '<span style="left:' + pct(i) + '">' + m.slice(0, 4) + '</span>' : '')).join('') })
-  $('#tlSegs').innerHTML = ERAS.map((e) => e.k === 'pre'
-    ? '<span class="es pre" style="left:' + pct(e.x0) + ';width:' + pct(e.x1 - e.x0) + '" title="' + e.range + ': ' + esc(e.text) + '"></span>'
-    : '<button class="es ' + e.k + '" type="button" data-era="' + e.k + '" aria-pressed="false" style="left:' + pct(e.x0) + ';width:' + pct(e.x1 - e.x0) + '" title="' + e.name + ' · ' + e.range + '">' + e.name + (e.k === 'card' ? ' · Apr 2018 – Apr 2024' : '') + '</button>').join('') +
-    '<span class="notch" style="left:' + pct(at('2025-05')) + '" title="FP&amp;A co-pilot · May 2025"></span>'
-  const evPills = () => { $('#tlEv').innerHTML = EVENTS.map((e) => '<span' + (e.k ? ' class="k"' : '') + '>' + e.label + '</span>').join('') }
-  evPills()
-  $('#tlSlice').insertAdjacentHTML('beforeend', SLICES.map((x) => '<button type="button" data-s="' + x.k + '" aria-pressed="' + (x === slice) + '" title="' + x.label + ' · cut ' + dLabel(x.day) + ' · ' + x.personas.length + ' people">' + x.label + '</button>').join(''))
-  $('#tlSlm').innerHTML = SLICES.map((x) => '<button type="button" data-s="' + x.k + '" aria-pressed="' + (x === slice) + '" style="left:' + pct(x.x) + '" title="' + x.label + ' · cut ' + dLabel(x.day) + '">' + x.label + '</button>').join('')
-
-  // event labels share one row: pack right to left so none overlap, then join each to its line with an elbow leader
-  function layout() {
-    const tb = tracks.getBoundingClientRect(), sb = $('#tlSegs').getBoundingClientRect()
-    ;[under, ov].forEach((el) => { el.style.left = (sb.left - tb.left) + 'px'; el.style.width = sb.width + 'px'; el.style.top = (sb.top - tb.top) + 'px' })
-    $$('#tlSegs .es[data-era]').forEach((s) => s.classList.toggle('tight', s.scrollWidth > s.clientWidth + 1))
-    $$('[data-axis] span').forEach((s) => { s.style.visibility = s.offsetLeft + s.offsetWidth > sb.width + 2 ? 'hidden' : '' })
-    const w = sb.width, ev = $('#tlEv'), spans = [...ev.children], lead = $('#tlLead')
-    $('#cutL').style.top = ($('#volC').getBoundingClientRect().top - ov.getBoundingClientRect().top + 8) + 'px'
-    if (!w || !ev.offsetParent) return
-    let limit = w, paths = ''
-    EVENTS.map((e, i) => ({ e, i, x: Math.round(e.x / SN * w) + 0.5 })).reverse().forEach(({ e, i, x }) => {
-      const sw = spans[i].offsetWidth, right = Math.min(x + sw / 2, limit), left = right - sw
-      limit = left - 6
-      spans[i].style.left = left + 'px'
-      const ax = Math.max(left + 12, Math.min(right - 12, x))
-      paths += '<path d="M' + ax + ' 0V6L' + x + ' 22" fill="none" stroke="' + (e.k ? '#000' : '#575757') + '" stroke-width="1"' + (e.k ? '' : ' stroke-dasharray="2 3"') + '/>'
-    })
-    lead.innerHTML = paths
-  }
-
-  // the app legend is also the records-by-app list: total and the share attributed to a person
-  const legendRow = (a) => '<button class="lgr" type="button" data-app="' + a.name + '" aria-pressed="true" title="Click to show or hide · double-click to isolate"><i style="background:' + COL[a.name] + '"></i><b>' + NAME[a.name] + '</b><em>' + fmt(a.total_records) + '</em><em>' + Math.round(a.attributed_to_persona / a.total_records * 100) + '%</em></button>'
-  const staticRow = (a, note) => '<span class="lgr static" title="' + note + '"><i style="background:' + COL[a.name] + '"></i><b>' + NAME[a.name] + '</b><em>' + fmt(a.total_records) + ' · ' + note.split(':')[0] + '</em></span>'
-  function renderLegend() {
-    $('#tlLegend').innerHTML = '<div class="lgh"><span></span><span>App</span><span>Records</span><span>Attr.</span></div>' +
-      APPS.filter((a) => DATED.includes(a.name)).map(legendRow).join('') +
-      staticRow(APP.contacts, 'undated: outside every time chart') + staticRow(APP.gslides, 'empty: no presentations') +
-      '<div class="lg-ft"><span>Attr. = share tied to a person</span><button type="button" id="lgAll" hidden>Show all</button></div>'
-  }
-  renderLegend()
-  function syncLegend() {
-    $$('#tlLegend .lgr[data-app]').forEach((b) => b.setAttribute('aria-pressed', String(vis.has(b.dataset.app))))
-    $('#lgAll').hidden = vis.size === DATED.length
-    drawVol(); readout()
-  }
-  $('#tlLegend').addEventListener('click', (e) => {
-    if (e.target.closest('#lgAll')) { DATED.forEach((a) => vis.add(a)); return syncLegend() }
-    const b = e.target.closest('.lgr[data-app]'); if (!b) return
-    const a = b.dataset.app
-    if (vis.has(a) && vis.size > 1) vis.delete(a); else vis.add(a)
-    syncLegend()
-  })
-  $('#tlLegend').addEventListener('dblclick', (e) => {
-    const b = e.target.closest('.lgr[data-app]'); if (!b) return
-    vis.clear(); vis.add(b.dataset.app); syncLegend()
-  })
-  $('#tlLens').addEventListener('click', (e) => {
-    const b = e.target.closest('.chip'); if (!b) return
-    lens = b.dataset.v
-    $$('#tlLens .chip').forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
-    drawVol()
-  })
-
-  // ---- volume layer ----
-  const peakI = total.indexOf(Math.max(...total))
-  function drawVol() {
-    const c = prep($('#volC')); if (!c) return
-    const { g, w, h } = c, bw = w / SN, top = 22, base = h - 1, act = visApps(), share = lens === 'share'
-    const sums = months.map((_, i) => act.reduce((s, a) => s + D.series[a][i], 0)), mx = Math.max(1, ...sums)
-    const step = mx > 12000 ? 5000 : mx > 3000 ? 1000 : mx > 600 ? 250 : 50, ymax = share ? 1 : Math.ceil(mx / step) * step
-    const Y = (v) => base - (v / ymax) * (base - top)
-    const ticks = share ? [0.25, 0.5, 0.75, 1] : Array.from({ length: Math.round(ymax / step) }, (_, k) => (k + 1) * step).filter((v, k, a) => a.length <= 6 || k % 2 === 1)
-    g.font = '11px "Inter", system-ui, sans-serif'; g.textBaseline = 'bottom'
-    ticks.forEach((v) => { g.fillStyle = '#EAEAEA'; g.fillRect(0, Math.round(Y(v)), w, 1) })
-    const gapw = bw > 6 ? 1.5 : 0.75
-    months.forEach((_, i) => {
-      const x = i * bw + gapw / 2, bwid = Math.max(1, bw - gapw)
-      if (lens === 'total') {
-        const y = Y(sums[i]); g.fillStyle = i === hov ? '#000' : i === peakI && act.length === DATED.length ? '#212121' : '#929292'
-        g.fillRect(x, y, bwid, base - y); return
-      }
-      let acc = 0
-      act.forEach((a) => {
-        const v = share ? (sums[i] ? D.series[a][i] / sums[i] : 0) : D.series[a][i]; if (!v) return
-        const y0 = Y(acc), y1 = Y(acc + v); acc += v
-        g.fillStyle = hov >= 0 && i !== hov ? rgba(COL[a], 0.55) : COL[a]; g.fillRect(x, y1, bwid, y0 - y1)
-      })
-    })
-    ticks.forEach((v) => { const t = share ? Math.round(v * 100) + '%' : kfmt(v), y = Math.round(Y(v)); g.fillStyle = 'rgba(243,243,243,.88)'; g.fillRect(0, y - 15, g.measureText(t).width + 6, 14); g.fillStyle = '#575757'; g.fillText(t, 3, y - 3) })
-    g.fillStyle = '#000'; g.fillRect(0, base, slice.x * bw, 1)
-    g.fillStyle = '#C7C7C7'; g.fillRect(slice.x * bw, base, w - slice.x * bw, 1)
-    if (lens === 'total' && act.length === DATED.length && hov < 0) {
-      const t = 'PEAK · ' + mLabel(months[peakI]).toUpperCase() + ' · ' + fmt(total[peakI]), tw = g.measureText(t).width, px = peakI * bw + bw / 2
-      g.fillStyle = '#212121'; g.textAlign = 'left'; g.fillText(t, Math.max(4, px - bw / 2 - 8 - tw), Y(total[peakI]) + 12)
-    }
-    g.textAlign = 'left'
-    if (story) {
-      const stack = {}
-      story.dots.forEach((dt) => {
-        const i = months.indexOf(dt.slice(0, 7)); if (i < 0) return
-        const k = stack[i] = (stack[i] || 0) + 1, x = at(dt) * bw, y = Y(sums[i]) - 8 - (k - 1) * (bw < 8 ? 7 : 10)
-        g.beginPath(); g.arc(x, y, bw < 8 ? 3 : 4, 0, Math.PI * 2); g.fillStyle = '#000'; g.fill(); g.lineWidth = 1.5; g.strokeStyle = '#F3F3F3'; g.stroke()
-      })
-    }
-  }
-
-  const headPkI = head.indexOf(headMax)
-  $('#headPk').textContent = 'Peak ' + headMax + ' · ' + mLabel(SM[headPkI]) + ' · ' + head[SM.indexOf(NOW_M)] + ' at now'
-  function drawHead() {
-    const c = prep($('#headC')); if (!c) return
-    const { g, w, h } = c, bw = w / SN, gapw = bw > 6 ? 1.5 : 0.75
-    head.forEach((v, i) => {
-      if (!v) return
-      const bh = Math.max(1, (h - 2) * v / headMax)
-      g.fillStyle = i === hov ? '#000' : i === headPkI ? '#212121' : '#C7C7C7'
-      g.fillRect(i * bw + gapw / 2, h - bh, Math.max(1, bw - gapw), bh)
-    })
-  }
-
-  // ---- people layer: lanes (and the full table as the List view) ----
-  const TEAMS = ['Exec', 'Engineering', 'Design', 'Growth', 'Ops', 'Sales', 'Finance', 'CX', '—']
-  let fTeam = 'All', fStatus = 'all', fSort = 'first', fView = 'lanes', peopleAll = false
-  $('#fTeam').innerHTML = '<option value="All">All · ' + P.length + '</option>' + TEAMS.map((t) => '<option value="' + t + '">' + (TEAM_L[t] || t) + ' · ' + P.filter((p) => p.team === t).length + '</option>').join('')
-  const chip = (v, label, on, n) => '<button class="chip" type="button" data-v="' + v + '" aria-pressed="' + on + '">' + label + (n != null ? ' <span style="opacity:.6">' + n + '</span>' : '') + '</button>'
-  const statusChips = () => { $('#fStatus').innerHTML = chip('all', 'All', fStatus === 'all') + chip('here', 'Here at ' + slice.label, fStatus === 'here', slice.personas.length) }
-  statusChips()
-  $('#fTeam').addEventListener('change', (e) => { fTeam = e.target.value; renderPeople() })
-  $('#fSort').addEventListener('change', (e) => { fSort = e.target.value; renderPeople() })
-  const group = (id, set) => $(id).addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; $$(id + ' .chip').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); set(b.dataset.v); renderPeople() })
-  group('#fStatus', (v) => { fStatus = v }); group('#fView', (v) => { fView = v })
-  const T0 = 2018, TM = 99
-  const pos = (d) => { if (!d) return null; const y = +d.slice(0, 4), m = +d.slice(5, 7), dd = d.length > 7 ? +d.slice(8, 10) : 1; return Math.max(0, Math.min(100, ((y - T0) * 12 + m - 1 + (dd - 1) / 31) / TM * 100)) }
-  $('#spanAx').innerHTML = [2018, 2020, 2022, 2024, 2026].map((y) => '<span style="left:' + pos(y + '-01-01') + '%">' + y + '</span>').join('')
-  const yrLines = [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026].map((y) => '<span class="yr" style="left:' + pos(y + '-01-01') + '%"></span>').join('')
-  const rank = P.filter((p) => p.total).sort((a, b) => b.total - a.total).map((p) => p.id)
-  const mixBar = (p) => { const t = p.total || 1; return Object.entries(p.apps).sort((a, b) => b[1] - a[1]).map(([a, v]) => '<i style="width:' + (v / t * 100) + '%;background:' + COL[a] + '"></i>').join('') }
-  function lane(p) {
-    const parts = []
-    if (p.start) { const a = at(p.start), b = at(p.end || '2026-03-31'); if (b > a) parts.push('<rect class="tn" x="' + a.toFixed(2) + '" y="7.5" width="' + (b - a).toFixed(2) + '" height="1"/>') }
-    if (p.first) {
-      const a = at(p.first), b = Math.max(a + 0.35, at(seenEnd(p)))
-      if (p.monthly) {
-        const mx = Math.sqrt(Math.max(...p.monthly))
-        parts.push('<rect class="sb" x="' + a.toFixed(2) + '" y="13" width="' + (b - a).toFixed(2) + '" height="1"/>')
-        p.monthly.forEach((v, i) => { if (v) { const hh = Math.max(1.5, 12 * Math.sqrt(v) / mx); parts.push('<rect class="sb" x="' + (i + 0.15) + '" y="' + (13 - hh).toFixed(2) + '" width=".7" height="' + hh.toFixed(2) + '"/>') } })
-      } else parts.push('<rect class="sb" x="' + a.toFixed(2) + '" y="6" width="' + (b - a).toFixed(2) + '" height="4"/>')
-    }
-    return '<button class="ln' + (hereAt(p) ? ' here' : '') + '" type="button" data-id="' + p.id + '" aria-label="' + esc(p.name) + ', ' + esc(p.role) + ': open their file">' +
-      '<span class="nm"><s></s><b>' + esc(p.name) + '</b><em>' + (p.total ? kfmt(p.total) : '–') + '</em></span>' +
-      '<svg viewBox="0 0 ' + SN + ' 16" preserveAspectRatio="none" aria-hidden="true">' + parts.join('') + '</svg></button>'
-  }
-  function renderPeople() {
-    let list = P.filter((p) => (fTeam === 'All' || p.team === fTeam) && (fStatus === 'all' || hereAt(p)))
-    const firstKey = (p) => p.first || p.start || '9'
-    list.sort(fSort === 'name' ? (a, b) => a.name.localeCompare(b.name) : fSort === 'first' ? (a, b) => firstKey(a).localeCompare(firstKey(b)) : (a, b) => b.total - a.total)
-    $('#pCount').textContent = list.length === P.length ? P.length + ' · ' + seenN + ' seen' : list.length + ' of ' + P.length
-    const lanes = fView === 'lanes'
-    $('#lanes').hidden = !lanes; $('#laneAx').hidden = !lanes; $('#headRow').hidden = !lanes; $('#laneKey').hidden = !lanes; $('#plistW').hidden = lanes
-    $('#lanes').innerHTML = list.length ? list.map(lane).join('') : '<p class="pempty">Nobody matches both filters.</p>'
-    const more = $('#pMore'), cut = !peopleAll && list.length > 20
-    more.hidden = list.length <= 20; more.textContent = peopleAll ? 'Show the first 20' : 'Show all ' + list.length
-    const rows = cut ? list.slice(0, 20) : list
-    $('#plist').innerHTML = rows.length ? rows.map((p) => {
-      const s0 = pos(p.start), s1 = pos(p.end), f0 = pos(p.first), f1 = pos(p.last && p.last > NOW ? NOW : p.last)
-      return '<button class="prow" type="button" data-id="' + p.id + '" aria-label="Open ' + esc(p.name) + '">' +
-        '<span class="av' + (hereAt(p) ? ' here' : '') + '" aria-hidden="true">' + initials(p.name) + '</span>' +
-        '<span class="pn"><b>' + esc(p.name) + '</b><small>' + esc(p.role) + '</small></span>' +
-        '<span class="pt">' + esc(TEAM_L[p.team] || p.team) + '</span>' +
-        '<span class="span" data-tip="span"><span class="trk"></span>' + yrLines +
-        (s0 != null ? '<span class="ten" style="left:' + s0 + '%;width:' + Math.max(0.4, s1 - s0) + '%"></span>' : '') +
-        (f0 != null ? '<span class="seen" style="left:' + f0 + '%;width:' + Math.max(0.4, f1 - f0) + '%"></span>' : '') +
-        '<span class="nowl" style="left:' + pos(slice.day) + '%"></span></span>' +
-        '<span class="pr">' + (p.total ? fmt(p.total) : '0') + '</span>' +
-        '<span class="mix" data-tip="mix">' + mixBar(p) + '</span></button>'
-    }).join('') : '<p class="pempty">Nobody matches both filters.</p>'
-    paint()
-  }
-  $('#pMore').addEventListener('click', () => { peopleAll = !peopleAll; renderPeople() })
-  $('#plist').addEventListener('click', (e) => { const r = e.target.closest('.prow'); if (r) openDrawer(r.dataset.id, r) })
-  $('#lanes').addEventListener('click', (e) => { const r = e.target.closest('.ln'); if (r) openDrawer(r.dataset.id, r) })
-  bindTip($('#plist'), (e) => {
-    const r = e.target.closest('.prow'); if (!r) return null
-    const p = PID[r.dataset.id], t = e.target.closest('[data-tip]')
-    if (t && t.dataset.tip === 'mix') {
-      if (!p.total) return '<b>' + esc(p.name) + '</b><br>No records: joins after the cut'
-      return '<span class="m">' + esc(p.name) + '</span><table>' + Object.entries(p.apps).sort((a, b) => b[1] - a[1]).map(([a, v]) => tipRow(COL[a], NAME[a], fmt(v))).join('') + '</table>'
-    }
-    if (t && t.dataset.tip === 'span') return '<span class="m">' + esc(p.name) + ' · ' + STATUS[status(p)] + '</span>Tenure ' + (p.start ? dLabel(p.start) + ' – ' + dLabel(p.end) : 'unknown') + '<br>Seen ' + (p.first ? dLabel(p.first) + ' – ' + dLabel(seenEnd(p)) : 'never (no records)')
-    return null
-  })
-  function laneTip(p) {
-    const apps = Object.entries(p.apps).sort((a, b) => b[1] - a[1]), m = hov >= 0 ? SM[hov] : null
-    let s = '<span class="m">' + esc(TEAM_L[p.team] || p.team) + ' · ' + (slice.k === 's5' ? STATUS[status(p)] : (hereAt(p) ? 'Here at ' : 'Not in ') + slice.label) + '</span><b>' + esc(p.name) + '</b><br>' + esc(p.role)
-    s += '<table>' + tipRow('#fff', 'Records', p.total ? fmt(p.total) : '0') +
-      tipRow('transparent', 'Seen', p.first ? mLabel(p.first) + ' – ' + mLabel(seenEnd(p)) : 'never') +
-      tipRow('transparent', 'Tenure', p.start ? mLabel(p.start) + ' – ' + mLabel(p.end) : 'unknown') +
-      (p.monthly ? tipRow('transparent', 'Peak month', (() => { const v = Math.max(...p.monthly); return mLabel(months[p.monthly.indexOf(v)]) + ' · ' + fmt(v) })()) : '') +
-      (p.monthly && m && m <= NOW_M ? tipRow('#fff', mLabel(m), fmt(p.monthly[months.indexOf(m)])) : '') + '</table>'
-    if (apps.length) s += '<span class="mix" style="display:flex;margin:8px 0 6px;height:6px;width:220px">' + mixBar(p) + '</span><table>' + apps.slice(0, 3).map(([a, v]) => tipRow(COL[a], NAME[a], fmt(v))).join('') + '</table>'
-    return s + '<span class="m" style="margin:6px 0 0">Click to open their file</span>'
-  }
-
-  // ---- one crosshair, one readout ----
-  function paint() {
-    const m = hov >= 0 ? SM[hov] : null, e = !m && sel ? ERA[sel] : null
-    tl.classList.toggle('lit', !!(m || e))
-    if (m || e) $$('#lanes .ln').forEach((r) => {
-      const p = PID[r.dataset.id], a = m || e.a, b = m || e.b
-      r.classList.toggle('on', a > NOW_M ? tenureIn(p, a, b) : activeIn(p, a, b) || (b > NOW_M && tenureIn(p, NOW_M, b)))
-    })
-  }
-  function agg(i0, i1) {
-    const act = visApps(), by = {}
-    act.forEach((a) => { by[a] = 0; for (let i = i0; i <= Math.min(i1, NM - 1); i++) by[a] += D.series[a][i] })
-    return { by, sum: act.reduce((s, a) => s + by[a], 0) }
-  }
-  const set = (id, v) => { $(id).textContent = v }
-  function readout() {
-    let mL, mV, mS, r, rS, pV, pS, era, eL
-    const filt = vis.size < DATED.length ? ' · ' + vis.size + ' of ' + DATED.length + ' apps' : ''
-    if (hov >= 0) {
-      const m = SM[hov], inU = hov < NM; era = eraOf(m); eL = 'Era'
-      mL = 'Month'; mV = mLabel(m); mS = (m === NOW_M ? 'partial: to 14 Jul' : inU ? era.name : 'after now') + (slice.k !== 's5' && m > slice.day.slice(0, 7) ? ' · after the ' + slice.label + ' cut' : '')
-      if (inU) {
-        r = agg(hov, hov); const dv = hov > 0 ? r.sum - agg(hov - 1, hov - 1).sum : 0
-        rS = (hov > 0 ? (dv >= 0 ? '+' : '−') + fmt(Math.abs(dv)) + ' vs ' + MON[(+m.slice(5, 7) + 10) % 12] : 'first month') + filt
-        pV = fmt(head[hov]); pS = head[hov] === headMax ? 'the most at once' : 'of ' + seenN + ' ever seen'
-      } else {
-        const tv = D.tail.values[D.tail.months.indexOf(m)]
-        r = null; rS = tv != null ? 'a pre-cut build counts ' + fmt(tv) + ' internal events (another measure)' : 'not in the universe'
-        const tn = P.filter((p) => tenureIn(p, m, m)).length
-        pV = '—'; pS = tn + ' on staff by tenure dates, no records'
-      }
-    } else if (sel) {
-      era = ERA[sel]; eL = 'Era · selected'
-      const i0 = Math.max(0, months.indexOf(era.a)), i1 = era.b > NOW_M ? NM - 1 : months.indexOf(era.b)
-      mL = 'Months'; mV = era.short; mS = era.k === 'after' ? 'held back: not in the universe' : (i1 - i0 + 1) + ' months'
-      if (era.k === 'after') { r = null; rS = 'nothing after now is in the universe'; pV = '—'; pS = P.filter((p) => tenureIn(p, era.a, era.b)).length + ' on staff by tenure dates' }
-      else {
-        r = agg(i0, i1); const hs = head.slice(i0, i1 + 1), hx = Math.max(...hs)
-        rS = 'peak ' + fmt(Math.max(...months.slice(i0, i1 + 1).map((_, k) => agg(i0 + k, i0 + k).sum))) + ' in a month' + filt
-        pV = fmt(P.filter((p) => activeIn(p, era.a, era.b)).length); pS = 'in the era · ' + hx + ' at once'
-      }
-    } else {
-      const sx = slice, act = visApps(), by = {}
-      act.forEach((a) => { by[a] = sx.by_app[a] || 0 })
-      eL = 'Slice ' + sx.label + (sx.k === 's5' ? ' · the main universe' : ' · py9-' + sx.k); mL = 'Slice · cut'; mV = dLabel(sx.day)
-      mS = sx.label + ' · ' + (Math.round(sx.x / 12 * 10) / 10) + ' years of history'
-      r = { by, sum: act.reduce((t, a) => t + by[a], 0) }; rS = 'dated, up to the cut' + filt
-      pV = fmt(sx.personas.length); pS = 'of ' + Object.keys(sx.last_seen).length + ' seen by then'
-    }
-    set('#rdML', mL); set('#rdM', mV); set('#rdMS', mS)
-    set('#rdR', r ? fmt(r.sum) : '—'); set('#rdRS', rS); set('#rdP', pV); set('#rdPS', pS)
-    if (r && r.sum) {
-      const ord = Object.entries(r.by).filter((x) => x[1]).sort((a, b) => b[1] - a[1])
-      $('#rdMix').innerHTML = ord.map(([a, v]) => '<i style="flex:' + v + ' 1 0;background:' + COL[a] + '" title="' + NAME[a] + '"></i>').join('')
-      $('#rdTop').innerHTML = ord.slice(0, 3).map(([a, v]) => '<i style="background:' + COL[a] + '"></i><span>' + NAME[a] + ' ' + fmt(v) + '</span><em>' + Math.round(v / r.sum * 100) + '%</em>').join('')
-    } else { $('#rdMix').innerHTML = ''; $('#rdTop').innerHTML = '<span style="grid-column:1/-1;color:#929292">Held back: no records</span>' }
-    set('#rdEL', eL)
-    if (era) { $('#rdE').innerHTML = esc(era.name) + '<span>' + esc(era.range) + '</span>'; set('#rdET', era.text) }
-    else { $('#rdE').innerHTML = esc(slice.name) + '<span>' + slice.label + ' · ' + dLabel(slice.day) + '</span>'; set('#rdET', slice.text) }
-    $$('#tlSegs .es[data-era]').forEach((s) => s.classList.toggle('cur', hov >= 0 && era && s.dataset.era === era.k))
-  }
-  function setHov(i) {
-    if (i === hov) return
-    hov = i; tl.classList.toggle('hov', i >= 0)
-    if (i >= 0) {
-      xh.style.left = pct(i + 0.5)
-      const t = $('#xhT'); t.textContent = mLabel(SM[i]).toUpperCase()
-      const w = ov.clientWidth, x = (i + 0.5) / SN * w, half = t.offsetWidth / 2
-      t.style.transform = 'translateX(' + (-half + Math.max(0, half - x) - Math.max(0, x + half - w)) + 'px)'
-    }
-    drawVol(); drawHead(); paint(); readout()
-  }
-  function setSel(k) {
-    if (story) clearStory(true)
-    sel = sel === k ? null : k
-    tl.classList.toggle('has-sel', !!sel)
-    $$('#tlSegs .es[data-era]').forEach((s) => s.setAttribute('aria-pressed', String(s.dataset.era === sel)))
-    $('#eraClear').hidden = !sel
-    if (sel) { const e = ERA[sel]; $('#dimL').style.cssText = 'left:0;width:' + pct(e.x0); $('#dimR').style.cssText = 'left:' + pct(e.x1) + ';right:0' }
-    paint(); readout()
-  }
-  function setSlice(k) {
-    slice = SL[k]
-    $$('#tlSlice button, #tlSlm button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.s === k)))
-    $('#cutH').style.left = pct(slice.x)
-    $('#cutL').textContent = slice.k === 's5' ? 'HELD BACK' : 'AFTER THE ' + slice.label + ' CUT'
-    $('#keyHere').textContent = 'Here at ' + slice.label
-    $('#keyCut').textContent = slice.k === 's5' ? 'After now: held back' : 'After the ' + slice.label + ' cut'
-    syncEvents(); evLines(); evPills(); statusChips(); layout(); drawVol(); renderPeople(); readout()
-  }
-  $('#tlSlice').addEventListener('click', (e) => { const b = e.target.closest('button[data-s]'); if (b) setSlice(b.dataset.s) })
-  $('#tlSlm').addEventListener('click', (e) => { const b = e.target.closest('button[data-s]'); if (b) setSlice(b.dataset.s) })
-  $('#tlSegs').addEventListener('click', (e) => { const s = e.target.closest('.es[data-era]'); if (s) setSel(s.dataset.era) })
-  $('#eraClear').addEventListener('click', () => setSel(sel))
-  function clearStory(quiet) {
-    story = null; $('#storyClear').hidden = true
-    if (!sel) tl.classList.remove('has-sel')
-    if (!quiet) { drawVol(); readout() }
-  }
-  $('#storyClear').addEventListener('click', () => clearStory())
-  // the Trail section hands a story over: its slice, its span dimmed around, its beats as dots, crosshair parked on its main month
-  window.__tlStory = (t) => {
-    if (sel) setSel(sel)
-    setSlice(t.slice)
-    const ds = t.beats.map((b) => b.date).sort(), x0 = at(ds[0].slice(0, 7)), x1 = at(ds[ds.length - 1].slice(0, 7)) + 1
-    story = { dots: ds }
-    tl.classList.add('has-sel')
-    $('#dimL').style.cssText = 'left:0;width:' + pct(x0); $('#dimR').style.cssText = 'left:' + pct(x1) + ';right:0'
-    const c = $('#storyClear'); c.hidden = false; c.textContent = 'Story · ' + t.beats.length + ' beats ✕'; c.title = 'Clear: ' + t.tab
-    const rd = $('#tlRead'), sticky = getComputedStyle(rd).position === 'sticky' ? rd.offsetHeight : 0
-    scrollTo({ top: $('#tlTracks').getBoundingClientRect().top + scrollY - $('.nav').offsetHeight - sticky - 8, behavior: reduce ? 'auto' : 'smooth' })
-    hov = -2; setHov(SM.indexOf(t.convo.at.slice(0, 7)))
-  }
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && sel && !document.documentElement.classList.contains('open')) setSel(sel) })
-  let hvLane = null
-  function track(e) {
-    const b = ov.getBoundingClientRect(), x = e.clientX - b.left
-    setHov(x >= 0 && x < b.width && e.clientY >= b.top - 30 ? Math.min(SN - 1, Math.floor(x / b.width * SN)) : -1)
-    const r = e.target.closest && e.target.closest('.ln')
-    if (r !== hvLane) { if (hvLane) hvLane.classList.remove('hv'); hvLane = r; if (r) r.classList.add('hv') }
-    if (r && e.pointerType !== 'touch') showTip(laneTip(PID[r.dataset.id]), e.clientX, e.clientY); else hideTip()
-  }
-  tracks.addEventListener('pointermove', track)
-  tracks.addEventListener('pointerdown', track)
-  tracks.addEventListener('pointerleave', () => { setHov(-1); hideTip(); if (hvLane) hvLane.classList.remove('hv'); hvLane = null })
-  setSlice('s5')
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href="#time-people"]'); if (!a) return
-    e.preventDefault()
-    const rd = $('#tlRead'), sticky = getComputedStyle(rd).position === 'sticky' ? rd.offsetHeight : 0
-    const y = $('#time-people').getBoundingClientRect().top + scrollY - $('.nav').offsetHeight - sticky - 12
-    scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' })
-    history.replaceState(null, '', '#time-people')
-  })
-  onSize(tracks, () => { layout(); drawVol(); drawHead() })
 
   // ---------- drawer ----------
+  const rank = P.filter((p) => p.total).sort((a, b) => b.total - a.total).map((p) => p.id)
   const root = document.documentElement, drawer = $('#drawer')
   let lastFocus = null
   const edges = D.extras.interaction_graph_top40
@@ -560,7 +214,7 @@
     $('#dBody').innerHTML =
       '<p class="over">' + esc(TEAM_L[p.team] || p.team) + ' · ' + STATUS[st] + '</p>' +
       '<h3 class="h3" id="dName">' + esc(p.name) + '</h3><p class="role">' + esc(p.role) + '</p>' +
-      '<div class="chips mono">' + (st === 'here' ? '<span class="k">Here at now</span>' : '') + (slice.k !== 's5' && hereAt(p) ? '<span class="k">Here at ' + slice.label + '</span>' : '') +
+      '<div class="chips mono">' + (st === 'here' ? '<span class="k">Here at now</span>' : '') +
       (p.start ? '<span>Tenure ' + mLabel(p.start) + ' – ' + mLabel(p.end) + '</span>' : '<span>No tenure dates</span>') +
       (p.linear_teams.length ? '<span>Linear · ' + p.linear_teams.length + ' team' + (p.linear_teams.length > 1 ? 's' : '') + '</span>' : '') + '</div>' +
       '<div class="d-figs"><div><b class="num">' + fmt(p.total) + '</b><small>records authored</small></div><div><b>' + apps.length + '</b><small>apps used</small></div><div><b>' + (rk >= 0 ? '#' + (rk + 1) : '—') + '</b><small>' + (rk >= 0 ? 'of ' + rank.length + ' by records' : 'no records') + '</small></div></div>' +
@@ -582,9 +236,9 @@
         v.forEach((x, i) => {
           if (!x) return
           let y = h - 1
-          ord.forEach((a) => { const n = by[a][i]; if (!n) return; const bh = Math.max(1, (h - 4) * n / mx); g.fillStyle = cv._h >= 0 && cv._h !== i ? rgba(COL[a], 0.45) : COL[a]; g.fillRect(i * bw + 0.5, y - bh, Math.max(1, bw - 1), bh); y -= bh })
+          ord.forEach((a) => { const n = by[a][i]; if (!n) return; const bh = Math.max(1, (h - 4) * n / mx); g.fillStyle = cv._h >= 0 && cv._h !== i ? rgba(COL[a], 0.35) : COL[a]; g.fillRect(i * bw + 0.5, y - bh, Math.max(1, bw - 1), bh); y -= bh })
         })
-        g.fillStyle = '#C7C7C7'; g.fillRect(0, h - 1, w, 1)
+        g.fillStyle = inkA(0.18); g.fillRect(0, h - 1, w, 1)
       }
       $('#dmAx').innerHTML = months.map((m, i) => m.endsWith('-01') && +m.slice(0, 4) % 2 === 0 ? '<span style="left:' + (i / NM * 100) + '%">' + m.slice(0, 4) + '</span>' : '').join('')
       new ResizeObserver(draw).observe(cv)
@@ -617,13 +271,17 @@
   const hp = P.filter((p) => p.total).sort((a, b) => b.total - a.total)
   const hmax = Math.max(...hp.flatMap((p) => Object.values(p.apps)))
   let heatAll = false
+  // #matrix is the cream section: read its flipped tokens
+  const HM = $('#matrix') || de, HG = tok(HM, '--ground', GROUND)
   function renderHeat() {
     const rows = heatAll ? hp : hp.slice(0, 15)
     $('#heat').innerHTML = '<thead><tr><th>Person</th><th>Total</th>' + HCOLS.map((a) => '<th><span><i style="background:' + COL[a] + '"></i>' + NAME[a] + '</span></th>').join('') + '</tr></thead><tbody>' +
       rows.map((p) => '<tr data-id="' + p.id + '"><th scope="row">' + esc(p.name) + '<small>' + esc(TEAM_L[p.team] || p.team) + '</small></th><td class="n">' + fmt(p.total) + '</td>' + HCOLS.map((a) => {
         const v = p.apps[a] || 0; if (!v) return '<td data-a="' + a + '"></td>'
-        const al = 0.12 + 0.88 * Math.log(1 + v) / Math.log(1 + hmax)
-        return '<td data-a="' + a + '" class="' + (al > 0.62 ? 'w' : '') + '" style="background:' + rgba('#598DD2', al.toFixed(3)) + '">' + kfmt(v) + '</td>'
+        let al = 0.08 + 0.84 * Math.log(1 + v) / Math.log(1 + hmax)
+        // no tint between 50% and 60%, where neither ink nor ground figures reach 4.5:1; the busiest cell is sand
+        al = al < 0.55 ? Math.min(al, 0.5) : Math.max(al, 0.6)
+        return '<td data-a="' + a + '" class="' + (v === hmax ? 'top' : '') + '" style="background:' + (v === hmax ? TERRA : mixHex(HG, BLUE, al)) + '">' + kfmt(v) + '</td>'
       }).join('') + '</tr>').join('') + '</tbody>'
     $('#heatMore').textContent = heatAll ? 'Show the top 15' : 'Show all ' + hp.length + ' people with records'
   }
@@ -649,28 +307,29 @@
   const pmax = pairs[0].total
   let hoverNode = null, hoverPair = null, netGeo = null
   const shortName = (n) => { const w = n.split(' '); return w[0] + ' ' + w[w.length - 1][0] + '.' }
-  const pairCol = (q) => ((q.dm + q.mention) / q.total >= 0.5 ? '#E27553' : '#65C2B9')
+  // Slack-led pairs are terracotta, email-led pairs teal; whatever the reader points at turns black.
+  const slackLed = (q) => (q.dm + q.mention) / q.total >= 0.5
   function drawNet() {
     const cv = $('#netC'), c = prep(cv); if (!c) return
     const { g, w, h } = c, pad = 72, base = h - 120, n = nodeIds.length
     const X = (id) => pad + nodeIds.indexOf(id) / (n - 1) * (w - pad * 2)
     const maxRx = (w - pad * 2) / 2
     netGeo = { X, base, pad, arcs: [] }
-    g.fillStyle = '#C7C7C7'; g.fillRect(pad, base, w - pad * 2, 1)
+    g.fillStyle = inkA(0.18); g.fillRect(pad, base, w - pad * 2, 1)
     pairs.slice().reverse().forEach((q) => {
       const x0 = X(q.a), x1 = X(q.b), cx = (x0 + x1) / 2, rx = Math.abs(x1 - x0) / 2, ry = (base - 16) * Math.pow(rx / maxRx, 0.75)
       const lw = 1 + 11 * Math.sqrt(q.total / pmax)
       const on = hoverPair ? hoverPair === q : hoverNode ? q.a === hoverNode || q.b === hoverNode : true
       g.beginPath(); g.ellipse(cx, base, rx, ry, 0, Math.PI, Math.PI * 2)
-      g.strokeStyle = rgba(pairCol(q), on ? (hoverNode || hoverPair ? 0.9 : 0.55) : 0.07); g.lineWidth = lw; g.stroke()
+      g.strokeStyle = !on ? inkA(0.05) : hoverPair ? INK : rgba(slackLed(q) ? TERRA : TEAL, hoverNode ? 0.95 : 0.8); g.lineWidth = lw; g.stroke()
       netGeo.arcs.push({ q, cx, rx, ry, lw })
     })
-    g.font = '13px "Inter", system-ui, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'right'
+    g.font = '12px ' + MONO; g.letterSpacing = '0px'; g.textBaseline = 'middle'; g.textAlign = 'right'
     nodeIds.forEach((id) => {
       const x = X(id), on = !hoverNode || hoverNode === id || pairs.some((q) => (q.a === hoverNode && q.b === id) || (q.b === hoverNode && q.a === id))
-      g.beginPath(); g.arc(x, base, hoverNode === id ? 6 : 4.5, 0, Math.PI * 2); g.fillStyle = on ? '#000' : '#C7C7C7'; g.fill()
-      g.save(); g.translate(x + 4, base + 14); g.rotate(-Math.PI / 4); g.fillStyle = on ? (hoverNode === id ? '#000' : '#212121') : '#C7C7C7'
-      g.fillText(shortName(PID[id].name).toUpperCase(), 0, 0); g.restore()
+      g.beginPath(); g.arc(x, base, hoverNode === id ? 6 : 4.5, 0, Math.PI * 2); g.fillStyle = on ? INK : inkA(0.25); g.fill()
+      g.save(); g.translate(x + 4, base + 14); g.rotate(-Math.PI / 4); g.fillStyle = on ? (hoverNode === id ? INK : inkA(0.7)) : inkA(0.3)
+      g.fillText(shortName(PID[id].name), 0, 0); g.restore()
     })
   }
   function pickNet(e) {
@@ -695,21 +354,22 @@
     if (hit.node) {
       const p = PID[hit.node], mine = pairs.filter((q) => q.a === hit.node || q.b === hit.node)
       $('#netC').style.cursor = 'pointer'
-      return '<span class="m">' + esc(p.role) + '</span><b>' + esc(p.name) + '</b><br>' + mine.length + ' of the busiest pairs · ' + fmt(mine.reduce((s, q) => s + q.total, 0)) + ' messages<br><span style="color:rgba(255,255,255,.64)">Click to open their file</span>'
+      return '<span class="m">' + esc(p.role) + '</span><b>' + esc(p.name) + '</b><br>' + mine.length + ' of the busiest pairs · ' + fmt(mine.reduce((s, q) => s + q.total, 0)) + ' messages<br><span style="color:' + inkA(0.64) + '">Click to open their file</span>'
     }
     $('#netC').style.cursor = ''
     if (hit.pair) return pairTip(hit.pair)
     return null
   }, () => { hoverNode = null; hoverPair = null; drawNet(); markPairs() })
   $('#netC').addEventListener('click', (e) => { const h = pickNet(e); if (h.node) openDrawer(h.node, $('#netC')) })
+  const SPLIT = [TERRA, rgba(TERRA, 0.5), TEAL]
   function pairTip(q) {
     const A = PID[q.a].name, B = PID[q.b].name
     return '<span class="m">' + fmt(q.total) + ' messages</span><b>' + esc(A) + ' ↔ ' + esc(B) + '</b><table>' +
-      tipRow('#fff', shortName(A) + ' → ' + shortName(B), fmt(q.dir[q.a] || 0)) + tipRow('#fff', shortName(B) + ' → ' + shortName(A), fmt(q.dir[q.b] || 0)) +
-      tipRow('#E27553', 'Slack DMs', fmt(q.dm)) + tipRow(rgba('#E27553', 0.5), 'Slack mentions', fmt(q.mention)) + tipRow('#65C2B9', 'Email', fmt(q.email)) + '</table>'
+      tipRow(INK, shortName(A) + ' → ' + shortName(B), fmt(q.dir[q.a] || 0)) + tipRow(INK, shortName(B) + ' → ' + shortName(A), fmt(q.dir[q.b] || 0)) +
+      tipRow(SPLIT[0], 'Slack DMs', fmt(q.dm)) + tipRow(SPLIT[1], 'Slack mentions', fmt(q.mention)) + tipRow(SPLIT[2], 'Email', fmt(q.email)) + '</table>'
   }
   $('#pairs').innerHTML = pairs.slice(0, 8).map((q, i) => '<div class="pair" data-i="' + i + '"><span><b>' + esc(shortName(PID[q.a].name)) + '</b> ↔ <b>' + esc(shortName(PID[q.b].name)) + '</b></span><span class="pr">' + fmt(q.total) + '</span>' +
-    '<span class="split"><i style="width:' + (q.dm / q.total * 100) + '%;background:#E27553"></i><i style="width:' + (q.mention / q.total * 100) + '%;background:' + rgba('#E27553', 0.5) + '"></i><i style="width:' + (q.email / q.total * 100) + '%;background:#65C2B9"></i></span></div>').join('')
+    '<span class="split"><i style="width:' + (q.dm / q.total * 100) + '%;background:' + SPLIT[0] + '"></i><i style="width:' + (q.mention / q.total * 100) + '%;background:' + SPLIT[1] + '"></i><i style="width:' + (q.email / q.total * 100) + '%;background:' + SPLIT[2] + '"></i></span></div>').join('')
   function markPairs() { $$('#pairs .pair').forEach((el) => { const q = pairs[+el.dataset.i]; el.classList.toggle('dim', !!((hoverNode && q.a !== hoverNode && q.b !== hoverNode) || (hoverPair && hoverPair !== q))) }) }
   $$('#pairs .pair').forEach((el) => {
     el.addEventListener('pointerenter', () => { hoverPair = pairs[+el.dataset.i]; hoverNode = null; drawNet(); markPairs() })
@@ -731,13 +391,13 @@
   for (let d = 0; d < 7; d++) {
     wk += '<span class="rl mono">' + DAYS[d] + '</span>'
     for (let h = 0; h < 24; h++) {
-      const v = cell[d + '-' + h] || 0, a = v ? 0.06 + 0.94 * (v / cmax) : 0
-      wk += '<span class="c" data-d="' + d + '" data-h="' + h + '" style="' + (v ? 'background:' + rgba('#598DD2', a.toFixed(3)) : '') + '"></span>'
+      const v = cell[d + '-' + h] || 0, a = v ? 0.06 + 0.86 * (v / cmax) : 0
+      wk += '<span class="c" data-d="' + d + '" data-h="' + h + '" style="' + (v ? 'background:' + (v === cmax ? TERRA : rgba(BLUE, a.toFixed(3))) : '') + '"></span>'
     }
   }
   wk += '<span></span>' + Array.from({ length: 24 }, (_, h) => '<span class="hl mono">' + (h % 3 ? '' : String(h).padStart(2, '0')) + '</span>').join('')
   $('#wk').innerHTML = wk
-  $('#wkKey').innerHTML = '<span>Fewer<span class="ramp">' + [0.1, 0.3, 0.5, 0.75, 1].map((a) => '<i style="background:' + rgba('#598DD2', a) + '"></i>').join('') + '</span>More</span><span>' + fmt(csum) + ' records · ' + esc(HEAT.tz) + '</span>'
+  $('#wkKey').innerHTML = '<span>Fewer<span class="ramp">' + [0.1, 0.3, 0.5, 0.7, 0.92].map((a) => '<i style="background:' + rgba(BLUE, a) + '"></i>').join('') + '</span>More</span><span><i style="background:' + TERRA + '"></i>Busiest hour</span><span>' + fmt(csum) + ' records · ' + esc(HEAT.tz) + '</span>'
   bindTip($('#wk'), (e) => {
     const c = e.target.closest('.c'); if (!c) return null
     const d = +c.dataset.d, h = +c.dataset.h, v = cell[d + '-' + h] || 0
@@ -745,20 +405,21 @@
   })
   const bd = D.extras.busiest_days, bdm = bd[0].records
   const dow = (s) => DAYS[(new Date(s + 'T12:00:00Z').getUTCDay() + 6) % 7]
-  $('#busyDays').innerHTML = bd.map((r) => '<div class="bar"><span class="bar-l">' + dow(r.date) + ' ' + dLabel(r.date) + '</span><span class="bar-t"><i style="width:' + (r.records / bdm * 100) + '%;background:#598DD2"></i></span><span class="bar-v">' + fmt(r.records) + '</span></div>').join('')
+  $('#busyDays').innerHTML = bd.map((r, i) => '<div class="bar"><span class="bar-l">' + dow(r.date) + ' ' + dLabel(r.date) + '</span><span class="bar-t"><i style="width:' + (r.records / bdm * 100) + '%;background:' + (i ? rgba(BLUE, 0.55) : BLUE) + '"></i></span><span class="bar-v">' + fmt(r.records) + '</span></div>').join('')
   const bwk = D.extras.busiest_weeks, bwm = bwk[0].records
-  $('#busyWeeks').innerHTML = bwk.map((r) => '<div class="bar"><span class="bar-l">' + r.week.slice(0, 4) + ' · week ' + +r.week.slice(6) + '</span><span class="bar-t"><i style="width:' + (r.records / bwm * 100) + '%;background:#598DD2"></i></span><span class="bar-v">' + fmt(r.records) + '</span></div>').join('')
+  $('#busyWeeks').innerHTML = bwk.map((r, i) => '<div class="bar"><span class="bar-l">' + r.week.slice(0, 4) + ' · week ' + +r.week.slice(6) + '</span><span class="bar-t"><i style="width:' + (r.records / bwm * 100) + '%;background:' + (i ? rgba(BLUE, 0.55) : BLUE) + '"></i></span><span class="bar-v">' + fmt(r.records) + '</span></div>').join('')
 
   // ---------- inside the apps ----------
   const steps = [1, 0.66, 0.4, 0.22, 0.12]
   function stack(app, parts) {
     const t = parts.reduce((s, p) => s + p[1], 0)
     return '<div class="stack" data-stack>' + parts.map(([l, v], i) => '<i data-l="' + esc(l) + '" data-v="' + v + '" data-t="' + t + '" style="flex:' + v + ' 1 0;background:' + rgba(COL[app], steps[i]) + '"></i>').join('') + '</div>' +
-      '<div class="stack-k">' + parts.map(([l, v], i) => '<span><i style="display:inline-block;width:8px;height:8px;margin-right:6px;background:' + rgba(COL[app], steps[i]) + '"></i>' + esc(l) + '<b>' + fmt(v) + '</b></span>').join('') + '</div>'
+      '<div class="stack-k">' + parts.map(([l, v], i) => '<span><i style="background:' + rgba(COL[app], steps[i]) + '"></i>' + esc(l) + '<b>' + fmt(v) + '</b></span>').join('') + '</div>'
   }
   function blist(app, rows, label) {
     const mx = Math.max(...rows.map((r) => r[1]))
-    return '<div>' + rows.map(([l, v]) => '<div class="bar"><span class="bar-l">' + (label ? label(l) : esc(l)) + '</span><span class="bar-t"><i style="width:' + (v / mx * 100) + '%;background:' + COL[app] + '"></i></span><span class="bar-v">' + fmt(v) + '</span></div>').join('') + '</div>'
+    const top = rows.findIndex((r) => r[1] === mx)
+    return '<div>' + rows.map(([l, v], i) => '<div class="bar"><span class="bar-l">' + (label ? label(l) : esc(l)) + '</span><span class="bar-t"><i style="width:' + (v / mx * 100) + '%;background:' + (i === top ? COL[app] : rgba(COL[app], 0.55)) + '"></i></span><span class="bar-v">' + fmt(v) + '</span></div>').join('') + '</div>'
   }
   const minis = (xs) => '<div class="minis">' + xs.map(([v, l]) => '<div><b class="num">' + v + '</b><small>' + l + '</small></div>').join('') + '</div>'
   const head2 = (app, sub) => '<div class="ah"><h3 class="h5"><i style="background:' + COL[app] + '"></i>' + NAME[app] + '</h3><span class="mono lab">' + fmt(APP[app].total_records) + ' records</span></div><p class="small sub">' + sub + '</p>'
@@ -839,7 +500,7 @@
   function speakers(t, b) { const set = new Set(); (b.feat ? t.convo.msgs : b.msgs || []).forEach((x) => set.add(x.p)); set.add(b.actor); return set }
   function renderPanel() {
     const t = trOf(tk), b = t.beats[tb], app = b.app
-    let h = '<div class="tp-h"><span class="app"><i style="background:' + COL[app] + '"></i>' + TYPE_APP[app] + ' · ' + esc(b.feat ? t.convo.kind : b.type) + '</span>' +
+    let h = '<div class="tp-h"><span class="app"><i style="background:' + COL[app] + '"></i>' + (TYPE_APP[app] || NAME[app]) + ' · ' + esc(b.feat ? t.convo.kind : b.type) + '</span>' +
       (app === 'slack' ? '<span class="redact">#channel withheld</span>' : '') + '<span class="when">' + dLabel(b.date) + ' · beat ' + (tb + 1) + ' of ' + t.beats.length + '</span></div>'
     if (b.feat) {
       const c = t.convo, n = c.msgs.length, gaps = c.msgs.reduce((a, x) => a + (x.gap || 0), 0) + (c.after || 0)
@@ -878,45 +539,45 @@
     }
     $('#trAx').innerHTML = ax
   }
+  // Centre the chosen beat in its sideways strip (scrollLeft only, so the page itself never jumps).
+  function showBeat(smooth) {
+    const s = $('#trStrip'), c = $$('#trChips .trc')[tb]; if (!c) return
+    const left = c.offsetLeft + c.offsetWidth / 2 - s.clientWidth / 2
+    s.scrollTo({ left: Math.max(0, left), behavior: smooth && !reduce ? 'smooth' : 'auto' })
+  }
   function renderTrail(k, beat) {
     tk = k; const t = trOf(k)
     tb = beat != null ? beat : t.beats.findIndex((b) => b.feat)
     $$('#trTabs .tr-tab').forEach((b) => { const on = b.dataset.k === k; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1 })
     const apps = [...new Set(t.beats.map((b) => b.app))]
     $('#trHead').innerHTML = '<div><div class="tr-meta"><span>Slice ' + t.slice.toUpperCase() + '</span><span>Card ' + esc(t.card) + '</span><span>' + t.beats.length + ' beats</span>' +
-      apps.map((a) => '<span><i style="background:' + COL[a] + '"></i>' + TYPE_APP[a] + ' · ' + t.beats.filter((b) => b.app === a).length + '</span>').join('') + '</div>' +
-      '<h3>' + rich(t.title) + '</h3><p>' + rich(t.desc) + '</p></div>' +
-      '<button class="btn quiet" type="button" id="trGo">See it on the timeline <svg viewBox="0 0 17 16" width="17" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 8h14M9 2l6 6-6 6"/></svg></button>'
-    $('#trGo').addEventListener('click', () => window.__tlStory(t))
+      apps.map((a) => '<span><i style="background:' + COL[a] + '"></i>' + (TYPE_APP[a] || NAME[a]) + ' · ' + t.beats.filter((b) => b.app === a).length + '</span>').join('') + '</div>' +
+      '<h3>' + rich(t.title) + '</h3><p>' + rich(t.desc) + '</p></div>'
     $('#trChips').innerHTML = t.beats.map((b, i) => '<button class="trc" type="button" data-i="' + i + '" aria-pressed="false" aria-label="Beat ' + (i + 1) + ': ' + esc(b.gist) + '">' +
-      '<span class="a"><i style="background:' + COL[b.app] + '"></i>' + TYPE_APP[b.app] + '</span><span class="r">' + esc(b.type) + ' · ' + tDate(b.date) + '</span><span class="g">' + esc(b.gist) + '</span>' +
+      '<span class="a"><i style="background:' + COL[b.app] + '"></i>' + (TYPE_APP[b.app] || NAME[b.app]) + '</span><span class="r">' + esc(b.type) + ' · ' + tDate(b.date) + '</span><span class="g">' + esc(b.gist) + '</span>' +
       (b.feat ? '<span class="f">Conversation</span>' : '') + '</button>').join('')
     $('#trPeople').innerHTML = t.people.map((id) => { const p = PID[id]; return '<button class="tr-pp" type="button" data-id="' + id + '" aria-label="Open ' + esc(p.name) + '\'s file"><span class="av" aria-hidden="true">' + initials(p.name) + '</span><span><b>' + esc(p.name) + '</b><small>' + esc(p.role) + '</small></span></button>' }).join('')
-    renderPanel(); trLayout()
+    renderPanel(); trLayout(); showBeat(false)
   }
   if (TR.length) {
-    $('#trTabs').innerHTML = TR.map((t, i) => '<button class="tr-tab" type="button" role="tab" data-k="' + t.k + '" aria-selected="false"><span class="mono">0' + (i + 1) + ' · ' + t.beats.length + ' beats</span><b>' + esc(t.tab) + '</b></button>').join('')
+    $('#trTabs').innerHTML = TR.map((t, i) => '<button class="tr-tab" type="button" role="tab" data-k="' + t.k + '" aria-selected="false"><span class="mono"><span class="sl">' + esc(String(t.slice).toUpperCase()) + '</span>' + String(i + 1).padStart(2, '0') + ' · ' + t.beats.length + ' beats</span><b>' + esc(t.tab) + '</b></button>').join('')
     $('#trTabs').addEventListener('click', (e) => { const b = e.target.closest('.tr-tab'); if (b) renderTrail(b.dataset.k) })
     $('#trTabs').addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
       const i = TR.findIndex((t) => t.k === tk), j = (i + (e.key === 'ArrowRight' ? 1 : TR.length - 1)) % TR.length
       renderTrail(TR[j].k); $('#trTabs .tr-tab[data-k="' + TR[j].k + '"]').focus()
     })
-    $('#trChips').addEventListener('click', (e) => { const c = e.target.closest('.trc'); if (!c) return; tb = +c.dataset.i; renderPanel(); trLayout() })
+    $('#trChips').addEventListener('click', (e) => { const c = e.target.closest('.trc'); if (!c) return; tb = +c.dataset.i; renderPanel(); trLayout(); showBeat(true) })
     $('#trPeople').addEventListener('click', (e) => { const b = e.target.closest('.tr-pp'); if (b) openDrawer(b.dataset.id, b) })
-    $('#trailLinks .chips').innerHTML = TR.map((t) => '<button type="button" data-k="' + t.k + '">' + esc(t.tab) + ' · Follow the trail ↑</button>').join('')
-    $('#trailLinks').addEventListener('click', (e) => {
-      const b = e.target.closest('button[data-k]'); if (!b) return
-      renderTrail(b.dataset.k)
-      scrollTo({ top: $('#trail').getBoundingClientRect().top + scrollY - $('.nav').offsetHeight, behavior: reduce ? 'auto' : 'smooth' })
-    })
     renderTrail(tk)
+    document.fonts.ready.then(() => showBeat(false))
     onSize($('#trIn'), trLayout)
     $('#trStrip').addEventListener('scroll', trLayout, { passive: true })
   } else $('#trail').hidden = true
 
   // ---------- nav ----------
-  const links = $$('.nav ul a'), secs = links.map((a) => $(a.getAttribute('href')))
+  // #matrix isn't in the nav but is watched too, so it clears the underline.
+  const links = $$('.nav ul a'), secs = $$('#numbers, main > section')
   const navIO = new IntersectionObserver((es) => {
     es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)) })
   }, { rootMargin: '-45% 0px -50% 0px' })

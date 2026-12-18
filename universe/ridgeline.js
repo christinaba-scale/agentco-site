@@ -1,5 +1,5 @@
 /*
- * ridgeline.js · an isometric ridgeline terrain on a <canvas>, for a dark brand band (Scale Evergreen by default).
+ * ridgeline.js · an isometric ridgeline terrain on a <canvas>, on the page's white ground by default.
  * One ribbon per row runs along the time axis and recedes back in isometric depth; its height is the row's
  * monthly value (linear on the global max), drawn as an extruded silhouette: flat lit top, flat darker front wall.
  * The profile is straight segments between monthly points (no smoothing), so month-to-month changes read sharp.
@@ -12,6 +12,9 @@
  *     tooltip: el,                   // optional element to fill and place (class "on" toggled); one is made if omitted
  *     tip: (row, i, value) => html,  // optional tooltip markup
  *     pin: { row: 'Analyst #17', month: 'peak' },  // tooltip shown when nobody hovers (row: name|index, month: index|'peak')
+ *     font, fontSize, tracking       // label face; labels are Inter 12 px, sentence case, by default
+ *     light, hot, label              // light: grey ribbons on a white band; hot tints the hovered ribbon; label colours row and tick text
+ *     solid: false,                  // draw each row as one flat curtain (fill plus ridge stroke) instead of an extruded band
  *     animate: true,                 // ribbons rise back to front; off under prefers-reduced-motion
  *     dim: 0.22, fade: 180,          // hover focus: other ribbons drop to `dim` of their alpha, eased over `fade` ms
  *     focusPin: false,               // also dim the others while the pin shows (nobody hovering)
@@ -35,18 +38,21 @@
 
   function drawRidgeline(canvas, opts) {
     const o = Object.assign({
-      band: '#193A29', highlight: '#E27553', ink: '#FFFFFF',
+      band: '#FFFFFF', highlight: '#E27553', ink: '#000000',
       depth: 0.62, height: 5.5, thickness: 0.34, labelEvery: 4,
-      font: '"Inter", system-ui, sans-serif', fontSize: 13,
+      font: '"Inter", system-ui, sans-serif', fontSize: 12, tracking: '0px',
       unit: 'records', animate: true, duration: 1700,
       dim: 0.22, fade: 180, focusPin: false, crosshair: true,
       monthLabel: (m) => { const d = ym(m); return d ? MON[d[1] - 1] + ' ' + d[0] : String(m) },
       tick: (m, i) => { const d = ym(m); return d ? (d[1] === 1 ? String(d[0]) : null) : (i % 12 ? null : String(m)) },
-      tooltip: null, tip: null, pin: null, onHover: null,
+      tooltip: null, tip: null, pin: null, onHover: null, light: false, solid: false, hot: '#575757', label: null,
     }, opts)
     const BAND = hex(o.band), INK = hex(o.ink), HI = hex(o.highlight)
     const over = (a) => rgb(mix(BAND, INK, a))
     const inkA = (a) => 'rgba(' + INK.join(',') + ',' + a + ')'
+    // Light mode (`light`): grey ribbons on white; HOT tints the hovered ribbon, LAB colours the labels.
+    const K = [0, 0, 0], G95 = [242, 242, 242], G80 = [199, 199, 199], G60 = [146, 146, 146]
+    const HOT = hex(o.hot), LAB = hex(o.label || o.ink), labA = (a) => rgb(mix(BAND, LAB, a))
     const g = canvas.getContext('2d')
     const reduce = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches
     let rows, months, M, N, peak, prof, busy
@@ -57,12 +63,12 @@
     let tipEl = o.tooltip, ownTip = false
     if (!tipEl) {
       ownTip = true; tipEl = document.createElement('div')
-      tipEl.style.cssText = 'position:absolute;pointer-events:none;background:#fff;color:#000;border-radius:4px;padding:8px 10px;font:13px/16px ' + o.font + ';white-space:nowrap;opacity:0;transition:opacity .2s'
+      tipEl.style.cssText = 'position:absolute;pointer-events:none;background:#fff;color:#000;box-shadow:0 0 0 1px #C7C7C7;border-radius:6px;padding:10px 12px;font:13px/18px ' + o.font + ';white-space:nowrap;opacity:0;transition:opacity .2s'
       const host = canvas.parentElement
       if (getComputedStyle(host).position === 'static') host.style.position = 'relative'
       host.appendChild(tipEl)
     }
-    const tipHTML = o.tip || ((r, i, v) => '<b style="font-weight:500">' + r.name + '</b> &middot; ' + o.monthLabel(months[i], i) + '<br>' + v.toLocaleString() + ' ' + o.unit)
+    const tipHTML = o.tip || ((r, i, v) => '<b>' + r.name + '</b> &middot; ' + o.monthLabel(months[i], i) + '<br>' + v.toLocaleString() + ' ' + o.unit)
 
     function setRows(next) {
       rows = next; N = rows.length; M = rows.reduce((a, r) => Math.max(a, r.values.length), 0)
@@ -80,18 +86,18 @@
     function layout() {
       const LY = LX * o.depth, sp = LY / N, th = sp * o.thickness, ZM = sp * o.height, pad = sp * 0.9
       const xAt = (i) => (M > 1 ? (i * LX) / (M - 1) : 0)
-      g.font = o.fontSize + 'px ' + o.font
-      const ticks = []; months.forEach((m, i) => { const t = o.tick(m, i); if (t != null) ticks.push([i, String(t).toUpperCase()]) })
+      g.font = o.fontSize + 'px ' + o.font; g.letterSpacing = o.tracking
+      const ticks = []; months.forEach((m, i) => { const t = o.tick(m, i); if (t != null) ticks.push([i, String(t)]) })
       const named = rows.map((r, i) => (r.highlight || (N - 1 - i) % o.labelEvery === 0 ? i : -1)).filter((i) => i >= 0)
       const v = (x, y, z) => [(x - y) * C, (x + y) * S - z]
       const pts = []
       ;[[-pad, -pad], [LX + pad, -pad], [LX + pad, LY + pad], [-pad, LY + pad]].forEach(([x, y]) => pts.push([v(x, y, 0), [0, 0]]))
       pts.push([v(0, 0, ZM), [0, 0]], [v(LX, 0, ZM), [0, 0]], [v(LX * 0.5, 0, ZM), [0, 0]])
       const fs = o.fontSize
-      named.forEach((i) => { const w = g.measureText(rows[i].name.toUpperCase()).width; pts.push([v(-pad - sp * 0.6, i * sp + sp / 2, 0), [-w * C - 2, -w * S - fs]]) })
+      named.forEach((i) => { const w = g.measureText(rows[i].name).width; pts.push([v(-pad - sp * 0.6, i * sp + sp / 2, 0), [-w * C - 2, -w * S - fs]]) })
       ticks.forEach(([i, t]) => { const w = g.measureText(t).width; pts.push([v(xAt(i), LY + pad + sp * 0.9, 0), [-w * C - 2, w * S + fs]]) })
       // leave room for the hover month label ("JUL 2025") at either end of the front edge
-      const mw = Math.max(...[0, M - 1].map((i) => g.measureText(String(o.monthLabel(months[i], i)).toUpperCase()).width))
+      const mw = Math.max(...[0, M - 1].map((i) => g.measureText(String(o.monthLabel(months[i], i))).width))
       ;[0, LX].forEach((x) => pts.push([v(x, LY + pad + sp * 0.9, 0), [-mw * C - 2, mw * S + fs]]))
       const span = (k, uu) => { let a = Infinity, b = -Infinity; for (const [p, d] of pts) { const s = p[k] * uu + d[k]; a = Math.min(a, s); b = Math.max(b, s) } return [a, b] }
       let lo = 0.01, hi = 200
@@ -154,14 +160,14 @@
       ticks.forEach(([i]) => line(P(xAt(i), -pad, 0), P(xAt(i), LY + pad, 0), inkA(0.09)))
       for (let r = 0; r <= N; r += o.labelEvery) line(P(-pad, LY - r * sp, 0), P(LX + pad, LY - r * sp, 0), inkA(0.06))
       g.beginPath(); [P(-pad, -pad, 0), P(LX + pad, -pad, 0), P(LX + pad, LY + pad, 0), P(-pad, LY + pad, 0)].forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])))
-      g.closePath(); g.strokeStyle = inkA(0.2); g.lineWidth = 1; g.stroke()
+      g.closePath(); g.strokeStyle = inkA(o.light ? 0.1 : 0.2); g.lineWidth = 1; g.stroke()
 
       const text = (at, ang, t, color, align) => { g.save(); g.translate(at[0], at[1]); g.rotate(ang); g.fillStyle = color; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(t, 0, 0); g.restore() }
-      g.font = o.fontSize + 'px ' + o.font
+      g.font = o.fontSize + 'px ' + o.font; g.letterSpacing = o.tracking
       ticks.forEach(([i, t]) => {
         line(P(xAt(i), LY + pad, 0), P(xAt(i), LY + pad + sp * 0.5, 0), inkA(0.4))
         // the hover month label takes the front edge near its month
-        if (hm < 0 || Math.abs(i - hm) > 5) text(P(xAt(i), LY + pad + sp * 0.9, 0), -Math.PI / 6, t, inkA(hm < 0 ? 0.64 : 0.4), 'right')
+        if (hm < 0 || Math.abs(i - hm) > 5) text(P(xAt(i), LY + pad + sp * 0.9, 0), -Math.PI / 6, t, o.light ? labA(hm < 0 ? 1 : 0.6) : inkA(hm < 0 ? 0.64 : 0.4), 'right')
       })
 
       const pinned = pinOn && !hover ? pinTarget() : null
@@ -169,8 +175,14 @@
         const p = prof[r], k = rowGrow(r), yb = r * sp + (sp - th) / 2, yf = yb + th, n = p.length
         const d = lit[r], h = hot[r], isHi = rows[r].highlight
         let top, wall, cap, edge
-        if (isHi) {
-          const dm = (c) => rgb(mix(BAND, c, d))
+        const dm = (c) => rgb(mix(BAND, c, d))
+        if (o.light && isHi) {
+          top = dm(HI); wall = dm(mix(HI, BAND, 0.4)); cap = dm(mix(HI, BAND, 0.2)); edge = dm(mix(HI, K, 0.25))
+        } else if (o.light) {
+          // greys deepen from the back row (r = 0) to the front
+          const t = N > 1 ? r / (N - 1) : 1, T = mix(G95, G80, 0.15 + 0.85 * t), W = mix(T, G60, 0.45), E = mix(G80, G60, t)
+          top = dm(mix(T, HOT, 0.75 * h)); wall = dm(mix(W, HOT, 0.85 * h)); cap = dm(mix(W, HOT, 0.8 * h)); edge = dm(mix(E, HOT, h))
+        } else if (isHi) {
           top = dm(HI); wall = dm(mix(HI, BAND, 0.5)); cap = dm(mix(HI, BAND, 0.28)); edge = dm(mix(HI, INK, 0.25 + 0.35 * h))
         } else {
           const b = busy[r]
@@ -184,10 +196,16 @@
         j0 = Math.max(0, j0 - 1); j1 = Math.min(n - 1, j1 + 1)
         const front = [], back = []
         for (let j = j0; j <= j1; j++) { const x = xAt(j), z = p[j] * ZM * k; front.push(P(x, yf, z)); back.push(P(x, yb, z)) }
-        poly(front.concat(back.slice().reverse()), top)
-        poly(front.concat([P(xAt(j1), yf, 0), P(xAt(j0), yf, 0)]), wall)
-        const zl = p[j1] * ZM * k, xl = xAt(j1)
-        if (zl > 0) poly([P(xl, yf, 0), P(xl, yb, 0), P(xl, yb, zl), P(xl, yf, zl)], cap)
+        const base = [P(xAt(j1), yf, 0), P(xAt(j0), yf, 0)]
+        if (o.solid) {
+          // one flat curtain per row, floor to ridge, so each row reads as a single silhouette
+          poly(front.concat(base), top)
+        } else {
+          poly(front.concat(back.slice().reverse()), top)
+          poly(front.concat(base), wall)
+          const zl = p[j1] * ZM * k, xl = xAt(j1)
+          if (zl > 0) poly([P(xl, yf, 0), P(xl, yb, 0), P(xl, yb, zl), P(xl, yf, zl)], cap)
+        }
         g.beginPath(); front.forEach((q, j) => (j ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])))
         g.strokeStyle = edge; g.lineWidth = h > 0.5 || isHi ? 1.5 : 1; g.lineJoin = 'miter'; g.miterLimit = 3; g.stroke()
       }
@@ -203,24 +221,24 @@
           dotted(foot, P(x, LY + pad + sp * 0.5, 0), inkA(0.5))
           line(foot, base, inkA(0.5))
           line(P(x, LY + pad, 0), P(x, LY + pad + sp * 0.5, 0), inkA(0.9))
-          text(P(x, LY + pad + sp * 0.9, 0), -Math.PI / 6, String(o.monthLabel(months[mark.i], mark.i)).toUpperCase(), inkA(1), 'right')
+          text(P(x, LY + pad + sp * 0.9, 0), -Math.PI / 6, String(o.monthLabel(months[mark.i], mark.i)), inkA(1), 'right')
           g.beginPath(); g.arc(foot[0], foot[1], 2, 0, Math.PI * 2); g.fillStyle = inkA(0.8); g.fill()
         }
-        if (z > 0) dotted(base, at, '#fff', 1.5)
-        g.beginPath(); g.arc(at[0], at[1], 3.5, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 2; g.strokeStyle = rgb(BAND); g.stroke()
+        if (z > 0) dotted(base, at, inkA(1), 1.5)
+        g.beginPath(); g.arc(at[0], at[1], 3.5, 0, Math.PI * 2); g.fillStyle = inkA(1); g.fill(); g.lineWidth = 2; g.strokeStyle = rgb(BAND); g.stroke()
         mark.at = at
       }
 
       named.forEach((i) => {
         if (hover && hover.r === i) return
         const hi = rows[i].highlight
-        text(P(-pad - sp * 0.6, i * sp + sp / 2, 0), Math.PI / 6, rows[i].name.toUpperCase(), hi ? rgb(mix(BAND, HI, lit[i])) : inkA(lerp(0.64, 1, hot[i]) * lit[i]), 'right')
+        text(P(-pad - sp * 0.6, i * sp + sp / 2, 0), Math.PI / 6, rows[i].name, o.light ? (hi || hot[i] > 0.5 ? inkA(lit[i]) : labA(lit[i])) : inkA((hi ? 1 : lerp(0.64, 1, hot[i])) * lit[i]), 'right')
       })
       if (hover) {
         // neighbours stay at their dim; a band-coloured knockout keeps the hovered label clean if it overlaps one
-        const at = P(-pad - sp * 0.6, hover.r * sp + sp / 2, 0), t = rows[hover.r].name.toUpperCase(), w = g.measureText(t).width, fs = o.fontSize
+        const at = P(-pad - sp * 0.6, hover.r * sp + sp / 2, 0), t = rows[hover.r].name, w = g.measureText(t).width, fs = o.fontSize
         g.save(); g.translate(at[0], at[1]); g.rotate(Math.PI / 6); g.fillStyle = rgb(BAND); g.fillRect(-w - 4, -fs / 2 - 2, w + 8, fs + 4); g.restore()
-        text(at, Math.PI / 6, t, rows[hover.r].highlight ? rgb(HI) : inkA(1), 'right')
+        text(at, Math.PI / 6, t, inkA(1), 'right')
       }
       placeTip(mark)
     }
