@@ -84,6 +84,17 @@ section { scroll-margin-top: var(--nav); }
 .chip:hover { border-color: var(--ink); color: var(--ink); transform: translateY(-1px); }
 .chip[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: var(--on-acc); cursor: default; transform: none; }
 .chip i { width: 8px; height: 8px; flex: none; }
+/* App logos from the shared set (assets/py9/app-icons.js), sized to the text they label, as on the front page. */
+.ai { display: inline-flex; width: 14px; height: 14px; flex: none; vertical-align: -3px; }
+.ai img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.rtip .ap .ai, .ridge-ft .key .ai, .legend .ai, #tip td .ai, .d-lg .ai, .tr-meta .ai, .tp-sec .ai { margin-right: 6px; }
+.rtip .ap .ai, .ridge-ft .key .ai, .legend .ai, #tip td .ai, .d-lg .ai, .tp-sec .ai { width: 12px; height: 12px; vertical-align: -2px; }
+.ridge-ft .key i + .ai, .legend i + .ai, #tip td i + .ai, .d-lg i + .ai { margin-left: -2px; }
+.heat thead th .ai { width: 16px; height: 16px; }
+.inside .ah h3 .ai { width: 18px; height: 18px; margin-right: -4px; }
+/* near-black logos (GitHub, Linear) go light on the Evergreen band, except on a pressed white chip */
+.band.world .ai-github img, .band.world .ai-linear img { filter: brightness(0) invert(1); }
+.band.world .chip[aria-pressed="true"] .ai img { filter: none; }
 .chip[aria-pressed="false"].off { color: var(--ink-70); }
 .chip[aria-pressed="false"].off i { opacity: .3; }
 .lab { color: var(--ink-soft); }
@@ -96,6 +107,19 @@ section { scroll-margin-top: var(--nav); }
 .hero-figs { padding: clamp(64px, 9vh, 110px) 0 clamp(90px, 14vh, 170px); scroll-margin-top: calc(var(--nav) + 48px); }
 .fig-src { margin: 0 0 18px; color: var(--grey-60); }
 .world { padding: clamp(90px, 14vh, 170px) 0; }
+/* The World band keeps the original viewer's Evergreen ground and ridgeline (Corey, 2026-12-17). */
+.band.world { background: #193A29; color: #fff; --rule: rgba(255,255,255,.16); }
+.band.world .over, .band.world .ridge-bar .seg .mono, .band.world .ridge-ft { color: rgba(255,255,255,.72); }
+.band.world .h2 { color: #fff; }
+.band.world .lead { color: rgba(255,255,255,.8); }
+.band.world .ridge-bar { border-top-color: rgba(255,255,255,.16); }
+.band.world .chip { background: rgba(255,255,255,.1); border-color: transparent; color: #fff; }
+.band.world .chip:hover { background: rgba(255,255,255,.2); border-color: transparent; color: #fff; }
+.band.world .chip[aria-pressed="true"] { background: #fff; border-color: #fff; color: #000; }
+.band.world .ridge-bar .chip[aria-pressed="true"] i { box-shadow: none; }
+.band.world .ridge-ft .pause { color: #fff; background: rgba(255,255,255,.1); border-color: transparent; }
+.band.world .ridge-ft .pause:hover { background: rgba(255,255,255,.2); color: #fff; }
+.band.world :focus-visible { outline-color: #fff; }
 /* The People / Apps toggle swaps the headline's lead words letter by letter and the lede with a blur. */
 .h2 .roll { display: inline-block; position: relative; white-space: nowrap; vertical-align: bottom; }
 .h2 .roll > span { display: inline-block; white-space: pre; }
@@ -156,7 +180,7 @@ section { scroll-margin-top: var(--nav); }
 .legend i { display: inline-block; width: 9px; height: 9px; margin-right: 8px; vertical-align: -1px; }
 .legend .k-slack { background: #E27553; } .legend .k-mail { background: #65C2B9; }
 
-/* bar lists (drawer, rhythm, inside): leaderboard-style rows */
+/* bar lists (drawer, inside): leaderboard-style rows */
 .bar { display: grid; grid-template-columns: 7rem minmax(48px, 1fr) 5.5rem 3.5rem; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(0,0,0,.13); font-size: 14px; line-height: 20px; }
 .cream .bar { border-top-color: var(--line); }
 .bar-l { display: flex; align-items: center; gap: 8px; color: var(--ink-80); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -182,7 +206,7 @@ section { scroll-margin-top: var(--nav); }
 .tr-head h3 { font: 400 clamp(22px, 2.2vw, 32px)/1.15 var(--display); letter-spacing: -.01em; margin: 18px 0 0; max-width: 30em; }
 .tr-head p { margin: 14px 0 0; font-size: clamp(16px, 1.35vw, 20px); line-height: 1.45; color: var(--ink-80); max-width: 40em; }
 .tr-meta { display: flex; flex-wrap: wrap; gap: 6px; }
-.tr-meta span { font: 13px/18px var(--sans); letter-spacing: 0; border: 1px solid var(--line); color: var(--ink-80); border-radius: 20px; padding: 6px 11px; }
+.tr-meta > span { font: 13px/18px var(--sans); letter-spacing: 0; border: 1px solid var(--line); color: var(--ink-80); border-radius: 20px; padding: 6px 11px; }
 .tr-meta span i { display: inline-block; width: 7px; height: 7px; margin-right: 7px; vertical-align: 0; }
 .tr-strip { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--grey-80) transparent; padding-bottom: 4px; }
 .tr-in { position: relative; min-width: 100%; width: max-content; }
@@ -266,7 +290,7 @@ section { scroll-margin-top: var(--nav); }
 table.heat { border-collapse: separate; border-spacing: 2px; width: 100%; min-width: 760px; font-size: 12px; }
 .heat th { font: 400 13px/18px var(--sans); letter-spacing: 0; color: var(--ink-soft); text-align: center; padding: 4px; vertical-align: bottom; }
 .heat thead th:first-child { text-align: left; }
-.heat thead th span { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; }
+.heat thead th > span { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; }
 .heat thead th i { width: 9px; height: 9px; }
 .heat tbody th { text-align: left; color: var(--ink-80); font: 400 14px/20px var(--sans); letter-spacing: -.01em; text-transform: none; white-space: nowrap; padding-right: 16px; }
 .heat tbody th small { color: var(--ink-soft); margin-left: 8px; font-size: 12px; }
@@ -291,18 +315,6 @@ table.heat { border-collapse: separate; border-spacing: 2px; width: 100%; min-wi
 .pair { transition: opacity .3s cubic-bezier(.2,.7,.2,1); }
 .pair.dim { opacity: .35; }
 
-/* rhythm */
-.rhythm { display: grid; gap: 64px; }
-.busy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; }
-.busy > div > .bar:last-child { border-bottom: 1px solid var(--line); }
-.wk { display: grid; grid-template-columns: 48px repeat(24, minmax(0, 1fr)); gap: 2px; }
-.wk .rl { color: var(--ink-soft); display: flex; align-items: center; font-size: 13px; letter-spacing: 0; }
-.wk .c { height: 40px; background: var(--ground-2); }
-.wk .hl { color: var(--ink-soft); text-align: left; padding-top: 8px; font-size: 13px; letter-spacing: 0; font-variant-numeric: tabular-nums; }
-.ramp { display: inline-flex; gap: 2px; vertical-align: -1px; margin: 0 6px; }
-.ramp i { width: 9px; height: 9px; margin: 0 !important; }
-.busy h3 { margin-bottom: 16px; }
-.busy .bar { grid-template-columns: 9rem minmax(48px, 1fr) 4rem; }
 
 /* inside */
 .inside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
@@ -392,8 +404,7 @@ body.lock { overflow: hidden; }
   .figs .hero-fig { border-bottom: 1px solid var(--line-soft); }
   .tr-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tr-body { grid-template-columns: minmax(0, 1fr); }
-  .inside, .busy { grid-template-columns: minmax(0, 1fr); }
-  .busy > div + div { margin-top: 48px; }
+  .inside { grid-template-columns: minmax(0, 1fr); }
   .inside > div, .inside > div:nth-child(2n) { padding: 40px 0; border-left: 0; }
   .caveats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -418,9 +429,6 @@ body.lock { overflow: hidden; }
   .bar .bar-s { display: none; }
   .bar-l small { display: none; }
   .net-c { height: 420px; }
-  .wk { grid-template-columns: 32px repeat(24, minmax(0, 1fr)); gap: 1px; }
-  .wk .c { height: 22px; }
-  .wk .hl { font-size: 11px; letter-spacing: 0; }
   .inside .bar { grid-template-columns: 7.5rem minmax(32px, 1fr) 4rem; }
   .drawer { padding: 28px 20px; }
   .d-figs b { font-size: 24px; }
@@ -445,7 +453,6 @@ body.lock { overflow: hidden; }
 <li><a href="#world">World</a></li>
       <li><a href="#trail">Trail</a></li>
       <li><a href="#network">Network</a></li>
-      <li><a href="#rhythm">Rhythm</a></li>
       <li><a href="#inside">Inside</a></li>
     </ul>
     <span class="pill dark mono nowchip" title="The universe's current date: every record after it is cut"><span class="dot"></span>Now · 14 Jul 2025</span>
@@ -574,26 +581,6 @@ body.lock { overflow: hidden; }
   </div>
 </section>
 
-<section id="rhythm">
-  <div class="wrap sec">
-    <div class="sec-hd">
-      <p class="over">Rhythm</p>
-      <h2 class="h2">When the work happens</h2>
-      <p class="lead" id="rhythmLead"></p>
-    </div>
-    <div class="rhythm">
-      <div>
-        <div class="wk" id="wk"></div>
-        <div class="legend" style="margin-top:16px" id="wkKey"></div>
-      </div>
-      <div class="busy">
-        <div><h3 class="h5">Busiest days</h3><div id="busyDays"></div></div>
-        <div><h3 class="h5">Busiest weeks</h3><div id="busyWeeks"></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="inside">
   <div class="wrap sec">
     <div class="sec-hd">
@@ -622,10 +609,11 @@ body.lock { overflow: hidden; }
 </aside>
 <div id="tip" role="tooltip"></div>
 
-<script src="data.js?v=20261217-5"></script>
-<script src="ridgeline.js?v=20261217-5"></script>
-<script src="trail.js?v=20261217-5"></script>
-<script src="app.js?v=20261217-5"></script>
+<script src="data.js?v=20261217-8"></script>
+<script src="../assets/py9/app-icons.js?v=20261217-8"></script>
+<script src="ridgeline.js?v=20261217-8"></script>
+<script src="trail.js?v=20261217-8"></script>
+<script src="app.js?v=20261217-8"></script>
 <script>
 // The top bar shows a hairline while the grey section (#matrix) is under it.
 (() => { const nav = document.querySelector('.nav'), c = document.querySelector('section.cream'); if (!c) return

@@ -26,6 +26,10 @@
   const NAME = { slack: 'Slack', gmail: 'Gmail', github: 'GitHub', gdrive: 'Drive', gcal: 'Calendar', notion: 'Notion', linear: 'Linear', contacts: 'Contacts', gsheets: 'Sheets', gdocs: 'Docs', gslides: 'Slides' }
   const APPS = D.apps.slice().sort((a, b) => b.total_records - a.total_records)
   const COL = {}; APPS.forEach((a, i) => { COL[a.name] = PALETTE[i] })
+  const ICONS = (window.PY9C && window.PY9C.ICONS) || {}
+  const logo = (a) => (ICONS[a] ? '<span class="ai ai-' + a + '" aria-hidden="true">' + ICONS[a] + '</span>' : '')
+  const ico = (a) => logo(a) || '<i style="background:' + COL[a] + '"></i>'
+  const sw = (c) => '<i style="background:' + c + '"></i>'
   const APP = Object.fromEntries(D.apps.map((a) => [a.name, a]))
   const months = D.months, NM = months.length
   const DATED = APPS.map((a) => a.name).filter((n) => D.series[n] && D.series[n].some((v) => v > 0))
@@ -56,7 +60,7 @@
     return { g, w, h }
   }
   const onSize = (el, f) => { new ResizeObserver(() => f()).observe(el); if (document.fonts) document.fonts.ready.then(f) }
-  const tipRow = (c, label, v) => '<tr><td><i style="background:' + c + '"></i>' + label + '</td><td>' + v + '</td></tr>'
+  const tipRow = (c, label, v, a) => '<tr><td>' + sw(c) + (a ? logo(a) : '') + label + '</td><td>' + v + '</td></tr>'
   const initials = (n) => { const w = n.split(' '); return (w[0][0] + w[w.length - 1][0]).toUpperCase() }
   const status = (p) => (!p.total ? 'after' : p.last >= '2025-06-01' && (p.end || '') >= NOW ? 'here' : 'gone')
   const STATUS = { here: 'Here at now', gone: 'Gone by now', after: 'After now' }
@@ -80,7 +84,7 @@
         '<div class="r">' + esc(p.role) + ' · ' + esc(TEAM_L[p.team] || p.team) + '</div>' +
         '<div class="c"><span>' + fmt(raw) + ' this month</span><span>' + kfmt(p.total) + ' in all</span></div>' +
         '<div class="mx">' + apps.map(([a, v]) => '<i style="width:' + (v / t * 100) + '%;background:' + COL[a] + '"></i>').join('') + '</div>' +
-        '<div class="ap">' + apps.slice(0, 3).map(([a, v]) => '<span><i style="background:' + COL[a] + '"></i>' + NAME[a] + ' ' + Math.round(v / t * 100) + '%</span>').join('') + '</div>' +
+        '<div class="ap">' + apps.slice(0, 3).map(([a, v]) => '<span>' + ico(a) + NAME[a] + ' ' + Math.round(v / t * 100) + '%</span>').join('') + '</div>' +
         '<div class="e">' + (p.start ? 'Tenure ' + mLabel(p.start) + ' – ' + mLabel(p.end) + ' · ' : '') +
         'busiest ' + mLabel(months[row.raw.indexOf(pk)]) + (raw && raw === pk ? ' (this month)' : '') + '</div>'
     }
@@ -92,13 +96,13 @@
     clearTimeout(timer)
     let rows, opts
     if (mode === 'people') {
-      rows = peopleRows.map((r) => Object.assign({}, r, { highlight: r.name === 'Corey I. Combs' }))
-      opts = { pin: { row: 'Corey I. Combs', month: 'peak' }, labelEvery: 1, highlight: '#193A29', height: 3.6, depth: 1.05, thickness: 0.3 }
-      ridgeKey.innerHTML = '<span><i style="background:#193A29"></i>Corey I. Combs</span><span><i style="background:#C7C7C7"></i>Other people</span><span>12 busiest people · back row joined first · height: records per month</span>'
+      rows = peopleRows.map((r) => Object.assign({}, r, { highlight: false }))
+      opts = { pin: { row: 'Corey I. Combs', month: 'peak' }, labelEvery: 1, height: 3.6, depth: 1.05, thickness: 0.3 }
+      ridgeKey.innerHTML = '<span><i style="background:rgba(255,255,255,.3)"></i>Quiet</span><span><i style="background:#fff"></i>Busy</span><span>12 busiest people · back row joined first · height: records per month</span>'
     } else {
       rows = appRows.map((r) => Object.assign({}, r, { highlight: r.app === selApp }))
       opts = { pin: { row: NAME[selApp], month: 'peak' }, labelEvery: 1, highlight: COL[selApp], height: 3.4, depth: 0.95, thickness: 0.32 }
-      ridgeKey.innerHTML = '<span><i style="background:' + COL[selApp] + '"></i>' + NAME[selApp] + '</span><span><i style="background:#C7C7C7"></i>Other apps</span><span>Height: √ records per month, so small apps show</span>'
+      ridgeKey.innerHTML = '<span>' + sw(COL[selApp]) + logo(selApp) + NAME[selApp] + '</span><span><i style="background:rgba(255,255,255,.5)"></i>Other apps</span><span>Height: √ records per month, so small apps show</span>'
     }
     const narrow = innerWidth < 640
     if (narrow) {
@@ -108,8 +112,7 @@
       rows = rows.map((r) => Object.assign({}, r, { label: r.name, name: '' }))
     }
     ridge = drawRidgeline(ridgeCv, Object.assign({
-      rows, months, unit: 'records', tooltip: ridgeTip, animate: false, band: GROUND, ink: INK, font: MONO,
-      light: true, solid: true, label: '#575757', hot: mode === 'people' ? '#193A29' : '#575757',
+      rows, months, unit: 'records', tooltip: ridgeTip, animate: false,
       tip: (row, i) => tipFor(row, i),
     }, opts))
     if (!narrow) ridge.pin(true)
@@ -166,7 +169,7 @@
     const again = () => { if (paused) return; if (ridge.hovering() || !inView) timer = setTimeout(again, 1500); else intro() }
     timer = setTimeout(again, 9000)
   }
-  $('#ridgeApps').innerHTML = DATED.map((a) => '<button class="chip" type="button" data-app="' + a + '" aria-pressed="false"><i style="background:' + COL[a] + '"></i>' + NAME[a] + '</button>').join('')
+  $('#ridgeApps').innerHTML = DATED.map((a) => '<button class="chip" type="button" data-app="' + a + '" aria-pressed="false">' + ico(a) + NAME[a] + '</button>').join('')
   $('#ridgeApps').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; mode = 'apps'; selApp = b.dataset.app; buildRidge(true) })
   $$('.ridge-bar [data-mode]').forEach((b) => b.addEventListener('click', () => { if (mode === b.dataset.mode) return; mode = b.dataset.mode; buildRidge(true) }))
   if (reduce) pauseBtn.hidden = true
@@ -178,6 +181,8 @@
   buildRidge(true)
 
   // ---------- figures ----------
+  const netKey = (k, app) => { const el = $('.legend ' + k); if (el) el.insertAdjacentHTML('afterend', logo(app)) }
+  netKey('.k-slack', 'slack'); netKey('.k-mail', 'gmail')
   $('#figRecords').textContent = fmt(D.meta.total_records)
   $('#figRecordsSub').textContent = fmt(D.meta.total_records_dated) + ' dated, ' + fmt(D.undated) + ' undated contacts. ' + fmt(D.attributed) + ' (' + Math.round(D.attributed / D.meta.total_records * 100) + '%) are attributed to a named persona.'
   const sl = APP.slack.other_counts, gh = APP.github.other_counts
@@ -221,8 +226,8 @@
       '<h4>Role</h4><p class="brief">' + esc(p.brief || (p.total ? 'Role from the research notes; the data carries no job titles.' : 'Joins after the universe\'s now, so there is nothing of theirs in it.')) + '</p>' +
       '<h4>Seen in the universe</h4><p class="brief">' + (p.first ? dLabel(p.first) + ' – ' + dLabel(p.last > NOW ? NOW : p.last) + (p.last > NOW ? ' <span class="small">(a few later recurring calendar instances exist)</span>' : '') : 'Never: no records') + '</p>' +
       (p.monthly ? '<h4>Records per month, by app</h4><div class="chart"><canvas class="dm-c" id="dmC" role="img" aria-label="Records per month for ' + esc(p.name) + ', stacked by app"></canvas></div><div class="axis mono" id="dmAx"></div>' +
-        '<div class="d-lg">' + dOrder(p).map((a) => '<span><i style="background:' + COL[a] + '"></i>' + NAME[a] + '</span>').join('') + '</div>' : '') +
-      (apps.length ? '<h4>Records by app</h4><div>' + apps.map(([a, v], i) => '<div class="bar" style="--i:' + i + '"><span class="bar-l"><i style="background:' + COL[a] + '"></i>' + NAME[a] + '</span><span class="bar-t"><i style="width:' + (v / amax * 100) + '%;background:' + COL[a] + '"></i></span><span class="bar-v">' + fmt(v) + '</span></div>').join('') + '</div>' : '') +
+        '<div class="d-lg">' + dOrder(p).map((a) => '<span>' + sw(COL[a]) + logo(a) + NAME[a] + '</span>').join('') + '</div>' : '') +
+      (apps.length ? '<h4>Records by app</h4><div>' + apps.map(([a, v], i) => '<div class="bar" style="--i:' + i + '"><span class="bar-l">' + ico(a) + NAME[a] + '</span><span class="bar-t"><i style="width:' + (v / amax * 100) + '%;background:' + COL[a] + '"></i></span><span class="bar-v">' + fmt(v) + '</span></div>').join('') + '</div>' : '') +
       '<h4>Top contacts</h4>' + (cs.length ? '<div>' + cs.slice(0, 6).map(([o, c]) => '<div class="contact"><span>' + esc(PID[o].name) + ' <span class="small">· ' + esc(PID[o].role) + '</span></span><span class="pr" title="sent to them">→ ' + fmt(c.out) + '</span><span class="pr" title="received from them">← ' + fmt(c.inn) + '</span></div>').join('') + '</div>' : '<p class="none">Not in the forty busiest conversation pairs.</p>') +
       (p.monthly || !p.total ? '' : '<p class="none" style="margin-top:28px">Their only records are undated (address-book contacts), so there is no monthly series.</p>')
     root.classList.add('open'); document.body.classList.add('lock')
@@ -244,7 +249,7 @@
       new ResizeObserver(draw).observe(cv)
       bindTip(cv, (e) => {
         const b = cv.getBoundingClientRect(), i = Math.max(0, Math.min(NM - 1, Math.floor((e.clientX - b.left) / b.width * NM))); cv._h = i; draw()
-        const rows = dOrder(p).filter((a) => p.monthly_by_app[a][i]).map((a) => tipRow(COL[a], NAME[a], fmt(p.monthly_by_app[a][i]))).join('')
+        const rows = dOrder(p).filter((a) => p.monthly_by_app[a][i]).map((a) => tipRow(COL[a], NAME[a], fmt(p.monthly_by_app[a][i]), a)).join('')
         return '<span class="m">' + mLabel(months[i]) + (months[i] === NOW_M ? ' · to 14 Jul' : '') + '</span><b>' + fmt(p.monthly[i]) + '</b> records' + (rows ? '<table>' + rows + '</table>' : '')
       }, () => { cv._h = -1; draw() })
     }
@@ -275,7 +280,7 @@
   const HM = $('#matrix') || de, HG = tok(HM, '--ground', GROUND)
   function renderHeat() {
     const rows = heatAll ? hp : hp.slice(0, 15)
-    $('#heat').innerHTML = '<thead><tr><th>Person</th><th>Total</th>' + HCOLS.map((a) => '<th><span><i style="background:' + COL[a] + '"></i>' + NAME[a] + '</span></th>').join('') + '</tr></thead><tbody>' +
+    $('#heat').innerHTML = '<thead><tr><th>Person</th><th>Total</th>' + HCOLS.map((a) => '<th><span>' + ico(a) + NAME[a] + '</span></th>').join('') + '</tr></thead><tbody>' +
       rows.map((p) => '<tr data-id="' + p.id + '"><th scope="row">' + esc(p.name) + '<small>' + esc(TEAM_L[p.team] || p.team) + '</small></th><td class="n">' + fmt(p.total) + '</td>' + HCOLS.map((a) => {
         const v = p.apps[a] || 0; if (!v) return '<td data-a="' + a + '"></td>'
         let al = 0.08 + 0.84 * Math.log(1 + v) / Math.log(1 + hmax)
@@ -366,7 +371,7 @@
     const A = PID[q.a].name, B = PID[q.b].name
     return '<span class="m">' + fmt(q.total) + ' messages</span><b>' + esc(A) + ' ↔ ' + esc(B) + '</b><table>' +
       tipRow(INK, shortName(A) + ' → ' + shortName(B), fmt(q.dir[q.a] || 0)) + tipRow(INK, shortName(B) + ' → ' + shortName(A), fmt(q.dir[q.b] || 0)) +
-      tipRow(SPLIT[0], 'Slack DMs', fmt(q.dm)) + tipRow(SPLIT[1], 'Slack mentions', fmt(q.mention)) + tipRow(SPLIT[2], 'Email', fmt(q.email)) + '</table>'
+      tipRow(SPLIT[0], 'Slack DMs', fmt(q.dm), 'slack') + tipRow(SPLIT[1], 'Slack mentions', fmt(q.mention), 'slack') + tipRow(SPLIT[2], 'Email', fmt(q.email), 'gmail') + '</table>'
   }
   $('#pairs').innerHTML = pairs.slice(0, 8).map((q, i) => '<div class="pair" data-i="' + i + '"><span><b>' + esc(shortName(PID[q.a].name)) + '</b> ↔ <b>' + esc(shortName(PID[q.b].name)) + '</b></span><span class="pr">' + fmt(q.total) + '</span>' +
     '<span class="split"><i style="width:' + (q.dm / q.total * 100) + '%;background:' + SPLIT[0] + '"></i><i style="width:' + (q.mention / q.total * 100) + '%;background:' + SPLIT[1] + '"></i><i style="width:' + (q.email / q.total * 100) + '%;background:' + SPLIT[2] + '"></i></span></div>').join('')
@@ -377,37 +382,6 @@
   })
   bindTip($('#pairs'), (e) => { const el = e.target.closest('.pair'); return el ? pairTip(pairs[+el.dataset.i]) : null })
   onSize($('#netC'), drawNet)
-
-  // ---------- rhythm ----------
-  const HEAT = D.extras.activity_heat_weekday_hour, DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-  const cell = {}; HEAT.cells.forEach((c) => { cell[c.weekday + '-' + c.hour] = c.count })
-  const cmax = Math.max(...HEAT.cells.map((c) => c.count)), csum = HEAT.cells.reduce((s, c) => s + c.count, 0)
-  const pk = HEAT.cells.reduce((a, c) => (c.count > a.count ? c : a))
-  const wkend = HEAT.cells.filter((c) => c.weekday >= 5).reduce((s, c) => s + c.count, 0)
-  const office = HEAT.cells.filter((c) => c.weekday < 5 && c.hour >= 9 && c.hour < 18).reduce((s, c) => s + c.count, 0)
-  const hh = (h) => String(h).padStart(2, '0') + ':00'
-  $('#rhythmLead').textContent = 'Persona-authored Slack, Gmail and GitHub records by weekday and hour, New York time. The busiest hour is ' + DAYS[pk.weekday] + ' ' + hh(pk.hour) + '; ' + Math.round(office / csum * 100) + '% land in weekday office hours and ' + Math.round(wkend / csum * 100) + '% on weekends.'
-  let wk = ''
-  for (let d = 0; d < 7; d++) {
-    wk += '<span class="rl mono">' + DAYS[d] + '</span>'
-    for (let h = 0; h < 24; h++) {
-      const v = cell[d + '-' + h] || 0, a = v ? 0.06 + 0.86 * (v / cmax) : 0
-      wk += '<span class="c" data-d="' + d + '" data-h="' + h + '" style="' + (v ? 'background:' + (v === cmax ? TERRA : rgba(BLUE, a.toFixed(3))) : '') + '"></span>'
-    }
-  }
-  wk += '<span></span>' + Array.from({ length: 24 }, (_, h) => '<span class="hl mono">' + (h % 3 ? '' : String(h).padStart(2, '0')) + '</span>').join('')
-  $('#wk').innerHTML = wk
-  $('#wkKey').innerHTML = '<span>Fewer<span class="ramp">' + [0.1, 0.3, 0.5, 0.7, 0.92].map((a) => '<i style="background:' + rgba(BLUE, a) + '"></i>').join('') + '</span>More</span><span><i style="background:' + TERRA + '"></i>Busiest hour</span><span>' + fmt(csum) + ' records · ' + esc(HEAT.tz) + '</span>'
-  bindTip($('#wk'), (e) => {
-    const c = e.target.closest('.c'); if (!c) return null
-    const d = +c.dataset.d, h = +c.dataset.h, v = cell[d + '-' + h] || 0
-    return '<span class="m">' + DAYS[d] + ' · ' + hh(h) + '–' + hh((h + 1) % 24) + '</span><b>' + fmt(v) + '</b> records · ' + (v / csum * 100).toFixed(1) + '% of the week'
-  })
-  const bd = D.extras.busiest_days, bdm = bd[0].records
-  const dow = (s) => DAYS[(new Date(s + 'T12:00:00Z').getUTCDay() + 6) % 7]
-  $('#busyDays').innerHTML = bd.map((r, i) => '<div class="bar"><span class="bar-l">' + dow(r.date) + ' ' + dLabel(r.date) + '</span><span class="bar-t"><i style="width:' + (r.records / bdm * 100) + '%;background:' + (i ? rgba(BLUE, 0.55) : BLUE) + '"></i></span><span class="bar-v">' + fmt(r.records) + '</span></div>').join('')
-  const bwk = D.extras.busiest_weeks, bwm = bwk[0].records
-  $('#busyWeeks').innerHTML = bwk.map((r, i) => '<div class="bar"><span class="bar-l">' + r.week.slice(0, 4) + ' · week ' + +r.week.slice(6) + '</span><span class="bar-t"><i style="width:' + (r.records / bwm * 100) + '%;background:' + (i ? rgba(BLUE, 0.55) : BLUE) + '"></i></span><span class="bar-v">' + fmt(r.records) + '</span></div>').join('')
 
   // ---------- inside the apps ----------
   const steps = [1, 0.66, 0.4, 0.22, 0.12]
@@ -422,7 +396,7 @@
     return '<div>' + rows.map(([l, v], i) => '<div class="bar"><span class="bar-l">' + (label ? label(l) : esc(l)) + '</span><span class="bar-t"><i style="width:' + (v / mx * 100) + '%;background:' + (i === top ? COL[app] : rgba(COL[app], 0.55)) + '"></i></span><span class="bar-v">' + fmt(v) + '</span></div>').join('') + '</div>'
   }
   const minis = (xs) => '<div class="minis">' + xs.map(([v, l]) => '<div><b class="num">' + v + '</b><small>' + l + '</small></div>').join('') + '</div>'
-  const head2 = (app, sub) => '<div class="ah"><h3 class="h5"><i style="background:' + COL[app] + '"></i>' + NAME[app] + '</h3><span class="mono lab">' + fmt(APP[app].total_records) + ' records</span></div><p class="small sub">' + sub + '</p>'
+  const head2 = (app, sub) => '<div class="ah"><h3 class="h5">' + ico(app) + NAME[app] + '</h3><span class="mono lab">' + fmt(APP[app].total_records) + ' records</span></div><p class="small sub">' + sub + '</p>'
   const chanLabel = (l) => {
     const m = /^channel-(\d+) \(name withheld\)$/.exec(l)
     return m ? '<span class="redact" title="Channel name withheld">Withheld · ' + m[1] + '</span>' : esc(l)
@@ -450,7 +424,7 @@
       '<h4>Items</h4>' + stack('gdrive', [['Files', APP.gdrive.record_types.file], ['Folders', APP.gdrive.record_types.folder]]) +
       minis([[fmt(APP.gdrive.other_counts.files_owned_by_shared_drives), 'owned by shared drives'], [fmt(APP.gdocs.total_records), 'Docs'], [fmt(APP.gsheets.total_records), 'Sheets']]) +
       '<h4>Slides</h4><p class="small" style="margin:0">The Slides app is present but empty: 0 presentations.</p>',
-    '<div class="ah"><h3 class="h5"><i style="background:' + COL.gcal + '"></i>Calendar, <i style="background:' + COL.notion + '"></i>Notion, <i style="background:' + COL.contacts + '"></i>Contacts</h3></div><p class="small sub">' + fmt(APP.gcal.other_counts.calendars) + ' calendars. Only recurring calendar instances run past now; the charts leave those ' + fmt(D.after_now_calendar) + ' out.</p>' +
+    '<div class="ah"><h3 class="h5">' + ico('gcal') + 'Calendar, ' + ico('notion') + 'Notion, ' + ico('contacts') + 'Contacts</h3></div><p class="small sub">' + fmt(APP.gcal.other_counts.calendars) + ' calendars. Only recurring calendar instances run past now; the charts leave those ' + fmt(D.after_now_calendar) + ' out.</p>' +
       minis([[fmt(APP.gcal.total_records), 'calendar events'], [fmt(APP.notion.total_records), 'Notion pages and databases'], [fmt(APP.contacts.total_records), 'contacts, undated']]) +
       '<h4>Notion</h4><p class="small" style="margin:0">' + fmt(APP.notion.other_counts.blocks) + ' blocks of content in ' + fmt(APP.notion.record_types.page) + ' pages and ' + fmt(APP.notion.record_types.database) + ' databases. Pages carry no author, so Notion is never attributed to a person.</p>' +
       '<h4>Contacts</h4><p class="small" style="margin:0">' + fmt(APP.contacts.total_records) + ' address-book entries, ' + fmt(APP.contacts.attributed_to_persona) + ' of them in the CEO\'s book. They carry no date, so they sit outside every time chart.</p>',
@@ -500,7 +474,7 @@
   function speakers(t, b) { const set = new Set(); (b.feat ? t.convo.msgs : b.msgs || []).forEach((x) => set.add(x.p)); set.add(b.actor); return set }
   function renderPanel() {
     const t = trOf(tk), b = t.beats[tb], app = b.app
-    let h = '<div class="tp-h"><span class="app"><i style="background:' + COL[app] + '"></i>' + (TYPE_APP[app] || NAME[app]) + ' · ' + esc(b.feat ? t.convo.kind : b.type) + '</span>' +
+    let h = '<div class="tp-h"><span class="app">' + ico(app) + (TYPE_APP[app] || NAME[app]) + ' · ' + esc(b.feat ? t.convo.kind : b.type) + '</span>' +
       (app === 'slack' ? '<span class="redact">#channel withheld</span>' : '') + '<span class="when">' + dLabel(b.date) + ' · beat ' + (tb + 1) + ' of ' + t.beats.length + '</span></div>'
     if (b.feat) {
       const c = t.convo, n = c.msgs.length, gaps = c.msgs.reduce((a, x) => a + (x.gap || 0), 0) + (c.after || 0)
@@ -509,7 +483,7 @@
     } else {
       h += '<h3 class="tp-t">' + esc(b.gist) + '</h3><p class="tp-sub">' + esc(PID[b.actor].name) + ' · ' + esc(b.type) + ' ' + esc(b.ref) + '</p>'
       if (b.items) h += '<div class="recs">' + b.items.map(recHTML).join('') + '</div>'
-      if (b.msgs) h += '<p class="tp-sec">In Slack' + (b.app === 'slack' ? '' : ' around it') + ' · <span class="redact">#channel withheld</span></p><div class="msgs">' + b.msgs.map(msgHTML).join('') + (b.gap ? '<div class="gapr">' + b.gap + ' more not shown</div>' : '') + '</div>'
+      if (b.msgs) h += '<p class="tp-sec">' + logo('slack') + 'In Slack' + (b.app === 'slack' ? '' : ' around it') + ' · <span class="redact">#channel withheld</span></p><div class="msgs">' + b.msgs.map(msgHTML).join('') + (b.gap ? '<div class="gapr">' + b.gap + ' more not shown</div>' : '') + '</div>'
       if (b.note) h += '<p class="tp-note">' + esc(b.note) + '</p>'
     }
     $('#trPanel').innerHTML = h
@@ -551,10 +525,10 @@
     $$('#trTabs .tr-tab').forEach((b) => { const on = b.dataset.k === k; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1 })
     const apps = [...new Set(t.beats.map((b) => b.app))]
     $('#trHead').innerHTML = '<div><div class="tr-meta"><span>Slice ' + t.slice.toUpperCase() + '</span><span>Card ' + esc(t.card) + '</span><span>' + t.beats.length + ' beats</span>' +
-      apps.map((a) => '<span><i style="background:' + COL[a] + '"></i>' + (TYPE_APP[a] || NAME[a]) + ' · ' + t.beats.filter((b) => b.app === a).length + '</span>').join('') + '</div>' +
+      apps.map((a) => '<span>' + ico(a) + (TYPE_APP[a] || NAME[a]) + ' · ' + t.beats.filter((b) => b.app === a).length + '</span>').join('') + '</div>' +
       '<h3>' + rich(t.title) + '</h3><p>' + rich(t.desc) + '</p></div>'
     $('#trChips').innerHTML = t.beats.map((b, i) => '<button class="trc" type="button" data-i="' + i + '" aria-pressed="false" aria-label="Beat ' + (i + 1) + ': ' + esc(b.gist) + '">' +
-      '<span class="a"><i style="background:' + COL[b.app] + '"></i>' + (TYPE_APP[b.app] || NAME[b.app]) + '</span><span class="r">' + esc(b.type) + ' · ' + tDate(b.date) + '</span><span class="g">' + esc(b.gist) + '</span>' +
+      '<span class="a">' + ico(b.app) + (TYPE_APP[b.app] || NAME[b.app]) + '</span><span class="r">' + esc(b.type) + ' · ' + tDate(b.date) + '</span><span class="g">' + esc(b.gist) + '</span>' +
       (b.feat ? '<span class="f">Conversation</span>' : '') + '</button>').join('')
     $('#trPeople').innerHTML = t.people.map((id) => { const p = PID[id]; return '<button class="tr-pp" type="button" data-id="' + id + '" aria-label="Open ' + esc(p.name) + '\'s file"><span class="av" aria-hidden="true">' + initials(p.name) + '</span><span><b>' + esc(p.name) + '</b><small>' + esc(p.role) + '</small></span></button>' }).join('')
     renderPanel(); trLayout(); showBeat(false)
