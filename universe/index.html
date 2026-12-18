@@ -22,7 +22,7 @@
   --m: max(20px, 4vw); --max: 1320px; --wrap: min(var(--max), calc(100% - 2 * var(--m))); --nav: 64px;
   --ease: cubic-bezier(.2,.7,.2,1); --dur: 300ms;
 }
-/* #matrix sits on Grey 95; its cells flip to white. */
+/* #matrix and #inside sit on Grey 95, alternating with the white sections; their cells and cards flip to white. */
 .cream { --ground: #F2F2F2; --ground-2: #FFFFFF; background: var(--ground); color: var(--ink); }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -581,7 +581,7 @@ body.lock { overflow: hidden; }
   </div>
 </section>
 
-<section id="inside">
+<section class="cream" id="inside">
   <div class="wrap sec">
     <div class="sec-hd">
       <p class="over">Inside the apps</p>
@@ -609,15 +609,16 @@ body.lock { overflow: hidden; }
 </aside>
 <div id="tip" role="tooltip"></div>
 
-<script src="data.js?v=20261217-8"></script>
-<script src="../assets/py9/app-icons.js?v=20261217-8"></script>
-<script src="ridgeline.js?v=20261217-8"></script>
-<script src="trail.js?v=20261217-8"></script>
-<script src="app.js?v=20261217-8"></script>
+<script src="data.js?v=20261217-9"></script>
+<script src="../assets/py9/app-icons.js?v=20261217-9"></script>
+<script src="ridgeline.js?v=20261217-9"></script>
+<script src="trail.js?v=20261217-9"></script>
+<script src="app.js?v=20261217-9"></script>
 <script>
-// The top bar shows a hairline while the grey section (#matrix) is under it.
-(() => { const nav = document.querySelector('.nav'), c = document.querySelector('section.cream'); if (!c) return
-  new IntersectionObserver(([e]) => nav.classList.toggle('on-cream', e.isIntersecting), { rootMargin: '0px 0px -94% 0px' }).observe(c) })()
+// The top bar shows a hairline while a grey section (#matrix, #inside) is under it.
+(() => { const nav = document.querySelector('.nav'), on = new Set()
+  const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? on.add(e.target) : on.delete(e.target))); nav.classList.toggle('on-cream', on.size > 0) }, { rootMargin: '0px 0px -94% 0px' })
+  document.querySelectorAll('section.cream').forEach((c) => io.observe(c)) })()
 </script>
 </body>
 </html>
