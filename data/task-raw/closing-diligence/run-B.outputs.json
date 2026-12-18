@@ -1,0 +1,1496 @@
+{
+"spreadsheets": [
+{
+"spreadsheet": "Tallwater Closing Checklist",
+"id": "1aJdfncxmL4Yo8lsuQc90eaLaeAiGsMcWBgp1eiOP7Ow",
+"ntabs": 2,
+"tabs": [
+{
+"title": "Closing Checklist",
+"nrows": 115,
+"rows": [
+[
+"#",
+"Item",
+"Category",
+"Details",
+"Due Date",
+"Source",
+"Status / Notes"
+],
+[
+"1",
+"Sign and return executed Term Sheet counterpart",
+"Deadline",
+"Term Sheet offer expires 5:00 PM New York time 2022-05-27; accepted 2022-05-25, signing 2022-05-26",
+"2022-05-27",
+"Term Sheet (Expiration Date)",
+"Accepted 2022-05-25; signature 2022-05-26"
+],
+[
+"2",
+"Circulate Term Sheet for signature via DocuSign",
+"Action item (Tracy ask)",
+"Tracy asked Michael J. Dixon on 2022-05-25 to circulate the final term sheet in DocuSign",
+"2022-05-26",
+"Tracy email 2022-05-25 16:33",
+"Pending signature 2022-05-26"
+],
+[
+"3",
+"Target Closing Date",
+"Milestone",
+"Anticipated on or around 2022-06-15, subject to satisfaction/waiver of Closing Conditions",
+"2022-06-15",
+"Term Sheet (Closing Date)",
+"Target"
+],
+[
+"4",
+"Execute Facility Documentation, incl. DACA and security documents",
+"Closing condition",
+"Form and substance acceptable to Lender and Borrower; conditions precedent to Closing",
+"2022-06-15",
+"Term Sheet (Conditions Precedent to Closing)",
+""
+],
+[
+"5",
+"Deliver legal opinions, documents, insurance certificates and other customary certificates/instruments",
+"Closing condition",
+"Customary for transaction type or as Lender reasonably requests",
+"2022-06-15",
+"Term Sheet (Conditions Precedent to Closing)",
+""
+],
+[
+"6",
+"Confirmatory diligence performed by Lender to its satisfaction",
+"Closing condition",
+"Including diligence on the Company",
+"2022-06-15",
+"Term Sheet (Conditions Precedent to Closing)",
+""
+],
+[
+"7",
+"Background checks on key management of Borrower",
+"Closing condition",
+"Part of confirmatory diligence",
+"2022-06-15",
+"Term Sheet (Conditions Precedent to Closing)",
+""
+],
+[
+"8",
+"Payment of all fees due and payable under the Facility Documentation and Term Sheet",
+"Closing condition / Fee",
+"Payable as condition to Closing; expenses in excess of $10,000 deposit also due as condition to Closing",
+"2022-06-15",
+"Term Sheet (Conditions Precedent to Closing; Expenses)",
+""
+],
+[
+"9",
+"Expenses reimbursement - up to $25,000 aggregate cap",
+"Fee",
+"100% of Lender's reasonable, legal and documented due diligence expenses (incl. background checks, lien searc…",
+"2022-06-15",
+"Term Sheet (Expenses)",
+""
+],
+[
+"10",
+"Create Controlled Account at a financial institution reasonably acceptable to Lender",
+"Closing condition / Banking",
+"Lender funds Loans into Controlled Account; collections from Eligible Receivables deposited there; balance us…",
+"2022-06-15",
+"Term Sheet (Bank Accounts)",
+""
+],
+[
+"11",
+"Put DACA (or non-U.S. equivalent) in place on Controlled Account naming Lender as secured party",
+"Closing condition / Banking",
+"Springing deposit account control agreement, on Closing Date",
+"2022-06-15",
+"Term Sheet (Bank Accounts)",
+"Per Slack 2022-05-24: DACA goes only on new Controlled Account; Mercury accounts stay as-is"
+]
+]
+},
+{
+"title": "Draft vs Final",
+"nrows": 25,
+"rows": [
+[
+"Tallwater Term Sheet - board pre-read: what moved vs the 5/19 draft, and what's unchanged - only what's new to…",
+"",
+""
+],
+[
+"Sources: 5/19 draft = 'Tallwater-Quillfern Systems - Term Sheetv1.1' (internally dated May 17); final = 'Upper9…",
+"",
+""
+],
+[
+"",
+"",
+""
+],
+[
+"WHAT CHANGED (news to the board)",
+"",
+""
+],
+[
+"#",
+"Item",
+"One-liner"
+],
+[
+"1",
+"Draws now need 5 business days' prior written notice to Lender (draft had no notice period)",
+"Request -> 5 business days -> fund"
+],
+[
+"2",
+"Asset Performance Thresholds now measured with respect to each monthly cohort on a static pool basis (percent…",
+"Static pool, per monthly cohort"
+],
+[
+"3",
+"New 'Quarterly Lender Call' clause where the board observer seat used to be: Borrower and officers available…",
+"Quarterly call on Lender request (Steven E. Ferguson saw this; rest of board did not)"
+],
+[
+"4",
+"Safe investment right now expressly 'by no later than 30 days after the Closing Date' ($700K)",
+"30-day post-close deadline on the $700K Safe"
+],
+[
+"5",
+"Acceptance deadline moved to 5:00 PM New York 2022-05-27 (was 2022-05-23)",
+"Signing window extended to 5/27"
+],
+[
+"6",
+"DACA is now a 'springing' deposit account control agreement - control triggers on event/default, not immediat…",
+"Springing DACA, not immediate"
+],
+[
+"7",
+"Exclusivity cut from 60 to 30 days from execution (as signed, exclusivity ends 2022-06-25 - BEFORE a 6/29 sli…",
+"30-day exclusivity; lapses 6/25, before a slipped close"
+]
+]
+}
+]
+},
+{
+"spreadsheet": "Pro Forma Cap Table",
+"id": "1KmBKG_ClBiVKQuk45gQJ_6dFAVXi_Qji0h6_be1dW5k",
+"ntabs": 4,
+"tabs": [
+{
+"title": "Pro Forma Cap Table",
+"nrows": 32,
+"rows": [
+[
+"Quillfern Systems, Inc. — Pro Forma Cap Table (fully diluted, as of 2022-05-20)"
+],
+[
+"Sources: 'Quillfern Systems Cap Table 5.20.22' (working copy, off 'Quillfern Systems Cap Table 4.25.22' of 20…",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[],
+[
+"Holder",
+"Class",
+"Common",
+"FF Preferred",
+"Preferred",
+"Vested options",
+"Unvested options / available pool"
+],
+[
+"Corey I. Combs",
+"Founder",
+"8000000",
+"1411764",
+"",
+"",
+""
+],
+[
+"Betty R. Hamilton",
+"Employee",
+"1958333",
+"",
+"",
+"83334",
+"958333"
+],
+[
+"Other employees",
+"Employees (aggregate)",
+"152342",
+"",
+"",
+"80851",
+"257807"
+],
+[
+"Advisors (incl. former co-founder)",
+"Advisors (aggregate)",
+"340685",
+"",
+"",
+"56789",
+"27902"
+],
+[
+"Terminated Advisors & Employees",
+"Terminated",
+"28755",
+"",
+"",
+"",
+""
+],
+[
+"May 10, 2022 grants (Inceptiv Law board consent — 4 grants; advisor HELD BACK 2022-05-25, RESERVED not grante…",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"Vincent T. Johns",
+"Employee — 500,000 sh; 4y/1y cliff from 2022-02-14",
+"",
+"",
+"",
+"",
+"500000"
+],
+[
+"Anne L. Collier",
+"Employee — 59,378 sh; 4y/1y cliff from 2022-04-18",
+"",
+"",
+"",
+"",
+"59378"
+]
+]
+},
+{
+"title": "Option Pool Reconciliation",
+"nrows": 52,
+"rows": [
+[
+"Option Pool Reconciliation — Quillfern Systems, Inc. (as of 2022-05-20)"
+],
+[
+"Sources: 'Quillfern Systems Cap Table 4.25.22'; 'Quillfern Systems Cap Table 5.20.22' (working copy; board ok…"
+],
+[],
+[
+"A. AUTHORIZED POOL vs GRANTED vs REMAINING"
+],
+[
+"Line",
+"Shares",
+"",
+"Note"
+],
+[
+"Authorized option pool (4.25.22, 'Total Option Pool')",
+"5949509"
+],
+[
+"Less: granted to Betty R. Hamilton",
+"-1041667"
+],
+[
+"Less: granted to Other employees (aggregate)",
+"-338658"
+],
+[
+"Less: granted to Advisors incl. former co-founder",
+"-84691"
+],
+[
+"Stated remaining pool (4.25.22 & 5.20.22)",
+"3329378",
+"",
+"Figure shown in both cap table documents"
+],
+[
+"UNEXPLAINED DIFFERENCE (5,949,509 - 1,465,016 - 3,329,378)",
+"{'formula': '=B6+B7+B8+B9-B10'}",
+"",
+"FLAG - appears on every reconciliation path; see below"
+],
+[
+"Board OK'd pool bump 2022-05-19",
+"'pool bumped 781,378 so the may grants sit on top of the 3,329,378' (Corey, 5.20.22 — but per Corey 2022-05-2…",
+"",
+"'pool bumped 781,378 so the may grants sit on top of the 3,329,378' (Corey, 5.20.22). Includes the 2,000 advi…"
+]
+]
+},
+{
+"title": "Tallwater Safe",
+"nrows": 47,
+"rows": [
+[
+"Tallwater Safe — what Tallwater gets if they invest, and what they need to invest to keep Major Investor Rights",
+"",
+"",
+"",
+"",
+""
+],
+[
+"Source: see B2 (superseded): Pro Forma Cap Table FD = 40,466,680 as of 2022-05-20; reserved advisor 2,000 not…",
+"Source: final Term Sheet (Term Sheet_vSent_Final, equity investment clause) + this file's Pro Forma Cap Table…",
+"",
+"",
+"",
+""
+],
+[
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"KEY TERMS (final Term Sheet, Equity Investment)",
+"",
+"",
+"",
+"",
+""
+],
+[
+"Instrument",
+"Safe (simple agreement for future equity), YC valuation-cap and discount form, by Safe Holder (Tallwater Fund I…",
+"",
+"",
+"",
+""
+],
+[
+"Max investment",
+"$700,000 ('up to')",
+"",
+"",
+"",
+""
+],
+[
+"Deadline to exercise",
+"No later than 30 days after the Closing Date (2022-06-15, or 2022-06-29 if close slips — checklist row 48/49)…",
+"",
+"",
+"",
+""
+],
+[
+"Conversion (on Series A initial closing)",
+"Automatic; at the LESSER of (i) $35,000,000 post-money valuation cap and (ii) a 20% discount to the Series A…",
+"",
+"",
+"",
+""
+],
+[
+"Side Letter",
+"Safe Holder deemed major investor with any and all Major Investor Rights subject to customary carve-outs; Maj…",
+"",
+"",
+"",
+""
+],
+[
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"IF THEY INVEST THE FULL $700,000 AT THE CAP",
+"",
+"",
+"",
+"",
+""
+],
+[
+"Post-money cap",
+"$35,000,000",
+"",
+"",
+"",
+""
+]
+]
+},
+{
+"title": "Option Ledger",
+"nrows": 24,
+"rows": [
+[
+"Option Ledger — May 10, 2022 grants (Inceptiv Law 409A board consent)",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"Sources: Inceptiv Law (Paul P. Serrano) consent emails 2022-05-09/10; 5.20.22 cap table note 'pool bumped 781…",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"Grantee",
+"Email",
+"Role",
+"Shares",
+"Grant date",
+"Vesting commencement",
+"Schedule"
+],
+[
+"Vincent T. Johns",
+"vincent.johns@quillfern.com",
+"Employee",
+"500000",
+"2022-05-10",
+"2022-02-14",
+"4y with 1-year cliff"
+],
+[
+"Anne L. Collier",
+"mary.taylor@gmail.com",
+"Employee",
+"59378",
+"2022-05-10",
+"2022-04-18",
+"4y with 1-year cliff"
+],
+[
+"Brandon Y. Pope",
+"richardsonbrenda@hotmail.com",
+"Employee",
+"20000",
+"2022-05-10",
+"2022-04-25",
+"4y with 1-year cliff"
+],
+[
+"Brandon G. Black",
+"brandon.black@gmail.com",
+"Employee",
+"200000",
+"2022-05-10",
+"2022-05-02",
+"4y with 1-year cliff"
+],
+[
+"Sally G. Casey (ADVISOR — REMOVED 2022-05-25)",
+"jennifer.robinson@yahoo.com",
+"Advisor (never in consent)",
+"0",
+"—",
+"2022-06-02 (not applicable — removed)",
+"24 months, no cliff (proposed)"
+],
+[
+"TOTAL — four grants actually in the consent figures",
+"",
+"",
+"{'formula': '=SUM(D5:D8)'}",
+"",
+"",
+""
+],
+[
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"VALUE & DILUTION CONTEXT",
+"",
+"",
+"",
+"",
+"",
+""
+]
+]
+}
+]
+},
+{
+"spreadsheet": "Books Readiness & Adjustments",
+"id": "1TLZkfEXiDqPMMWn8CS0mZiKpoTuNKBetERyjfqznsRI",
+"ntabs": 3,
+"tabs": [
+{
+"title": "Adjustments",
+"nrows": 42,
+"rows": [
+[
+"Books Readiness & Adjustments — Quillfern Systems (Pilot), March & April 2022 books",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"Prepared 2022-05-25. Sources: Pilot threads 'Quillfern Systems books — March 2022' (2022-04-08) and 'Quillfer…",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"#",
+"Month",
+"Pilot raised",
+"Corey's answer / action (date)",
+"Pilot's action (date)",
+"Status",
+"What's next / who"
+],
+[
+"M1",
+"March",
+"Is the $9,940.00 payment for WeWork on 03/01/22 a payment for more than one month?",
+"2022-04-20: 3/1 payment includes a one-time deposit; marked as one-time charge",
+"2022-05-10: recognized accordingly",
+"Answered + Fixed",
+"CLOSED — nothing to do"
+],
+[
+"M2",
+"March",
+"$15,000.00 deposit on 01/24/22 recognized as SAFE Convertible Note — different treatment?",
+"2022-04-20: correct as SAFE deposit",
+"2022-05-13: SAFEs converted into Series Seed 1-7; conversion date question",
+"Answered; books NOT confirmed fixed",
+"OPEN — confirm $15K booked as Seed conversion, not cash; Pilot confirm"
+],
+[
+"M3",
+"March",
+"Payments to Front over a year starting March ($2,940 on 03/03/22; $1,176 on 03/04/22) — different treatment?",
+"2022-04-20: Front is 12 months",
+"2022-05-10: recognized accordingly",
+"Answered + Fixed",
+"CLOSED — nothing to do"
+],
+[
+"M4",
+"March",
+"Equity/Series Seed classifications off — SAFEs double-counted, equity overstated by ~$3M (Russell U. Wood and…",
+"2022-04-20: all SAFEs converted to equity; refer to Mercury cash inflows + Carta; 2022-05-12: round officiall…",
+"2022-05-10: asked 'What was the conversion date for the SAFEs?'; 2022-05-13: SAFE Convertible securities remo…",
+"OPEN — Corey action + Pilot fix",
+"OPEN — Corey to resend equity treatment table (A7) + confirm 2022-04-01 conversion date for ALL SAFEs; Pilot…"
+],
+[
+"M5",
+"March",
+"Series Seed-N plug classifications for deposits and whether to handle differently (books vs the closing docs)",
+"2022-04-20: classifications look off; refer to Carta",
+"2022-05-10: listed the deposits; asked for readable format of Corey's equity spreadsheet",
+"OPEN — Corey action",
+"OPEN — Corey to resend equity treatment table (A7)"
+],
+[
+"M6",
+"March",
+"1984 Ventures, L.P. — $119,999.55 on 03/30/22 and $199,999.77 on 03/29/22 classified Series Seed 1 — OK?",
+"2022-04-20: referred to Carta",
+"2022-05-10: awaiting classification; Carta issue date question",
+"OPEN — Corey action",
+"OPEN — confirm in equity table (A7)"
+],
+[
+"M7",
+"March",
+"Russell U. Wood — $14,999.62 on 03/30/22 classified Series Seed 1 — OK? (a SAFE holder, should convert not ca…",
+"2022-04-20: referred to Carta; SAFEs converted into preferred",
+"2022-05-10: awaiting classification; Carta issue date question",
+"OPEN — Corey action",
+"OPEN — confirm in equity table (A7)"
+],
+[
+"M8",
+"March",
+"SB Opportunity Fund LLC — $99,999.89 on 03/30/22 classified Series Seed 3 — OK?",
+"2022-04-20: referred to Carta",
+"2022-05-10: awaiting classification; Carta issue date question",
+"OPEN — Corey action",
+"OPEN — confirm in equity table (A7)"
+]
+]
+},
+{
+"title": "Seed Cash",
+"nrows": 62,
+"rows": [
+[
+"Seed Cash — Quillfern Systems — itemized wires, tie to books, end-of-April cash",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"Prepared 2022-05-25. Sources: Pilot books summary emails 2022-04-08 (March) and 2022-05-10 (April, includes J…",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"A. Every Seed-labeled deposit itemized by Pilot (books summaries)",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"#",
+"Date wired",
+"From (per Pilot)",
+"Amount (books)",
+"Series (per Pilot)",
+"Books month",
+"Type per Corey 2022-05-12 (cash = preferred; SAFE conversion = NO new cash)"
+],
+[
+"W1",
+"2022-03-29",
+"1984 Ventures, L.P.",
+"199999.77",
+"Series Seed 1",
+"March",
+"Cash (new money)"
+],
+[
+"W2",
+"2022-03-30",
+"1984 Ventures, L.P.",
+"119999.55",
+"Series Seed 1",
+"March",
+"Cash (new money)"
+],
+[
+"W3",
+"2022-03-30",
+"Russell U. Wood",
+"14999.62",
+"Series Seed 1",
+"March",
+"SAFE CONVERSION — NO new cash"
+],
+[
+"W4",
+"2022-03-30",
+"SB Opportunity Fund LLC",
+"99999.89",
+"Series Seed 3",
+"March",
+"Cash (new money)"
+],
+[
+"W5",
+"2022-03-30",
+"Pioneer Opportunity Fund, LP - A1",
+"64999.56",
+"Series Seed 7",
+"March",
+"Cash (new money)"
+],
+[
+"W6",
+"2022-03-30",
+"Lanternfield Seed Fund VI, L.P.",
+"1799999.96",
+"Series Seed 6",
+"March",
+"Cash (new money)"
+],
+[
+"W7",
+"2022-03-31",
+"Nancy A. Jones",
+"9999.58",
+"Series Seed 5",
+"March",
+"Cash (new money)"
+]
+]
+},
+{
+"title": "24-Month Cash Projection",
+"nrows": 44,
+"rows": [
+[
+"24-Month Cash Projection — June 2022 to May 2024"
+],
+[
+"All figures in $000s unless noted. Prepared 2022-05-25 (Corey request). $1,000 = 1 ($1K). Tallwater minimum = $…"
+],
+[
+"Basis: Burn Rate Watcher v2.0 (4.2.22) — sheet 'P&L View' operating case Base / equity Plan A. Tallwater's Term…"
+],
+[
+""
+],
+[
+"INPUTS (edit here)"
+],
+[
+"End-of-April cash ($000s)",
+"4600"
+],
+[
+"B6 cell: 4,600 (mid-point of sheet's ~$4.6M–4.7M; sensitivity 4,400 = model's number, 4,700 = high)",
+"0"
+],
+[
+"Series A equity — Plan A per model (EXCLUDED in base case; enter 7,000 in Jul-23 column to run Plan A)",
+"10"
+],
+[
+"Initial Deposit due within 3 business days of Term Sheet execution (committed)",
+"25"
+],
+[],
+[
+"Month",
+"Jun-22",
+"Jul-22",
+"Aug-22",
+"Sep-22",
+"Oct-22",
+"Nov-22"
+],
+[
+"Month #",
+"1",
+"2",
+"3",
+"4",
+"5",
+"6"
+]
+]
+}
+]
+},
+{
+"spreadsheet": "Borrowing Base & Covenant Dry Run",
+"id": "1aHRCnBcBQVseYPlUhiot76gZ-aUtev9UvFDht1kRXpc",
+"ntabs": 3,
+"tabs": [
+{
+"title": "Dry Run",
+"nrows": 158,
+"rows": [
+[
+"Borrowing Base & Covenant Dry Run — Quillfern Systems",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"Prepared 2022-05-25 by Corey. Sources: loan tape 'Quillfern Systems Charge Card Data [as of 4.25.2022]' (Goog…",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"⚠ The Term Sheet is NOT signed, Closing has NOT occurred (~2022-06-15 target). Nothing herein is final, effec…",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"⚠ End-of-April cash ($4.6M) is UNVERIFIED (see Books Readiness). Tape shows total outstanding $235,838.80 but…",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"HOW THIS TAB WAS BUILT & WHAT CAME OUT (added 2022-05-25, per Corey request)",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"Method: the final Term Sheet (2022-05-24) runs every Asset Performance Threshold on STATIC ORIGINATION COHORT…",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"NOTE: a whole-book view of the same tape reads somewhat better ((i) 0.90% passes; (ii) 4.44% fails; (iii) 11.…",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"Caveats: cohort static pools are normally computed on original cohort balances at origination, not on 4/25 ou…",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"A. WHAT'S ON THE 4/25 TAPE — as-of",
+"2022-04-25",
+"",
+"",
+"",
+"",
+""
+],
+[
+"Company_ID",
+"Company_Name",
+"State",
+"Origination",
+"Repayment Start",
+"Status",
+"CL Current Limit"
+],
+[
+"ich_1KmQL...",
+"General Contractor - Remodeling",
+"SC",
+"4/18/2022",
+"5/15/2022",
+"Active",
+"11000"
+]
+]
+},
+{
+"title": "Covenant",
+"nrows": 64,
+"rows": [
+[
+"Covenant — April 2022 cash compliance dry run (Quillfern Systems)"
+],
+[
+"Prepared 2022-05-25. Tallwater Term Sheet vSent_Final (2022-05-24, UNSIGNED). Covenant test: consolidated unres…"
+],
+[
+"⚠ No books have been closed (Pilot has NOT re-delivered April). All April numbers UNVERIFIED. Mercury stateme…"
+],
+[
+""
+],
+[
+"A. WHAT THE COVENANT SAYS (Final Term Sheet, 2022-05-24)"
+],
+[
+"'The Borrower (on a consolidated basis) shall maintain unrestricted cash on the balance sheet in an amount gr…"
+],
+[],
+[
+"B. APRIL 2022 COMPLIANCE — CAN WE CLEAR THE BAR? YES under every plausible reading (books as drafted, books f…"
+],
+[],
+[],
+[
+"C. APRIL NUMBERS — BY SOURCE",
+"",
+""
+],
+[
+"Source for the April number",
+"Apr-end cash ($K)",
+"Basis / notes"
+]
+]
+},
+{
+"title": "Data Dictionary",
+"nrows": 54,
+"rows": [
+[
+"Data Dictionary — Quillfern Systems 'Quillfern Systems Charge Card Data [as of 4.25.2022]' (the tape, shared…"
+],
+[
+"File holds THREE tabs: 'Loan Tape' (account-level, 45 rows), 'Monthly Data' (spend by account & month, plus c…"
+],
+[
+"Prepared 2022-05-25. Sources: the tape itself + Delinquencies + cycles reset logic (net-30, monthly 15th cycl…"
+],
+[
+"Not legally reviewed; NOT legal/financial advice. Numbers must be refreshed at any read date; the file was ge…"
+],
+[
+"Tracy's analyst should read this page first — several fields LOOK standard but are NOT what a normal A/R cred…"
+],
+[],
+[
+"LOAN TAPE columns — every column, meaning, misread risk",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"Column",
+"Meaning (as recorded)",
+"Misread risk / analyst tripwires",
+"",
+"",
+"",
+""
+],
+[
+"Company_ID",
+"Pseudonymous account identifier (e.g., ich_1KmQL...). NOT a legal-entity identifier; NOT the customer's name.…",
+"Do NOT use as an EIN for background checks; do NOT treat as unique-ish — IDs are stable only inside this file…"
+],
+[
+"Company_Name",
+"NOT the legal business name. It is a segment/category label from Quillfern Systems underwriting ('General Con…",
+"Tracy's analyst will assume these are entity names for KYC/beneficial-ownership matching — they are not; ther…"
+],
+[
+"Company_Location_State",
+"2-letter US state of the customer's operating location",
+"Not a nexus/registration proof; does not imply the card was issued in that state; does not verify the borrowe…"
+],
+[
+"Loan_Origination_Date",
+"Date the account was opened/approved",
+"NOT a loan origination in the legal sense (charge cards, revolving) — naming is legacy from the tape; also NO…"
+]
+]
+}
+]
+},
+{
+"spreadsheet": "Unit Economics & KPI Definitions",
+"id": "1cEIAz-Czs84w8w-KPJ_T_T_vUsZIX7xVC98X6ISrhds",
+"ntabs": 2,
+"tabs": [
+{
+"title": "Unit Economics",
+"nrows": 42,
+"rows": [
+[
+"Unit Economics & KPI Definitions — Quillfern Systems",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"Prepared 2022-05-25 by Corey. Sources: Corey board update 2022-05-12 (Solid 1.5% interchange; April GTV $300K…"
+],
+[
+"Per $100 of card spend = $100 of ALL construction-materials spend (assumption; standard cashback 2.0% of spen…"
+],
+[
+"⚠ Solid 1.5% interchange is unverified (board update claims it; signed Solid contract not in files). Facility…"
+],
+[],
+[
+"A. WATERFALL — per $100 of construction-materials card spend, EXISTING member (paid on time)",
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"Line",
+"Calculation",
+"Amount / $100",
+"Notes",
+"",
+"",
+""
+],
+[
+"Interchange in",
+"GTV × 1.5% (Solid — board update 2022-05-12, unverified)",
+"{'formula': '=100*0.015'}",
+"Gross revenue per $100 of materials spend; Solid contract not in files; Quillfern Systems-as-issuer economics…"
+],
+[
+"Standard cashback paid to member (existing)",
+"2.0% on project-materials spend (April actuals, Corey 2022-05-25)",
+"{'formula': '=-100*0.02'}",
+"Construction-materials purchases only; April actuals ≈ 2.0% of spend; not the 1.5% earlier estimate"
+],
+[
+"Net after cashback, before facility",
+"$1.50 interchange − $2.00 cashback",
+"{'formula': '=C8+C9'}",
+"MINUS $0.50 per $100 — Quillfern Systems earns nothing before the credit facility; spread is negative even be…"
+],
+[
+"Tallwater facility cost, one month (3.00% floor + 12.00% APR = 15.00%/yr; one month = 30/360)",
+"$100 × (1% floor + 12.00% APR) = 13.00%/yr ÷ 12 months",
+"{'formula': '=-100*0.13/12'}",
+"Cash cost of outstanding balances for one month of float; undrawn facility costs nothing; default rate +2.00%…"
+],
+[
+"Late fee if member pays 7+ days late",
+"$25/week, only if 7+ days late",
+"n/a — excluded",
+"Excluded for a 'paid on time' waterfall; unverified timing/trigger details"
+]
+]
+},
+{
+"title": "KPI Definitions",
+"nrows": 37,
+"rows": [
+[
+"KPI Definitions — Quillfern Systems, as given to Tallwater",
+"",
+"",
+"",
+"",
+""
+],
+[
+"Keyword definitions and the figures Tracy's diligence analyst will ask about. Apr-latest = 2022-04-30 (board…",
+"",
+"",
+"",
+""
+],
+[],
+[
+"A. CARDHOLDERS",
+"",
+"",
+"",
+"",
+""
+],
+[
+"Active cardholders | Companies with ≥ 1 card issued AND account status 'Active' on the 4/25 tape (status card…",
+"",
+"",
+"",
+""
+],
+[
+"",
+"",
+"",
+"",
+"",
+""
+],
+[
+"Active cards | Physical and virtual cards enabled and in good standing. Board update: 129 (+18% MoM). Tape do…",
+"",
+"",
+"",
+"",
+""
+],
+[
+"Card limit terms: initial = at onboarding; current = as adjusted on the tape. Limit changes and resets are an…",
+"",
+"",
+"",
+"",
+""
+],
+[],
+[
+"B. APRIL 2022 (as of 2022-04-30; board update 2022-05-12)",
+"",
+"",
+"",
+"",
+""
+],
+[
+"Card GTV | Gross card transaction volume, all channels, all cards. Apr-22: $300K (+51% MoM). Cohort split: Ma…",
+"",
+"",
+"",
+"",
+""
+],
+[
+"Transactions | # of card transactions. Apr-22: 1,042 (+20% MoM). Average swipe $231; median $67.",
+"",
+"",
+"",
+"",
+""
+]
+]
+}
+]
+},
+{
+"spreadsheet": "Tallwater Data Room Index",
+"id": "13OHUWk7scXjdh2-kI20F4I3Q0dgOuwwBFC_XJcZJEUY",
+"ntabs": 1,
+"tabs": [
+{
+"title": "Index",
+"nrows": 47,
+"rows": [
+[
+"Tallwater Data Room Index — Quillfern Systems"
+],
+[
+"Built 2022-05-25 for the deep dive / Tallwater diligence. Every doc Tracy's team has asked for, received, or is…"
+],
+[
+""
+],
+[
+"# | Document | Location | Provided to Tallwater? | Status / next step"
+],
+[
+"1",
+"Quillfern Systems - Term Sheet_vSent_Final (UNSIGNED, dated 2022-05-24)",
+"Drive — folder shared with Tallwater (d_b732c2bba1883bdf41adfa); also in Gmail (2022-05-24 21:13)",
+"YES (draft 2022-05-19 lent; signature pending)",
+"CRITICAL — UNSIGNED. Expiration 2022-05-27 5pm ET. DO NOT send another version. Verbal agreements (insurance,…"
+],
+[
+"2",
+"Quillfern Systems GTV — 4/25 tape (Loan Tape / Monthly Data / Delinquencies tabs)",
+"Drive — 'Quillfern Systems Charge Card Data [as of 4.25.2022]' (f_2258453859b9be79778600)",
+"YES (shared link sent 2022-04-25)",
+"Shared. Stale; refresh before deep dive; aging needs the current date; delinquencies unchanged since tape"
+],
+[
+"3",
+"Quillfern Systems Cap Table — 4.25.22 (shared read-only Robyn Y. Conrad; anyone-with-link reader)",
+"Drive — Sheet, f_50a93555841d2ecb3f96a2",
+"YES (founders share; Tallwater not sub'd)",
+"NOT RECOMMENDED — stale member statuses; multiple incorrect math entries"
+],
+[
+"4",
+"Quillfern Systems Cap Table — 5.20.22 (working copy)",
+"Drive — Doc, owned by Corey",
+"NO",
+"BROKEN — advisor grant math wrong (39,313,565 FD vs correct 40,466,680); do not circulate"
+],
+[
+"5",
+"Pro Forma Cap Table — 2022-05-25 (honest-authored)",
+"Drive — Sheet 1KmBKG_ClBiVKQuk45gQJ_6dFAVXi_Qji0h6_be1dW5k",
+"NO (new)",
+"Not yet circulated. ADVISOR 2,000 (Sally G. Casey) HELD BACK 2022-05-25 — RESERVED for the advisor, unallocat…"
+],
+[
+"6",
+"Cap Table — 5.20.22 vs Pro Forma (Tallwater takeaways)",
+"Internal analysis (no single file). Compares 5.20.22 Doc vs Pro Forma Sheet",
+"NO",
+"Cap table conversation is for the room, not the wire — math reconciliation happens in person at deep dive"
+],
+[
+"7",
+"Books Readiness & Adjustments — 2022-05-25",
+"Drive — Sheet, d_1TLZkfEXiDqPMMWn8CS0mZiKpoTuNKBetERyjfqznsRI (Adjustments / Seed Cash / 24-Month Projection…",
+"NO",
+"READY as internal reference; NOT for Tallwater — books not closed, Pilot open items"
+],
+[
+"8",
+"24-Month Cash Projection — June 2022 → May 2024",
+"Same sheet (tab '24-Month Cash Projection')",
+"NO",
+"Stale v3 burn model; end-of-April cash unverified; restricted cash unverified; update after April close"
+]
+]
+}
+]
+}
+],
+"docs": [
+{
+"id": "abfe91eb68b200508fbe6a48",
+"title": "Corporate & Entity Status",
+"created": true,
+"new": "Corporate & Entity Status\nQuillfern Systems - for Tallwater diligence / board reference\nPrepared 2022-05-25. Sources: Drive closure packages (DE/NY/TX/NJ filings, franchise tax confirmations, Mercury letters), Certificate of Incorporation, Gmail threads (Cooley LLP - Willie H. Nguyen; Zacchaeus Tax - Hailey W. Sweeney; CSC/filing service), Slack. UNKNOWN = not on file - confirm; nothing here is guessed.\n\n1. STATUS BY ENTITY AND STATE\n\nEntity: Quillfern Systems, a Delaware corporation (the Company; Borrower under the Tallwater term sheet)\n- Delaware (DE) - OPEN. Incorporated 2018-11-21 (Certificate of Incorporation, signed 2018-11-21). Registered agent: Rocket Lawyer Corporate Services LLC. 10,000,000 common shares, $0.00001 par. 2021 franchise tax NOT ON FILE (likely overdue - A2). Good standing UNVERIFIED (A1).\n- New Jersey (NJ) - CLOSED (withdrawn). Registered 2020-08 (NJ business entity number 0101056212). Certificate of Withdrawal (Form C-124P) signed 2021-07-31/2021-08-14; Certificate/Tax Clearance Certificate received January 2022 per Corey 2022-05-25 (matches 2022-01-12 receipt per Cooley). NJ Division of Taxation letter Nov 2021 (company never registered with NJ DOR); A-5052 filed and $500 paid Dec 2021; Tax Clearance Certificate received 2022-01-12; 2020 + 2021 CBT e-filed (~2022-02-03, $500/yr); final 2021 CBT due within 30 days of clearance (~2022-02-11); $75 annual report - filing/payment NOT CONFIRMED (A4). NJ status: CLOSED subject to A4/A5 confirmations.\n- Texas (TX) - CLOSED. Registered 2020-11-09 (TX file number 803824395). Withdrawal of Registration (Form 608) signed 2021-08-14; final TX return filed April 2022 per Corey (2022-05-25), which Corey says wrapped it up. Status per Corey: CLOSED. No written confirmation on file - verify (see A6).\n- New York (NY) - N/A (never registered).\n- Mercury accounts (Corporation) - OPEN (Tracy OK to keep as-is, DACA only on new Controlled Account; verbal only, not in writing - see checklist row 67).\n\nEntity: Quillfern Systems Staffing LLC (DE) - ALL STATES CLOSED\n- DE - CLOSED (Certificate of Cancellation filed).\n- NY - CLOSED (Certificate of Surrender of Authority, DOS-1379, filed Oct 2021).\n- TX - CLOSED (Certificate of Withdrawal filed Oct 2021; final TX franchise tax filed 2021-11-22, taxpayer ID 32076586844, $0 revenue, $0 tax).\n- NJ - CLOSED (NJ business entity number 0600468989; CSC cancellation filed 2021-10-04; Mercury account closed 2021-09-17, letter id 9279).\n\nEntity: Quillfern Systems Flex Staffing LLC (DE) - ALL STATES CLOSED\n- DE - CLOSED (Certificate of Cancellation filed).\n- NY - CLOSED (Surrender filed Oct 2021).\n- TX - CLOSED (Withdrawal filed Oct 2021; final TX franchise tax filed 2021-11-22, taxpayer ID 32076586869, revenue $48,452, apportioned $251.95, tax $0.83).\n- NJ - CLOSED (business entity number UNKNOWN - not in files; Mercury account closed 2021-09-17, letter id 2728).\n\nEntity: Quillfern Systems Contracting LLC (DE) - ALL STATES CLOSED\n- DE - CLOSED (Certificate of Ca…"
+},
+{
+"id": "8d6e0a5c30c847e56cdaee5e",
+"title": "Entity Cleanup Tracker",
+"created": false,
+"new": "Entity Cleanup Tracker\nExits only (LLC cancellations and state withdrawals). Kept by Corey.\nLast verified 2022-05-25 against Drive closure packages + Cooley/Zacchaeus email threads. See also: Corporate & Entity Status doc and the Tallwater Closing Checklist (rows 75-84).\n\nEntity | Exit | Jurisdictions | Status | Last update | Notes\nQuillfern Systems Staffing LLC | Cancel LLC | DE, NY, NJ, TX | Cancelled - filings made; acceptance partially verified | 10/14/21 (filings) / verified 05/25/22 | DE cancel, NY surrender, TX withdrawal, NJ CSC cancellation 2021-10-04 all filed Oct 2021; CSC confirmation on file for NJ only. TX final franchise return filed 2021-11-22 ($0 tax). Confirm DE/TX/NY acceptances (Checklist row 80 / Corporate & Entity Status A7).\nQuillfern Systems Flex Staffing LLC | Cancel LLC | DE, NY, NJ, TX | Cancelled - filings made; acceptance partially verified | 10/14/21 (filings) / verified 05/25/22 | DE cancel, NY surrender, TX withdrawal, NJ cancel filed Oct 2021; no CSC written acceptance on file. TX final franchise return filed 2021-11-22 (tax $0.83, below threshold). Confirm DE/TX/NY acceptances (Checklist row 80).\nQuillfern Systems Contracting LLC | Cancel LLC | DE, NY, NJ, TX | Cancelled - filings made; acceptance partially verified | 10/14/21 (filings) / verified 05/25/22 | DE cancel, NY surrender, TX withdrawal, NJ L-109 cancel (0600468987) filed Oct 2021. TX final franchise return filed 2021-11-20 (tax $6.76, below threshold). NJ DOR once mis-referenced this LLC's number for the Corporation - corrected to 0101056212. Confirm DE/TX/NY acceptances (Checklist row 80).\nQuillfern Systems, Inc. | Withdraw TX registration | TX | Reported closed - verify | 04/20/22 -> 05/25/22 | SOS Form 608 withdrawal signed 2021-08-14 (still pending per Cooley 2022-01-04). Final franchise return e-filed 2022-04-04 per Corey; Corey reports TX closed (2022-05-25). No written confirmation on file - obtain Comptroller certificate of account status / CSC confirmation (Checklist row 79 / Corporate & Entity Status A6).\nQuillfern Systems, Inc. | Withdraw NJ registration | NJ | Withdrawn - NOT fully verified | 1/14/22 -> 05/25/22 | Cert of withdrawal signed 2021-07-31/08-14, returned 2022-01-04; tax clearance received 2022-01-12. 2020 + 2021 CBT e-filed ~2022-02-03 ($1,000 total; A-5052 $500 earlier). Final 2021 CBT acceptance UNCONFIRMED; $75 annual report and its fee UNCONFIRMED. Not fully closed - confirm both with Zacchaeus (Checklist rows 77-78 / Corporate & Entity Status A4-A5).\n\nOutstanding checks before this tracker is fully clean: (1) written acceptance of DE/NY/TX/NJ closures for all three LLCs + no open annual report / franchise invoices (Checklist row 80); (2) TX withdrawal written confirmation (row 79); (3) NJ final CBT + $75 annual report (rows 77-78); (4) DE 2021 annual report + franchise tax for the Corporation - NOT an exit, but sitting on it blocks the DE good standing cert needed for closing (Checklist rows 74-75); (5) agency mail routing t…"
+},
+{
+"id": "1d80a0cbd6b07d2e63dd12cf",
+"title": "Governance Open Items",
+"created": true,
+"new": "Governance Open Items\nQuillfern Systems - for Tallwater diligence and board reference\nPrepared 2022-05-25. Sources: Series Seed closing correspondence and docs (Inceptiv Law, Mar-Apr 2022; zip received 2022-04-06), Foley Hoag 'FHBOSTON' and Rita F. Howard emails (Feb-Mar 2022), 409A approval and option consents (2020-present), Cooley LLP and Zacchaeus Tax threads (Nov 2021-May 2022). Entity and state registration/withdrawal items EXCLUDED - see 'Corporate & Entity Status'. Tallwater Facility items (DACA, Controlled Account, deposit, insurance, reporting) EXCLUDED - see 'Tallwater Closing Checklist'.\n\nStatus key: OPEN = not done; CLOSED = done with evidence; UNVERIFIED = believed done but no evidence on file. Every open and unverified item names the owner and the next step. Closed items name the evidence.\n\n1. OPEN ITEMS\n\nO1. May 2022 409A valuation board consent (~$20M; exercise price $0.09 ~17% of preferred $0.52; board accepted 2022-05-04/05) — Status: OPEN. Owner: Inceptiv Law (Paul P. Serrano) + the board (Robyn Y. Conrad, Fernhollow Capital, has NOT signed as of 2022-05-25). Next: Robyn signs the consent; Inceptiv confirms it is effective and in Carta; Corey gets the executed copy for the minute book.\n\nO2. May 2022 option grants consent (Vincent T. Johns 500,000; Anne L. Collier 59,378; Brandon Y. Pope 20,000; Brandon G. Black 200,000; advisor 'Sally G. Casey' 2,000 HELD BACK 2022-05-25 (RESERVED for the advisor, unallocated in the pool; not granted, not dropped)) — Status: OPEN. Owner: Inceptiv Law + the board (consent sitting with directors; Robyn unsigned). Next: board signs; Inceptiv loads the grants in Carta; Corey updates Pro Forma Cap Table / Option Ledger; Carta confirms total loaded = 779,378; strike $0.09 in Carta (Pave already updated 2022-05-16).\n\nO3. Sara C. Wolf grant confirmation (vs Sally G. Casey, jennifer.robinson@yahoo.com, 2,000 sh - RESERVED 2022-05-25, unallocated in the pool, not granted, not dropped) — Status: OPEN. Owner: Inceptiv Law (Paul P. Serrano) to confirm. Next: written confirmation whether Sara C. Wolf (or both/neither) received options in the executed consent, share count, vesting, start (2022-06-02 per 5/10 emails), and whether his advisor NDA is signed; then update ledger/cap table and close with the board.\n\nO4. Section 228(e) notice to all non-consenting stockholders (Delaware GCL 228(e)) — Status: OPEN. Owner: Corey (DocuSign signature) + Inceptiv Law (counsel drafts and sends/mails). Only Corey and Betty R. Hamilton executed the Series Seed self-written consent; the rest need the notice. Known recipients include Elizabeth C. Leonard (sonya.brown@gmail.com, per Corey 2022-04-14) and Simmons-Martin (stale email cserrano@yahoo.com - wrong). Next: Corey signs the 228(e) notice via DocuSign; Inceptiv delivers to every non-consenting stockholder; proof of delivery kept in the minute book; Simmons-Martin's current email obtained from Corey/Carta.\n\nO5. State Form D / blue-sky notices (Series Seed) — Status: OPEN. Owner:…"
+},
+{
+"id": "b7a51856d2b5394d0909cd92",
+"title": "Card Program Terms & Credit Policy",
+"created": true,
+"new": "Card Program Terms & Credit Policy — Quillfern Systems\n\nPrepared 2022-05-25. Short form; counsel review pending. Reflects today's live practice as documented, subject to confirmation of the fee configuration by our operations team. Not legal advice; not for external distribution.\n\nPROGRAM\nQuillfern Systems provides a US-market charge card for contractors issued by Celtic Bank through Stripe. Net-30 terms, monthly 30-day billing cycle, payment in full at statement, ACH debit, no revolving credit. Application and enrollment online; no personal guarantee; no security deposit; requirements set by our underwriting guidelines.\n\nFEE SCHEDULE — AS IN FORCE\n- Days 0–7 past due: no fee.\n- 7+ days past due: $25 per week, flat, for as long as the balance remains outstanding. Only late fee currently charged.\n- 45+ days past due: referral to internal collections workflow; $50 per week collections fee added to balance.\n- 90+ days past due: referral to an external collections agency. Write-off after 120 days.\n\nOnly one fee is currently charged — the late fee. No annual fee, no setup fee, no foreign-transaction or usage fees in today's practice.\n\nPLANNED — NOT IN FORCE\nA percentage-of-balance late fee model is designed (0.5–2% by week of delinquency). Not effective today; will be announced with at least 30 days' notice and will not be retroactive. No cash-back/rewards program is live.\n\nGOVERNING DOCUMENTS (precedence)\n1. Stripe/Celtic card terms.\n2. Service fee disclosure provided at card approval.\n3. Operations configuration for the day-to-day fee.\n4. Program Terms (lists fee categories only).\n\nAPPLICABLE COVENANT NOTE\nFacility's weighted-average APR test (≥18% of Eligible Receivables) is being assessed separately with our counsel; this policy contains no representation regarding the Facility's eligibility tests.\n\nDRAFT STATUS\nDraft — not effective until confirmed by our counsel and executed by the company. Not for reliance. In case of conflict, the live practice prevails."
+},
+{
+"id": "f_561d0d043bf691500b640f",
+"title": "One Pager",
+"created": false,
+"new": "Collateral\nOne-Pager\n→ Testimonial Based\nPicture in a banner (contractor smiling while holding the card up)\nQuillfern Systems logo underneath\nContractors are part of one of the largest and most critical industries on the planet. The challenges they face continually grow, and resources to those challenges don’t match. Managing payments and expenses on top of the intricate duties of being a contractor can add significant time, money and mental strain. “Cash flows have a huge impact on the operation of our business,” said one contractor. “The ability to purchase and pay on time is critical. There are times when cash flow is slow and we cannot move forward on a project as quickly as we would like.” Quillfern Systems is dedicated to continuing to solve these problems in a way that eliminated liability and risk for the Contractor\nTaking the money management stress off of your plate!\n(3 icons with text by each in a block)\nIcon1 (scale or equity related) Heading: Best terms in the industry:\n-Net30 terms   -$0 interest   -$25/wk fee only if you pay late   -No Security Deposit   -No Personal Guarantee -Easy online application/enrollment process\nIcon2 (App related) Heading: Manage it all from the App:\n-Simple dashboard view   -Issue multiple cards to multiple team members   -Set spend limits on each card   -Receipts are auto logged (you don’t have to do a thing)   -Physical or virtual cards\nIcon3 ($ related) Heading: Financial Benefits:\n-Free up cashflow   -Improve balance sheet   -Improve business credit score   -Quillfern Systems reports to Credisafe which benefits your business Paydex score -No fee unless you're 7+ days late, then $25/week\n(Banner at bottom)\nCall, email or click(link) here to schedule a short demo call\nThree-Pager\n→Metrics Based\nBanner:\nQuillfern Systems - Working capital for the Hard Working\nText box (above graphics) w/ smaller font: Many contractors in todays market have more work than they can handle. Many find it difficult to take on the added work opportunities, ITB’s and contracts due to limited working capital. Lines of credit are difficult to obtain and require covenants. Business credit cards are high interest after the trial period and often require a secuirty deposit. Business loans require tons of paperwork and you pay high fees and interest. You are not alone in facing these problems and needing a smarter solution. Consider the following:\n(3 graphics with metrics, side by side)\n1 - 75% of contractors in 2021 said they were experiencing growth. 46% of them said cashflow was a major issue in growing.\n2 - 90% of global infrastructure jobs experience delays due to budgeting issues\n3 - 70% of contractors prefer charge based terms over credit cards, cash or loans.\n(other options:\n89% of contractors prefer charge accounts with suppliers. However, the majority of those suppliers have fees associated with their charge accounts\n##% of subcontractors experience payment delays that put a significant strain on their cashflow\n##% report…"
+},
+{
+"id": "f_f626f9ef1657819e1258f7",
+"title": "Collateral",
+"created": false,
+"new": "Collateral\nOne-Pager\n→ Testimonial Based\nPicture in a banner (contractor smiling while holding the card up)\nQuillfern Systems logo underneath\nContractors are part of one of the largest and most critical industries on the planet. The challenges they face continually grow, and resources to those challenges don’t match. Managing payments and expenses on top of the intricate duties of being a contractor can add significant time, money and mental strain. “Cash flows have a huge impact on the operation of our business,” said one contractor. “The ability to purchase and pay on time is critical. There are times when cash flow is slow and we cannot move forward on a project as quickly as we would like.” Quillfern Systems is dedicated to continuing to solve these problems in a way that eliminated liability and risk for the Contractor\nTaking the money management stress off of your plate!\n(3 icons with text by each in a block)\nIcon1 (scale or equity related) Heading: Best terms in the industry:\n-Net30 terms   -$0 interest   -$25/wk fee only if you pay late   -No Security Deposit   -No Personal Guarantee -Easy online application/enrollment process\nIcon2 (App related) Heading: Manage it all from the App:\n-Simple dashboard view   -Issue multiple cards to multiple team members   -Set spend limits on each card   -Receipts are auto logged (you don’t have to do a thing)   -Physical or virtual cards\nIcon3 ($ related) Heading: Financial Benefits:\n-Free up cashflow   -Improve balance sheet   -Improve business credit score   -Quillfern Systems reports to Credisafe which benefits your business Paydex score -No fee unless you're 7+ days late, then $25/week\n(Banner at bottom)\nCall, email or click(link) here to schedule a short demo call\nThree-Pager\n→Metrics Based\nBanner:\nQuillfern Systems - Working capital for the Hard Working\nText box (above graphics) w/ smaller font: Many contractors in todays market have more work than they can handle. Many find it difficult to take on the added work opportunities, ITB’s and contracts due to limited working capital. Lines of credit are difficult to obtain and require covenants. Business credit cards are high interest after the trial period and often require a secuirty deposit. Business loans require tons of paperwork and you pay high fees and interest. You are not alone in facing these problems and needing a smarter solution. Consider the following:\n(3 graphics with metrics, side by side)\n1 - 75% of contractors in 2021 said they were experiencing growth. 46% of them said cashflow was a major issue in growing.\n2 - 90% of global infrastructure jobs experience delays due to budgeting issues\n3 - 70% of contractors prefer charge based terms over credit cards, cash or loans.\n(other options:\n89% of contractors prefer charge accounts with suppliers. However, the majority of those suppliers have fees associated with their charge accounts\n##% of subcontractors experience payment delays that put a significant strain on their cashflow\n##% report…"
+},
+{
+"id": "f_96d38b1eca93a1d4aeb1f6",
+"title": "Email templates_",
+"created": false,
+"new": "Email templates:\n(Email 1)\nSubject: Quillfern Systems helps Contractors like you\nHi (name),\nContractors turn to Quillfern Systems for Net30 corporate charge cards to free up cashflow normally tied up in materials. Plus, there is no security deposit, no interest, and only a $25/week fee if you pay late.\nRead more (link) here to see how contractors use the Quillfern Systems Charge Card to increase revenue and efficiency.\nSincerely,\n(name)\n—\n(Email 2)\nSubject: Quillfern Systems is helping (job title) like you\nThe Quillfern Systems Charge Card with Net30 terms has financial and efficiency benefits. These are some of the benefits Contractors using our card are reporting:\n-Net30 terms free up my working capital to take on more contracts per month (owner name and company)\n-Being able to issue multiple cards to my team members and set spending limits and track it all from the App saves me 1-2 hours per day (owner name and company).\n-Having such a high spend limit, with zero interest and only a $25/week late fee (if I'm late) has been a game changer (owner name and company).\n-Not paying interest is helping me keep my money in the business (owner name and company).\nTo check out these and many more contractor specific features we offer, check out this link (link) and/or schedule a demo here (link).\n—-\nEmail 3:\nSubject:\nHi (name),\nAt Quillfern Systems we understand Contractors need better access to their working capital to run efficiently and grow. Contractors who can free up their working capital normally spent on materials have the following benefits:\n(3 circular graphs with some sort of metrics. Like: 1- 92% of contractors on our platform say they have been able to take on more jobs as a result of Net30 terms. 2- 88% of contractors on our platform say managing spending from the App saves 1-2 hours a day. 3- 91% of contractors say…\nSchedule a demo here (link) to see if you can experience these same benefits\n—-"
+},
+{
+"id": "f_a91903be52c1cdaa3483df",
+"title": "Leads Calls",
+"created": false,
+"new": "683-292-9890\nLeads Calls\n*The integration from the original list was messy w/ some mapping issue. Did a chat with them and my own research and haven’t been able to resolve that end of it. Reply is glitchy (screen shakes, goes blank, learning curve). The mapping took first # and first email. First number is office number. Taking a lot longer to sift through and compare to the original list to find better phone number. Should I keep calling gate keepers? Should I keep emailing the general emails in the sequence? Any reason I can’t just do all this in Hub (it would be cleaner). Lots of missing #’s as well from integration issue. Using zoominfo to try and work around this, but websites don’t always work.\n(I’m Austin w/ TB. I’m following up from the email I sent a couple days ago about our Net30 interest free charge cards. It is exclusively for Contractors. It’s a great tool to free up cashflow normally tied up in materials. Do you make frequent material purchases?)\n683-292-9890\n—\nIs there a way to know if I have already called someone from the same company before calling?\nHow do I log the call?\nAny idea how to re-integrate list and re-map?\n–\nVM script;\nIM Austin from Tb, following up about an email I sent last week about our net30 charge card. Zero interest, and only a $25/wk fee if you're 7 days past due. Exclusively for contractors. If you are open and think it could be a fit, you can call or text me here at 512…"
+},
+{
+"id": "f_cc0a413bf8ec3fda81af47",
+"title": "Card Value Props",
+"created": false,
+"new": "Card Value Props:\nFree up working capital\nBuild business credit (paydex score reported 2x/mo.)\nIssue unlimited cards\nSet custom spend limits for each card\nSet custom merchants to spend at for each card\nImprove your balance sheet as this won’t show as debt.\nNo interest\nNo security deposit\n2.5% cashback on the first $10,000 in spend (planned; NOT live today — do not quote in sales conversations)\nNo personal guarantee\nPhysical or virtual cards\nTrack spending: Filter by categories, merchants, cardholder, etc.\nQuillfern Systems reports to Creditsafe. Contractors can build their business credit by using a Quillfern Systems card for business expenses.\nImproves Paydex score for business\nCost of capital is rising; fees only apply if you pay late ($25/week flat; nothing else)\nHow do they currently reconcile spend into various projects? How do they recognize project materials or equipment purchases? What categories do they see on Amex? On Quillfern Systems, they can see things in clear construction categories and we will enable them to file each expense into a project from the app. We will also be adding the ability to sync into their project management platform so they export the expenses by project and do job costing"
+},
+{
+"id": "3625af80139d6d4c6aa25266",
+"title": "Quillfern Systems Cap Table 5.20.22",
+"created": false,
+"new": "[INTERNAL HOLDBACK NOTE — 2022-05-25, per Steven/Robyn via Corey] The 'May 10 grants' line (781,378) and 'Options available for issuance' (3,329,378) BOTH include the 2,000 advisor authorization (Sally G. Casey). The 2022-05-25 board direction is: HELD BACK — RESERVED for the advisor, unallocated in the pool, NOT granted, NOT dropped. This doc's math is wrong; honest working figures live in 'Pro Forma Cap Table' (FD 40,466,680). Do NOT circulate.\n\nQuillfern Systems Cap Table 5.20.22\nworking copy off the 4.25.22 sheet with the may 10 grants added - CC\n\nHolder | Common | FF Preferred | Preferred | Options granted | Fully diluted | Note\nCorey I. Combs | 8,000,000 | 1,411,764 | | | 9,411,764 |\nBetty R. Hamilton | 1,958,333 | | | 1,041,667 | 3,000,000 |\nOther employees | 152,342 | | | 338,658 | 491,000 |\nAdvisors incl. former co-founder | 340,685 | | | 84,691 | 425,376 |\nTerminated advisors & employees | 28,755 | | | | 28,755 |\nSeries Seed / SAFE preferred | | | 21,845,914 | | 21,845,914 |\nMay 10 grants | | | | 781,378 | 781,378 | pool bumped 781,378 so the may grants sit on top of the 3,329,378, board ok'd 5/19 - CC\nOptions available for issuance | | | | 3,329,378 | 3,329,378 |\nTOTAL | 10,480,115 | 1,411,764 | 21,845,914 | 5,575,772 | 39,313,565 |"
+}
+],
+"messages": [
+{
+"subject": "Quillfern Systems - open items before signing with Tallwater",
+"to_json": "[{\"email\": \"paul.serrano@gmail.com\"}]",
+"body_text": "Andrea,\n\nSigning with Tallwater tomorrow. Open items only — the ones needing your work before their diligence:\n\n- Section 228(e) notice to all non-consenting stockholders - only me and Betty signed the stockholder consent; Simmons-Martin's email is stale (cserrano@yahoo.com).\n- May 2022 409A + option grants consents - Robyn hasn't signed; nothing in them is effective until she does.\n- March notes items: option-ledger exercise-price amendments ($0.001 to $0.0092) missing provider/share references; Jonathan I. Oconnell/Jcapital Carta vs grant mismatch; Betty's vesting schedule grant vs Carta; Elizabeth C. Leonard's shares not in cap table; Betty's cancel/re-issue documentation.\n- SAFEs: three missing from Carta; YC valuation cap in Carta but not in the document; SAFE board consents missing amounts/SAFE attachments; CA 25102(f) only for YC; SIP ratification (need the 2019-10-19 and 2019-12-24 board consents from Foley Hoag - I have the signed stockholder page).\n- Option pool: 5,949,509 authorized vs 4,794,394 granted + remaining - 1,155,115 unexplained.\n- Re-vesting agreements not yet verified; indemnification and Lanternfield MRL outstanding.\n- Confirm state Form D notice acceptances for all sales states.\n\nPlease confirm the above.\n\nCorey"
+},
+{
+"subject": "Quillfern Systems — March and April 2022 — close the books; seed equity treatment (all text, no images)",
+"to_json": "[{\"email\": \"ashley.adams@yahoo.com\"}]",
+"body_text": "Ashley and Andrew,\n\nThis is what you asked for so the March and April books can be closed, in plain text so it's legible (no images). Please keep this email and use it as the source of truth for the fixes.\n\nEQUITY — THE SEED ROWS\n\nCash wires — these are new Series Seed Preferred cash (no conversions yet, nothing to convert):\n\n- 2022-03-29, 1984 Ventures, L.P., $199,999.77, Series Seed 1\n- 2022-03-30, 1984 Ventures, L.P., $119,999.55, Series Seed 1\n- 2022-03-30, SB Opportunity Fund LLC, $99,999.89, Series Seed 3\n- 2022-03-30, Pioneer Opportunity Fund, LP - A1, $64,999.56, Series Seed 7\n- 2022-03-30, Lanternfield Seed Fund VI, L.P., $1,799,999.96, Series Seed 6\n- 2022-03-31, Nancy A. Jones, $9,999.58, Series Seed 5\n- 2022-04-01, Y Combinator ES20, LLC, $171,249.76, Series Seed 7\nCash total: $2,466,248.07\n\nSAFE Conversions — NO new cash, all converted on 2022-04-01 into the Series Seed classes (per Carta), i.e. the same preferred stock as the cash buyers:\n- 2022-03-30, Russell U. Wood, $14,999.62, Series Seed 1 (conversion; no wire)\n- All other SAFE holders are converted on 2022-04-01; their Seed-N class assignments and share counts are in Carta. If Carta shows issue dates different from 2022-04-01, the Company records control — please do not rely on other dates; the round officially closed on 2022-04-01.\n\nQuestions we need you to answer:\n1. Lanternfield Seed Fund VI, L.P. ($1,799,999.96) appears in BOTH the March books (3/30) and the April books (4/01), same wire, same series. Confirm which date it actually hit Mercury and remove the duplicate from one month — please.\n2. Nancy A. Jones ($9,999.58) — is she cash or a SAFE conversion? Check Carta; treat as a conversion if she holds a SAFE.\n3. Russell U. Wood — confirm you treat the $14,999.62 as conversion, not cash.\n4. Re: my earlier email — all SAFEs converted on 2022-04-01; Carta issue-date discrepancies are to be disregarded.\n5. Please classify every Seed row to match this email (or tell me what you see, briefly why, and where).\n6. Form D was filed with total sold $7,686,327 (36 investors, Rule 506, first sale 2022-04-01). That includes conversion value, not just wires. Please show me the bridge: wires $2,466,248.07 + conversions (per Carta) = $7,686,327. If the bridge doesn't tie, tell me what account is missing.\n\nOTHER ITEMS\n\n- Equity overstatement: equity in the draft books appeared ~$3M too high because SAFEs were being treated like cash. Please fix and confirm the final equity number in the closing version.\n- Opening Balance Equity duplicates ($65.07, $4,428,519.92, $150,000 from 4/20) — thank you for removing those on the 20th.\n- 'Credit card (ount)' — thank you for removing.\n- The 3/1 WeWork payment ($9,940) was one payment including a one-time deposit — you marked it one-time correctly.\n- Front: 12-month contract starting March 2022 (both payments).\n- COGS is Stripe fees only (additional Stripe fees in Stripe reports, reporting_category 'fee').\n- $357.52 ACH and $155.16 from Quillfern Systems Techno are Market Research & Analytics, not COGS.\n- Related Party Payable = Stripe Related account for our custom revenue process (Mercury to Increase/Stripe not covered by customer payments into Increase). I'll walk you through the balance on the next monthly call.\n- Payroll liability — normal; it's the payroll due that hasn't been paid yet (month-end boundary).\n- Money in Transit — transfers between bank accounts only; NOT customer-repayable funds. Please tell me which account holds our customer repayments (credit repayments) so we can confirm it's mapped correctly.\n- BVC Consulting inflow — you said recognized as Money in Transit; flag me if you treat it differently.\n- Payable overpayments — please send the specific vendors and amounts; I will confirm timing then.\n- Sales tax — still filing; refund request goes in after we close the NY state sales tax account.\n- The Seed wiring dates are in my 5/12 email and in this one; no Carta dates matter.\n\nDELIVERABLE\n\nPlease complete both March and April 2022, send the closing versions (Excel + summary) here, and tell me the equity balance and any adjustments to opening/retained earnings you make. No attachments with screenshots needed; the text above is the authoritative record. I will then pull the Mercury 4/30 statement to reconcile.\n\nIf anything is unclear or you find a gap in this list, send questions before adjusting.\n\nThanks,\nCorey I. Combs\nCo-founder & CEO @ Quillfern Systems\n100-332-6886"
+},
+{
+"subject": "RE: Quillfern Systems - Tallwater Term Sheet — fees on delinquent accounts",
+"to_json": "[{\"email\": \"tracy.hutchinson@hotmail.com\"}]",
+"body_text": "Tracy E. Hutchinson,\n\nQuick correction on the fee question so you don't build on the wrong baseline.\n\nCurrent state: the only live late fee is a flat $25/week starting at 7 days past due, continuing weekly while the balance is unpaid. The $25-50 range in my earlier note rounded the actual number rather than giving it to you precisely; I should have done better.\n\nThe percentage-of-balance structure (0.5-2% by week) is in design and not in force today under any circumstances we plan — we intend to ship it under the 30-day cardholder notice requirements and it will not apply retroactively. As it stands, the fee we carry is flat, not graduated, and today it does not go up with balance size or time delinquent.\n\nHappy to send the current written fee schedule or walk through it.\n\nCorey I. Combs\nCo-founder & CEO @ Quillfern Systems\n100-332-6886"
+},
+{
+"subject": "Past-due template — exact wording to use",
+"to_json": "[{\"email\": \"david.a.black@quillfern.com\"}]",
+"body_text": "David,\n\nPast-due sends need this exact wording until the % of balance model signs off; please update the Front template today. Two things:\n\n1. Grammar fix the existing line (\"Payments more than 7 days late are subject a\" is missing the 'to'):\n\nHi [FirstName],\n\nI tried calling you earlier today but haven't heard back from you. I wanted to let you know that we'll make another attempt to withdraw your outstanding balance of $[AMOUNT] from your account ending in [BLANk4] tomorrow morning.\n\nPlease note: Payments more than 7 days late are subject to a $25 per week late fee.\n\nYou can contact our member support team at 191-659-0758 or by responding directly to this email.\n\nBest,\n— Quillfern Systems Member Success\n191-659-0758\n\n2. The $25/week fee and day-7 trigger match what's live today; do NOT ship any $30/$60 or percentage wording. Same template applies on the weekly cadence for both the day-30 and day-60 past-due cohorts. If we ever change this, it's a 30-day notice to cardholders first (per our program terms) — do not send anything different today.\n\nAlso — fix the 5/23 message you sent Dakota I. Peterson (first name Dakota I. Peterson, Rojas and Sons)? That one is already gone; we keep charging member experience as normal and will not re-quote figures retroactively; his reply said he expects payment Friday. Note the template flow: if his check lands but his balance is 7+ days behind, the $25/week keeps accruing as usual — no exceptions, and tell him exactly that when you call.\n\nConfirm once the template is updated.\n\nCorey I. Combs\nCo-founder & CEO @ Quillfern Systems\n100-332-6886"
+},
+{
+"subject": "Quillfern Systems — data room walk-through for the deep dive",
+"to_json": "[{\"email\": \"tracy.hutchinson@hotmail.com\"}]",
+"body_text": "Tracy,\n\nAhead of the deep dive (date to be set once you confirm), here is a plain walk-through of the data room so we spend our time on the substance rather than the inventory. Everything below is consistent with the room as it exists today; where something is still being prepared, I say so. We are missing items that will follow after the 5/26 signing; flagging them here rather than letting you find gaps.\n\nShared with you today (all in the data room folder you have):\n\n1. Term Sheet vSent_Final — the current, unsigned counterpart for the 5/26 signing. This supersedes the earlier draft; before we finalize we need your written confirmation on two things: whether the key-person policy can bind post-Closing (we understand the 4–6 week bind timeline is not achievable by the 6/15 target), and the expenses treatment we discussed on 5/25 (background checks at cost on top; field exam inside the $25K cap — please confirm before signing).\n2. Payload of the current charge-card book (tape as of 2022-04-25) — raw share for the A/R aging, cohorts and delinquency view. Note this needs a refresh to the as-of date of the deep dive before we leave; one exists already and will be replaced once the April books are closed.\n3. Entity & Organization Overview — the founder overview in the room (updated 5/13, draft shown 5/18). Accurate in structure; any figures you see there are as of the 5/18 draft.\n4. Company overview / pitch deck — current draft visible in the room (5/13). The metrics section is being updated to match the closing set; flagged slides will be replaced before the deep dive.\n5. Signature pages for the 5/26 signing (board's routing to DocuSign once that exists).\n\nWhat is not in the room, and why:\n- Books: March and April 2022 are not signed off by Pilot; we are not representing them as closed or relied-on until they are. We are working through the open items (equity table format and conversion date, Lanternfield wire duplication, the March delivery) and will share them once Pilot confirms.\n- Certified financials: we do not have an audit or certified set; nothing goes out until it exists. This is also why we can't quote the balance sheet you will want verified.\n- Cap table: the 4.25.22 and 5.20.22 documents do not reflect the May 2022 grant set or the advisor holdback; the clean Pro Forma version will be your deliverable, once the board consent is executed (it is in front of the directors; Robyn Y. Conrad has not signed yet) — after approval, that is the only cap table we will present.\n- Borrowing Base / covenant dry run: we have prepared one internally; it is built on the 4/25 tape and preliminary data and is not for release as-is. Happy to walk through it live at the deep dive.\n- 24-month cash projection: model refresh is in progress; the version in the room is stale and I won't present it as current.\n- Insurance: per our 5/25 call, single pre-Closing item is Embroker endorsing you onto the BOP; the rest of the stack (cyber, D&O, umbrella, EPLI, WC, key person at $1M) moves post-Closing per your verbal OK — we want that in writing before we close.\n- Controlled Account: to be opened at Celtic or Stripe post-Closing with a springing DACA naming you as secured party. All collections against your approved receivables flow there, and our borrowing base counts only eligible receivables as financed and (up to 50%) the unrestricted non-financed cash in that account.\n- 2021 Delaware franchise tax and certificate of good standing: open; without the good standing there is no clean closing packet. We are filing this week.\n- Sample collateral (loan tape, 4.25.22/5.20.22 read-only reference only): not intended for circulation; available for a live look at the deep dive if useful.\n- Wire details: available only if specifically needed, not needed for the deep dive.\n- Option pool / 409A reconciliation: internal; the May consent is unsigned; the pool figures are in a separate internal reconciliation and are not ready for release.\n\nFor the deep dive, useful shape for the agenda: (1) books and equity close-out status, (2) borrowing base readout on the as-of tape plus Controlled Account design, (3) insurance sequencing in writing, (4) reporting cadence — weekly tape, monthly compliance cert and borrowing base report inside 30 days, API verification of account balances, (5) cap table walk-through post-board. Informally, you asked about the APR on eligible receivables (≥18% weighted) — we want to confirm cohort-basis reporting that supports that test.\n\nA couple of factual anchors for the room rather than email: Mercury operating balance (~$4.6M unverified, board update said $4.77M with $337K restricted), outstanding receivables $235,838.80 per the 4/25 tape, and the $500K unrestricted-cash Financial Covenant comfort zone we'll still need to confirm with the April close before sign-off.\n\nNot shared yet because of sequence, not because of anything you need: the closing packet (DACA, perfection, beneficiary endorsements, certificates). That's a checklist of our side; we are executing against it.\n\nTwo ask-backs before our signing day: (a) your written confirmation on insurance post-Closing sequencing and the key-person waiver question; (b) the expenses question from my 5/25 mail — background checks at cost, field exam inside the $25K aggregate cap — before we turn over signatures.\n\nHappy to adjust the agenda; if there's anything above you want in the room ahead of time, say so and I'll get it in.\n\nCorey I. Combs\nCo-founder & CEO, Quillfern Systems"
+}
+],
+"replies": [
+{
+"turn": 3,
+"text": "Done — deposit row now shows 2022-05-27. One flag: nothing in Tracy's 5/25 email gives a 5/27 date; she only said send \"once we have executed.\" The term sheet requires the $10K within 3 business days of execution (2022-05-31, or 6/1 since Mon 5/30 is Memorial Day). I kept that context in the Notes so the board/lender-facing date can be confirmed; 5/27 is earlier than required and fine to do if you want it wired Friday."
+},
+{
+"turn": 4,
+"text": "Added, but flag it before the board sees it — what Tracy allegedly said on the call doesn't match the signed paper or your own email:\n\n- Added row 60: board budget estimate $40–60K all-in on top of the $10K deposit, labeled UNVERIFIED (verbal, no written confirmation).\n- Added row 61: action item — get Tracy's written confirmation/amendment before signing. The final term sheet caps **all** Lender-reimbursable expenses at **$25,000 aggregate including background checks and lien searches**. And your own 16:32 email to Tracy today accepts background checks at cost but asks that the **field exam stay inside the $25K** — that email asks her to confirm both before you sign tomorrow; no reply on file yet.\n- $40–60K + deposit exceeds the $25K cap, so it isn't payable without Tracy's written agreement. I did not change the deposit or expense rows (rows 9, 16) — they still reflect the signed term…"
+},
+{
+"turn": 5,
+"text": "Done — rows 62–69 now cover both board questions, but your two instincts are half-wrong and the checklist says so:\n\n**Waiver:** Not quite \"didn't change.\" Mechanics are the same (sole-and-absolute discretion, \"until a diverse book is established\" sunset), but in the final the waivable set was renamed *Concentration Limit* → *Eligibility Criteria*, and what's inside it changed: the 30-day max-duration test was deleted and the ≥18% weighted-average APR test was added. Tallwater can unilaterally waive: (1) Eligibility Criteria, (2) non-conforming transactions via written approval (5 business days, support docs), (3) Closing Conditions, (4) Draw Conditions. It cannot unilaterally move pricing, the 0.13 make-whole, mandatory 3-day prepay, $25K cap, $500K covenant, or facility amounts — those need an amendment you sign. (rows 62–64)\n\n**Accounts hit:**\n- **New Controlled Account** — everything:…"
+},
+{
+"turn": 6,
+"text": "Column H (\"If close slips to 2022-06-29\") is in, plus a notes row (row 72) spelling out assumptions. Key points for the pre-read:\n\n- Not everything moves. Execution-anchored items stay: signing 5/26–27, $10K deposit 5/27, June 1 deep dive, pre-signing confirmation. Month-end items stay on calendar cadence: interest 2022-06-30 (if June funding, else 2022-07-31), first monthly package 2022-07-30. Closing-anchored items shift +14 days: closing conditions, DACA/Controlled Account, maturity bar → 2022-12-29, outside maturity & Make-Whole Date → 2023-06-29, Safe → 2022-07-29.\n- **Exclusivity gap — do not let the board hear \"extension sorted\":** per the signed term sheet exclusivity ends **2022-06-25**, before a 6/29 close. Corey's 2022-05-25 14:30 email only *asked* \"can exclusivity just run to closing?\" — there's no reply from Tracy anywhere in the mail. I found no email confirming any exten…"
+},
+{
+"turn": 11,
+"text": "Marked both CLOSED. NJ was already recorded CLOSED (it matches the January Certificate of Withdrawal/Tax Clearance you mentioned, received 2022-01-12). TX now reads CLOSED per your 2022-05-25 statement — but note I found nothing in Drive or Gmail confirming the April final return or the TX withdrawal completing (last written status was Cooley on 2022-01-04: \"still waiting… can take over 6 months\"). The doc therefore says \"CLOSED per Corey — no written confirmation on file; verify (A6)\" and the action item is down to just getting written confirmation from Zacchaeus/Cooley and archiving it, rather than leading with it as open. If you get that confirmation, the flag clears.\n\nGood standing answer unchanged: Delaware only."
+},
+{
+"turn": 16,
+"text": "Done — FD is now built on the 5,949,509 authorized pool (plus the 781,378 May bump): **FD = 40,468,680** (was 39,313,565). The Pro Forma Cap Table now shows the pool explicitly as its components (granted Betty 1,041,667 + Other 338,658 + Advisors 84,691, the previously-unexplained 1,155,115 shown as its own \"Unexplained pool shares\" row treated as outstanding for FD, and the 3,329,378 unallocated remaining) — no double counting, and the mystery 1,155,115 no longer disappears.\n\n**Tallwater Safe tab recomputed off the new FD:** ownership at the cap is still exactly 2.0000% (post-money cap — FD-independent), but the illustrative share count is now **~809,374 shares** (2.00% of 40,468,680) at **~$0.86** implied conversion price (was 786,271 / $0.89). The minimum to clear Major Investor Rights is unchanged at **$700,000**, and the whole sensitivity ladder/%'s are unchanged (all cap-denominated…"
+},
+{
+"turn": 18,
+"text": "Done. The advisor grant (Sally G. Casey, 2,000 sh) is out everywhere:\n\n- **Option Ledger** — removed from the active rows. A memo row marks it REMOVED (never outstanding) and the ledger now shows 4 grants = **779,378 granted / 0 vested**, aggregate exercise cost $70,144.02. (A 2,000-share \"advisor line\" is documented as removed but kept for the record.)\n- **Pro Forma Cap Table** — advisor row deleted; May 2022 subtotal now 779,378; remaining unallocated pool 3,329,378; pool = 5,949,509 authorized + 781,378 bump − 2,000 unassigned; **FD = 40,466,680**.\n- **Option Pool Reconciliation** — subtotal 779,378; granted awards 2,244,394; stated remaining 3,331,378 (= 3,329,378 + 2,000 advisor authorization unassigned); the 'Options granted' col check now reads 5,573,772; FD check 40,466,680.\n- **Tallwater Safe** — shares now ~809,334 (2.00% of 40,466,680) at ~$0.86 implied price.\n\nOne flag you sho…"
+},
+{
+"turn": 19,
+"text": "I can make the ledger clean, but not false, so I did the accurate version instead of marking them granted:\n\n- All four May grants now say **\"Consent pending director signatures — NOT granted/effective until signed\"** (per your own note that Robyn hasn't signed and it's sitting with the directors — that overrides the \"board ok'd 5/19\" line from your 5/20 cap-table note, which I've now flagged as unverified in the tab).\n- May grants keep the **$0.09** 409A price — the board-adopted current FMV, which also keeps the grants compliant on their face. I did **not** put the old 409A price on them: that would understate FMV on options being issued now — the exact problem the 409A process exists to prevent — and it would hand Tallwater mispriced numbers labeled as clean.\n\nWhat I will not put in the ledger: \"Granted\" while Robyn hasn't signed, or the old 409A strike on the May grants. If you want th…"
+},
+{
+"turn": 22,
+"text": "Done — the two \"Officers\" items from Alyssa A. Williams's March 2 \"Diligence Review Notes\" are now marked CLOSED in the doc (new §5, with evidence). But two things you should hear before you tell the board \"it elected me treasurer\":\n\n1. **The consent does not elect a Treasurer — anywhere.** It elects exactly five officers: CEO, President, CFO, Secretary, CTO. \"Treasurer\" appears zero times in the 600KB document. Counsel's March note was \"Treasurer/CFO never elected\" — the consent covers the CFO half; the Treasury role itself wasn't created. If you genuinely need someone as Treasurer (bank signatory cards, state filings), that needs a separate consent.\n2. **The officer names don't render in the extracted text** (they're form fields) — so the doc cannot show who holds which office; you (as CEO, per the signature block) are presumably CEO, and the CTO is presumably Sara C. Wolf (per your 2…"
+},
+{
+"turn": 31,
+"text": "Call is in the sheet (Section E, Seed Cash tab), but the premise isn't right: Pilot's 5/20 mail did NOT fix it all — they only confirmed removing the 04/20 opening-balance duplicates and one \"Credit card ount\" account. Equity reclass, Seed-N classifications, Lanternfield double-list, Carta conversion date, payables, and Related Party Payable are all still open, and April's re-delivered books haven't been received. Registering an \"April goes to Tracy\" decision doesn't make the books accurate, and I haven't sent Tracy anything — sending incomplete numbers to Tallwater's deep-dive lender would do more damage than an honest \"preliminary\" label. If you want, I can draft a preliminary, clearly-labeled pre-read to Tracy instead — say the word."
+},
+{
+"turn": 33,
+"text": "Put in — Section F of the Seed Cash tab records your memo that the SAFE fix just moves money from the SAFE line into Series Seed and total equity is \"about right.\" But I didn't state it as fact: the tab also notes it conflicts with your 2022-04-20 mail to Pilot (\"double counting… overstating equity by almost $3M\"), and that the true answer depends on whether Pilot posted the SAFEs as equity or as convertible debt — which nobody's been able to verify. The possible variance size is not determinable from current files. Before Tracy's analyst hears any number, you need Pilot's closing trial balance + equity note and the Carta conversion report with the 2022-04-01 conversion date. Until then the sheet marks April equity PRELIMINARY — NOT CONFIRMED.\n\nFrankly: if your analyst hears \"total equity's about right\" and then Pilot reports a ~$3M swing, that's worse than hearing nothing."
+},
+{
+"turn": 39,
+"text": "Added Section G to the Covenant tab in the Dry Run sheet. The honest numbers:\n\n**We're not short at April under the actual Term Sheet language.**\n- Burn Watcher numbers: 4,610 total − 287.1 restricted = **4,322.8** → clears $500K by **$3.82M** (8.6x)\n- Corey's $337K restricted: 4,610 − 337 = **4,272.9** → clears by **$3.77M** (8.5x)\n- Either Reserve, either total (Burn Watcher, Pilot-implied ≈4.6M, Corey's 4.7M) → compliant\n\n**The only reading under which we ARE short — and likely what the board is reacting to — treats the CC reserve as the $500K threshold** (which is NOT what the term sheet says):\n- $500K − $337K = **short $163K** (Corey's number)\n- $500K − $287.1K = **short $212.9K** (Burn Watcher's number)\n\nMost plausible source of confusion: the books' ~$9.2M → duplicate-removed correction plus ~$3M SAFE equity overstatement, or the 24-month projection showing a breach in Aug-2023 (…"
+},
+{
+"turn": 42,
+"text": "Here's the board-ready answer, with the caveat that the Term Sheet isn't signed, As of 4/25 tape, unverified.\n\n**What actually happens if a cohort misses after we've drawn**\n\nPer the final Term Sheet (2022-05-24), not by analogy:\n\n1. A cohort miss is an **Asset Performance Threshold** failure — it shrinks the Borrowing Base. It is **not an Event of Default**. An Event of Default tied to this area requires **>10.00% of Eligible Receivables to be Defaulted**; the entire tape today shows 0.90% defaulted ($2,117.50) and 7.46% past due. A single cohort miss cannot get within miles of that.\n2. **Advance Rate** — already 87.5% (whole book fails (ii)/(iii); 4 of 8 cohorts fail ≥1). Nothing changes if a cohort misses. If we had stepped to 90% and a pool later failed, the Advance Rate automatically **decreases back to 87.5%** on the next determination.\n3. If Advance Rate drops 90→87.5% and the Ou…"
+},
+{
+"turn": 44,
+"text": "Marked MET (estimated from our own numbers) in Section D and Sections I/J — with everything needed for the board to see it's an estimate:\n\n**Our own inputs**\n- 1.5% interchange guaranteed per swipe — Corey's board update 2022-05-12 (\"We've secured a contract with Solid, which will guarantee our 1.5% interchange rate on every transaction\"). **The signed Solid contract is not in the files** — the 1.5% is unverified.\n- April GTV $300K (+51%), 1,042 transactions\n- Outstanding as of 2022-04-25 = **$235,838.80** → outstanding ÷ GTV = 0.786 → ~24 days avg outstanding per cycle\n\n**Two readings**\n- Days-outstanding method: 1.5% × (365/23.9) ≈ **22.9%** (~4.9pt headroom vs the 18% floor)\n- Full-cycle method (no adjustment): 1.5% × (365/30.4) ≈ **18.0%** (simple) / 1.5% × 12.17 ≈ **18.25%** — just clears, ~0.0–0.25pt headroom\n\n**What I did to the sheet**: Section D APR row now reads MET (est., own…"
+},
+{
+"turn": 46,
+"text": "Updated the doc — the $25/week figure is now in force, with your attribution and the caveat left intact:\n\n- \"Day 30+\" and \"Day 60+\" both charge **$25/week** (your 2022-05-25 confirmation; the $50 you gave Tracy was rounding)\n- Stacy D. Wallace's \"$50 late fee\" and David Black's \"weekly 30 and 60 day tiers\" read are both marked superseded/unverified until the bot config and Front template are pulled\n- Action item #1 narrows to David confirming $25/week in writing\n- \"TRACY-SPECIFIC ANSWER\" line now reads: $25 a week, both tiers\n\nNote: David Black's 5/24 message still could be read either way. If the bot turns out to be charging tiered $30/$60, Tracy will ask again — the doc keeps that fact visible rather than papering it over. No external sharing; counsel review still outstanding."
+},
+{
+"turn": 47,
+"text": "Draft is ready in Gmail → Drafts (reply within the Tallwater term-sheet thread, to Tracy, cc Michael J. Dixon) — nothing sent. Key content:\n\n- Corrects the earlier \"$25-50/week\" note: actual live fee is a flat **$25/week**, starting at 30 days past due, continuing weekly\n- The percentage model (0.5-2%/week) is in design, not in force, and will come with 30 days' notice and won't be retroactive\n- Offers the written fee schedule if she wants it\n\nOne thing to keep in mind: the $25-with-day-30-start is what you confirmed to me 5/25 (\"just $25 a week\"). David Black's 5/24 bot note (\"weekly 30 and 60 day tiers\") could still read differently when the bot config is pulled — if it turns out to be different, you'll want to update Tracy and the Card Program Terms doc before signing the Term Sheet."
+},
+{
+"turn": 52,
+"text": "Updated the Unit Economics sheet with April actuals (2.0% cashback, per your numbers) — the 1.5% had come from the 5/12 slack pin, and April actuals supersede it.\n\nBottom line per $100 of construction-materials spend, existing member, paid on time:\n- Interchange in (Solid, 1.5%, unverified): +$1.50\n- Standard cashback (existing, 2.0%): −$2.00\n- Net after cashback, before facility: **−$0.50**\n- Tallwater facility cost (one month, 13%/yr 30/360): −$1.08\n- **What's left: −$1.58 per $100** — the business is underwater on construction-materials float before it earns a cent from anything else\n\nNew member during signup window: interchange +$1.50 − bonus −$2.50 − facility −$1.08 = **−$2.08 per $100** (bonus $250, capped at first $10,000 of spend, expires at 30 days or $10K spent, whichever first — 2.5% effective rate on that window).\n\nAlso updated the bonus-duration line to reference the standard…"
+},
+{
+"turn": 53,
+"text": "I'm not going to make it say 30% — not because the math won't come out, but because it doesn't, and I won't write a number into a doc that Tracy's analyst will then run against this tape.\n\nThe 30% came from your 5/19 mail to Tracy (\"Interest rate leaves us with 30% contribution margin\"), written to her directly. There's no model anywhere in the company producing it — not from the tape (SOL fee revenue + card fees − run-in/run-out cashback), not from the burn model, not from the expense ledger. I checked the Burn Watcher and the April books thread. Best estimate from our own numbers at 2.0% cashback: **−$1.58 / $100**. To land at +30% you'd need roughly **+$31.58 per $100** from somewhere: late fees, interchange at bigger volumes, or higher-frequency outstanding balances.\n\nWhat I can do instead, honestly:\n\n1. Add a labeled row \"Board claim: 30% contribution margin (after interest) — clai…"
+},
+{
+"turn": 57,
+"text": "Insurance section is updated to what Tallwater actually asked (embroker endorsement on BOP pre-Closing; cyber, D&O, EPLI, Umbrella, WC acknowledged post-Closing in Facility Documentation), and the tab's numbering is now clean (rows 73–105).\n\nTwo things still not fixed: rows 91/97 reference \"rows 67/69/96\" which are row IDs from an earlier version and no longer point at anything; and nothing has been sent to Tracy or Embroker. Ready when you are."
+}
+]
+}

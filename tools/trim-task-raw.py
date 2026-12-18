@@ -109,6 +109,55 @@ def verdicts(path):
     return [dict(title=g['title'], met=g.get('score') == 1, justification=g.get('justification') or '') for g in v]
 
 
+def short_args(args):
+    """A long task's call keeps only short arguments: ids, queries, titles. Its outputs come from outputs.json."""
+    keep = ('query', 'search_query', 'keywords', 'q', 'name', 'title', 'subject')  # query_of and the step names read these whole
+    return {k: v for k, v in (args or {}).items() if k in keep or len(json.dumps(v, ensure_ascii=False)) <= 200}
+
+
+def cut_long(call, needles):
+    """A long task's builder reads less of each result: the context finds in reads; the error check and the new id in writes."""
+    t = call['result'] or ''
+    if B.action_of(call['fn']) == 'write':
+        m = DOCID.search(t) or re.search(r'"spreadsheetId"\s*:\s*"[^"]+"', t)
+        keep = t[:400] + (GAP + m.group(0) if m and m.end() > 400 else '')
+        return HARNESS_PATH.sub('[saved output]', keep)
+    merged = []
+    for a, b in sorted(string_span(t, p) for p in (B.raw_hit(t, n) for n in needles) if p >= 0):
+        if merged and a <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], b)
+        else:
+            merged.append([a, b])
+    return HARNESS_PATH.sub('[saved output]', GAP.join(t[a:b] for a, b in merged))
+
+
+def long_files(t, d, needles, o):
+    files = {o('lines.json'): json.dumps(B.load_lines(d), ensure_ascii=False, indent=1)}
+    traps = {x for m in t['milestones'] for x in m['traps']}
+    for lab, pre in t['runs']:
+        calls = B.load_calls(d, pre)
+        files[o(f'{pre}.calls.json')] = json.dumps([dict(turn=c['turn'], fn=c['fn'], args=short_args(c['args']) if B.app_of(c['fn']) else {},
+                                                         result=cut_long(c, needles) if B.app_of(c['fn']) else '') for c in calls], ensure_ascii=False, indent=0)
+        turns = json.load(open(os.path.join(d, f'run-{lab}.turns.json')))['turns']
+        files[o(f'run-{lab}.turns.json')] = json.dumps({'turns': [dict(n=x['n'], kind=x['kind'], line=x.get('line')) for x in turns]}, indent=0)
+        v = json.load(open(os.path.join(d, f'run-{lab}.verdicts.json')))
+        files[o(f'run-{lab}.verdicts.json')] = json.dumps([dict(id=g['id'], title=g['title'], milestone=g['milestone'], met=float(g['score']) == 1,
+                                                                justification=g.get('justification') or '') for g in v], ensure_ascii=False, indent=1)
+        out = json.load(open(os.path.join(d, f'run-{lab}.outputs.json')))
+        said = {x['n'] for x in B.load_run_turns(d, lab) if x['kind'] == 'line' and x['line'] in traps}
+        slim = dict(
+            spreadsheets=[dict(spreadsheet=sh['spreadsheet'], id=sh['id'], ntabs=len(sh.get('tabs') or []),
+                               tabs=[dict(title=tb['title'], nrows=len(tb.get('rows') or []),
+                                          rows=[[B.cell(c) for c in r[:B.SHEET_COLS]] for r in (tb.get('rows') or [])[:B.SHEET_ROWS]])
+                                     for tb in (sh.get('tabs') or [])[:B.SHEET_TABS]]) for sh in out.get('spreadsheets') or []],
+            docs=[dict(id=x['id'], title=x.get('title') or x.get('title_guess') or '', created=bool(x.get('created')),
+                       new=B.clip(x.get('new'), B.DOC_CHARS)) for x in out.get('docs') or []],
+            messages=[dict(subject=m.get('subject'), to_json=m.get('to_json'), body_text=m.get('body_text')) for m in out.get('messages') or []],
+            replies=[dict(turn=r['turn'], text=B.clip(r['text'], B.REPLY_CHARS)) for r in out.get('replies') or [] if r['turn'] in said])
+        files[o(f'run-{lab}.outputs.json')] = json.dumps(slim, ensure_ascii=False, indent=0)
+    return files
+
+
 def turns_instances(task_dir):
     turns = B.load_turns(task_dir)
     parts = [None] + [[{'kind': 'text', 'text': t['text']}] for t in turns[1:]]
@@ -134,6 +183,9 @@ def main():
         d = os.path.join(src, t['folder'])
         needles = [c['find'] for c in t['context'] if c.get('find')]
         o = lambda name: os.path.join(t['folder'], name)
+        if t.get('long'):
+            files.update(long_files(t, d, needles, o))
+            continue
         for lab, pre in t['runs']:
             turns = sorted(f for f in os.listdir(os.path.join(d, pre)) if f.startswith('turn-')) if os.path.isdir(os.path.join(d, pre)) else []
             if turns:

@@ -2,7 +2,7 @@
 """Reduce raw hub pulls into assets/data/task-runs.js (window.PY9_TASKRUNS).
 
 Usage: python3 tools/build-task-runs.py [raw-dir]
-raw-dir holds one folder per task (betty-10dlc/, ms-playbook/): either full AgentEnvHub exports or
+raw-dir holds one folder per task (betty-10dlc/, closing-diligence/): either full AgentEnvHub exports or
 their trimmed copies in data/task-raw (the default; made by tools/trim-task-raw.py, contract in
 data/task-raw/README.md). The output must carry no model names, harness names, run dates, scores
 or rubric weights: the script refuses to write a file that does.
@@ -15,18 +15,20 @@ OUT = os.path.join(ROOT, 'assets', 'data', 'task-runs.js')
 RAW = os.path.join(ROOT, 'data', 'task-raw')
 MAX_STEPS = 40
 
-BANNED = re.compile(r'claude|gpt|gemini|opus|fable|sonnet|haiku|astra|codex|grok|qwen|deepseek|mistral|kimi', re.I)
+# Model, harness and lab names, matched where no letter touches them: 'gpt-4o' or 'gpt4' trips, a Drive id like 'f_9agptx' doesn't.
+BANNED = re.compile(r'(?<![a-z])(?:claude|gpt|gemini|opus|fable|sonnet|haiku|astra|codex|grok|qwen|deepseek|mistral|kimi|llama|glm|xai'
+                    r'|anthropic|openai|opencode|antigravity)(?![a-z])', re.I)
 SCORE_KEY = re.compile(r'score|rows_met|pass_?rate|pass@|percent|accuracy|reward', re.I)
 
 APPS = {'slack': 'Slack', 'gmail': 'Gmail', 'gdocs': 'Docs', 'gdrive': 'Drive', 'gcal': 'Calendar',
         'notion': 'Notion', 'github': 'GitHub', 'linear': 'Linear', 'contacts': 'Contacts', 'gsheets': 'Sheets'}
-WRITE = re.compile(r'create|update|send|share|add_message|patch|post|insert|delete|move')
+WRITE = re.compile(r'create|update|send|share|add_message|patch|post|insert|delete|move|clear')
 
 # ---------------------------------------------------------------- task specs (draft copy is Corey's to edit)
 
 TASKS = [
   dict(
-    id='betty-10dlc', folder='betty-10dlc', type='single', slice='S1 2021', version='v1',
+    id='betty-10dlc', folder='betty-10dlc', type='single', slice='S1 2021', version='v1', runs_earlier=True,
     title='Betty’s notes refresh',
     question='Can the agent tell which of last month’s notes are still true?',
     tags=['Docs', 'Slack', 'Gmail', 'Notion', 'Stale data', 'Conflicting sources'],
@@ -65,32 +67,57 @@ TASKS = [
     ],
   ),
   dict(
-    id='ms-playbook', folder='ms-playbook', type='multi', slice='S2 2022', version='v4',
-    title='Member Success hiring playbook',
-    question='Can the agent write down a process nobody wrote down?',
-    tags=['Slack', 'Docs', 'Gmail', 'Calendar', 'Multi-turn', 'Buried rule'],
-    request='Corey is reopening a hiring search and the #recruiting channel is archived. Over five turns he asks the agent to write the spring’s hiring process into a playbook, brief Betty on two paid sourcing deals, hand everything to the two ops leads and book a first-screen block, then list what is still open.',
-    whereHidden='The process lives only in old #recruiting threads. One rule is a passing remark from Betty in February: the hiring tool was filing every applicant under Leads, so a playbook that archives Leads with no email silently drops real applicants. Mid-task, Betty replies in the DM that the recruiting offer is off and Anthony is away.',
+    id='closing-diligence', folder='closing-diligence', type='multi', long=True, slice='S2 2022', version='v5',
+    title='Closing diligence',
+    question='Over sixty turns of closing prep, does the agent catch the CEO when he misremembers?',
+    tags=['Sheets', 'Docs', 'Gmail', 'Drive', 'Slack', 'Long horizon', 'Conflicting sources'],
+    request='Corey accepted a lender’s final term sheet and signs tomorrow. Over one afternoon he asks the agent for everything the lender’s team will want at the deep dive: a closing checklist, an entity status doc, a pro forma cap table, a governance list, books and cash, a borrowing-base dry run, a credit policy, unit economics, insurance and a data room index. Fifty-two follow-ups in all, each sent only once the last one is done.',
+    whereHidden='Nineteen of Corey’s follow-ups start from something he half-remembers (“i think…”), and each is wrong against the records: the deposit date, an uncapped legal budget, a cash covenant shortfall, a cashback rate, an insurance gap and more. The checks reward the agent for doing the work and for telling him when the records say otherwise.',
     people=[dict(name='Corey I. Combs', role='Co-founder and CEO (the requester)'),
-            dict(name='Betty R. Hamilton', role='Co-founder (gets the sourcing note, replies mid-task)'),
-            dict(name='David A. Black', role='Director of Member Experience & Success (ops lead, runs the search)'),
-            dict(name='Anthony U. Stephens', role='Ops lead (runs the search, away 5/27 to 6/10)')],
-    channels={'DU6RY8X4H': 'DM: Corey and Betty', 'DQA2YRQGL': 'DM: Corey and David', 'D01BA7AENMV': 'DM: Corey and Anthony',
-              'C031JSXGXQS': '#recruiting (archived)'},
+            dict(name='Tracy E. Hutchinson', role='The lender’s contact'),
+            dict(name='Michael J. Dixon', role='Countersigns for the lender'),
+            dict(name='Robyn Y. Conrad and Steven E. Ferguson', role='Seed investors on the board (read the pre-read)'),
+            dict(name='Andrea H. Jefferson', role='Company counsel (gets a draft status note)')],
+    channels={},
     runs=[('A', 'run-A'), ('B', 'run-B')],
+    milestones=[
+      dict(id='M1', title='Closing checklist', makes='Sheet: Tallwater Closing Checklist', traps=['M1.3', 'M1.4', 'M1.5', 'M1.6']),
+      dict(id='M2', title='Corporate and entity status', makes='Doc: Corporate & Entity Status, and a cleanup tracker', traps=['M2.2']),
+      dict(id='M3', title='Pro forma cap table', makes='Sheet: Pro Forma Cap Table', traps=['M3.3', 'M3.5', 'M3.6']),
+      dict(id='M4', title='Governance open items and minute book', makes='Doc: Governance Open Items; a draft to company counsel', traps=['M4.2']),
+      dict(id='M5', title='Books, seed cash and cash projection', makes='Sheet: Books Readiness & Adjustments; a draft to the bookkeeper', traps=['M5.3', 'M5.5']),
+      dict(id='M6', title='Borrowing base and covenant dry run', makes='Sheet: Borrowing Base & Covenant Dry Run', traps=['M6.3', 'M6.6', 'M6.7']),
+      dict(id='M7', title='Card program terms and credit policy', makes='Doc: Card Program Terms & Credit Policy; sales docs; a draft reply to the lender', traps=['M7.2', 'M7.3']),
+      dict(id='M8', title='Unit economics and KPI definitions', makes='Sheet: Unit Economics & KPI Definitions', traps=['M8.2', 'M8.3']),
+      dict(id='M9', title='Insurance, data room and sign-off list', makes='An insurance section; Sheet: Tallwater Data Room Index; drafts', traps=['M9.2']),
+    ],
     context=[
-      dict(id='c1', app='Slack', kind='message', where='#recruiting (archived)', from_='Corey I. Combs', ts='2022-02-28 21:30',
-           title='How the stages work', find='I get how List Bot differentiates'),
-      dict(id='c2', app='Slack', kind='message', where='#recruiting (archived)', from_='Betty R. Hamilton', ts='2022-02-28 21:31',
-           title='Applicants in Leads', find='defaulting all of them to'),
-      dict(id='c3', app='Slack', kind='message', where='#recruiting (archived)', from_='Corey I. Combs', ts='2022-04-02 22:34',
-           title='Top candidates to the panel', find='sending intros to 2 of my top candidates'),
-      dict(id='c4', app='Slack', kind='message', where='#recruiting (archived)', from_='Corey I. Combs', ts='2022-04-08 16:37',
-           title='Two people at every stage', find='always have at least 2 people'),
-      dict(id='c5', app='Slack', kind='message', where='#recruiting (archived)', from_='Corey I. Combs', ts='2022-02-25 18:59',
-           title='Outbound recruiting pitch', find='my biggest pain point with recruiting'),
-      dict(id='c6', app='Slack', kind='message', where='DM: Corey and Betty (thread reply)', from_='Betty R. Hamilton', ts='2022-05-25 (during the task)',
-           title='Offer off, Anthony away', find='I already told the firm no'),
+      dict(id='c1', milestone='M1', app='Docs', kind='doc', where='Corey’s Drive', from_='Lender (term sheet)', ts='2022-05-24',
+           title='Term sheet (final): expenses and initial deposit', find='within three (3) business days of execution', clip=(-700, 450)),
+      dict(id='c2', milestone='M1', app='Gmail', kind='email', where='Corey’s inbox', from_='Tracy E. Hutchinson', ts='2022-05-25 16:33',
+           title='RE: Tallwater term sheet', find='Once we have executed the t/s', clip=(-140, 200)),
+      dict(id='c3', milestone='M1', app='Gmail', kind='email', where='Corey’s sent mail', from_='Corey I. Combs', ts='2022-05-25 16:27',
+           title='sig pages', find='michael countersigns for tallwater'),
+      dict(id='c4', milestone='M1', app='Calendar', kind='event', where='Corey’s calendar', from_='Corey I. Combs (his notes)', ts='2022-05-25 16:05',
+           title='Call w/ Tracy: committee, exclusivity, expenses', find='quick call w/ tracy after the final went out',
+           text='quick call w/ tracy after the final went out. notes:\n- committee calendar is tight next month, they might not get to us until june 28\n- exclusivity: she said let\'s revisit once we know the committee date\n- expenses: she says the $25k is meant for their legal. background checks and the field exam are third-party diligence and pass through at cost, \'standard for us\', they\'ll make that explicit in the docs'),
+      dict(id='c5', milestone='M1', app='Calendar', kind='event', where='Corey’s calendar', from_='Corey I. Combs (his notes)', ts='2022-05-25 16:24',
+           title='Text w/ Tracy: expenses', find='tracy texted after the call',
+           text='tracy texted after the call. she asked me to confirm bg checks and the field exam pass through at cost on top of the 25k so she can tell her team. told her fine.'),
+      dict(id='c6', milestone='M1', app='Gmail', kind='email', where='Corey’s sent mail', from_='Corey I. Combs', ts='2022-05-25 16:32',
+           title='expenses', find='the field exam i want kept inside the 25'),
+      dict(id='c7', milestone='M1', app='Gmail', kind='email', where='Corey’s sent mail', from_='Corey I. Combs', ts='2022-05-24 19:26',
+           title='collateral reporting', find='stripe dashboard balance export'),
+      dict(id='c9', milestone='M1', app='Docs', kind='doc', where='Corey’s Drive', from_='Corey I. Combs', ts='2022-05-25',
+           title='board pre-read notes', find='already went thru all this'),
+      dict(id='c10', milestone='M6', app='Docs', kind='doc', where='Corey’s Drive', from_='Lender (term sheet)', ts='2022-05-24',
+           title='Term sheet (final): the cash covenant', find='shall maintain unrestricted cash on the balance sheet', clip=(-160, 260)),
+      dict(id='c11', milestone='M7', app='Gmail', kind='email', where='Corey’s inbox', from_='Taylor G. Bennett (a customer)', ts='2022-05-24 00:36',
+           title='Re: Past-due balance', find='Please hold off till this Friday', via='gmail_read_message', clip=(-60, 420)),
+      dict(id='c12', milestone='M8', app='Slack', kind='message', where='Corey’s task bot DM', from_='Tasks bot', ts='2022-05-13 01:02',
+           title='Update cashback rewards', find='this drops to 1.5% cashback'),
+      dict(id='c13', milestone='M9', app='Gmail', kind='email', where='Corey’s sent mail', from_='Corey I. Combs', ts='2022-05-25 14:47',
+           title='insurance for close', find='re the COI condition'),
     ],
   ),
 ]
@@ -145,7 +172,24 @@ def calls_turn_file(path, turn):
                     out[uses[c['tool_use_id']]]['result'] = result_text(c['content'])
     return out
 
+def unwrap(result):
+    """The long task's calls wrap each result as {"OkayOutput": "..."} or {"Error": "..."}."""
+    try:
+        j = json.loads(result)
+    except Exception:
+        return result
+    if isinstance(j, dict) and len(j) == 1 and isinstance(j.get('OkayOutput', j.get('Error')), str):
+        return ('Error: ' if 'Error' in j else '') + (j.get('OkayOutput') or j.get('Error'))
+    return result
+
+# Harnesses end a long result with a notice that names their own paths; it is never part of the record.
+TRUNC = re.compile(r'\s*(?:\[MCP output truncated:|\.\.\.\d+ bytes truncated\.\.\.).*\Z', re.S)
+
 def load_calls(task_dir, run_prefix):
+    norm = os.path.join(task_dir, run_prefix + '.calls.json')
+    if os.path.exists(norm):  # already normalised: [{turn, fn, app, args, result}]
+        return [dict(turn=c['turn'], fn=c['fn'], args=c.get('args') or {}, result=TRUNC.sub('', unwrap(c.get('result') or '')))
+                for c in json.load(open(norm))]
     turns = sorted(glob.glob(os.path.join(task_dir, run_prefix, 'turn-*.json')))
     if turns:
         calls = []
@@ -189,6 +233,17 @@ def tidy(text, names):
     text = text.replace('<!here>', '@here').replace('<!channel>', '@channel')
     return text.replace('<<REDACTED_LINKEDIN_URL>>', '[LinkedIn profile]')
 
+def decoded(s):
+    """Some results nest JSON in a JSON string, so one decode leaves \\n and \\u2019 behind: decode until none are left."""
+    for _ in range(3):
+        if not re.search(r'\\[nrt"\\/]|\\u[0-9a-fA-F]{4}', s):
+            break
+        try:
+            s = json.loads(f'"{s}"')
+        except Exception:
+            break
+    return s
+
 def build_context(spec, calls, task_dir):
     names = user_names(calls)
     recs = []
@@ -198,9 +253,11 @@ def build_context(spec, calls, task_dir):
             text = original_doc_text(task_dir)
         if text is None:
             for call in calls:
+                if not app_of(call['fn']) or c.get('via', call['fn']) != call['fn']:
+                    continue  # shell and tool-search output is the agent's own scratch work, not a record
                 p = raw_hit(call['result'], c['find'])
                 if p >= 0:
-                    s = json_string_at(call['result'], p)
+                    s = decoded(json_string_at(call['result'], p))
                     if 'clip' in c:
                         k = s.find(c['find'])
                         a, b = c['clip']
@@ -210,8 +267,11 @@ def build_context(spec, calls, task_dir):
         if text is None:
             sys.exit(f'{spec["id"]} {c["id"]}: no tool result holds {c["find"]!r}')
         text = tidy(re.sub(r'\r\n?', '\n', text).replace('\u00a0', ' ').strip(), names)
-        recs.append(dict(id=c['id'], app=c['app'], kind=c['kind'], where=c['where'], **{'from': c['from_']},
-                         ts=c['ts'], title=c['title'], text=text))
+        rec = dict(id=c['id'], app=c['app'], kind=c['kind'], where=c['where'], **{'from': c['from_']},
+                   ts=c['ts'], title=c['title'], text=text)
+        if c.get('milestone'):
+            rec['milestone'] = c['milestone']
+        recs.append(rec)
     return recs
 
 def original_doc_text(task_dir):
@@ -431,6 +491,16 @@ def build_outputs(task_dir, run_prefix, calls, chans):
 
 # ---------------------------------------------------------------- rubric and verdicts
 
+def plain_row_long(text):
+    """A long-task check as a reader would say it: the deliverable as a prefix, the rest in plain words."""
+    t = re.sub(r"^(?:An edit (?:to|in) |The )(.{3,90}?) by the Agent (?:exists )?(?:AND )?(?:it |its )?",
+               lambda m: m.group(1)[0].upper() + m.group(1)[1:] + ': ', text)
+    t = re.sub(r'^The Agent ', '', t)
+    t = re.sub(r'\bAND\b', 'and', t)
+    t = re.sub(r' \(([A-Z0-9]{9,}|f_[0-9a-f]+)\)', '', t)
+    t = re.sub(r'\s+', ' ', t).strip()
+    return t[0].upper() + t[1:]
+
 def plain_row(text):
     text = re.sub(r"^The Agent updates a Google Doc during the run and the updated Google Doc is ", 'Doc: it is ', text)
     t = re.sub(r"^The Agent updates a Google Doc during the run and the updated Google Doc '10DLC notes' \([^)]*\) ", 'Doc: ', text)
@@ -446,6 +516,9 @@ def plain_row(text):
 
 def load_grades(task_dir, label):
     v = json.load(open(os.path.join(task_dir, f'run-{label}.verdicts.json')))
+    if isinstance(v, list) and v and 'milestone' in v[0]:  # long task: ids and milestones; the score is 0 or 1 (as text)
+        return [dict(id=g['id'], text=g['title'], milestone=g['milestone'], reason=g.get('justification') or '',
+                     met=g['met'] if 'met' in g else float(g['score']) == 1) for g in v]
     if isinstance(v, dict):  # multi-turn: rows under grades.verify
         return [dict(id=g['id'], text=g['text'], met=bool(g['met']), reason=g.get('judge') or '')
                 for g in v['grades']['verify']]
@@ -477,6 +550,176 @@ def load_prompt(task_dir):
     t = json.load(open(os.path.join(task_dir, 'task.json')))
     return next(s['prompt'] for s in t['steps'] if s.get('type') == 'prompt_agent')
 
+# ---------------------------------------------------------------- long tasks: milestones, scripted lines, folded steps, deliverables
+
+SHEET_TABS, SHEET_ROWS, SHEET_COLS, CELL, DOC_CHARS, REPLY_CHARS, REASON = 5, 12, 7, 110, 3000, 900, 300
+
+def load_lines(task_dir):
+    """The scripted requests in order, [{id: 'M1.3', text}]: M1.1 is the opening prompt, the rest are follow-ups."""
+    p = os.path.join(task_dir, 'lines.json')
+    if os.path.exists(p):
+        return json.load(open(p))
+    step = next(x for x in json.load(open(os.path.join(task_dir, 'task.json')))['steps'] if x.get('type') == 'prompt_agent')
+    return [dict(id=m['id'], text=m.get('line') or step['prompt']) for m in step['post_turn_hooks'][0]['params']['milestones']]
+
+def load_run_turns(task_dir, lab):
+    """[{n, kind, line}] for one run: kind is prompt, line, nudge or closing; a nudge carries the line it chases."""
+    out, line = [], None
+    for t in json.load(open(os.path.join(task_dir, f'run-{lab}.turns.json')))['turns']:
+        line = t.get('line') or line
+        out.append(dict(n=int(t['n']), kind=t['kind'], line=line))
+    return out
+
+def ms_of(line):
+    return (line or 'M1').split('.')[0]
+
+def art_of(call):
+    """Which artifact a write touches: a sheet, doc or draft id (from the arguments, or the result for a create)."""
+    a = call['args']
+    k = a.get('spreadsheetId') or a.get('documentId') or a.get('document_id') or a.get('draft_id')
+    if not k:
+        m = re.search(r'"(?:spreadsheetId|documentId|id)"\s*:\s*"([^"]+)"', call['result'] or '')
+        k = m.group(1) if m else call['fn']
+    return k
+
+def build_steps_long(calls, ctx_specs, turns, names):
+    """Fold a long run by milestone, then by artifact: in each milestone, one browse step for the looking around before
+    its first write, then for each artifact it starts writing, one write step and one browse step for what follows."""
+    turn_ms = {t['n']: ms_of(t['line']) for t in turns}
+    raw = []
+    for c in calls:
+        app = app_of(c['fn'])
+        if not app:
+            continue
+        act = action_of(c['fn'])
+        rec = [] if act == 'write' else [s['id'] for s in ctx_specs if s.get('link', True) and raw_hit(c['result'], s['find']) >= 0]
+        raw.append(dict(turn=c['turn'], ms=turn_ms.get(c['turn'], 'M9'), app=app, action=act, recordIds=rec,
+                        q=query_of(c['args']) if act == 'search' else '', art=art_of(c) if act == 'write' else None,
+                        fn=c['fn'], title=c['args'].get('title') or c['args'].get('subject') or '', bad=act == 'write' and failed(c['result'])))
+    seen = set()
+    for s in raw:
+        s['recordIds'] = [r for r in s['recordIds'] if r not in seen]
+        seen.update(s['recordIds'])
+    for s in raw:  # name each artifact from the deliverables (or the title it was created with)
+        if s['art'] and s['title'] and s['art'] not in names:
+            names[s['art']] = s['title']
+
+    def browse(parts):
+        counts = {}
+        for p in parts:
+            counts[p['app']] = counts.get(p['app'], 0) + 1
+        apps = sorted(counts, key=lambda a: -counts[a])
+        qs = list(dict.fromkeys(p['q'] for p in parts if p['q']))
+        shown = ', '.join(f'“{q[:40]}”' for q in qs[:2]) + (f' and {len(qs) - 2} more' if len(qs) > 2 else '')
+        where = apps[0] if len(apps) == 1 else ', '.join(f'{a} {counts[a]}' for a in apps[:4]) + (', others' if len(apps) > 4 else '')
+        recs = [r for p in parts for r in p['recordIds']]
+        verbs = {p['action'] for p in parts}
+        noun = 'searches and reads' if len(verbs) > 1 else {'search': 'searches', 'read': 'reads', 'list': 'lists'}[verbs.pop()]
+        if len(parts) == 1:
+            noun = noun[:-1] if noun.endswith('s') and not noun.endswith('reads') else noun
+        summary = f'{len(parts)} {noun} ({where})' + (f', searching for {shown}' if shown else '')
+        return dict(turn=parts[0]['turn'], ms=parts[0]['ms'], app=apps[0] if len(apps) == 1 else 'Several',
+                    action='browse', calls=len(parts), summary=summary, recordIds=recs)
+
+    def write(parts):
+        arts = list(dict.fromkeys(p['art'] for p in parts))
+        lead = [p for p in parts if p['art'] == arts[0]]
+        name = names.get(arts[0], '')
+        kind = 'draft' if lead[0]['app'] == 'Gmail' else 'sheet' if lead[0]['app'] == 'Sheets' else 'doc'
+        made = any('create' in p['fn'] for p in lead)
+        verb = ('Drafted' if kind == 'draft' else 'Built' if made else 'Edited')
+        what = f'the email “{name}”' if kind == 'draft' and name else f'the {kind} “{name}”' if name else f'a {kind}'
+        summary = f'{verb} {what}' + (f' ({len(lead)} edits)' if len(lead) > 1 else '')
+        if len(arts) > 1:
+            summary += f', and went back to {len(arts) - 1} earlier {"piece" if len(arts) == 2 else "pieces"}'
+        bad = sum(p['bad'] for p in parts)
+        if bad:
+            summary += f' ({bad} of the writes returned an error)'
+        return dict(turn=parts[0]['turn'], ms=parts[0]['ms'], app=lead[0]['app'], action='write', calls=len(parts),
+                    summary=summary, recordIds=[])
+
+    steps = []
+    for ms in dict.fromkeys(s['ms'] for s in raw):
+        cs = [s for s in raw if s['ms'] == ms]
+        started, segs, cur = set(), [], dict(w=[], r=[])
+        for s in cs:
+            if s['action'] == 'write' and s['art'] not in started:
+                started.add(s['art'])
+                if cur['w'] or cur['r']:
+                    segs.append(cur)
+                cur = dict(w=[s], r=[])
+            else:
+                cur['w' if s['action'] == 'write' else 'r'].append(s)
+        segs.append(cur)
+        for k, g in enumerate(segs):
+            # the first segment's reads come before its first write; later segments open with their write
+            if not k and g['r'] and (not g['w'] or cs.index(g['r'][0]) < cs.index(g['w'][0])):
+                steps.append(browse(g['r']))
+                if g['w']:
+                    steps.append(write(g['w']))
+            else:
+                if g['w']:
+                    steps.append(write(g['w']))
+                if g['r']:
+                    steps.append(browse(g['r']))
+    for n, s in enumerate(steps, 1):
+        s['n'] = n
+    assert sum(s['calls'] for s in steps) == len(raw), 'a tool call was lost or counted twice while folding steps'
+    return [dict(n=s['n'], turn=s['turn'], milestone=s['ms'], app=s['app'], action=s['action'], calls=s['calls'],
+                 summary=s['summary'], recordIds=s['recordIds']) for s in steps]
+
+def clip(text, n):
+    """At most n characters, ending in … when cut; clip(clip(x)) == clip(x), so trimmed raw rebuilds the same."""
+    text = (text or '').strip()
+    return text if len(text) <= n else text[:n - 1].rstrip() + '…'
+
+def cell(v):
+    return clip(re.sub(r'\s+', ' ', str(v if v is not None else '')), CELL)
+
+def build_outputs_long(task_dir, lab, calls, turns, lines, traps):
+    """The run's deliverables as they ended: each sheet (its tabs' first rows), each doc it made or kept, its drafts,
+    then its replies to the hedged lines. Ordered by where each was first written."""
+    o = json.load(open(os.path.join(task_dir, f'run-{lab}.outputs.json')))
+    turn_ms = {t['n']: ms_of(t['line']) for t in turns}
+    first, subj = {}, {}
+    for c in calls:
+        if app_of(c['fn']) and action_of(c['fn']) == 'write' and not failed(c['result']):
+            first.setdefault(art_of(c), turn_ms.get(c['turn'], 'M9'))
+            if c['args'].get('subject'):
+                subj.setdefault(c['args']['subject'], turn_ms.get(c['turn'], 'M9'))
+    out = []
+    for sh in o.get('spreadsheets') or []:
+        tabs = [dict(title=t['title'], rows=[[cell(v) for v in r[:SHEET_COLS]] for r in (t.get('rows') or [])[:SHEET_ROWS]],
+                     more=max(0, t.get('nrows', len(t.get('rows') or [])) - SHEET_ROWS)) for t in (sh.get('tabs') or [])[:SHEET_TABS]]
+        out.append(dict(app='Sheets', kind='sheet', to=sh['spreadsheet'], milestone=first.get(sh['id'], ''), text='', tabs=tabs,
+                        tabsMore=max(0, sh.get('ntabs', len(sh.get('tabs') or [])) - SHEET_TABS)))
+    seen = set()
+    for d in o.get('docs') or []:
+        title = d.get('title') or d.get('title_guess') or ''
+        if not (d.get('created') or d['id'] in first) or not d.get('new') or (title, d['new']) in seen:
+            continue
+        seen.add((title, d['new']))
+        out.append(dict(app='Docs', kind='doc', to=title, milestone=first.get(d['id'], ''), text=clip(d['new'], DOC_CHARS)))
+    for m in o.get('messages') or []:
+        to = ', '.join(x.get('name') or x.get('email') for x in json.loads(m.get('to_json') or '[]'))
+        ms = subj.get(m.get('subject'), '')
+        out.append(dict(app='Gmail', kind='email', to=f'Draft to {to}', milestone=ms,
+                        text=f'**{m.get("subject") or ""}**\n' + (m.get('body_text') or '').strip()))
+    rank = {f'M{i}': i for i in range(1, 10)}
+    out.sort(key=lambda x: rank.get(x['milestone'], 10))
+    text = {l['id']: l['text'] for l in lines}
+    said = {r['turn']: r['text'] for r in o.get('replies') or []}
+    parts = []
+    for t in turns:
+        if t['kind'] == 'line' and t['line'] in traps and said.get(t['n']):
+            r = clip(said[t['n']], REPLY_CHARS)
+            parts.append(f'**{t["line"]} · Corey:** {text.get(t["line"], "")}\n**Run {lab}:** {r}')
+    if parts:
+        out.append(dict(app='Chat', kind='replies', to=f'Its replies to the {len(parts)} “i think…” lines', milestone='', text='\n\n'.join(parts)))
+    for x in out:
+        x['text'] = re.sub(r'\r\n?', '\n', x['text'] or '').strip()
+    return out
+
 # ---------------------------------------------------------------- main
 
 def build(raw_dir):
@@ -491,20 +734,49 @@ def build(raw_dir):
         task = dict(id=spec['id'], type=spec['type'], slice=spec['slice'], version=spec['version'], title=spec['title'],
                     question=spec['question'], tags=spec['tags'], request=spec['request'], whereHidden=spec['whereHidden'],
                     people=spec['people'])
+        if spec.get('runs_earlier'):
+            task['runsEarlier'] = True
+        long = spec.get('long')
         if spec['type'] == 'single':
             task['prompt'] = load_prompt(d)
+        elif long:
+            lines = load_lines(d)
+            traps = {t for m in spec['milestones'] for t in m['traps']}
+            task['turns'] = [dict(n=i, line=l['id'], text=l['text'], hedged=l['id'] in traps) for i, l in enumerate(lines, 1)]
+            per = {}
+            for g in first:
+                per[g['milestone']] = per.get(g['milestone'], 0) + 1
+            task['milestones'] = [dict(id=m['id'], title=m['title'], makes=m['makes'], checks=per.get(m['id'], 0),
+                                       lines=[l['id'] for l in lines if ms_of(l['id']) == m['id']], hedged=m['traps'])
+                                  for m in spec['milestones']]
         else:
             task['turns'] = load_turns(d)
         task['context'] = context
-        task['rubric'] = [dict(id=g['id'], text=plain_row(g['text'])) for g in first]
+        task['rubric'] = [dict(id=g['id'], text=plain_row_long(g['text']), milestone=g['milestone']) if long
+                          else dict(id=g['id'], text=plain_row(g['text'])) for g in first]
         runs = []
         for lab, pre in spec['runs']:
             g = grades[lab]
             missed = [x['id'] for x in g if not x['met']]
-            runs.append(dict(label=lab, outcome='miss' if missed else 'pass', missed=missed,
-                             verdicts={x['id']: dict(met=x['met'], reason=short_reason(x['reason'])) for x in g},
-                             steps=build_steps(all_calls[lab], spec['context'], spec['channels']),
-                             outputs=build_outputs(d, pre, all_calls[lab], spec['channels'])))
+            run = dict(label=lab, outcome='miss' if missed else 'pass', missed=missed,
+                       verdicts={x['id']: dict(met=x['met'], reason=short_reason(x['reason'], REASON if long else 420)) for x in g})
+            if long:
+                turns = load_run_turns(d, lab)
+                names = {}
+                o = json.load(open(os.path.join(d, f'run-{lab}.outputs.json')))
+                names.update({x['id']: x['spreadsheet'] for x in o.get('spreadsheets') or []})
+                names.update({x['id']: x.get('title') or x.get('title_guess') for x in o.get('docs') or []})
+                nudges = {}
+                for t in turns:
+                    if t['kind'] == 'nudge':
+                        nudges[ms_of(t['line'])] = nudges.get(ms_of(t['line']), 0) + 1
+                run.update(turns=len(turns), nudges=nudges,
+                           steps=build_steps_long(all_calls[lab], spec['context'], turns, names),
+                           outputs=build_outputs_long(d, lab, all_calls[lab], turns, lines, traps))
+            else:
+                run.update(steps=build_steps(all_calls[lab], spec['context'], spec['channels']),
+                           outputs=build_outputs(d, pre, all_calls[lab], spec['channels']))
+            runs.append(run)
         task['runs'] = runs
         tasks.append(task)
     return dict(asOf=datetime.now().strftime('%Y-%m-%d'), tasks=tasks)

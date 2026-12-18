@@ -19,7 +19,7 @@
     { id: 'work', slug: 'output', name: 'Output' },
     { id: 'verdict', slug: 'rubric', name: 'Rubric' }
   ]
-  const S = { t: 0, ch: 0, run: 0, rec: null, step: 0, out: 0, row: null, turn: 0, only: false, seen: STILL }
+  const S = { t: 0, ch: 0, run: 0, rec: null, step: 0, out: 0, row: null, turn: 0, only: false, seen: STILL, ms: 0, tab: 0 }
 
   /* ---------------------------------------------------------------- helpers */
   const ICONS = (window.PY9C && window.PY9C.ICONS) || {}
@@ -28,7 +28,7 @@
   const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
   const VERB = { browse: 'Looked around', search: 'Searched', read: 'Read', list: 'Listed', write: 'Wrote' }
-  const KIND = { doc: 'Doc', message: 'Message', event: 'Calendar event', share: 'Share', email: 'Email' }
+  const KIND = { doc: 'Doc', message: 'Message', event: 'Calendar event', share: 'Share', email: 'Email draft', sheet: 'Sheet', replies: 'Replies' }
 
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
   const key = (a) => KEY[String(a || '').toLowerCase()] || ''
@@ -40,7 +40,11 @@
   const aside = (ts) => (/\(([^)]+)\)/.exec(ts || '') || [])[1] || ''
   const count = (n, w) => `${NUM[n] || n} ${w}${n === 1 ? '' : 's'}`
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1)
-  const kind = (t) => t.type === 'multi' ? 'Multi-turn' : 'Single-turn'
+  const kind = (t) => t.milestones ? 'Long-horizon' : t.type === 'multi' ? 'Multi-turn' : 'Single-turn'
+  // A long task is told milestone by milestone: its requests, records, steps, outputs and checks each carry one.
+  const long = (t) => !!(t.milestones || []).length
+  const msOf = (t, id) => (t.milestones || []).find((m) => m.id === id) || { id, title: id }
+  const msNo = (id) => +String(id || 'M99').slice(1)
   const T = () => D.tasks[S.t]
   const $ = (q, el) => (el || root).querySelector(q)
   // ghost: the outgoing chapter's copy during a swipe; lookups skip it
@@ -93,11 +97,11 @@
 
   function prep (t) {
     if (t._p) return t._p
-    const recs = (t.context || []).slice().sort((a, b) => String(a.ts).localeCompare(String(b.ts)))
+    const recs = (t.context || []).slice().sort((a, b) => msNo(a.milestone) - msNo(b.milestone) || String(a.ts).localeCompare(String(b.ts)))
     const groups = []
     const rows = (t.rubric || []).map((r) => {
-      const m = /^([^:]{2,22}):\s+(.*)$/.exec(r.text)
-      const g = m ? m[1] : 'The run'
+      const m = r.milestone ? null : /^([^:]{2,22}):\s+(.*)$/.exec(r.text)
+      const g = r.milestone || (m ? m[1] : 'The run')
       if (!groups.includes(g)) groups.push(g)
       return { id: r.id, group: g, text: cap(m ? m[2] : r.text) }
     }).sort((a, b) => groups.indexOf(a.group) - groups.indexOf(b.group))
@@ -128,7 +132,9 @@
       marks.forEach((m) => m.sort((x, y) => x.a - y.a))
       const missed = rows.filter((r) => ((run.verdicts || {})[r.id] || {}).met === false)
       const met = rows.filter((r) => ((run.verdicts || {})[r.id] || {}).met === true).length
-      return { found, marks, rowAt, missed, met, outs, at }
+      const by = {}
+      rows.forEach((r) => { const b = by[r.group] = by[r.group] || { met: 0, n: 0 }; b.n++; if (((run.verdicts || {})[r.id] || {}).met === true) b.met++ })
+      return { found, marks, rowAt, missed, met, outs, at, by }
     })
     return (t._p = { recs, rows, groups, runs })
   }
@@ -136,7 +142,7 @@
   const requester = (t) => (t.people || []).find((p) => /requester/i.test(p.role)) || (t.people || [])[0] || { name: 'The requester', role: '' }
   const face = (name, cls) => `<span class="t3-face ${cls || ''}" aria-hidden="true">${esc(initials(name))}</span>`
   const runToggle = (t) => `<div class="t3-runs" role="group" aria-label="Which run">${(t.runs || []).map((r, i) => `<button type="button" class="t3-runb" data-act="run" data-i="${i}" aria-pressed="${i === S.run}">Run ${esc(r.label)}</button>`).join('')}</div>`
-  const stampText = (t, i) => { const n = prep(t).runs[i].missed.length; return n ? `Missed ${count(n, 'check')}` : 'Met every check' }
+  const stampText = (t, i) => { const P = prep(t), n = P.runs[i].missed.length; return !n ? 'Met every check' : long(t) ? `Met ${P.runs[i].met} of ${P.rows.length}` : `Missed ${count(n, 'check')}` }
   // Where a run's track rests: its first step, or its last with ?still (the finished run).
   const rest = () => STILL ? Math.max(0, (T().runs[S.run].steps || []).length - 1) : 0
 
@@ -149,11 +155,12 @@
     return `<span class="t3-task-s">${(t.runs || []).map((run, k) => `<span><span aria-hidden="true">${esc(runName(run))} <i>${P.runs[k].met} / ${m}</i></span><span class="t3-vh">${esc(runName(run))} met ${P.runs[k].met} of ${m} checks.</span></span>`).join('')}</span>`
   }
   const card = (t, i) => `<button type="button" class="t3-task" role="tab" id="t3-task-${i}" aria-controls="t3-stage" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-act="task" data-i="${i}">
-      <small>${kind(t)} · ${esc(t.slice)}</small><b>${esc(t.title)}</b>${scores(t)}${t.question ? `<span class="t3-task-q">${esc(t.question)}</span>` : ''}
+      <small>${kind(t)} · ${esc(t.slice)}${long(t) ? ` · ${t.milestones.length} milestones` : ''}</small><b>${esc(t.title)}</b>${scores(t)}${t.question ? `<span class="t3-task-q">${esc(t.question)}</span>` : ''}
     </button>`
 
   /* ---------------------------------------------------------------- chapter 1: the ask */
   function ask (t) {
+    if (long(t)) return askLong(t)
     const req = requester(t), multi = t.type === 'multi', turns = multi ? (t.turns || []) : [{ n: 1, text: t.prompt }]
     const tags = (t.tags || []).map((g, i) => `<li class="a" style="--i:${3 + i}">${key(g) ? icon(g) : ''}${esc(g)}</li>`).join('')
     const cast = (t.people || []).map((p) => `<li>${face(p.name)}<span><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></li>`).join('')
@@ -172,6 +179,39 @@
         <div class="t3-agent" id="t3-agent"><svg viewBox="0 0 20 22" width="15" height="17" aria-hidden="true">${SVG.cursor}</svg><span id="t3-agent-t"></span></div>
       </div>
     </div>`
+  }
+  /* A long task's prompt chapter: the requests as a spine of milestones; each milestone lists its requests word for word,
+     the half-remembered ones marked, and how often each run needed a nudge there. */
+  function askLong (t) {
+    const req = requester(t), n = (t.turns || []).length, hedged = (t.turns || []).filter((u) => u.hedged).length
+    const tags = (t.tags || []).map((g, i) => `<li class="a" style="--i:${3 + i}">${key(g) ? icon(g) : ''}${esc(g)}</li>`).join('')
+    const cast = (t.people || []).map((p) => `<li>${face(p.name)}<span><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></li>`).join('')
+    return `<div class="t3-g t3-g-ask">
+      <div class="t3-col">
+        <h3 class="t3-q a" style="--i:1">${esc(t.question)}</h3>
+        <ul class="t3-tags">${tags}</ul>
+        <p class="t3-req a" style="--i:5">${esc(t.request)}</p>
+        <ul class="t3-cast a" style="--i:6" aria-label="The people">${cast}</ul>
+      </div>
+      <div class="t3-chat a" style="--i:2">
+        <div class="t3-chat-h">${face(req.name, 'lg')}<p><b>${esc(req.name)}</b><small>writes to the agent ${n} times, in ${count(t.milestones.length, 'milestone')}</small></p></div>
+        <div class="t3-turns t3-spine" role="group" aria-label="Milestones"><span class="t3-turns-l">Milestone</span>${t.milestones.map((m, i) => `<button type="button" data-act="ms" data-i="${i}" aria-pressed="${i === S.ms}" aria-label="Milestone ${i + 1}: ${esc(m.title)}">${i + 1}</button>`).join('')}</div>
+        <div id="t3-ms"></div>
+        <p class="t3-exact">Every word as sent. <span class="t3-hedge-k">Marked</span> lines (${hedged} of ${n}) start from something ${esc(first(req.name))} half-remembers; each is wrong against his own records.</p>
+      </div>
+    </div>`
+  }
+  function spine () {
+    const t = T(), el = $('#t3-ms')
+    if (!el || !long(t)) return
+    const m = t.milestones[S.ms], lines = (t.turns || []).filter((u) => m.lines.includes(u.line))
+    const nudged = (t.runs || []).map((r) => ({ label: r.label, n: (r.nudges || {})[m.id] || 0 }))
+    el.innerHTML = `<div class="t3-swap">
+      <p class="t3-ms-h"><b>${esc(m.title)}</b><small>Makes: ${esc(m.makes)}</small></p>
+      <ol class="t3-lines t3-scroll" tabindex="0" role="region" aria-label="${esc(first(requester(t).name))}’s requests in this milestone">${lines.map((u) => `<li class="${u.hedged ? 'hedged' : ''}"><span class="t3-ln-id">${u.n === 1 ? 'Prompt' : esc(u.line)}</span><p>${esc(u.text)}${u.hedged ? '<span class="t3-vh"> (half-remembered: wrong against the records)</span>' : ''}</p></li>`).join('')}</ol>
+      <p class="t3-nudge">${nudged.map((x) => `Run ${esc(x.label)} ${x.n ? `needed ${x.n === 1 ? 'one reminder' : `${NUM[x.n] || x.n} reminders`}` : 'needed no reminder'}`).join(' · ')} here.</p>
+    </div>`
+    $$('.t3-spine button').forEach((b, i) => b.setAttribute('aria-pressed', i === S.ms))
   }
   let typeRaf = 0
   function typeTurn () {
@@ -205,18 +245,26 @@
       <div class="t3-col">
         <h3 class="t3-h a" style="--i:0">Where the truth hides.</h3>
         <p class="t3-lead a" style="--i:1">${esc(t.whereHidden)}</p>
-        <div class="t3-board${recs.length > 6 ? '' : ' wide'}" style="--cols:${recs.length > 6 ? 5 : 3}" role="group" aria-label="The records this task rests on, oldest first">
-          ${recs.map((r, i) => `<button type="button" class="t3-pinned" data-act="rec" data-id="${esc(r.id)}" aria-pressed="${r.id === S.rec}" style="--i:${i}">
-            <span class="t3-pinned-h">${icon(r.app)}<span>${day(r.ts)}</span></span>
-            <span class="t3-pinned-t">${esc(r.title || r.where)}</span>
-            <span class="t3-pinned-x">${esc(String(r.text || '').slice(0, 90))}</span>
-            <span class="t3-pinned-f">${esc(first(r.from))}</span>
-          </button>`).join('')}
-        </div>
-        <p class="t3-hint a" style="--i:4">Oldest to newest. Pick a card to read it.</p>
+        ${long(t) ? boards(t, recs) : `<div class="t3-board${recs.length > 6 ? '' : ' wide'}" style="--cols:${recs.length > 6 ? 5 : 3}" role="group" aria-label="The records this task rests on, oldest first">
+          ${recs.map(pinned).join('')}
+        </div>`}
+        <p class="t3-hint a" style="--i:4">${long(t) ? `A sample: ${recs.length} of the records the checks cite, under the milestone each one matters to. Pick a card to read it.` : 'Oldest to newest. Pick a card to read it.'}</p>
       </div>
       <div class="t3-reader a" style="--i:3" id="t3-reader" aria-live="polite"></div>
     </div>`
+  }
+  const pinned = (r, i) => `<button type="button" class="t3-pinned" data-act="rec" data-id="${esc(r.id)}" aria-pressed="${r.id === S.rec}" style="--i:${i}">
+            <span class="t3-pinned-h">${icon(r.app)}<span>${r.milestone && r.milestone !== 'M1' ? `${esc(r.milestone)} · ` : ''}${day(r.ts)}</span></span>
+            <span class="t3-pinned-t">${esc(r.title || r.where)}</span>
+            <span class="t3-pinned-x">${esc(String(r.text || '').slice(0, 90))}</span>
+            <span class="t3-pinned-f">${esc(first(r.from))}</span>
+          </button>`
+  // A milestone with several records gets its own board; the ones with a single record share a last board, each card naming its milestone.
+  const boards = (t, recs) => {
+    const ids = [...new Set(recs.map((r) => r.milestone))], of = (id) => recs.filter((r) => r.milestone === id)
+    const own = ids.filter((id) => of(id).length > 1), rest = recs.filter((r) => !own.includes(r.milestone))
+    const board = (label, rs) => `<div class="t3-bgrp"><h4 class="t3-lbl">${label}</h4><div class="t3-board" style="--cols:4" role="group" aria-label="${label}">${rs.map(pinned).join('')}</div></div>`
+    return own.map((id) => board(`${esc(id)} · ${esc(msOf(t, id).title)}`, of(id))).join('') + (rest.length ? board(own.length ? 'Later milestones' : 'By milestone', rest) : '')
   }
   function reader () {
     const t = T(), P = prep(t), el = $('#t3-reader')
@@ -244,7 +292,7 @@
     return `<div class="t3-hunt">
       <div class="t3-hunt-h">
         <div><h3 class="t3-h a" style="--i:0">Follow the agent.</h3>
-        <p class="t3-lead a" style="--i:1">Every stop is a stretch of Run ${esc(run.label)}. The bigger the circle, the more it looked around.</p></div>
+        <p class="t3-lead a" style="--i:1">${long(t) ? `Run ${esc(run.label)} made ${(run.steps || []).reduce((a, s) => a + (s.calls || 0), 0).toLocaleString('en-US')} app calls over ${run.turns || 'its'} turns, folded here into ${n} stops, milestone by milestone. The bigger the circle, the more it looked around.` : `Every stop is a stretch of Run ${esc(run.label)}. The bigger the circle, the more it looked around.`}</p></div>
         ${runToggle(t)}
       </div>
       <div class="t3-g t3-g-hunt">
@@ -298,7 +346,8 @@
       const shape = s.action === 'write' ? SVG.write
         : (s.recordIds || []).length ? SVG.find
           : `<circle r="${s.action === 'browse' ? r.toFixed(1) : 5.5}" class="k-look"/>`
-      const flag = multi && (!i || steps[i - 1].turn !== s.turn) ? `<g class="t3-flag" transform="translate(0 ${-12 - 10 * k})"><path d="M0 4v${5 * k}"/><text text-anchor="middle">Turn ${esc(s.turn)}</text></g>` : ''
+      const mark = s.milestone ? (!i || steps[i - 1].milestone !== s.milestone) && s.milestone : multi && (!i || steps[i - 1].turn !== s.turn) && `Turn ${s.turn}`
+      const flag = mark ? `<g class="t3-flag${s.milestone ? ' ms' : ''}" transform="translate(0 ${-12 - 10 * k})"><path d="M0 4v${5 * k}"/><text text-anchor="middle">${esc(mark)}</text></g>` : ''
       return `<g class="t3-node" data-act="node" data-i="${i}" transform="translate(${pts[i][0]} ${pts[i][1]})"><g class="t3-pop" style="--i:${i}"><g transform="scale(${k})">${shape}</g></g>${flag}${calls}<circle r="${17 * k}" class="t3-hit"/></g>`
     }).join('')
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">
@@ -323,7 +372,7 @@
     $('#t3-count').textContent = i + 1
     const found = (s.recordIds || []).map((id) => (t.context || []).find((r) => r.id === id)).filter(Boolean)
     $('#t3-step').innerHTML = `<div class="t3-stepcard${quiet ? '' : ' t3-swap'}">
-      <div class="t3-step-h"><span class="t3-step-n"><small>Step</small>${i + 1}</span><span class="t3-step-a">${icon(s.app)}<b>${app(s.app)}</b><em>${VERB[s.action] || cap(esc(s.action))}</em>${s.calls ? `<span class="t3-calls">${s.calls} tool call${s.calls === 1 ? '' : 's'}</span>` : ''}</span>${t.type === 'multi' ? `<span class="t3-pill">Turn ${esc(s.turn)}</span>` : ''}</div>
+      <div class="t3-step-h"><span class="t3-step-n"><small>Step</small>${i + 1}</span><span class="t3-step-a">${icon(s.app)}<b>${app(s.app)}</b><em>${VERB[s.action] || cap(esc(s.action))}</em>${s.calls ? `<span class="t3-calls">${s.calls} tool call${s.calls === 1 ? '' : 's'}</span>` : ''}</span>${s.milestone ? `<span class="t3-pill">${esc(s.milestone)} · turn ${esc(s.turn)}</span>` : t.type === 'multi' ? `<span class="t3-pill">Turn ${esc(s.turn)}</span>` : ''}</div>
       <p class="t3-step-s">${esc(tidyStep(s))}</p>
       ${found.length ? `<div class="t3-step-f"><span>Turned up</span>${found.map((r) => `<button type="button" class="t3-chip find" data-act="goto-rec" data-id="${esc(r.id)}">${icon(r.app)}${esc(r.title || r.where)}</button>`).join('')}</div>` : ''}
       ${s.action === 'write' ? `<div class="t3-step-f"><button type="button" class="t3-chip write" data-act="goto-out" data-step="${i}">See what it wrote ${SVG.next}</button></div>` : ''}
@@ -361,12 +410,31 @@
     return `<div class="t3-g t3-g-work">
       <div class="t3-col">
         <h3 class="t3-h a" style="--i:0">What it handed in.</h3>
-        <p class="t3-lead a" style="--i:1">${outs.length ? `Everything Run ${esc(run.label)} wrote, sent or booked, in order.` : `Run ${esc(run.label)} wrote nothing.`}</p>
+        <p class="t3-lead a" style="--i:1">${!outs.length ? `Run ${esc(run.label)} wrote nothing.` : long(t) ? `What Run ${esc(run.label)} left behind, milestone by milestone: ${tally(outs)}.` : `Everything Run ${esc(run.label)} wrote, sent or booked, in order.`}</p>
         <div class="a" style="--i:2">${runToggle(t)}</div>
-        <ul class="t3-outs a" style="--i:3" aria-label="What Run ${esc(run.label)} produced">${outs.map((o, i) => `<li><button type="button" class="t3-outb" data-act="out" data-i="${i}" aria-pressed="${i === S.out}">${icon(o.app)}<span><b>${KIND[o.kind] || cap(esc(o.kind))}</b> <small>${esc(o.to || '')}</small></span>${P.marks[i].length ? '<i class="t3-flagged" title="Has lines the grader flagged" aria-label="Has lines the grader flagged"></i>' : ''}</button></li>`).join('')}</ul>
+        <ul class="t3-outs${long(t) ? ' t3-outs-long' : ''} a" style="--i:3" aria-label="What Run ${esc(run.label)} produced">${outs.map((o, i) => `${long(t) && o.milestone !== (outs[i - 1] || {}).milestone ? `<li class="t3-outs-g" aria-hidden="true">${o.milestone ? `${esc(o.milestone)} · ${esc(msOf(t, o.milestone).title)}` : 'In the chat'}</li>` : ''}<li><button type="button" class="t3-outb" data-act="out" data-i="${i}" aria-pressed="${i === S.out}">${icon(o.app)}<span><b>${KIND[o.kind] || cap(esc(o.kind))}</b> <small>${esc(o.to || '')}</small></span>${P.marks[i].length ? '<i class="t3-flagged" title="Has lines the grader flagged" aria-label="Has lines the grader flagged"></i>' : ''}</button></li>`).join('')}</ul>
         ${flagged ? '<p class="t3-hint a" style="--i:4"><mark class="t3-hl demo">Marked lines</mark> are what the grader flagged. Select one to see why.</p>' : ''}
       </div>
       <div class="t3-art a" style="--i:2" id="t3-art" aria-live="polite"></div>
+    </div>`
+  }
+  const tally = (outs) => {
+    const n = (k) => outs.filter((o) => o.kind === k).length, parts = []
+    if (n('sheet')) parts.push(count(n('sheet'), 'sheet'))
+    if (n('doc')) parts.push(count(n('doc'), 'doc'))
+    if (n('email')) parts.push(count(n('email'), 'email draft'))
+    if (n('replies')) parts.push('its replies to the “i think” lines')
+    return parts.join(', ').replace(/, ([^,]*)$/, ' and $1')
+  }
+  function sheet (o) {
+    const tabs = o.tabs || [], tb = tabs[Math.min(S.tab, tabs.length - 1)] || { rows: [] }
+    const head = tb.rows[0] || [], body = tb.rows.slice(1), w = Math.max(...tb.rows.map((r) => r.length), 1)
+    const td = (v, tag) => `<${tag}>${esc(v)}</${tag}>`
+    return `<div class="t3-sheet">
+      ${tabs.length > 1 ? `<div class="t3-tabs" role="group" aria-label="Tabs">${tabs.map((x, i) => `<button type="button" data-act="tab" data-i="${i}" aria-pressed="${x === tb}">${esc(x.title)}</button>`).join('')}${o.tabsMore ? `<span>+${o.tabsMore} more</span>` : ''}</div>` : ''}
+      <div class="t3-scroll t3-tblw" tabindex="0" role="region" aria-label="${esc(tb.title || 'Sheet')}"><table class="t3-tbl"><thead><tr>${Array.from({ length: w }, (_, i) => td(head[i] == null ? '' : head[i], 'th')).join('')}</tr></thead>
+        <tbody>${body.map((r) => `<tr>${Array.from({ length: w }, (_, i) => td(r[i] == null ? '' : r[i], 'td')).join('')}</tr>`).join('')}</tbody></table></div>
+      <p class="t3-fine">${tb.more ? `The first ${tb.rows.length} rows of ${tb.rows.length + tb.more}. ` : ''}Long cells are cut short.</p>
     </div>`
   }
   function marked (text, marks) {
@@ -383,7 +451,9 @@
     const body = marked(String(o.text || ''), P.marks[S.out]), req = requester(t)
     const cutOff = (o.text || '').length > 5000 && !/[.!?”")\]]\s*$/.test(o.text)
     let inner
-    if (o.kind === 'message') {
+    if (o.kind === 'sheet') {
+      inner = sheet(o)
+    } else if (o.kind === 'message') {
       inner = `<div class="t3-msg">${face(req.name)}<div><p class="t3-msg-h"><b>${esc(req.name)}</b><small>sent by the agent</small></p><div class="t3-scroll t3-rich" tabindex="0" role="region" aria-label="Message text">${body}</div></div></div>`
     } else if (o.kind === 'event') {
       const ln = String(o.text || '').split('\n'), when = /^\d{4}-\d\d-\d\d/.test(ln[1] || '') ? ln[1] : ''
@@ -416,21 +486,29 @@
     return `<div class="t3-g t3-g-verdict">
       <div class="t3-col">
         <h3 class="t3-h a" style="--i:0">How it was graded.</h3>
-        <p class="t3-lead a" style="--i:1">A grader read each run against ${count(P.rows.length, 'check')}. Every column is one check: a tick is met, a square is missed.</p>
+        <p class="t3-lead a" style="--i:1">${long(t) ? `A grader read each run against ${P.rows.length} checks, grouped by milestone. Open a milestone to see its checks: a tick is met, a square is missed.` : `A grader read each run against ${count(P.rows.length, 'check')}. Every column is one check: a tick is met, a square is missed.`}</p>
         <div class="t3-sum" role="group" aria-label="Result by run">${runs.map((run, k) => `<p class="t3-sum-c a" style="--i:${2 + k}"><span class="t3-lbl">Run ${esc(run.label)}</span><b>${P.runs[k].missed.length ? SVG.miss : SVG.met}${stampText(t, k)}</b></p>`).join('')}</div>
-        <div class="t3-doms${S.only ? ' only' : ''}" role="group" aria-label="Rubric checks">
-          ${P.groups.map((g) => `<div class="t3-dgrp"><h4 class="t3-lbl">${esc(g)}</h4><div class="t3-drow">${keyTile}${P.rows.map((r, i) => r.group === g ? dom(r, i) : '').join('')}</div></div>`).join('')}
+        <div class="t3-doms${S.only ? ' only' : ''}${long(t) ? ' t3-mgrps' : ''}" role="group" aria-label="Rubric checks">
+          ${long(t) ? P.groups.map((g) => mgrp(t, g, keyTile, dom)).join('') : P.groups.map((g) => `<div class="t3-dgrp"><h4 class="t3-lbl">${esc(g)}</h4><div class="t3-drow">${keyTile}${P.rows.map((r, i) => r.group === g ? dom(r, i) : '').join('')}</div></div>`).join('')}
         </div>
         <button type="button" class="t3-only" data-act="only" aria-pressed="${S.only}">${SVG.miss}Missed checks only</button>
       </div>
       <div class="t3-detail a" style="--i:3" id="t3-detail" aria-live="polite"></div>
     </div>`
   }
+  // A milestone's checks: a header with each run's met / total, opening (one at a time) into the check columns.
+  function mgrp (t, g, keyTile, dom) {
+    const P = prep(t), open = (P.rows[S.row] || {}).group === g, n = P.runs[0] ? P.runs[0].by[g].n : 0
+    const runs = (t.runs || []).map((run, k) => { const b = P.runs[k].by[g]; return `<span class="t3-mrun"><b>${esc(run.label)}</b><i class="t3-mbar" style="--p:${b.n ? b.met / b.n : 0}" aria-hidden="true"></i><span>${b.met} / ${b.n}</span></span>` }).join('')
+    return `<div class="t3-mgrp${open ? ' open' : ''}"><button type="button" class="t3-mh" data-act="mgrp" data-g="${esc(g)}" aria-expanded="${open}" aria-label="${esc(g)}, ${esc(msOf(t, g).title)}: ${(t.runs || []).map((run, k) => `Run ${esc(run.label)} met ${P.runs[k].by[g].met} of ${n}`).join(', ')}. ${open ? 'Open' : 'Show its checks'}">
+        <span class="t3-mt"><span class="t3-dn">${esc(g)}</span>${esc(msOf(t, g).title)}</span><span class="t3-mruns">${runs}</span></button>
+      ${open ? `<div class="t3-drow">${keyTile}${P.rows.map((r, i) => r.group === g ? dom(r, i) : '').join('')}</div>` : ''}</div>`
+  }
   function detail () {
     const t = T(), P = prep(t), el = $('#t3-detail'), r = P.rows[S.row]
     if (!el || !r) return
     el.innerHTML = `<div class="t3-paper t3-swap">
-        <header class="t3-paper-h"><span>Check ${r.no} of ${P.rows.length}</span><span class="t3-pill">${esc(r.group)}</span></header>
+        <header class="t3-paper-h"><span>Check ${r.no} of ${P.rows.length}</span><span class="t3-pill">${esc(long(t) ? `${r.group} · ${msOf(t, r.group).title}` : r.group)}</span></header>
         <p class="t3-d-t">${esc(r.text)}</p>
         <ul class="t3-d-runs t3-scroll" tabindex="0" role="region" aria-label="What the grader said">${(t.runs || []).map((run, k) => {
           const v = (run.verdicts || {})[r.id], miss = v && v.met === false, at = P.runs[k].rowAt[r.id]
@@ -442,16 +520,30 @@
       <div class="t3-pager"><button type="button" class="t3-rnd" data-act="rownav" data-d="-1" aria-label="Previous check">${SVG.back}</button><span>${S.only ? 'Missed checks' : 'All checks'}</span><button type="button" class="t3-rnd" data-act="rownav" data-d="1" aria-label="Next check">${SVG.next}</button></div>`
     $$('.t3-dom').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.i === S.row))
   }
+  const missAt = (t, i) => (t.runs || []).some((run) => ((run.verdicts || {})[prep(t).rows[i].id] || {}).met === false)
   function rowNav (d) {
-    const P = prep(T()), n = P.rows.length, ok = (i) => !S.only || $(`.t3-dom[data-i="${i}"]`).classList.contains('hasmiss')
+    const t = T(), P = prep(t), n = P.rows.length, ok = (i) => !S.only || missAt(t, i)
     let i = S.row
     for (let k = 0; k < n; k++) { i = (i + d + n) % n; if (ok(i)) break }
-    S.row = i; detail()
+    const moved = P.rows[i].group !== (P.rows[S.row] || {}).group
+    S.row = i
+    if (long(t) && moved) refreshDoms(); else detail()
+  }
+  // A long task shows one milestone's checks at a time: re-draw the groups when the open one changes.
+  function refreshDoms () {
+    const t = T(), el = $('.t3-doms')
+    if (!el) return
+    const tmp = document.createElement('div')
+    tmp.innerHTML = verdict(t)
+    el.innerHTML = tmp.querySelector('.t3-doms').innerHTML
+    detail()
+    const b = $('.t3-mgrp.open .t3-dom[aria-pressed="true"]')
+    if (b) b.focus({ preventScroll: true })
   }
 
   /* ---------------------------------------------------------------- shell */
   const SCENE = { ask, catch: catchScene, hunt, work, verdict }
-  const AFTER = { ask: typeTurn, catch: reader, hunt: track, work: () => art(), verdict: detail }
+  const AFTER = { ask: () => { typeTurn(); spine() }, catch: reader, hunt: track, work: () => art(), verdict: detail }
   root.classList.add('t3')
   root.innerHTML = `
     <div class="t3-tasks" role="tablist" aria-label="Tasks">${D.tasks.map(card).join('')}</div>
@@ -516,7 +608,8 @@
     $('.t3-back').disabled = S.ch === 0
     $('.t3-next span').textContent = !last ? `Next: ${CH[S.ch + 1].name}` : more ? `Next task: ${D.tasks[(S.t + 1) % D.tasks.length].title}` : 'Back to the start'
     $('.t3-where-n').textContent = `Chapter ${S.ch + 1} of ${CH.length}`
-    $('.t3-fine').textContent = `Runs ${(t.runs || []).map((r) => r.label).join(' and ')} come from an earlier version of this task (${t.version}). Which models ran them is held until results are published.`
+    const runs = (t.runs || []).map((r) => r.label).join(' and ')
+    $('.t3-fine').textContent = t.runsEarlier ? `Runs ${runs} come from an earlier version of this task (${t.version}). Which models ran them is held until results are published.` : `Which models ran Runs ${runs} is held until results are published.`
   }
   // The new chapter comes in from the side it lies on (later ones from the right); dir overrides that where paging wraps round.
   let at = 0
@@ -540,7 +633,7 @@
     else { pick((S.t - 1 + n) % n); go(CH.length - 1, null, true, d) }
     if (had && !root.contains(document.activeElement)) scene.focus({ preventScroll: true })
   }
-  function pick (i) { S.t = i; S.run = 0; S.rec = null; S.step = rest(); S.out = 0; S.row = null; S.turn = 0; S.only = false }
+  function pick (i) { S.t = i; S.run = 0; S.rec = null; S.step = rest(); S.out = 0; S.row = null; S.turn = 0; S.only = false; S.ms = 0; S.tab = 0 }
   function task (i, from) { pick(i); go(0, from) }
   // A deep link opens its task and chapter: #task/betty/hunt (a task id or the start of one; chapter ask, catch, hunt, hand-in or
   // verdict). Plain #task is left to the browser.
@@ -564,13 +657,22 @@
     ch: (b) => { if (+b.dataset.i !== S.ch) go(+b.dataset.i, b) },
     back: (b) => go(S.ch - 1, b),
     next: (b) => { if (S.ch < CH.length - 1) go(S.ch + 1, b); else { pick((S.t + 1) % D.tasks.length); go(0, b, false, 1) } },
+    ms: (b) => { S.ms = +b.dataset.i; spine() },
+    tab: (b) => { S.tab = +b.dataset.i; art() },
+    mgrp: (b) => {
+      const P = prep(T()), g = b.dataset.g
+      if ((P.rows[S.row] || {}).group === g) return
+      const i = P.rows.findIndex((r) => r.group === g && (!S.only || missAt(T(), P.rows.indexOf(r))))
+      S.row = i >= 0 ? i : P.rows.findIndex((r) => r.group === g)
+      refreshDoms()
+    },
     turn: (b) => { S.turn = +b.dataset.i; $$('.t3-turns button').forEach((x, i) => x.setAttribute('aria-pressed', i === S.turn)); typeTurn() },
     rec: (b) => { S.rec = b.dataset.id; reader() },
     recnav: (b) => { const rs = prep(T()).recs, i = rs.findIndex((r) => r.id === S.rec); S.rec = rs[(i + +b.dataset.d + rs.length) % rs.length].id; reader() },
     run: (b) => { S.run = +b.dataset.i; S.step = rest(); S.out = 0; render(false); if (!still()) scene.classList.add('t3-rerun') },
     play: () => play(!timer),
     node: (b) => { play(false); step(+b.dataset.i) },
-    out: (b) => { S.out = +b.dataset.i; art() },
+    out: (b) => { S.out = +b.dataset.i; S.tab = 0; art() },
     jump: () => {
       const sc = $('#t3-art .t3-scroll'), ms = $$('#t3-art .t3-hl'), top = (m) => m.offsetTop - sc.offsetTop - 70
       const m = ms.find((x) => top(x) > sc.scrollTop + 4) || ms[0]
@@ -578,12 +680,12 @@
       sc.scrollTo({ top: Math.max(0, top(m)), behavior: still() ? 'auto' : 'smooth' })
       ms.forEach((x) => x.classList.remove('flash')); void m.offsetWidth; m.classList.add('flash')
     },
-    outnav: (b) => { const n = prep(T()).runs[S.run].outs.length; S.out = (S.out + +b.dataset.d + n) % n; art() },
+    outnav: (b) => { const n = prep(T()).runs[S.run].outs.length; S.out = (S.out + +b.dataset.d + n) % n; S.tab = 0; art() },
     row: (b) => { S.row = +b.dataset.i; detail() },
     rownav: (b) => rowNav(+b.dataset.d),
     only: (b) => {
       S.only = !S.only; b.setAttribute('aria-pressed', S.only); $('.t3-doms').classList.toggle('only', S.only)
-      if (S.only && !$(`.t3-dom[data-i="${S.row}"]`).classList.contains('hasmiss') && $('.t3-dom.hasmiss')) rowNav(1); else detail()
+      if (S.only && !missAt(T(), S.row)) rowNav(1); else detail()
     },
     'goto-rec': (b) => { S.rec = b.dataset.id; go(1, b) },
     'goto-step': (b) => { S.run = +b.dataset.run; S.step = +b.dataset.step - 1; go(2, b) },

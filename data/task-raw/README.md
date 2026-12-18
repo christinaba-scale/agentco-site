@@ -2,7 +2,7 @@
 
 The raw input for `#task`. `python3 tools/build-task-runs.py` (no argument) reads this folder and writes `assets/data/task-runs.js`. It holds only the fields the builder reads. Model and harness names, run metadata, timestamps, rubric weights and scores were stripped out, and both scripts refuse to write a file that still has them.
 
-Full exports come from AgentEnvHub: the task, its runs' trajectories, env changes, verdicts and instances, pulled with the agentenvhub MCP or CLI (Corey's last full pull is `~/knowledge-base/temp/12-15-26/task-section/raw`). To redo this folder from a full export, run `python3 tools/trim-task-raw.py <full-raw-dir> data/task-raw`, then rebuild. The builder also still reads a full export directly: `python3 tools/build-task-runs.py <full-raw-dir>`.
+Full exports come from AgentEnvHub: the task, its runs' trajectories, env changes, verdicts and instances, pulled with the agentenvhub MCP or CLI. The last full pulls are `~/knowledge-base/temp/12-15-26/task-section/raw/betty-10dlc` and `~/knowledge-base/temp/12-16-26/site-iteration-4/taskdata/raw/closing-diligence-v5` (with its `NOTES.md`); put both in one folder, named as the task folders here, to trim. To redo this folder from a full export, run `python3 tools/trim-task-raw.py <full-raw-dir> data/task-raw`, then rebuild. The builder also still reads a full export directly: `python3 tools/build-task-runs.py <full-raw-dir>`.
 
 ## Files
 
@@ -15,20 +15,24 @@ betty-10dlc/                single-turn task (S1 2021)
   run-A.env-changes.json    JSON lines, doc edits only: {table_name: 'docs_documents', changed_fields: {body_text: {old, new}}}
   run-A.verdicts.json       [{title, met, justification}]: one per rubric row, in order
   run-B.*                   the same for run B
-ms-playbook/                multi-turn task (S2 2022)
-  turns.instances.json      {items: [{context: {prompt_responses: [{prompt_text, source_agent_per_turn_prompt_parts}]}}]}:
-                            turn 1 is prompt_text; turns 2+ are the text parts
-  run-A/turn-01.json …      one file per turn: [{type: 'assistant', message: {content: [{type: 'tool_use', id, name, input}]}},
-                                                {type: 'user', message: {content: [{type: 'tool_result', tool_use_id, content: [{type: 'text', text}]}]}}, …]
-  run-A.verdicts.json       {grades: {verify: [{id, text, met, judge}]}}
-  run-B/, run-B.verdicts.json  the same for run B
+closing-diligence/          long-horizon task (S2 2022, v5): 9 milestones, the prompt and 52 follow-ups
+  lines.json                [{id: 'M1.3', text}]: every scripted request in order (M1.1 is the opening prompt)
+  run-A.calls.json          [{turn, fn, args, result}]: every tool call. Shell and tool-search calls keep only their name;
+                            app calls keep their short arguments (ids, queries, titles); reads keep only the JSON
+                            strings around the context finds, writes their first 400 characters and the new id
+  run-A.turns.json          {turns: [{n, kind, line}]}: kind is prompt, line, nudge or closing; a nudge's line is null
+  run-A.verdicts.json       [{id, title, milestone, met, justification}]: the 341 checks in rubric order
+  run-A.outputs.json        each deliverable as it ended: spreadsheets (the first 5 tabs, first 12 rows, 7 columns,
+                            cells cut to 110 characters, with ntabs and nrows), docs (cut to 3,000), email drafts, and
+                            the replies to the 19 hedged lines (cut to 900)
+  run-B.*                   the same for run B
 ```
 
-**Tool results are cut.** A result over 2,000 characters keeps only the parts the builder reads: its first 400 characters (error check), the first title, subject or name, Slack user id and real-name pairs, the first document id, and the JSON string around each context record's `find` text (in the builder's `TASKS`). The kept parts are joined with `{"…"}` on its own line. Doc reads, writes and short results are kept whole. Shell and tool-search calls keep their results but drop their inputs. The trim script finds those parts with the builder's own code, so if you change what the builder reads (a new `find`, a new regex), re-run the trim from a full export.
+**Tool results are cut.** In betty-10dlc, a result over 2,000 characters keeps only the parts the builder reads: its first 400 characters (error check), the first title, subject or name, Slack user id and real-name pairs, the first document id, and the JSON string around each context record's `find` text (in the builder's `TASKS`). The kept parts are joined with `{"…"}` on its own line. Doc reads, writes and short results are kept whole. Shell and tool-search calls keep their results but drop their inputs. The trim script finds those parts with the builder's own code, so if you change what the builder reads (a new `find`, a new regex), re-run the trim from a full export.
 
 ## Output (assets/data/task-runs.js)
 
-`window.PY9_TASKRUNS = { asOf, tasks: [...] }`. It has no model names, harness names, run dates, numeric scores or rubric weights. The names in it are pseudonymised: show them as they are.
+`window.PY9_TASKRUNS = { asOf, tasks: [...] }`. It has no model names, harness names, run dates, numeric scores or rubric weights. People's names in it are pseudonymised: show them as they are. In the long task, the lender, the other lender and the two seed investors were renamed to invented names (Tallwater, Corvane, Lanternfield, Fernhollow) in this folder and the builder; its other counterparty names (vendors, banks) are real and wait on a data/legal ruling. Re-trimming from a full export brings the real names back, so rename them again.
 
 ```js
 {
@@ -36,13 +40,16 @@ ms-playbook/                multi-turn task (S2 2022)
   question, tags, request, whereHidden,       // draft copy, set in the builder's TASKS
   people: [{ name, role }],
   prompt,                                     // single-turn
-  turns: [{ n, text }],                       // multi-turn
+  turns: [{ n, text, line, hedged }],         // multi-turn (line and hedged: long task)
   context: [{ id, app, kind, where, from, ts, title, text }],
-  rubric: [{ id, text }],
+  milestones: [{ id, title, makes, checks, lines, hedged }],   // long task only
+  rubric: [{ id, text, milestone }],          // milestone: long task only
   runs: [{
     label, outcome: 'pass' | 'miss', missed: [rowId],
     verdicts: { rowId: { met, reason } },
-    steps: [{ n, turn, app, action, calls, summary, recordIds }],  // calls: raw app tool calls folded into the step
+    turns, nudges: { M1: n },                // long task: turns taken, reminders needed per milestone
+    steps: [{ n, turn, milestone, app, action, calls, summary, recordIds }],  // calls: raw app tool calls folded into the step
+    // a long task folds by milestone, then by artifact (about 60 steps); outputs carry a milestone and sheets carry tabs
     outputs: [{ app, kind, to, text }]
   }]
 }
