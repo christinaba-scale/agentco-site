@@ -16,6 +16,15 @@ repo root is untouched.
 | The company | This page's chart of records per month, placed inside the timeline component (`../assets/py9/timeline.js`), which supplies the readout, the app filter and the people rows |
 | Two tasks | The task viewer, loaded from `../assets/js/viz-task-v3.js` and `../assets/data/task-runs.js` as is |
 
+## Look
+
+Since 17 December 2026 the page follows the Scale Labs brand: white ground (the company section on Grey 95 `#F2F2F2`),
+black ink and the brand greys (`#212121`, `#575757` for small text), Evergreen `#193A29` as the one accent (lit headline
+words, pressed buttons, the agent desks), Inter from Google Fonts. The hero and its leaderboard keep their dark film look.
+Charts use the Scale Labs data-viz colours (Slack `#E27553`, Gmail `#65C2B9`, GitHub `#598DD2`, other apps `#C7C7C7`);
+the task viewer keeps its teal and terracotta in their light variants (`#1F7069`, `#B4492A`). Tokens are at the top of
+`site.css`; the shared components' mapping is in `restyle.py`.
+
 ## Files
 
 - `index.html`, `site.css`, `site.js`, `seats.js`: the page. Edit them by hand; there is no build step.
@@ -31,4 +40,4 @@ repo root is untouched.
 - The chart drives the timeline component by pressing its slice buttons, which are hidden on this page. A change to
   that markup would break the link; a small public hook on the component would be sturdier.
 - The five US National Archives tiles whose use restriction is "Undetermined" are off the wall since 17 December 2026 (see `CREDITS.md`); the agentic tiles come from `clip2.mp4`, whose maker and rights need confirming.
-- The Aeonik font files need a web licence that covers a public repository.
+- The page no longer uses Aeonik: `assets/fonts/` can be deleted. Inter loads from Google Fonts; self-host it before launch.

@@ -27,7 +27,6 @@
   const initials = (n) => { const w = n.split(' '); return (w[0][0] + w[w.length - 1][0]).toUpperCase() }
   const shortName = (n) => { const w = n.split(' '); return w.length > 1 ? w[0] + ' ' + w[w.length - 1][0] + '.' : n }
   const iconHTML = (a) => (((window.PY9C && window.PY9C.ICONS) || {})[ICON[a] || a]) || ''
-  const CREAM = (a) => 'rgba(247,244,235,' + a + ')'
   // Small stand-ins for the d3 calls this used: bisect, a square-root scale, cubic ease-out and a frame timer.
   const bisect = (arr, x, acc, right) => { let lo = 0, hi = arr.length; while (lo < hi) { const m = (lo + hi) >>> 1, v = acc ? acc(arr[m]) : arr[m]; if (right ? v <= x : v < x) lo = m + 1; else hi = m } return lo }
   const byT = (arr, t) => bisect(arr, t, (r) => r.t, true)
@@ -42,6 +41,9 @@
   const TEXT = opts.text !== false, SLUG = opts.slug || 'cam-floor', uid = 'cf' + ++mounts
   if (!D || !D.days) throw new Error('CamFloor.mount: no cam data (load cam.js or pass opts.data.cam)')
   root.classList.add('cam-floor')
+  // canvas ink and font follow the host's --c (an RGB triplet) and --body, so the Cam also reads on a light ground
+  const CS = getComputedStyle(root), INK = (CS.getPropertyValue('--c').trim() || '247 244 235').split(/[\s,]+/).join(','), FONT = CS.getPropertyValue('--body').trim() || 'system-ui, sans-serif'
+  const CREAM = (a) => 'rgba(' + INK + ',' + a + ')'
   root.innerHTML = '<div class="cf-in"><nav class="tapes" data-k="tapes" aria-label="Choose a day"></nav> <section class="desk-room" aria-label="Playback"> <div class="console"> <button class="pill play" data-k="play" type="button" aria-label="Play"><span class="i-play" aria-hidden="true"></span><span class="lbl">Play</span></button> <div class="clock" aria-live="off"> <span class="clock-t" data-k="clockT">07:00</span> <span class="clock-d" data-k="clockD"></span> </div> <div class="speed" role="group" aria-label="A day in" data-k="speed"></div> <p class="tally" data-k="tally"></p> </div> <div class="strip" data-k="strip"> <div class="pins" data-k="pins"></div> <canvas data-k="stripCv" role="img" aria-label="Records per ten minutes across the day; click or drag to jump"></canvas> <div class="strip-axis" data-k="stripAxis" aria-hidden="true"></div> </div> <div class="bots" data-k="bots"> <span class="z-l"><span class="bot-i" aria-hidden="true"></span>Automated</span> <canvas data-k="botCv" aria-hidden="true"></canvas> <span class="z-n" data-k="botN"></span> </div> <div class="stage"> <div class="main"> <div class="floor" data-k="floor"></div> <div class="edge" data-k="edge"></div> </div> <aside class="side" data-k="side"> <div class="side-in"> <section class="sec rooms" data-k="roomsSec" aria-label="Meeting rooms"> <div class="sec-h"> <button class="sec-t" type="button" aria-expanded="true" aria-controls="' + uid + '-rooms">Meeting rooms</button> <span class="log-n" data-k="roomsN"></span> </div> <div class="sec-b rooms-b" id="' + uid + '-rooms" data-k="rooms"></div> </section> <section class="sec log" data-k="log" aria-label="Activity log"> <div class="sec-h"> <button class="sec-t" data-k="logT" type="button" aria-expanded="true" aria-controls="' + uid + '-log">Activity log</button> <span class="log-n" data-k="logN"></span> <button class="live" data-k="live" type="button" hidden>Back to live</button> </div> <div class="sec-b log-list" id="' + uid + '-log" data-k="logList" tabindex="0"><div class="log-sp" data-k="logSp"></div></div> </section> </div> </aside> </div> <p class="key">One square is one record, landing at its author\'s desk at the minute it happened. Outside senders and other employees, people outside the core cast, sit below the floor; bots and automated senders are counted on the line under the timeline. On a desk, … is someone typing in Slack and &lt;/&gt; is code on its way to a commit or pull request, and 📅 means they are in a calendar meeting. Meeting rooms show everyone invited to a calendar meeting who didn\'t decline, while it runs; the small marks along the top of the timeline are those meetings.</p> </section></div><div class="tip" data-k="tip" role="tooltip"></div>'
   const $ = (s, el) => (el || root).querySelector(s)
   const K = (k) => root.querySelector('[data-k="' + k + '"]')
@@ -251,7 +253,7 @@
           if (r.i === S.hl) { c.g.fillStyle = CREAM(1); c.g.fillRect(x, y, G.s, G.s); c.g.strokeStyle = CREAM(1); c.g.lineWidth = 1; c.g.strokeRect(x - 2.5, y - 2.5, G.s + 5, G.s + 5) }
         }
         if (row.k > shown) {
-          c.g.fillStyle = CREAM(0.85); c.g.font = '11px Geist, system-ui, sans-serif'; c.g.textAlign = 'right'
+          c.g.fillStyle = CREAM(0.85); c.g.font = '11px ' + FONT; c.g.textAlign = 'right'
           c.g.fillText('+' + fmt(row.k - shown), c.w, y0 + (G.L - 1) * (G.s + G.g) + G.s)
           c.g.textAlign = 'left'
         }

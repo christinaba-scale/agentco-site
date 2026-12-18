@@ -6,15 +6,15 @@
   const el = document.getElementById('timeslices')
   if (!el || !window.PY9 || !window.PY9C || !PY9C.timeline) return
   const D = window.PY9, C = PY9C
-  const SLATE = '#1B1B18', CREAM = '#F4F2EC', tint = (t) => C.hexMix(CREAM, SLATE, t)
+  const SLATE = '#000000', CREAM = '#F2F2F2', tint = (t) => C.hexMix(CREAM, SLATE, t)
   // slate tints on cream; grey60 also paints the Total bars, so it sits at 72% (3.6:1 on cream). The palette now only
   // colours the readout's By app bar: slate, a slate tint, #task's teal, and one tint shared by the small apps
-  const TEAL = '#A8834F', OTHER = C.hexMix(CREAM, TEAL, 0.4)
-  const palette = { slack: SLATE, gmail: tint(0.45), github: TEAL }
+  const TEAL = '#1F7069', OTHER = '#C7C7C7'
+  const palette = { slack: '#E27553', gmail: '#65C2B9', github: '#598DD2' }
   D.apps.forEach((a) => { if (!palette[a.name]) palette[a.name] = OTHER })
   const theme = {
     ink: SLATE, ink80: tint(0.9), inkSoft: tint(0.72), grey60: tint(0.72), grey80: tint(0.3), line: tint(0.14),
-    ground: CREAM, paper: CREAM, data: SLATE, palette,
+    ground: CREAM, paper: CREAM, data: '#767676', palette,
   }
   const tl = PY9C.timeline.render(el, D, { slice: 's5', theme })
   // with no person file to open, the people rows are read-only: keep them out of the tab order and drop "Open …"
