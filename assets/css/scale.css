@@ -90,8 +90,10 @@ ul, ol { padding: 0; list-style: none; }
 .top-home { display: block; }
 .top-links { display: flex; gap: 30px; font: 400 18px/1.35 var(--body); letter-spacing: -.02em; }
 .top-links a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-/* The Scale mark, exported from the Figma file as a mask, so it takes the bar's ink. */
-.mark { display: block; width: 27px; height: 27px; background: currentColor; transition: background-color var(--dur) var(--ease); -webkit-mask: url('../brand/scale-mark.png') center / contain no-repeat; mask: url('../brand/scale-mark.png') center / contain no-repeat; }
+/* The Scale Labs logo: the brand kit's one-colour white file (scale-labs-logo-white-mono.svg; Christina, 2026-12-15), at the size
+   labs.scale.com's header shows it, 140 × 19.5. It's a mask, so it takes the bar's ink: white over the dark sections, slate over the
+   light ones, where white would vanish. Phones get the kit's white mark alone, at Figma's 27 px, since the full logo won't fit beside the links. */
+.mark { display: block; width: 140px; height: 19.5px; background: currentColor; transition: background-color var(--dur) var(--ease); -webkit-mask: url('../brand/scale-labs-logo-white-mono.svg') left center / contain no-repeat; mask: url('../brand/scale-labs-logo-white-mono.svg') left center / contain no-repeat; }
 
 /* MEDIA SLOTS
    <figure class="slot" style="aspect-ratio: 16/9"> holding an <img> or <video> plus a <figcaption class="slot-l">.
@@ -127,6 +129,7 @@ ul, ol { padding: 0; list-style: none; }
   .top { padding-inline: 20px; }
   .top-links { gap: 14px; font-size: 14px; }
   .top-links .ext { display: none; }  /* Blog and Paper: six links don't fit beside the mark on a phone; both are in the footer too */
+  .mark { width: 27px; height: 27px; -webkit-mask-image: url('../brand/scale-labs-mark-white.svg'); mask-image: url('../brand/scale-labs-mark-white.svg'); }
 }
 @media (max-width: 359px) {
   .top { gap: 16px; }
