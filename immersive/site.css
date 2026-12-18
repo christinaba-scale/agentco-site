@@ -79,10 +79,26 @@ a{color:inherit}
 #rows{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:0;overflow:hidden}
 .r{display:grid;grid-template-columns:2.2em minmax(8.5em,14.5em) 1fr 4.2em;align-items:center;gap:clamp(8px,1.2vw,18px);font-size:clamp(13px,min(1.15vw,1.85vh),22px);padding:.1em 0;white-space:nowrap;border-top:1px solid rgba(244,242,236,.13);will-change:opacity,transform;position:relative;flex:1}
 .r .n{font-family:var(--sans);font-size:.62em;letter-spacing:.1em;color:rgba(244,242,236,.5)}
-.r .tr{height:.5em;background:rgba(244,242,236,.07);overflow:hidden}
-.r .b{display:block;height:100%;background:rgba(244,242,236,.78);transform-origin:0 50%;will-change:transform;transition:background .25s}
-.r:first-child .b{background:var(--sand)}
+.r .tr{height:.5em;background:rgba(244,242,236,.07);overflow:hidden;position:relative}
+.r .b{position:absolute;left:0;top:0;width:100%;height:100%;background:rgba(244,242,236,.78);transform:scaleX(0);transform-origin:0 50%;will-change:transform;transition:background .25s}
+.r .b2{background:rgba(244,242,236,.22)}
+.r:first-child .b1{background:var(--sand)}
 .r .v{text-align:right;font-variant-numeric:tabular-nums}
+/* two metrics (leaderboard.js): pass@1 solid and in the first column, pass@3 faint behind it and in the last */
+#res.two .r{grid-template-columns:2.2em minmax(8.5em,14.5em) 1fr 4.2em 4.2em}
+.r .v2{color:rgba(244,242,236,.6)}
+/* column heads: the grid keeps the rows' em so the columns line up; only the labels are small */
+.r.hd{flex:none;border-top:0;padding:0 0 .45em;will-change:auto}
+.r.hd>span{font-size:.62em;letter-spacing:.02em;color:rgba(244,242,236,.5)}
+.r.hd .n{font-size:.62em}
+.r .tr.ax{height:1.3em;background:none;overflow:visible}
+.r .tr.ax i{position:absolute;top:0;font-style:normal;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.r .tr.ax i:first-child{transform:none}.r .tr.ax i:last-child{transform:translateX(-100%)}
+/* the key under the board: each item and the right-hand line wrap whole, never mid-phrase */
+#res .foot{flex-wrap:wrap;gap:6px 28px}#res .foot>span{white-space:nowrap}
+#res .foot .key{display:flex;flex-wrap:wrap;gap:6px 22px}#res .foot .key em{font-style:normal}
+#res .foot .k{display:inline-block;width:1.4em;height:.5em;margin-right:.55em;vertical-align:.1em;background:rgba(244,242,236,.78)}
+#res .foot .k.k2{background:rgba(244,242,236,.22)}
 #res .foot{display:flex;justify-content:space-between;color:rgba(244,242,236,.5);padding-top:14px}
 
 /* sections */
@@ -235,6 +251,11 @@ footer{padding:26px var(--m) 30px;display:flex;justify-content:space-between;gap
  #modes{display:grid;grid-template-columns:1fr 1fr;border-radius:18px;width:100%}#modes button{white-space:normal;padding:10px 8px}
  #bar nav{gap:12px}#bar nav button{font-size:11.5px;white-space:nowrap}#bar img{height:14px}#res .top span{display:none}
  .r:nth-child(n+10){display:none}.r{grid-template-columns:2.2em 1fr 4.2em;row-gap:.35em;padding:.3em 0}.r .tr{grid-column:2/4;grid-row:2}#res .foot span+span{display:none}
+ /* two metrics on a phone: all fourteen rows, one line each, the bars a thin rule under the name and scores */
+ #res.two .r{grid-template-columns:1.9em 1fr 3.4em 3.4em;line-height:1.1;padding:.12em 0 .42em}
+ #res.two .r .tr{position:absolute;grid-column:2/-1;grid-row:auto;left:0;right:0;bottom:.12em;height:3px}
+ #res.two #rows .r:nth-child(n+10){display:grid}#res.two #rows{overflow-y:auto}
+ #res.two .r.hd{padding:0 0 .35em}.r.hd .ax{display:none}#res .foot>span{white-space:normal}
  .ln{grid-template-columns:1fr 22px}.ln .k{grid-column:1}.ln .v{grid-column:1;grid-row:2}.ln .m{grid-row:1/3;align-self:center}
 }
 @media (prefers-reduced-motion:reduce){[data-r]{transition:none;opacity:1;transform:none;filter:none}}
@@ -245,6 +266,7 @@ footer{padding:26px var(--m) 30px;display:flex;justify-content:space-between;gap
 @media (max-height:560px){#rows{overflow-y:auto;justify-content:flex-start}.r{flex:none}}
 @media (max-width:640px){#bar nav button{padding:16px 0}}
 .r .nm{display:flex;align-items:center;gap:.6em;min-width:0}
+#res.two .r .nm{display:block;overflow:hidden;text-overflow:ellipsis}
 .r .lg{width:1.15em;height:1.15em;flex:none;display:block}
 .r img.lg{filter:brightness(0) invert(1);opacity:.92;object-fit:contain}
 .r i.lg{font-style:normal;font-family:var(--sans);font-size:.6em;width:1.92em;height:1.92em;letter-spacing:0;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(244,242,236,.45);color:rgba(244,242,236,.8)}

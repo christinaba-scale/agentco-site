@@ -33,9 +33,12 @@ const TILES=[
   ['a15','Agent',1],['a18','Agent',1],['a01','Agent',1],['a05','Agent',1]];
 const N=TILES.length, FIRST_AGENT=TILES.findIndex(t=>t[2]);
 const poster=id=>`immersive/assets/posters/${id}.${id[0]==='s'?'webp':'jpg'}`;
-// rows come from the repo's assets/data/leaderboard.js, which stays empty until results are locked
-const LBD=window.LEADERBOARD||{rows:[]},LBM=(LBD.metrics||['pass@1'])[0];
-const MODELS=(LBD.rows||[]).map(r=>[r.model,((r.scores||{})[LBM]||[0])[0]]).sort((x,y)=>y[1]-x[1]);
+// rows come from the repo's assets/data/leaderboard.js: its first metric ranks the rows and is the solid bar,
+// its second (pass@3) the faint bar behind it and the last column; `scale` is the score at the end of the track
+const LBD=window.LEADERBOARD||{rows:[]},LBMS=(LBD.metrics&&LBD.metrics.length?LBD.metrics:['pass@1']).slice(0,2),LBM=LBMS[0],LB2=LBMS[1],LBX=+LBD.scale||100;
+const score=(r,m)=>((r.scores||{})[m]||[0])[0];
+const MODELS=(LBD.rows||[]).map(r=>[r.model,score(r,LBM),LB2?score(r,LB2):null]).sort((x,y)=>y[1]-x[1]);
+const metricName=m=>m.charAt(0).toUpperCase()+m.slice(1),escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const wall=$('#wall'),agent=$('#agent'),seed=$('#seed'),res=$('#res'),head=$('#head'),veil=$('#veil'),cue=$('#cue'),years=$('#years'),track=$('#track'),stage=$('#stage');
 splitWords($('#h1'));
 const tiles=[];
@@ -44,14 +47,19 @@ for(let i=0;i<N;i++){
   t.innerHTML=`<div class="i" style="background-image:url(${poster(id)})"><span class="y">${ag?'<i class="tri"></i>':''}${label}</span></div>`;
   wall.appendChild(t);tiles.push({el:t,inner:t.firstChild,id,video:null,a:null,b:null});
 }
-const rowEls=MODELS.map(([name,k,lg],i)=>{
+const rowEls=MODELS.map(([name,k,k2],i)=>{
   const r=document.createElement('div');r.className='r';
-  r.innerHTML=`<span class="n">${String(i+1).padStart(2,'0')}</span><span class="nm">${lg?`<img class="lg" src="immersive/assets/logos/${lg}.svg" alt="">`:`<i class="lg">${name[0]}</i>`}${name}</span><span class="tr"><i class="b"></i></span><span class="v">0.0%</span>`;
+  r.innerHTML=`<span class="n">${String(i+1).padStart(2,'0')}</span><span class="nm">${escH(name)}</span><span class="tr">${k2!=null?'<i class="b b2"></i>':''}<i class="b b1"></i></span><span class="v">0.0%</span>${LB2?'<span class="v v2">0.0%</span>':''}`;
   $('#rows').appendChild(r);
-  return {el:r,bar:r.querySelector('.b'),val:r.querySelector('.v'),pct:k,last:-1};
+  return {el:r,bar:r.querySelector('.b1'),bar2:r.querySelector('.b2'),val:r.querySelector('.v'),val2:r.querySelector('.v2'),pct:k,pct2:k2,last:-1,last2:-1};
 });
-const maxPct=rowEls[0]?rowEls[0].pct:0;
 if(!rowEls.length)$('#rows').innerHTML='<p class="none">Results publish at launch.</p>';
+else{// column heads: the track's scale in quarters, then the metrics
+  if(LB2)res.classList.add('two');
+  const h=document.createElement('div');h.className='r hd';h.setAttribute('aria-hidden','true');
+  h.innerHTML=`<span class="n">#</span><span class="nm">Model</span><span class="tr ax">${[0,1,2,3,4].map(q=>`<i style="left:${q*25}%">${+(LBX*q/4).toFixed(1)}${q===4?'%':''}</i>`).join('')}</span><span class="v">${metricName(LBM)}</span>${LB2?`<span class="v v2">${metricName(LB2)}</span>`:''}`;
+  $('#rows').before(h);
+}
 if(LBD.updated)$('#lbMeta').textContent=LBD.updated;
 let W=0,H=0,A0,A1,dist=1;
 function layout(){
@@ -100,8 +108,10 @@ function draw(p,force){
   rowEls.forEach((r,k)=>{
     const t=out(clamp((p-.44-k*.01)/.25));
     r.el.style.opacity=t.toFixed(3);r.el.style.transform=`translate3d(0,${((1-t)*14).toFixed(1)}px,0)`;
-    r.bar.style.transform=`scaleX(${(t*r.pct/100).toFixed(4)})`; // the track is 0 to 100%
+    r.bar.style.transform=`scaleX(${(t*Math.min(1,r.pct/LBX)).toFixed(4)})`; // the track runs 0 to LBX
+    if(r.bar2)r.bar2.style.transform=`scaleX(${(t*Math.min(1,r.pct2/LBX)).toFixed(4)})`;
     const v=(t*r.pct).toFixed(1);if(v!==r.last){r.last=v;r.val.textContent=v+'%'}
+    if(r.val2&&r.pct2!=null){const v2=(t*r.pct2).toFixed(1);if(v2!==r.last2){r.last2=v2;r.val2.textContent=v2+'%'}}
   });
   const o=p>.9;if(o!==openState){openState=o;agent.classList.toggle('open',o)}
 }
