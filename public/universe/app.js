@@ -62,8 +62,6 @@
   const onSize = (el, f) => { new ResizeObserver(() => f()).observe(el); if (document.fonts) document.fonts.ready.then(f) }
   const tipRow = (c, label, v, a) => '<tr><td>' + sw(c) + (a ? logo(a) : '') + label + '</td><td>' + v + '</td></tr>'
   const initials = (n) => { const w = n.split(' '); return (w[0][0] + w[w.length - 1][0]).toUpperCase() }
-  const status = (p) => (!p.total ? 'after' : p.last >= '2025-06-01' && (p.end || '') >= NOW ? 'here' : 'gone')
-  const STATUS = { here: 'Here at now', gone: 'Gone by now', after: 'After now' }
   const TEAM_L = { '—': 'Unknown' }
 
   // ---------- hero ----------
@@ -212,14 +210,14 @@
   }
   const dOrder = (p) => APPS.map((a) => a.name).filter((a) => p.monthly_by_app && p.monthly_by_app[a] && p.monthly_by_app[a].some((x) => x))
   function openDrawer(id, from) {
-    const p = PID[id], st = status(p)
+    const p = PID[id]
     lastFocus = from || document.activeElement
     const apps = Object.entries(p.apps).sort((a, b) => b[1] - a[1]), amax = apps.length ? apps[0][1] : 1
     const cs = contactsOf(id), rk = rank.indexOf(id)
     $('#dBody').innerHTML =
-      '<p class="over">' + esc(TEAM_L[p.team] || p.team) + ' · ' + STATUS[st] + '</p>' +
+      '<p class="over">' + esc(TEAM_L[p.team] || p.team) + '</p>' +
       '<h3 class="h3" id="dName">' + esc(p.name) + '</h3><p class="role">' + esc(p.role) + '</p>' +
-      '<div class="chips mono">' + (st === 'here' ? '<span class="k">Here at now</span>' : '') +
+      '<div class="chips mono">' +
       (p.start ? '<span>Tenure ' + mLabel(p.start) + ' – ' + mLabel(p.end) + '</span>' : '<span>No tenure dates</span>') +
       (p.linear_teams.length ? '<span>Linear · ' + p.linear_teams.length + ' team' + (p.linear_teams.length > 1 ? 's' : '') + '</span>' : '') + '</div>' +
       '<div class="d-figs"><div><b class="num">' + fmt(p.total) + '</b><small>records authored</small></div><div><b>' + apps.length + '</b><small>apps used</small></div><div><b>' + (rk >= 0 ? '#' + (rk + 1) : '—') + '</b><small>' + (rk >= 0 ? 'of ' + rank.length + ' by records' : 'no records') + '</small></div></div>' +
@@ -280,8 +278,9 @@
   const HM = $('#matrix') || de, HG = tok(HM, '--ground', GROUND)
   function renderHeat() {
     const rows = heatAll ? hp : hp.slice(0, 15)
+    const ARR = '<svg class="go" viewBox="0 0 17 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.83 8h9.34M8.5 12.67 13.17 8 8.5 3.33"/></svg>'
     $('#heat').innerHTML = '<thead><tr><th>Person</th><th>Total</th>' + HCOLS.map((a) => '<th><span>' + ico(a) + NAME[a] + '</span></th>').join('') + '</tr></thead><tbody>' +
-      rows.map((p) => '<tr data-id="' + p.id + '"><th scope="row">' + esc(p.name) + '<small>' + esc(TEAM_L[p.team] || p.team) + '</small></th><td class="n">' + fmt(p.total) + '</td>' + HCOLS.map((a) => {
+      rows.map((p) => '<tr data-id="' + p.id + '"><th scope="row"><button class="hp" type="button" aria-label="Open ' + esc(p.name) + '’s file"><span class="nm">' + esc(p.name) + '</span><small>' + esc(TEAM_L[p.team] || p.team) + '</small>' + ARR + '</button></th><td class="n">' + fmt(p.total) + '</td>' + HCOLS.map((a) => {
         const v = p.apps[a] || 0; if (!v) return '<td data-a="' + a + '"></td>'
         let al = 0.08 + 0.84 * Math.log(1 + v) / Math.log(1 + hmax)
         // no tint between 50% and 60%, where neither ink nor ground figures reach 4.5:1; the busiest cell is sand
@@ -292,7 +291,7 @@
   }
   renderHeat()
   $('#heatMore').addEventListener('click', () => { heatAll = !heatAll; renderHeat() })
-  $('#heat').addEventListener('click', (e) => { const r = e.target.closest('tbody tr'); if (r) openDrawer(r.dataset.id, $('#heatMore')) })
+  $('#heat').addEventListener('click', (e) => { const r = e.target.closest('tbody tr'); if (r) openDrawer(r.dataset.id, r.querySelector('.hp')) })
   bindTip($('#heat'), (e) => {
     const td = e.target.closest('td[data-a]'); if (!td) return null
     const p = PID[td.closest('tr').dataset.id], a = td.dataset.a, v = p.apps[a] || 0

@@ -3,7 +3,6 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,t)=>a+(b-a)*t;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, out=t=>1-Math.pow(1-t,3);
 const fmt=n=>Math.round(n).toLocaleString('en-US');
-const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const splitWords=(el)=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(' ');return}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=w;f.append(s)});c.replaceWith(f)}else walk(c)})};walk(el);return [...el.querySelectorAll('.w')]};
 
 /* ---------- glide: one eased scroll used by the hero, the nav and the buttons ---------- */
@@ -116,7 +115,7 @@ function draw(p,q,force){
   wall.style.setProperty('--yo',(1-clamp(p/.25)).toFixed(3));
   wall.style.setProperty('--hs',lerp(1.12,2.2,clamp((p-.5)/.4)).toFixed(2));
   const hf=clamp(p/.22);
-  head.style.opacity=(1-hf).toFixed(3);head.style.transform=`translateY(calc(-50% - ${(hf*40).toFixed(1)}px))`;
+  head.style.opacity=(1-hf).toFixed(3);head.classList.toggle('gone',hf>.5);head.style.transform=`translateY(calc(-50% - ${(hf*40).toFixed(1)}px))`;
   veil.style.opacity=(1-clamp(p/.3)).toFixed(3);
   cue.style.opacity=(1-clamp(p/.08)).toFixed(3);
   years.style.opacity=clamp((p-.7)/.2).toFixed(3);
@@ -335,13 +334,24 @@ const reelIn=$('#reelIn');let reelHTML='';
 for(let k=0;k<2;k++){TILES.forEach(([id,,ag])=>{reelHTML+=`<div${ag?' class="a"':''} style="background-image:url(${poster(id)})"></div>`});reelHTML+='<div class="ag"><i class="tri"></i></div>'}
 reelIn.innerHTML=reelHTML;
 let reelX=0,reelHalf=0,lastY=scrollY,vel=0;
-$$('.btn').forEach(b=>{if(!fine)return;
-  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${((e.clientX-r.left-r.width/2)*.18).toFixed(1)}px,${((e.clientY-r.top-r.height/2)*.3).toFixed(1)}px)`});
-  b.addEventListener('pointerleave',()=>{b.style.transition='transform .5s cubic-bezier(.2,.7,.2,1),color .35s,border-color .35s';b.style.transform='';setTimeout(()=>b.style.transition='',500)})});
 
 /* ---------- nav and the one frame loop ---------- */
 const goY={results:()=>track.offsetTop+dist,day:()=>$('#day').offsetTop-70,company:()=>$('#company').offsetTop,task:()=>$('#task').offsetTop};
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>glideY(goY[b.dataset.go]())));
+
+/* hero calls to action: sample tasks glides to #task (a plain #task link without JS); the film opens in a dialog */
+$('#tasksBtn').addEventListener('click',e=>{e.preventDefault();const y=goY.task();if(calm)scrollTo(0,y);else glideY(y)});
+{const dlg=$('#film'),btn=$('#filmBtn'),vid=dlg.querySelector('video'),x=dlg.querySelector('.x'),src=dlg.dataset.src.trim();
+  dlg.classList.toggle('empty',!src);
+  btn.addEventListener('click',()=>{
+    if(src&&!vid.getAttribute('src')){if(dlg.dataset.poster)vid.poster=dlg.dataset.poster;vid.src=src}
+    document.documentElement.classList.add('film-open');dlg.showModal();
+    if(src){vid.focus();if(!calm)vid.play().catch(()=>{})}else x.focus();
+  });
+  x.addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});// the backdrop
+  dlg.addEventListener('close',()=>{vid.pause();if(src)vid.currentTime=0;document.documentElement.classList.remove('film-open');btn.focus()});
+}
 const navB=$$('#bar nav button'),prog=$('#prog');
 let navY=scrollY;const bar=$('#bar');
 function navTick(){
