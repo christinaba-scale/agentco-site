@@ -116,7 +116,7 @@ a{color:inherit}
 
 /* seats flip to agents (seats.js) */
 #seats{padding-top:0;padding-bottom:0}
-#seats .track{position:relative;height:320vh}
+#seats .track{position:relative;height:200vh}
 #seats .stage{position:sticky;top:0;height:100vh;min-height:560px;box-sizing:border-box;padding-top:64px;display:flex;flex-direction:column;justify-content:center}
 #seats .h2{max-width:13em}
 #seats .lede{max-width:30em}

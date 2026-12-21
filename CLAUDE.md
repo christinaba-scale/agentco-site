@@ -45,7 +45,7 @@ assets/css/site.css        benchmark-page layout: hero, pinned panel, sections, 
 assets/js/site.js          leaderboard render, reveal on scroll, reduced motion, pinned video panel
 assets/data/leaderboard.js leaderboard data; empty on purpose
 assets/data/task-runs.js   the two example tasks and their runs for #task (window.PY9_TASKRUNS); generated, never edit by hand
-tools/build-task-runs.py   builds task-runs.js from data/task-raw/: python3 tools/build-task-runs.py (a path to a full export also works); refuses model names, scores and rubric weights
+tools/build-task-runs.py   builds task-runs.js from data/task-raw/: python3 tools/build-task-runs.py (a path to a full export also works); refuses model names, scores and rubric weights; renames real counterparties (investors, banks, counsel, insurers, customers) to stand-ins on the page only (RENAME map; numbers kept; raw data and the hub task unchanged; Corey 2026-12-21) and refuses to write if a real one survives
 data/task-raw/             the two example tasks' raw run data, trimmed to what the builder reads (2.2 MB; README.md there); the original since 2026-12-16
 tools/trim-task-raw.py     re-trims a full export into data/task-raw/: python3 tools/trim-task-raw.py <full-raw-dir> data/task-raw
 assets/{fonts,brand,img,video}/  media; MEDIA.md lists every file and spec
@@ -59,7 +59,7 @@ lab/                       dev harnesses for #task: task-v3.html (the shipped se
 _share/                    a one-file preview for the team (top bar, hero, pinned panel, welcome, plus the universe viewer) and the script that builds it; delete before hand-off
 ```
 
-`index.html` loads its CSS and JS with a version tag (`?v=20261221-3`; `classic.html` still carries `?v=20261218-1`). After changing any of those files, bump the tag on every link that carries it (all of them, Cam and viz files included), or browsers keep showing the old copy (the tag is the only thing that tells a browser the file changed).
+`index.html` loads its CSS and JS with a version tag (`?v=20261221-4`, the same on `classic.html`). After changing any of those files, bump the tag on every link that carries it (all of them, Cam and viz files included), or browsers keep showing the old copy (the tag is the only thing that tells a browser the file changed).
 
 Page order: top bar, hero, pinned video panel (`#pin`), welcome (`#welcome`), leaderboard (`#results`), universe band, timeslices (`#universe`, "A company, frozen in time.": the headline numbers, then the timeline; moved above #tests on 2026-12-16, Corey, and the numbers moved back into it from #tests the same day), interaction space (`#tests`, "Real work is messy.": the Security Cam, the three points), example task (`#task`), method (`#method`), findings (`#findings`), footer. After the welcome section (light blue-grey `#F1F5F9`), sections alternate slate and cream, except #tests and #task, both slate, split by a hairline (`#task { border-top }`); `.panel.cream` flips the ink colour through `--fg`. The top bar is fixed, on a white fade; its ink is slate over the light sections and white over the hero, the video panel and the slate panels (`site.js` section 5).
 

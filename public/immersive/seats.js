@@ -8,9 +8,10 @@ const root=document.getElementById('seats'),floor=document.getElementById('floor
 if(!root||!floor||!window.PY9||!window.PY9.personas)return;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const people=Object.values(window.PY9.personas).filter(p=>/\w/.test(p.team||''));
-// where each team sits on the floor (largest first), and the order the agents arrive in (one seat first, leadership last)
+// where each team sits on the floor (largest first), and the order agents arrive in: the teams that adopt them first, leadership last
 const SIT=['Engineering','Ops','Growth','Sales','Design','Finance','CX','Exec'];
-const ARRIVE=['CX','Finance','Ops','Sales','Growth','Design','Engineering','Exec'];
+const ARRIVE=['CX','Engineering','Ops','Finance','Sales','Growth','Design','Exec'];
+const SENIOR=/\b(lead|head|chief|founder|co-founder|ceo|cto|cro|vp|director|advisor)\b/i;
 const NAME={Engineering:'Engineering',Ops:'Operations',Growth:'Growth',Sales:'Sales',Design:'Design',Finance:'Finance',CX:'Customer success',Exec:'Leadership'};
 const teams=[...new Set(people.map(p=>p.team))].sort((a,b)=>(SIT.indexOf(a)+99)%99-(SIT.indexOf(b)+99)%99);
 const ini=n=>{const w=n.split(' ').filter(Boolean);return (w[0][0]+w[w.length-1][0]).toUpperCase()};
@@ -25,14 +26,21 @@ teams.forEach(t=>{
   ps.forEach(p=>{
     const d=document.createElement('div');d.className='desk';d.title=`${p.name}, ${p.role}`;
     d.innerHTML=`<b>${esc(ini(p.name))}</b><i class="tri"></i>`;
-    box.appendChild(d);desks.push({el:d,team:t,total:p.total});
+    box.appendChild(d);desks.push({el:d,team:t,total:p.total,senior:SENIOR.test(p.role||'')});
   });
   floor.appendChild(pod);
 });
-// arrival order: by team, then the busiest seat in each team first
-const order=desks.slice().sort((a,b)=>((ARRIVE.indexOf(a.team)+99)%99-(ARRIVE.indexOf(b.team)+99)%99)||b.total-a.total);
-const A=.1,B=.86,n=order.length;
-order.forEach((d,k)=>{d.at=A+(B-A)*(k+.5)/n});
+// arrival order: by team, then routine roles before leads, founders and advisors, busiest first within each
+const order=desks.slice().sort((a,b)=>((ARRIVE.indexOf(a.team)+99)%99-(ARRIVE.indexOf(b.team)+99)%99)||a.senior-b.senior||b.total-a.total);
+// teams overlap: each starts once the one before is about 40% through; leadership still waits for everyone
+const OVERLAP=.6;let seen=0,end=0;
+ARRIVE.forEach((t,i)=>{
+  const ts=order.filter(d=>d.team===t),t0=i===ARRIVE.length-1?end+1:seen*OVERLAP;
+  ts.forEach((d,j)=>{d.u=t0+j;end=Math.max(end,d.u)});seen+=ts.length;
+});
+order.sort((a,b)=>a.u-b.u);
+const A=.06,B=.9,n=order.length;
+order.forEach(d=>{d.at=A+(B-A)*(d.u+.5)/(end+1)});
 const cap=root.querySelector('.cap'),track=root.querySelector('.track');
 const CAP0=cap.textContent;
 if(calm){root.classList.add('still');order.forEach(d=>d.el.classList.add('ag'));cap.textContent='Agents in every seat';return}
