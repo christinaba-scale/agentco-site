@@ -7,12 +7,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/cam/floor.css?v=20261218-3">
-<link rel="stylesheet" href="assets/css/viz.css?v=20261218-3">
-<link rel="stylesheet" href="assets/css/viz-timeline.css?v=20261218-3">
-<link rel="stylesheet" href="assets/css/viz-task-v3.css?v=20261218-3">
-<link rel="stylesheet" href="immersive/restyle.css?v=20261218-3">
-<link rel="stylesheet" href="immersive/site.css?v=20261218-3">
+<link rel="stylesheet" href="assets/cam/floor.css?v=20261221-1">
+<link rel="stylesheet" href="assets/css/viz.css?v=20261221-1">
+<link rel="stylesheet" href="assets/css/viz-timeline.css?v=20261221-1">
+<link rel="stylesheet" href="assets/css/viz-task-v3.css?v=20261221-1">
+<link rel="stylesheet" href="immersive/restyle.css?v=20261221-1">
+<link rel="stylesheet" href="immersive/site.css?v=20261221-1">
 </head>
 <body>
 <div id="prog"></div>
@@ -41,11 +41,25 @@
    <div id="seed"><span class="ring"></span><i class="tri"></i><span class="lab mono">This agent</span></div>
    <div id="res">
     <div class="top mono"><b><i class="tri"></i>Enterprise Atlas: Agentic Co.</b><span id="lbMeta"></span></div>
-    <h2>Which agent would you hire?</h2>
+    <h2>Which agent is enterprise-ready?</h2>
     <div id="rows"></div>
     <div class="foot mono"><span class="key"><em><i class="k"></i>Pass@1: whole task right, first try</em><em><i class="k k2"></i>Pass@3: right in any of three tries</em></span><span>One real company, rebuilt from its own records</span></div>
    </div>
   </div>
+  <!-- The second panel: what each model's runs cost against how it scores (immersive/cost.js, from assets/data/cost.js).
+       The hero slides it up as the leaderboard scrolls away, and a dot flies from each leaderboard row to its point. -->
+  <div id="cost" role="region" aria-label="Cost per run against score">
+   <p class="peek mono" aria-hidden="true">And how much would it cost?<i></i></p>
+   <div class="cin">
+    <div class="top mono"><b><i class="tri"></i>Enterprise Atlas: Agentic Co.</b><span class="draft" id="costMeta"></span></div>
+    <div class="hd"><h2>And how much would it cost?</h2><div class="ctl" id="costCtl"></div></div>
+    <div class="plot" id="costPlot"></div>
+    <p class="note" id="costNote" role="status"></p>
+    <div class="foot mono"><span class="key"><em><i class="kl"></i>Cost frontier: no model scores more for less</em></span><span>Model cost per run, at list prices</span></div>
+    <div class="sr" id="costTable"></div>
+   </div>
+  </div>
+  <div id="fly" aria-hidden="true"></div>
   <div id="cue"></div>
  </div>
 </section>
@@ -149,18 +163,21 @@
 </section>
 </main>
 <footer class="mono"><span>Every person and company shown is simulated.</span><span>© 2026 Scale AI</span></footer>
-<script src="assets/data/leaderboard.js?v=20261218-3"></script>
-<script src="assets/py9/data.js?v=20261218-3"></script>
-<script src="assets/py9/core.js?v=20261218-3"></script>
-<script src="assets/py9/app-icons.js?v=20261218-3"></script>
-<script src="assets/py9/timeline.js?v=20261218-3"></script>
-<script src="immersive/viz-timeline.js?v=20261218-3"></script>
-<script src="assets/data/task-runs.js?v=20261218-3"></script>
-<script src="assets/js/viz-task-v3.js?v=20261218-3"></script>
-<script src="assets/cam/cam.js?v=20261218-3"></script>
-<script src="assets/cam/meetings.js?v=20261218-3"></script>
-<script src="assets/cam/floor.js?v=20261218-3"></script>
-<script src="immersive/site.js?v=20261218-3"></script>
-<script src="immersive/seats.js?v=20261218-3"></script>
+<script src="assets/data/leaderboard.js?v=20261221-1"></script>
+<script src="assets/data/cost.js?v=20261221-1"></script>
+<script src="assets/py9/data.js?v=20261221-1"></script>
+<script src="assets/py9/core.js?v=20261221-1"></script>
+<script src="assets/py9/app-icons.js?v=20261221-1"></script>
+<script src="assets/py9/timeline.js?v=20261221-1"></script>
+<script src="immersive/viz-timeline.js?v=20261221-1"></script>
+<script src="assets/data/task-runs.js?v=20261221-1"></script>
+<script src="assets/js/viz-task-v3.js?v=20261221-1"></script>
+<script src="assets/cam/cam.js?v=20261221-1"></script>
+<script src="assets/cam/meetings.js?v=20261221-1"></script>
+<script src="assets/cam/floor.js?v=20261221-1"></script>
+<script src="immersive/logos.js?v=20261221-1"></script>
+<script src="immersive/cost.js?v=20261221-1"></script>
+<script src="immersive/site.js?v=20261221-1"></script>
+<script src="immersive/seats.js?v=20261221-1"></script>
 </body>
 </html>

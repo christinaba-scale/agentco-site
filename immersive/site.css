@@ -289,3 +289,95 @@ footer{padding:26px var(--m) 30px;display:flex;justify-content:space-between;gap
 
 /* leaderboard before results are locked */
 #rows .none{margin:auto 0;font-size:clamp(22px,2.6vw,40px);line-height:1.1;letter-spacing:-.02em;color:rgba(244,242,236,.85)}
+
+/* ---------- the hero's second panel: "And how much would it cost?" (cost.js, from assets/data/cost.js) ----------
+   It waits under the leaderboard. As the page scrolls on, the leaderboard scrolls away under its own top edge, this
+   panel rises into its place, and each row's mark (its maker's logo, logos.js) flies to its point on the chart (site.js).
+   The track is 130svh longer for that second leg. Dark, like the leaderboard: cream ink, sand for the first row. */
+#track.two{height:340vh;height:340svh}
+#cost{display:none}
+#track.two #cost{display:block;position:absolute;left:0;top:0;z-index:6;background:#171715;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(244,242,236,.2);overflow:hidden;contain:strict;opacity:0;cursor:pointer;will-change:transform,opacity;--in:0;--chip:22px;--mark:13px}
+#track.two #cost.on{cursor:default}
+#cost .peek{position:absolute;left:0;right:0;top:0;height:var(--peek,0px);display:none;align-items:center;justify-content:center;gap:10px;margin:0;color:rgba(244,242,236,.72);opacity:calc(1 - var(--in));pointer-events:none}
+#cost.cue .peek{display:flex}
+#cost .peek i{width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+#cost .cin{position:absolute;inset:0;padding:clamp(18px,2.6vw,40px);display:flex;flex-direction:column;opacity:var(--in)}
+#cost .top{display:flex;justify-content:space-between;align-items:center;gap:16px;color:rgba(244,242,236,.62)}
+#cost .top b{font-weight:400;display:flex;align-items:center;gap:10px;color:#F4F2EC}
+#cost .top .tri{--s:11px}
+#cost .top .draft i{font-style:normal}
+#cost .hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 28px;margin:clamp(12px,1.6vw,24px) 0 clamp(8px,1vw,14px)}
+#cost h2{font-size:clamp(22px,2.6vw,42px);line-height:1.05}
+#cost .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
+#cost .seg{display:inline-flex;align-items:center;gap:9px}
+#cost .seg .lab{color:rgba(244,242,236,.5)}
+#cost .sg{display:inline-flex;padding:2px;border-radius:500px;box-shadow:inset 0 0 0 1px rgba(244,242,236,.24)}
+#cost .sg button{padding:7px 12px;border-radius:500px;font-size:12.5px;line-height:1;letter-spacing:0;white-space:nowrap;color:rgba(244,242,236,.72);transition:background-color .2s,color .2s}
+#cost .sg button:hover{color:#F4F2EC}
+#cost .sg button[aria-pressed="true"]{background:#F4F2EC;color:#171715}
+#cost .sg button:disabled{opacity:.35;cursor:default}
+#cost .plot{position:relative;flex:1;min-height:0}
+#cost .cg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#cost .cg .gl{stroke:rgba(244,242,236,.1);stroke-width:1}
+#cost .cg .gx{stroke:rgba(244,242,236,.06)}
+#cost .cg .bl{stroke:rgba(244,242,236,.3)}
+#cost .cg text{font:400 11px var(--sans);letter-spacing:.01em;fill:rgba(244,242,236,.5);font-variant-numeric:tabular-nums}
+#cost .cg .ax{fill:rgba(244,242,236,.66)}
+#cost .cg .fr{fill:none;stroke:rgba(244,242,236,.5);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+#cost .pts{position:absolute;inset:0}
+/* a point: the maker's mark on a disc in the panel's colour (so the grid, the frontier and its neighbours never cut
+   through it), ringed by a hairline; the target reaches 3px past the disc */
+#cost .pt{position:absolute;left:0;top:0;width:var(--chip);height:var(--chip);border-radius:50%;color:#F4F2EC;opacity:0;pointer-events:none;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .25s}
+#cost .pt.in{opacity:1;pointer-events:auto}
+#cost .pt::before{content:"";position:absolute;inset:-3px;border-radius:50%}
+#cost .pt .ch{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;background:#171715;box-shadow:inset 0 0 0 1px rgba(244,242,236,.34);transition:transform .2s,box-shadow .2s}
+#cost .pt .lg{display:block;width:var(--mark);height:var(--mark)}
+#cost .pt.lead{color:var(--sand)}#cost .pt.lead .ch{box-shadow:inset 0 0 0 1px var(--sand)}
+#cost .pt:hover .ch,#cost .pt.on .ch{transform:scale(1.22);box-shadow:inset 0 0 0 1px currentColor}
+#cost .pt:hover,#cost .pt.on{z-index:2}
+#cost.hl .pt.in:not(.on){opacity:.35}#cost.hl .lb.in:not(.on){opacity:.25}
+#cost .lb{position:absolute;font-size:12px;line-height:14px;letter-spacing:0;white-space:nowrap;color:rgba(244,242,236,.72);opacity:0;pointer-events:none;transition:opacity .3s;text-shadow:0 0 2px #171715,0 0 3px #171715,0 0 5px #171715}
+#cost .lb.in{opacity:1}#cost .lb.lead,#cost .lb.on{color:#F4F2EC}
+#cost .tip{position:absolute;z-index:4;min-width:196px;padding:10px 12px;border-radius:8px;background:#242422;box-shadow:inset 0 0 0 1px rgba(244,242,236,.2),0 12px 28px rgba(0,0,0,.45);font-size:12.5px;line-height:1.35;letter-spacing:0;pointer-events:none}
+#cost .tip b{display:block;font-weight:500;font-size:13.5px;color:#F4F2EC}
+#cost .tip>span{display:block;margin:1px 0 8px;font-size:11.5px;color:rgba(244,242,236,.55)}
+#cost .tip dl{display:grid;grid-template-columns:auto auto;gap:3px 18px;margin:0}
+#cost .tip dt{color:rgba(244,242,236,.6)}#cost .tip dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;color:#F4F2EC}
+#cost .note{margin:8px 0 0;font-size:12px;line-height:1.35;letter-spacing:0;color:rgba(244,242,236,.55);text-wrap:pretty}
+#cost .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 28px;padding-top:10px;color:rgba(244,242,236,.5)}
+#cost .foot em{font-style:normal}
+#cost .foot .kl{display:inline-block;width:1.8em;margin-right:.6em;vertical-align:.3em;border-top:1.5px solid rgba(244,242,236,.5)}
+#cost .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* the marks in flight, clipped at the leaderboard's top edge like the panels (site.js sets the clip): each leaves its
+   row as the bare mark, at the row's size, and gains the chart's disc and ring on the way (--g) */
+#fly{position:absolute;inset:0;z-index:7;pointer-events:none;--chip:22px;--mark:13px}
+#fly .fd{position:absolute;left:0;top:0;width:var(--chip);height:var(--chip);margin:calc(var(--chip)/-2) 0 0 calc(var(--chip)/-2);display:grid;place-items:center;border-radius:50%;color:#F4F2EC;background:rgba(23,23,21,var(--g,1));box-shadow:inset 0 0 0 1px rgba(244,242,236,calc(.34*var(--g,1)));opacity:0;will-change:transform}
+#fly .fd .lg{display:block;width:var(--mark);height:var(--mark)}
+#fly .fd.lead{color:var(--sand);box-shadow:inset 0 0 0 1px rgba(196,164,124,var(--g,1))}
+/* the makers' marks: the panel's ink, never brand colour; the first row's is sand, like its bar. On a row the name
+   beside the mark is what gets cut short when there is no room */
+svg.lg{fill:currentColor}
+#res.two .r .nm{display:flex;overflow:visible}
+.r .nm .mn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rows .r:first-child .lg{color:var(--sand)}
+/* the mark is a little taller than the line of type: it must not make the row taller (all 14 rows fit a phone) */
+.r svg.lg{margin:-.1em 0}
+#rows .r{transition:background-color .2s}#rows .r.fl{background-color:rgba(244,242,236,.07)}
+@media (max-height:740px) and (min-width:641px){#cost .cin{padding:16px 24px}#cost h2{font-size:20px}#cost .hd{margin:10px 0 6px}}
+@media (max-width:640px){
+ /* phones: the kicker and its Draft tag on one line, the question on one line, the frontier key in plain case on one line */
+ #cost .top{letter-spacing:.06em}#cost .top b{min-width:0;overflow:hidden;white-space:nowrap}#cost .top .draft{flex:none}
+ #cost .top .draft i{display:none}
+ #cost .hd{gap:10px;margin:12px 0 8px}#cost h2{font-size:20px}
+ #cost .ctl{gap:6px 14px}#cost .seg{gap:6px}
+ #cost .sg button{padding:9px 10px;font-size:12px}
+ #cost .note{font-size:11.5px;margin-top:6px}
+ #cost .foot{padding-top:8px;font-size:11.5px;letter-spacing:0;text-transform:none}
+ #cost .foot>span+span{display:none}
+}
+@media (max-width:640px) and (max-height:620px){
+ /* very short phones: the chart keeps a usable height and the panel scrolls inside itself, as the leaderboard's rows do */
+ #cost .cin{overflow-y:auto}
+ #cost .plot{flex:none;height:200px}
+}
+@media (prefers-reduced-motion:reduce){#cost .pt,#cost .pt .ch,#cost .lb,#cost .sg button{transition:none}}

@@ -54,3 +54,26 @@ Aeonik and Aeonik Mono, CoType Foundry. Commercial typefaces: they need a web li
 ## Logo (`assets/brand`)
 
 Scale Labs logo, Scale AI.
+
+## Model makers' marks (`logos.js`)
+
+One mark per model on the leaderboard and the cost chart, drawn in the panel's ink only (never in brand colour).
+Each is a single vector path; none is a redrawing.
+
+| Maker | Models | Source |
+|---|---|---|
+| Google (Gemini) | Gemini 4 Neon, Gemini 4 Carbon | Scale's Cooperation Bench space on Hugging Face (its model-logo set) |
+| OpenAI | GPT-6.3 Astra, GPT-6.2 Astra | Cooperation Bench |
+| Moonshot AI (Kimi) | Kimi K3.1 Pro | Cooperation Bench |
+| Alibaba (Qwen) | Qwen4 Max | Cooperation Bench |
+| Amazon | Ergo 1.0 | Cooperation Bench |
+| xAI | Grok 4.7 | Cooperation Bench |
+| Anthropic | Fable 5.2, Opus 5.5 | Simple Icons 16.41.0 (CC0-1.0) |
+| NVIDIA | Nemotron 3.5 Super VL | Simple Icons 16.41.0 (CC0-1.0) |
+| Z.ai | GLM 5.3 | LobeHub icons-static-svg 1.107.0 (MIT) |
+| Thinking Machines | Inkling 2 Small | none: the maker has a wordmark and no symbol, and the wordmark is unreadable at 13 to 17 px, so the model carries a plain ring |
+| not known | Beam | none: a neutral two-circle mark, as on Cooperation Bench |
+
+The icon libraries' licences cover their files, not the marks: every mark is its owner's trademark, shown here only
+to say who makes each model. Check with brand and legal that this use is fine before launch, and swap in each
+maker's official file where one is supplied.

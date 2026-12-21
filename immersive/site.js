@@ -40,6 +40,10 @@ const score=(r,m)=>((r.scores||{})[m]||[0])[0];
 const MODELS=(LBD.rows||[]).map(r=>[r.model,score(r,LBM),LB2?score(r,LB2):null]).sort((x,y)=>y[1]-x[1]);
 const metricName=m=>m.charAt(0).toUpperCase()+m.slice(1),escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const wall=$('#wall'),agent=$('#agent'),seed=$('#seed'),res=$('#res'),head=$('#head'),veil=$('#veil'),cue=$('#cue'),years=$('#years'),track=$('#track'),stage=$('#stage');
+// the second panel (cost.js): the hero slides it up under the leaderboard and flies a dot from each row to its point.
+// P1 and P2 are the two legs of the track in svh: the wall opening into the leaderboard, then the hand-off to the cost chart
+const cost=$('#cost'),flyEl=$('#fly'),CV=(cost&&flyEl&&window.COSTVIZ)||null,costIn=cost&&cost.querySelector('.cin'),P1=110,P2=130;
+if(CV){track.classList.add('two');CV.driven=!calm}
 splitWords($('#h1'));
 const tiles=[];
 for(let i=0;i<N;i++){
@@ -47,9 +51,10 @@ for(let i=0;i<N;i++){
   t.innerHTML=`<div class="i" style="background-image:url(${poster(id)})"><span class="y">${ag?'<i class="tri"></i>':''}${label}</span></div>`;
   wall.appendChild(t);tiles.push({el:t,inner:t.firstChild,id,video:null,a:null,b:null});
 }
+const LG=window.LOGOS||null; // the makers' marks (logos.js)
 const rowEls=MODELS.map(([name,k,k2],i)=>{
   const r=document.createElement('div');r.className='r';
-  r.innerHTML=`<span class="n">${String(i+1).padStart(2,'0')}</span><span class="nm">${escH(name)}</span><span class="tr">${k2!=null?'<i class="b b2"></i>':''}<i class="b b1"></i></span><span class="v">0.0%</span>${LB2?'<span class="v v2">0.0%</span>':''}`;
+  r.innerHTML=`<span class="n">${String(i+1).padStart(2,'0')}</span><span class="nm">${LG?LG.svg(name):''}<span class="mn">${escH(name)}</span></span><span class="tr">${k2!=null?'<i class="b b2"></i>':''}<i class="b b1"></i></span><span class="v">0.0%</span>${LB2?'<span class="v v2">0.0%</span>':''}`;
   $('#rows').appendChild(r);
   return {el:r,bar:r.querySelector('.b1'),bar2:r.querySelector('.b2'),val:r.querySelector('.v'),val2:r.querySelector('.v2'),pct:k,pct2:k2,last:-1,last2:-1};
 });
@@ -61,7 +66,8 @@ else{// column heads: the track's scale in quarters, then the metrics
   $('#rows').before(h);
 }
 if(LBD.updated)$('#lbMeta').textContent=LBD.updated;
-let W=0,H=0,A0,A1,dist=1;
+if(CV)rowEls.forEach((r,i)=>{r.name=MODELS[i][0];r.fd=document.createElement('i');r.fd.className=i?'fd':'fd lead';r.fd.innerHTML=LG?LG.svg(r.name):'';r.fon=false;flyEl.appendChild(r.fd)});
+let W=0,H=0,A0,A1,dist=1,dist2=0,D2=0,costOn=null;
 function layout(){
   W=stage.clientWidth;H=stage.clientHeight;
   const m=Math.max(20,W*.04,(W-1320)/2),portrait=W/H<.8,cols=portrait?3:5,rowsN=portrait?9:5,tw=W/cols,th=H/rowsN;
@@ -80,11 +86,28 @@ function layout(){
   A0=portrait?{x:1,y:8*th+1,w:tw*cols-2,h:th-2}:{x:4*tw+1,y:4*th+1,w:tw-2,h:th-2};
   const py=sb+44;A1={x:m,y:py,w:W-2*m,h:H-py-Math.min(m,56)};
   res.style.width=A1.w+'px';res.style.height=A1.h+'px';
-  dist=track.offsetHeight-H;draw(cur,true);
+  const total=track.offsetHeight-H;
+  if(CV){
+    dist2=total*P2/(P1+P2);dist=total-dist2;D2=A1.h+12;
+    cost.style.width=A1.w+'px';cost.style.height=A1.h+'px';
+    // at rest the cost panel's top edge shows in the margin under the leaderboard, with its question when there is room
+    const peek=H-A1.y-D2;cost.style.setProperty('--peek',Math.max(0,peek)+'px');cost.classList.toggle('cue',peek>=26);
+    flyEl.style.clipPath=`inset(${A1.y.toFixed(1)}px 0 0 0)`;
+    CV.layout();
+    // where each row's mark sits inside the leaderboard, and how big it is next to the chart's: the place and size its copy lifts off at
+    const rows=$('#rows');
+    rowEls.forEach(r=>{
+      const nm=r.el.querySelector('.nm'),ls=parseFloat(getComputedStyle(nm).fontSize)*1.15;let x=0,y=0;
+      for(let e=nm;e&&e!==res;e=e.offsetParent){x+=e.offsetLeft;y+=e.offsetTop}
+      r.tx=x+ls/2;r.ty=y-rows.scrollTop+nm.offsetHeight/2;r.ts=ls/(CV.mark||13);
+    });
+  }else dist=total;
+  draw(cur,cur2,true);
 }
-let cur=0,target=0,lastP=-1,openState=false;
-function draw(p,force){
-  if(!force&&Math.abs(p-lastP)<.0002)return;lastP=p;
+let cur=0,target=0,cur2=0,target2=0,lastP=-1,lastQ=-1,openState=false;
+// p: the wall opens into the leaderboard. q: the leaderboard hands over to the cost chart.
+function draw(p,q,force){
+  if(!force&&Math.abs(p-lastP)<.0002&&Math.abs(q-lastQ)<.0002)return;lastP=p;lastQ=q;
   for(let i=0;i<N;i++){
     const t=tiles[i],e=ease(clamp((p-.03-i/(N-1)*.18)/.5));
     t.el.style.transform=`translate3d(${lerp(t.a.x,t.b.x,e).toFixed(2)}px,${lerp(t.a.y,t.b.y,e).toFixed(2)}px,0) scale(${lerp(1,t.b.s,e).toFixed(4)})`;
@@ -99,8 +122,10 @@ function draw(p,force){
   years.style.opacity=clamp((p-.7)/.2).toFixed(3);
   const e=ease(clamp((p-.04)/.76));
   agent.style.transform=`translate3d(${lerp(A0.x,A1.x,e).toFixed(2)}px,${lerp(A0.y,A1.y,e).toFixed(2)}px,0)`;
-  const aw=lerp(A0.w,A1.w,e);res.style.transform=`scale(${(aw/A1.w).toFixed(4)})`;
-  agent.style.width=aw.toFixed(2)+'px';agent.style.height=lerp(A0.h,A1.h,e).toFixed(2)+'px';
+  // s: how far the leaderboard has scrolled away under its own top edge (the panel shortens from below as it goes)
+  const s=CV?D2*ease(clamp(q/.75)):0,ah=lerp(A0.h,A1.h,e);
+  const aw=lerp(A0.w,A1.w,e);res.style.transform=`translate3d(0,${(-s).toFixed(1)}px,0) scale(${(aw/A1.w).toFixed(4)})`;
+  agent.style.width=aw.toFixed(2)+'px';agent.style.height=Math.max(0,ah-s).toFixed(2)+'px';
   agent.style.borderRadius=(e*10).toFixed(1)+'px';
   agent.style.boxShadow=`inset 0 0 0 1px rgba(244,242,236,${lerp(.7,.2,e).toFixed(3)})`;
   seed.style.opacity=(1-clamp((p-.12)/.22)).toFixed(3);
@@ -114,18 +139,44 @@ function draw(p,force){
     if(r.val2&&r.pct2!=null){const v2=(t*r.pct2).toFixed(1);if(v2!==r.last2){r.last2=v2;r.val2.textContent=v2+'%'}}
   });
   const o=p>.9;if(o!==openState){openState=o;agent.classList.toggle('open',o)}
+  if(CV){
+    agent.style.opacity=clamp((ah-s)/48).toFixed(3);
+    cost.style.transform=`translate3d(${A1.x.toFixed(2)}px,${(A1.y+D2-s).toFixed(2)}px,0)`;
+    cost.style.opacity=clamp((p-.86)/.14).toFixed(3);
+    cost.style.setProperty('--in',clamp(q/.12).toFixed(3));
+    const on=q>.5;if(on!==costOn){costOn=on;cost.classList.toggle('on',on);if(costIn)costIn.inert=!on}
+    // each row's mark lifts off and lands on its point on the chart, the top row first; then the frontier draws
+    const n=rowEls.length;
+    rowEls.forEach((r,i)=>{
+      const pt=CV.pos[r.name],f=calm?1:clamp((q-(.14+i/Math.max(1,n-1)*.28))/.36);
+      CV.land(r.name,f>=1);
+      const on=!!pt&&f>0&&f<1;
+      if(on!==r.fon){r.fon=on;r.fd.style.opacity=on?1:0;r.el.classList.toggle('fl',on)}
+      if(!on)return;
+      const g=ease(f),u=1-g,ax=A1.x+r.tx,ay=A1.y+r.ty-s,bx=A1.x+pt.x,by=A1.y+D2-s+pt.y,cx=(ax+bx)/2,cy=ay-48;
+      r.fd.style.setProperty('--g',clamp(g/.3).toFixed(2)); // the disc behind it fades in as it leaves the row
+      r.fd.style.transform=`translate3d(${(u*u*ax+2*u*g*cx+g*g*bx).toFixed(1)}px,${(u*u*ay+2*u*g*cy+g*g*by).toFixed(1)}px,0) scale(${(lerp(r.ts,1,g)+.35*Math.sin(Math.PI*g)).toFixed(3)})`;
+    });
+    CV.front(calm?1:clamp((q-.82)/.18));
+  }
 }
-function readScroll(){target=clamp((scrollY-track.offsetTop)/dist)}
+function readScroll(){const y=scrollY-track.offsetTop;target=clamp(y/dist);target2=dist2?clamp((y-dist)/dist2):0}
 let idle=0,dir=1,prevY=scrollY;
 addEventListener('scroll',()=>{
   if(scrollY!==prevY){dir=scrollY>prevY?1:-1;prevY=scrollY}
   readScroll();clearTimeout(idle);
   // finish the move the way the visitor was going
   if(!glide&&!calm)idle=setTimeout(()=>{// only once the visitor has committed to the move; otherwise the scroll stays theirs
+    if(target2>.02&&target2<.98){const to2=dir>0?(target2>=.1?1:-1):(target2>.9?1:0);if(to2>=0)glideY(track.offsetTop+dist+to2*dist2,500+900*Math.abs(to2-target2),'out');return}
     const to=dir>0?(target>=.2?1:-1):(target>.7?1:0);if(to>=0&&target>.02&&target<.98)glideY(track.offsetTop+to*dist,500+800*Math.abs(to-target),'out')},45);
 },{passive:true});
 const openRes=()=>{if(calm){scrollTo(0,track.offsetTop+dist);return}if(target<.98)glideY(track.offsetTop+dist,400+1300*(1-target),true)};
 agent.addEventListener('click',openRes);
+if(CV){
+  // the cost panel's edge under the leaderboard is a way in; a toggle or a resize in the chart moves the landing points
+  cost.addEventListener('click',()=>{if(target>.98&&target2<.5){const y=track.offsetTop+dist+dist2;if(calm)scrollTo(0,y);else glideY(y,500+900*(1-target2),true)}});
+  CV.onchange=()=>draw(cur,cur2,true);
+}
 agent.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&target<.98){e.preventDefault();openRes()}});
 let hovering=null,amb=-1;
 function play(t){
@@ -301,14 +352,15 @@ let lastT=0;
 function tick(now){
   const dt=Math.min(64,now-lastT||16);lastT=now;
   cur+=(target-cur)*(1-Math.exp(-dt/(glide?45:90)));if(Math.abs(target-cur)<.0004)cur=target;
-  draw(cur);claimTick();navTick();
+  cur2+=(target2-cur2)*(1-Math.exp(-dt/(glide?45:90)));if(Math.abs(target2-cur2)<.0004)cur2=target2;
+  draw(cur,cur2);claimTick();navTick();
   vel+=((scrollY-lastY)-vel)*.2;lastY=scrollY;
   const rr=reelIn.getBoundingClientRect();
   if(rr.top<innerHeight&&rr.bottom>0){if(!reelHalf)reelHalf=reelIn.scrollWidth/2+1;reelX=(reelX+dt*.035+Math.abs(vel)*.6)%reelHalf;reelIn.style.transform=`translate3d(${(-reelX).toFixed(1)}px,0,0)`}
   requestAnimationFrame(tick);
 }
-addEventListener('resize',()=>{const t0=target,inHero=scrollY<=track.offsetTop+dist+4;layout();if(inHero)scrollTo(0,track.offsetTop+t0*dist);readScroll();setHead();if(chartOn)sizeChart();reelHalf=0});
-layout();readScroll();cur=target;draw(cur,true);
+addEventListener('resize',()=>{const t0=target,q0=target2,inHero=scrollY<=track.offsetTop+dist+dist2+4;layout();if(inHero)scrollTo(0,track.offsetTop+t0*dist+q0*dist2);readScroll();setHead();if(chartOn)sizeChart();reelHalf=0});
+layout();readScroll();cur=target;cur2=target2;draw(cur,cur2,true);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(chartOn)kick()});
 requestAnimationFrame(tick);setTimeout(ambient,1600);
 
