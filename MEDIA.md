@@ -2,6 +2,8 @@
 
 Each slot shows a hatched box with its file name until the file exists. Save the file under that exact name in the folder shown and it appears. You don't need to edit any code.
 
+Since 2026-12-21 the site's files are in `public/`: every folder named here (`assets/img/`, `assets/video/`, ...) is inside `public/`.
+
 ## The slots
 
 | Slot | Section | File(s) | Size and length | Make it with |

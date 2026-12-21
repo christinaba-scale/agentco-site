@@ -5,7 +5,7 @@ Reads the repo's own files and writes two files in this folder:
   restyle.css      the rules of viz-task-v3.css and viz-timeline.css that name a colour, with this page's colours
   viz-timeline.js  a copy of assets/js/viz-timeline.js with this page's ink, ground and chart colours
 
-Run it again whenever those files change:  python3 immersive/restyle.py
+Run it again whenever those files change:  python3 public/immersive/restyle.py
 """
 import os, re
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)

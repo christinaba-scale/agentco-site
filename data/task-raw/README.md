@@ -1,6 +1,6 @@
 # data/task-raw: the sample tasks' trimmed hub exports
 
-The raw input for `#task`. `python3 tools/build-task-runs.py` (no argument) reads this folder and writes `assets/data/task-runs.js`. It holds only the fields the builder reads. Model and harness names, run metadata, timestamps, rubric weights and scores were stripped out, and both scripts refuse to write a file that still has them.
+The raw input for `#task`. `python3 tools/build-task-runs.py` (no argument) reads this folder and writes `public/assets/data/task-runs.js`. It holds only the fields the builder reads. Model and harness names, run metadata, timestamps, rubric weights and scores were stripped out, and both scripts refuse to write a file that still has them.
 
 Full exports come from AgentEnvHub: the task, its runs' trajectories, env changes, verdicts and instances, pulled with the agentenvhub MCP or CLI. The last full pulls are `~/knowledge-base/temp/12-15-26/task-section/raw/betty-10dlc` and `~/knowledge-base/temp/12-16-26/site-iteration-4/taskdata/raw/closing-diligence-v5` (with its `NOTES.md`); put both in one folder, named as the task folders here, to trim. To redo this folder from a full export, run `python3 tools/trim-task-raw.py <full-raw-dir> data/task-raw`, then rebuild. The builder also still reads a full export directly: `python3 tools/build-task-runs.py <full-raw-dir>`.
 

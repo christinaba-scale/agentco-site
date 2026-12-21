@@ -32,7 +32,7 @@ const TILES=[
   ['a10','Agent',1],['a16','Agent',1],['a12','Agent',1],['a17','Agent',1],['a11','Agent',1],
   ['a15','Agent',1],['a18','Agent',1],['a01','Agent',1],['a05','Agent',1]];
 const N=TILES.length, FIRST_AGENT=TILES.findIndex(t=>t[2]);
-const poster=id=>`immersive/assets/posters/${id}.${id[0]==='s'?'webp':'jpg'}`;
+const poster=id=>`/agentco/immersive/assets/posters/${id}.${id[0]==='s'?'webp':'jpg'}`;
 // rows come from the repo's assets/data/leaderboard.js: its first metric ranks the rows and is the solid bar,
 // its second (pass@3) the faint bar behind it and the last column; `scale` is the score at the end of the track
 const LBD=window.LEADERBOARD||{rows:[]},LBMS=(LBD.metrics&&LBD.metrics.length?LBD.metrics:['pass@1']).slice(0,2),LBM=LBMS[0],LB2=LBMS[1],LBX=+LBD.scale||100;
@@ -180,7 +180,7 @@ if(CV){
 agent.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&target<.98){e.preventDefault();openRes()}});
 let hovering=null,amb=-1;
 function play(t){
-  if(!t.video){const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.src=`immersive/assets/clips/${t.id}.mp4`;v.addEventListener('playing',()=>t.el.classList.add('play'));t.inner.appendChild(v);t.video=v}
+  if(!t.video){const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.src=`/agentco/immersive/assets/clips/${t.id}.mp4`;v.addEventListener('playing',()=>t.el.classList.add('play'));t.inner.appendChild(v);t.video=v}
   const pr=t.video.play();if(pr)pr.catch(()=>{});
 }
 function stop(t){if(t.video){t.video.pause();t.el.classList.remove('play')}}
