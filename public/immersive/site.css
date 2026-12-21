@@ -115,30 +115,6 @@ a{color:inherit}
 [data-r]{opacity:0;transform:translateY(22px);filter:blur(3px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .5s;transition-delay:calc(var(--d,0)*90ms)}
 [data-r].in{opacity:1;transform:none;filter:none}
 
-/* seats flip to agents (seats.js) */
-#seats{padding-top:0;padding-bottom:0}
-#seats .track{position:relative;height:200vh}
-#seats .stage{position:sticky;top:0;height:100vh;min-height:560px;box-sizing:border-box;padding-top:64px;display:flex;flex-direction:column;justify-content:center}
-#seats .h2{max-width:13em}
-#seats .lede{max-width:30em}
-#floor{--d:clamp(28px,3.5vw,50px);display:flex;flex-wrap:wrap;align-items:flex-end;gap:clamp(16px,2.4vw,36px) clamp(20px,3vw,46px);margin-top:clamp(26px,5vh,56px)}
-.pod{display:flex;flex-direction:column;gap:10px}
-.pod .mono{color:var(--soft);font-size:clamp(11px,.9vw,13px)}
-.pod .desks{display:grid;grid-template-rows:repeat(2,var(--d));grid-auto-flow:column;grid-auto-columns:var(--d);gap:4px}
-.pod.one .desks{grid-template-rows:var(--d)}
-/* Engineering, the widest team, is 10 desks across: shrink desks so it fits a 320 px phone */
-@media (max-width:400px){#floor{--d:min(28px,calc((100vw - 2*var(--m) - 36px)/10))}}
-.desk{position:relative;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:border-color .5s,background-color .5s}
-.desk b{font:400 calc(var(--d)*.26)/1 var(--sans);letter-spacing:.02em;color:var(--soft);transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .45s}
-.desk .tri{--s:calc(var(--d)*.34);position:absolute;left:50%;top:50%;margin:calc(var(--s)*-.75) 0 0 calc(var(--s)*-.5);color:var(--acc);opacity:0;transform:scale(.3);transition:opacity .4s,transform .55s cubic-bezier(.2,.7,.2,1)}
-.desk.ag{border-color:var(--acc);background-color:rgba(25,58,41,.06)}
-.desk.ag .tri{opacity:1;transform:none}
-.desk.ag b{transform:translateY(calc(var(--d)*.3)) scale(.62);color:var(--acc)}
-.seats-foot{display:flex;align-items:baseline;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;margin-top:clamp(22px,4vh,44px);min-height:2.2em}
-#seats .cap{color:var(--soft);margin:0}
-#seats.still .track{height:auto}#seats.still .stage{position:static;height:auto;min-height:0;padding:clamp(90px,14vh,170px) 0}
-@media (prefers-reduced-motion:reduce){.desk,.desk b,.desk .tri{transition:none}}
-
 /* claim */
 #claim{padding-top:clamp(90px,14vh,150px);padding-bottom:clamp(110px,18vh,200px)}
 #claim h2{font-size:clamp(38px,6.4vw,104px);line-height:.98;max-width:none}
@@ -280,7 +256,7 @@ footer{padding:26px var(--m) 30px;display:flex;justify-content:space-between;gap
 .r i.lg{font-style:normal;font-family:var(--sans);font-size:.6em;width:1.92em;height:1.92em;letter-spacing:0;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(244,242,236,.45);color:rgba(244,242,236,.8)}
 
 /* one day: the Security Cam (assets/cam, the camviz team's component), re-tokened for this page */
-#day{padding-top:0}
+
 .cam{margin:clamp(34px,4.5vw,64px) 0 0}
 /* the Cam's tokens: --slate is its ground, --cream and --c its ink; floor.js reads --c and --body for its canvases */
 .cam .cam-floor{--slate:#fff;--cream:#000;--slate-hover:var(--tint);--well:var(--tint);--c:0 0 0;--display:var(--sans);--body:var(--sans);--ease:cubic-bezier(.2,.7,.2,1)}
@@ -406,7 +382,7 @@ svg.lg{fill:currentColor}
 #head .ctas .btn.solid:hover{color:#fff;border-color:var(--acc)}
 #head .ctas .btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #head.gone .ctas .btn{pointer-events:none}
-@media (max-width:640px){#head .ctas{gap:10px}#head .ctas .btn{padding:12px 18px;font-size:15px}}
+@media (max-width:640px){#head .ctas{gap:8px}#head .ctas .btn{padding:12px 16px;font-size:15px;gap:8px}}
 @media (prefers-reduced-motion:reduce){#head .ctas{animation:none;opacity:1}}
 
 /* the film viewer */
@@ -419,3 +395,4 @@ svg.lg{fill:currentColor}
 #film .x{position:absolute;right:0;top:-52px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
 #film .x:hover,#film .x:focus-visible{background:#fff;color:#000;outline:none}
 html.film-open{overflow:hidden}
+#head .ctas .btn .play{position:relative;flex:none;margin-left:-2px}

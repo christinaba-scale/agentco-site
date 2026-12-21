@@ -356,8 +356,8 @@ const navB=$$('#bar nav button'),prog=$('#prog');
 let navY=scrollY;const bar=$('#bar');
 function navTick(){
   bar.classList.toggle('lite',scrollY>=track.offsetTop+track.offsetHeight-64);
-  const y=scrollY+innerHeight*.4,c=$('#company'),t=$('#task'),cl=$('#close'),dy=$('#day');
-  const on=y>=cl.offsetTop?'':y>=t.offsetTop?'task':y>=c.offsetTop?'company':y>=dy.offsetTop?'day':(target>.6&&y<($('#seats')||$('#claim')).offsetTop+innerHeight*.4)?'results':'';
+  const y=scrollY+innerHeight*.4,top=q=>$(q).offsetTop;
+  const on=y>=top('#close')?'':y>=top('#day')?'day':y>=top('#company')?'company':y>=top('#task')?'task':y>=top('#claim')?'':target>.6?'results':'';
   navB.forEach(b=>b.classList.toggle('on',b.dataset.go===on));
   prog.style.transform=`scaleX(${clamp(scrollY/(document.documentElement.scrollHeight-innerHeight)).toFixed(4)})`;
 }

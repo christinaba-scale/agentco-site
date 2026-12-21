@@ -12,12 +12,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/agentco/assets/cam/floor.css?v=20261221-7">
-<link rel="stylesheet" href="/agentco/assets/css/viz.css?v=20261221-7">
-<link rel="stylesheet" href="/agentco/assets/css/viz-timeline.css?v=20261221-7">
-<link rel="stylesheet" href="/agentco/assets/css/viz-task-v3.css?v=20261221-7">
-<link rel="stylesheet" href="/agentco/immersive/restyle.css?v=20261221-7">
-<link rel="stylesheet" href="/agentco/immersive/site.css?v=20261221-7">
+<link rel="stylesheet" href="/agentco/assets/cam/floor.css?v=20261221-8">
+<link rel="stylesheet" href="/agentco/assets/css/viz.css?v=20261221-8">
+<link rel="stylesheet" href="/agentco/assets/css/viz-timeline.css?v=20261221-8">
+<link rel="stylesheet" href="/agentco/assets/css/viz-task-v3.css?v=20261221-8">
+<link rel="stylesheet" href="/agentco/immersive/restyle.css?v=20261221-8">
+<link rel="stylesheet" href="/agentco/immersive/site.css?v=20261221-8">
 </head>
 <body>
 <div id="prog"></div>
@@ -25,9 +25,9 @@
  <picture><source media="(max-width:640px)" srcset="/agentco/assets/brand/scale-labs-mark-white.svg"><img src="/agentco/immersive/assets/brand/scale_labs_white.png" alt="Scale Labs"></picture>
  <nav aria-label="Sections">
   <button class="mono" data-go="results">Leaderboard</button>
-  <button class="mono" data-go="day">One day</button>
-  <button class="mono" data-go="company">The company</button>
   <button class="mono" data-go="task">Two tasks</button>
+  <button class="mono" data-go="company">The company</button>
+  <button class="mono" data-go="day">One day</button>
   <a class="mono" href="/agentco/universe">Universe</a>
  </nav>
 </header>
@@ -41,7 +41,7 @@
    <h1 id="h1"><span class="nw">Would you hire</span> <span class="nw">this agent?</span></h1>
    <p>Benchmarking agents on real world enterprise workflows.</p>
    <div class="ctas">
-    <button class="btn solid" id="filmBtn" aria-haspopup="dialog" aria-controls="film"><span>Watch the film</span></button>
+    <button class="btn solid" id="filmBtn" aria-haspopup="dialog" aria-controls="film"><svg class="play" viewBox="0 0 12 14" width="11" height="13" aria-hidden="true"><path d="M1 1.2v11.6a.8.8 0 0 0 1.2.7l9.4-5.8a.8.8 0 0 0 0-1.4L2.2.5A.8.8 0 0 0 1 1.2z" fill="currentColor"/></svg><span>Watch the film</span></button>
     <a class="btn" id="tasksBtn" href="#task"><span>View sample tasks</span></a>
    </div>
    <p class="from">Real enterprise RL from <a href="https://labs.scale.com/"><img src="/agentco/assets/brand/scale-logo-white.svg" width="77" height="15" alt="Scale Labs"></a></p>
@@ -74,22 +74,7 @@
  </div>
 </section>
 
-<!-- Seats flip to agents: everyone who worked at the company, one desk each, by team; the desks turn into agents as the section scrolls (seats.js) -->
-<section class="sec" id="seats">
- <div class="track">
-  <div class="stage">
-   <div class="wrap">
-    <p class="eyebrow mono"><i class="tri"></i>The agentic enterprise</p>
-    <h2 class="h2">Seat by seat, companies are going agentic.</h2>
-    <p class="lede">Everyone who worked at the company, one seat each, by team. In every task, an agent takes one of these seats.</p>
-    <div id="floor" role="img" aria-label="Everyone who worked at the company, one desk each, grouped by team. As the page scrolls, every desk turns into an agent."></div>
-    <div class="seats-foot"><p class="cap mono" aria-hidden="true">People in every seat</p></div>
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="sec" id="claim">
+<section class="sec cream" id="claim">
  <div class="wrap">
   <h2 id="claimH"><span class="cl">Agents are now deployed</span><span class="cl">in 41% of real companies.</span><span class="cl lit">They’re tested in fake ones.</span></h2>
   <p class="src mono" data-r>From a Dec 2026 EY survey</p>
@@ -103,22 +88,19 @@
  </div>
 </section>
 
-<section class="sec" id="day">
+<section class="sec task-v3" id="task">
  <div class="wrap">
-  <p class="eyebrow mono" data-r><i class="tri"></i>One day</p>
-  <h2 class="h2" data-r>Real work is messy.</h2>
-  <p class="lede" data-r style="--d:1">One day at the company, replayed. Every square is a real message, ticket or commit. Agents have to find their task inside all of this.</p>
-  <figure class="cam" data-r style="--d:2">
-   <div class="cz-cam" role="region" aria-label="One real day at the company, replayed"></div>
-  </figure>
-  <p class="camnote mono" data-r>Names and companies are pseudonymised</p>
+  <p class="eyebrow mono" data-r><i class="tri"></i>Sample tasks</p>
+  <h2 class="h2" data-r>Real requests against the company’s records</h2>
+  <p class="lede" data-r style="--d:1"><span class="draft">One is a single request; the other runs a whole afternoon, about sixty turns in nine milestones.</span> Each task is told in five chapters: what was asked, where the answer hid, what the agent did, what it handed in and how it was graded.</p>
  </div>
+ <div id="t3Mount"></div>
 </section>
 
 <section class="sec cream" id="company">
  <div class="wrap">
-  <p class="eyebrow mono" data-r><i class="tri"></i>The company</p>
-  <h2 class="h2" data-r>A company, frozen in time.</h2>
+  <p class="eyebrow mono" data-r><i class="tri"></i>Data background</p>
+  <h2 class="h2" data-r>The company</h2>
   <p class="lede" data-r style="--d:1">A real company’s workspace across 90 months, with consistent fake identities throughout. It began with tradespeople, became a charge-card company, shut down in April 2024 and was rebuilt as an AI co-pilot for finance teams. We drop the agent into five pivotal timeslices. It has all the access, visibility, records and tools of an actual employee at that time.</p>
   <div id="stats" hidden>
    <div><span class="mono" id="recLab">Records the agent can see</span><b id="nRec">0</b></div>
@@ -139,24 +121,22 @@
  </div>
 </section>
 
-<section class="sec task-v3" id="task">
+<section class="sec" id="day">
  <div class="wrap">
-  <p class="eyebrow mono" data-r><i class="tri"></i>Two tasks, start to finish</p>
-  <h2 class="h2" data-r>Real requests, the company’s own records, two runs each.</h2>
-  <p class="lede" data-r style="--d:1"><span class="draft">One is a single request; the other runs a whole afternoon, about sixty turns in nine milestones.</span> Each task is told in five chapters: what was asked, where the answer hid, what the agent did, what it handed in and how it was graded.</p>
- </div>
- <div id="t3Mount"></div>
- <div class="t3-notes">
-  <p>[todo] Sample records; data/legal clearance pending.</p>
-  <p>[todo] Questions, tags and summaries are draft copy.</p>
-  <p>[todo] In the long task, the company’s investors, lenders, banks, counsel, insurers and customers carry invented names on this page; widely used tools (Carta, Stripe, DocuSign) keep theirs. Data/legal to confirm before launch.</p>
+  <p class="eyebrow mono" data-r><i class="tri"></i>One day</p>
+  <h2 class="h2" data-r>Real work is messy</h2>
+  <p class="lede" data-r style="--d:1">One day at the company, replayed. Every square is a real message, ticket or commit. Agents have to find their task inside all of this.</p>
+  <figure class="cam" data-r style="--d:2">
+   <div class="cz-cam" role="region" aria-label="One real day at the company, replayed"></div>
+  </figure>
+  <p class="camnote mono" data-r>Names and companies are pseudonymised</p>
  </div>
 </section>
 
 <section class="sec" id="close">
  <div class="wrap">
   <p class="eyebrow mono" data-r><i class="tri"></i>Benchmarking agents on real world enterprise workflows</p>
-  <h2 id="closeH">Would you hire this agent?</h2>
+  <h2 id="closeH">Would you trust this agent?</h2>
   <p class="lede" data-r style="--d:6">On Betty’s notes, the better run met 25 of 27 checks and still did not pass.</p>
   <div class="row" data-r style="--d:8">
    <button class="btn solid" data-go="results"><span>See the leaderboard</span></button>
@@ -182,21 +162,20 @@
  </div>
 </dialog>
 <footer class="mono"><span>Every person and company shown is simulated.</span><span>© 2026 Scale AI</span></footer>
-<script src="/agentco/assets/data/leaderboard.js?v=20261221-7"></script>
-<script src="/agentco/assets/data/cost.js?v=20261221-7"></script>
-<script src="/agentco/assets/py9/data.js?v=20261221-7"></script>
-<script src="/agentco/assets/py9/core.js?v=20261221-7"></script>
-<script src="/agentco/assets/py9/app-icons.js?v=20261221-7"></script>
-<script src="/agentco/assets/py9/timeline.js?v=20261221-7"></script>
-<script src="/agentco/immersive/viz-timeline.js?v=20261221-7"></script>
-<script src="/agentco/assets/data/task-runs.js?v=20261221-7"></script>
-<script src="/agentco/assets/js/viz-task-v3.js?v=20261221-7"></script>
-<script src="/agentco/assets/cam/cam.js?v=20261221-7"></script>
-<script src="/agentco/assets/cam/meetings.js?v=20261221-7"></script>
-<script src="/agentco/assets/cam/floor.js?v=20261221-7"></script>
-<script src="/agentco/immersive/logos.js?v=20261221-7"></script>
-<script src="/agentco/immersive/cost.js?v=20261221-7"></script>
-<script src="/agentco/immersive/site.js?v=20261221-7"></script>
-<script src="/agentco/immersive/seats.js?v=20261221-7"></script>
+<script src="/agentco/assets/data/leaderboard.js?v=20261221-8"></script>
+<script src="/agentco/assets/data/cost.js?v=20261221-8"></script>
+<script src="/agentco/assets/py9/data.js?v=20261221-8"></script>
+<script src="/agentco/assets/py9/core.js?v=20261221-8"></script>
+<script src="/agentco/assets/py9/app-icons.js?v=20261221-8"></script>
+<script src="/agentco/assets/py9/timeline.js?v=20261221-8"></script>
+<script src="/agentco/immersive/viz-timeline.js?v=20261221-8"></script>
+<script src="/agentco/assets/data/task-runs.js?v=20261221-8"></script>
+<script src="/agentco/assets/js/viz-task-v3.js?v=20261221-8"></script>
+<script src="/agentco/assets/cam/cam.js?v=20261221-8"></script>
+<script src="/agentco/assets/cam/meetings.js?v=20261221-8"></script>
+<script src="/agentco/assets/cam/floor.js?v=20261221-8"></script>
+<script src="/agentco/immersive/logos.js?v=20261221-8"></script>
+<script src="/agentco/immersive/cost.js?v=20261221-8"></script>
+<script src="/agentco/immersive/site.js?v=20261221-8"></script>
 </body>
 </html>
