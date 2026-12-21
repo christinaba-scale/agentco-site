@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reduce raw hub pulls into assets/data/task-runs.js (window.PY9_TASKRUNS).
+"""Reduce raw hub pulls into public/assets/data/task-runs.js (window.PY9_TASKRUNS).
 
 Usage: python3 tools/build-task-runs.py [raw-dir]
 raw-dir holds one folder per task (betty-10dlc/, closing-diligence/): either full AgentEnvHub exports or
@@ -11,7 +11,7 @@ import json, re, sys, glob, os
 from datetime import datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'assets', 'data', 'task-runs.js')
+OUT = os.path.join(ROOT, 'public', 'assets', 'data', 'task-runs.js')
 RAW = os.path.join(ROOT, 'data', 'task-raw')
 MAX_STEPS = 40
 

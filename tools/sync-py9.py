@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy the PY9 landing components from ~/knowledge-base/py9/landing/ into assets/py9/.
+"""Copy the PY9 landing components from ~/knowledge-base/py9/landing/ into public/assets/py9/.
 
 The site-iteration agent owns them; the benchmark page mounts them in its own sections (assets/js/viz-*.js)
 with its own styles (assets/css/viz*.css). Run this after they ship a change, then check the page.
@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = Path(sys.argv[1]).expanduser() if len(sys.argv) > 1 else Path.home() / "knowledge-base" / "py9" / "landing"
-OUT = ROOT / "assets" / "py9"
+OUT = ROOT / "public" / "assets" / "py9"
 
 # Load order on the page: data, core, app-icons, then components. records needs task; stories needs records
 # and task. The timeline needs only core, so drawer stays out.

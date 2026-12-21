@@ -12,3 +12,10 @@ scratch/
 
 # Python bytecode from tools/
 __pycache__/
+
+# Next.js and Vercel
+node_modules/
+.next/
+out/
+.vercel
+next-env.d.ts

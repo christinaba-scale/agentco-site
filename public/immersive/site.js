@@ -32,7 +32,7 @@ const TILES=[
   ['a10','Agent',1],['a16','Agent',1],['a12','Agent',1],['a17','Agent',1],['a11','Agent',1],
   ['a15','Agent',1],['a18','Agent',1],['a01','Agent',1],['a05','Agent',1]];
 const N=TILES.length, FIRST_AGENT=TILES.findIndex(t=>t[2]);
-const poster=id=>`immersive/assets/posters/${id}.${id[0]==='s'?'webp':'jpg'}`;
+const poster=id=>`/agentco/immersive/assets/posters/${id}.${id[0]==='s'?'webp':'jpg'}`;
 // rows come from the repo's assets/data/leaderboard.js: its first metric ranks the rows and is the solid bar,
 // its second (pass@3) the faint bar behind it and the last column; `scale` is the score at the end of the track
 const LBD=window.LEADERBOARD||{rows:[]},LBMS=(LBD.metrics&&LBD.metrics.length?LBD.metrics:['pass@1']).slice(0,2),LBM=LBMS[0],LB2=LBMS[1],LBX=+LBD.scale||100;
@@ -121,7 +121,9 @@ function draw(p,q,force){
   cue.style.opacity=(1-clamp(p/.08)).toFixed(3);
   years.style.opacity=clamp((p-.7)/.2).toFixed(3);
   const e=ease(clamp((p-.04)/.76));
-  agent.style.transform=`translate3d(${lerp(A0.x,A1.x,e).toFixed(2)}px,${lerp(A0.y,A1.y,e).toFixed(2)}px,0)`;
+  // at rest (e = 0 or 1) on whole pixels, so the leaderboard's text is sharp; in between, smooth sub-pixel motion
+  const ax=lerp(A0.x,A1.x,e),ay=lerp(A0.y,A1.y,e),rest=e<=0||e>=1;
+  agent.style.transform=`translate3d(${rest?Math.round(ax):ax.toFixed(2)}px,${rest?Math.round(ay):ay.toFixed(2)}px,0)`;
   // s: how far the leaderboard has scrolled away under its own top edge (the panel shortens from below as it goes)
   const s=CV?D2*ease(clamp(q/.75)):0,ah=lerp(A0.h,A1.h,e);
   const aw=lerp(A0.w,A1.w,e);res.style.transform=`translate3d(0,${(-s).toFixed(1)}px,0) scale(${(aw/A1.w).toFixed(4)})`;
@@ -141,7 +143,8 @@ function draw(p,q,force){
   const o=p>.9;if(o!==openState){openState=o;agent.classList.toggle('open',o)}
   if(CV){
     agent.style.opacity=clamp((ah-s)/48).toFixed(3);
-    cost.style.transform=`translate3d(${A1.x.toFixed(2)}px,${(A1.y+D2-s).toFixed(2)}px,0)`;
+    // whole pixels only: the panel is its own layer, and a fractional offset blurs every line and letter in it
+    cost.style.transform=`translate3d(${Math.round(A1.x)}px,${Math.round(A1.y+D2-s)}px,0)`;
     cost.style.opacity=clamp((p-.86)/.14).toFixed(3);
     cost.style.setProperty('--in',clamp(q/.12).toFixed(3));
     const on=q>.5;if(on!==costOn){costOn=on;cost.classList.toggle('on',on);if(costIn)costIn.inert=!on}
@@ -180,7 +183,7 @@ if(CV){
 agent.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&target<.98){e.preventDefault();openRes()}});
 let hovering=null,amb=-1;
 function play(t){
-  if(!t.video){const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.src=`immersive/assets/clips/${t.id}.mp4`;v.addEventListener('playing',()=>t.el.classList.add('play'));t.inner.appendChild(v);t.video=v}
+  if(!t.video){const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.src=`/agentco/immersive/assets/clips/${t.id}.mp4`;v.addEventListener('playing',()=>t.el.classList.add('play'));t.inner.appendChild(v);t.video=v}
   const pr=t.video.play();if(pr)pr.catch(()=>{});
 }
 function stop(t){if(t.video){t.video.pause();t.el.classList.remove('play')}}

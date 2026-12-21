@@ -6,4 +6,4 @@ The viewer's data and scripts, split out unchanged on 2026-12-14 from Christina'
 - trail.js      window.PY9_TRAILS, the storyline excerpts
 - app.js        everything else on the page
 
-index.html is the restyled page that loads them. Font and logo paths point to ../assets/.
+site/universe/index.html (at the repo root, outside public/) is the restyled page that loads them. Its script, font and logo paths are written out from /agentco/ (CLAUDE.md, "Next.js wrapper").

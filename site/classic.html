@@ -13,21 +13,21 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Enterprise Atlas — Agentic Co.">
 <meta property="og:description" content="Benchmarking agents on real world enterprise workflows.">
-<meta property="og:image" content="assets/img/share-card.png">
+<meta property="og:image" content="/agentco/assets/img/share-card.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/agentco/assets/brand/favicon.svg" type="image/svg+xml">
 <!-- FONTS: the three families the Figma frame uses, loaded from Google Fonts. Before launch, self-host them in assets/fonts/ and drop these three lines. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/scale.css?v=20261218-1"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
-<link rel="stylesheet" href="assets/css/site.css?v=20261218-1">
-<link rel="stylesheet" href="assets/cam/floor.css?v=20261218-1">
-<link rel="stylesheet" href="assets/css/viz.css?v=20261218-1"><!-- shared layer for the PY9 components in assets/py9/ -->
+<link rel="stylesheet" href="/agentco/assets/css/scale.css?v=20261218-1"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
+<link rel="stylesheet" href="/agentco/assets/css/site.css?v=20261218-1">
+<link rel="stylesheet" href="/agentco/assets/cam/floor.css?v=20261218-1">
+<link rel="stylesheet" href="/agentco/assets/css/viz.css?v=20261218-1"><!-- shared layer for the PY9 components in assets/py9/ -->
 <!-- VIZ: timeline (CSS) -->
-<link rel="stylesheet" href="assets/css/viz-timeline.css?v=20261218-1">
+<link rel="stylesheet" href="/agentco/assets/css/viz-timeline.css?v=20261218-1">
 <!-- the example task (#task): the storybook, v3 -->
-<link rel="stylesheet" href="assets/css/viz-task-v3.css?v=20261218-1">
+<link rel="stylesheet" href="/agentco/assets/css/viz-task-v3.css?v=20261218-1">
 <script>
   document.documentElement.classList.add('js');
   // ?still in the URL: every animation in its finished state, for screenshots (scale.css, site.js, viz-task-v3.js).
@@ -49,7 +49,7 @@
     <a href="#findings">Results</a>
     <a class="ext" href="#">Paper</a><!-- TODO: paper URL -->
     <a href="#task">Tasks</a>
-    <a href="universe/index.html">Universe</a><!-- not in Figma: Christina, 2026-12-14 -->
+    <a href="/agentco/universe">Universe</a><!-- not in Figma: Christina, 2026-12-14 -->
   </nav>
 </header>
 
@@ -59,11 +59,11 @@
 <section class="hero" id="top">
   <div class="hero-bg" aria-hidden="true">
     <!-- The photo from the Figma frame, resized to 2560 px wide. Shown with reduced motion, or if the load-in video can't play. -->
-    <img src="assets/img/hero.jpg" alt="">
+    <img src="/agentco/assets/img/hero.jpg" alt="">
     <!-- Load-in motion (Christina's ent_atlas_video.mp4: sound track removed, upscaled to 1920×1080 and sharpened): plays once on load and stops on its last frame.
          The title and lines fade in as the video brightens to the photo. site.js section 6. -->
     <video class="hero-intro" autoplay muted playsinline preload="auto" disablepictureinpicture>
-      <source src="assets/video/hero-intro.mp4" type="video/mp4">
+      <source src="/agentco/assets/video/hero-intro.mp4" type="video/mp4">
     </video>
   </div>
   <h1 class="hero-title">Enterprise Atlas <span>Agentic Co.</span></h1>
@@ -72,7 +72,7 @@
       <p class="voice">Would you hire this agent?</p>
       <p class="voice">Benchmarking agents on real world enterprise workflows.</p>
     </div>
-    <p class="hero-from">Real enterprise RL from <a href="https://labs.scale.com/"><img src="assets/brand/scale-logo-white.svg" width="77" height="15" alt="Scale Labs"></a></p>
+    <p class="hero-from">Real enterprise RL from <a href="https://labs.scale.com/"><img src="/agentco/assets/brand/scale-logo-white.svg" width="77" height="15" alt="Scale Labs"></a></p>
   </div>
 </section>
 
@@ -93,8 +93,8 @@
       <div class="pin-slot">
         <div class="pin-card">
           <!-- The clip in Figma's "enterprise 1" layer: 1280×720, 10 s, H.264. The poster is its first frame. -->
-          <video autoplay loop muted playsinline preload="metadata" poster="assets/video/enterprise-poster.jpg">
-            <source src="assets/video/enterprise.mp4" type="video/mp4">
+          <video autoplay loop muted playsinline preload="metadata" poster="/agentco/assets/video/enterprise-poster.jpg">
+            <source src="/agentco/assets/video/enterprise.mp4" type="video/mp4">
           </video>
         </div>
       </div>
@@ -141,8 +141,8 @@
 
 <!-- ============================================================ THE BAND (Figma's "Image breaker section"): the universe still, full width. Clicks through to the viewer. -->
 <!-- SLOT universe-still: a still (or short loop) of the viewer's ridgeline. -->
-<a class="slot band" href="universe/index.html#world" aria-label="Explore the universe">
-  <img src="assets/img/universe-still.webp" alt="Ridgeline of records per person per month in the universe" loading="lazy" onerror="slotEmpty(this)">
+<a class="slot band" href="/agentco/universe#world" aria-label="Explore the universe">
+  <img src="/agentco/assets/img/universe-still.webp" alt="Ridgeline of records per person per month in the universe" loading="lazy" onerror="slotEmpty(this)">
   <span class="slot-l"><b>Universe still</b><span>assets/img/universe-still.webp</span><span>1280:625 (about 2:1) · 2560×1250 · screenshot of universe/#world</span></span>
 </a>
 
@@ -205,7 +205,7 @@
           <div><span class="small dim">03</span><h3 class="h3 draft">[Graded against what.]</h3><p class="draft">[How grading works: rubric, checks, judges.]</p></div>
         </div>
         <div class="uni-cta reveal">
-          <a class="btn light" href="universe/index.html">Explore the universe</a>
+          <a class="btn light" href="/agentco/universe">Explore the universe</a>
         </div>
       </div>
     </div>
@@ -246,7 +246,7 @@
             <div>
               <!-- SLOT fig-1 -->
               <figure class="slot" style="aspect-ratio: 16/9">
-                <img class="contain" src="assets/img/fig-1.svg" alt="[Figure 1 description]" loading="lazy" onerror="slotEmpty(this)">
+                <img class="contain" src="/agentco/assets/img/fig-1.svg" alt="[Figure 1 description]" loading="lazy" onerror="slotEmpty(this)">
                 <figcaption class="slot-l"><b>Figure 1</b><span>assets/img/fig-1.svg</span><span>16:9 · chart in tints of one colour</span></figcaption>
               </figure>
               <p class="fig-cap small dim draft">Figure 1. [Caption.]</p>
@@ -261,7 +261,7 @@
             <div>
               <!-- SLOT fig-2 -->
               <figure class="slot" style="aspect-ratio: 16/9">
-                <img class="contain" src="assets/img/fig-2.svg" alt="[Figure 2 description]" loading="lazy" onerror="slotEmpty(this)">
+                <img class="contain" src="/agentco/assets/img/fig-2.svg" alt="[Figure 2 description]" loading="lazy" onerror="slotEmpty(this)">
                 <figcaption class="slot-l"><b>Figure 2</b><span>assets/img/fig-2.svg</span><span>16:9 · chart in tints of one colour</span></figcaption>
               </figure>
               <p class="fig-cap small dim draft">Figure 2. [Caption.]</p>
@@ -276,7 +276,7 @@
             <div>
               <!-- SLOT fig-3 -->
               <figure class="slot" style="aspect-ratio: 16/9">
-                <img class="contain" src="assets/img/fig-3.svg" alt="[Figure 3 description]" loading="lazy" onerror="slotEmpty(this)">
+                <img class="contain" src="/agentco/assets/img/fig-3.svg" alt="[Figure 3 description]" loading="lazy" onerror="slotEmpty(this)">
                 <figcaption class="slot-l"><b>Figure 3</b><span>assets/img/fig-3.svg</span><span>16:9 · chart in tints of one colour</span></figcaption>
               </figure>
               <p class="fig-cap small dim draft">Figure 3. [Caption.]</p>
@@ -300,9 +300,9 @@
           <div><span class="idx small dim">01</span><h3 class="h3 draft">[Finding, stated as a sentence.]</h3><p class="draft">[Two or three sentences of evidence.]</p></div>
           <!-- SLOT finding-1 (optional) -->
           <figure class="slot" style="aspect-ratio: 4/3">
-            <video autoplay muted loop playsinline preload="none" poster="assets/video/finding-1-poster.jpg">
-              <source src="assets/video/finding-1.webm" type="video/webm">
-              <source src="assets/video/finding-1.mp4" type="video/mp4" onerror="slotEmpty(this)">
+            <video autoplay muted loop playsinline preload="none" poster="/agentco/assets/video/finding-1-poster.jpg">
+              <source src="/agentco/assets/video/finding-1.webm" type="video/webm">
+              <source src="/agentco/assets/video/finding-1.mp4" type="video/mp4" onerror="slotEmpty(this)">
             </video>
             <figcaption class="slot-l"><b>Finding 1 loop</b><span>assets/video/finding-1.webm + .mp4</span><span>4:3 · ≤6 s · ≤2 MB · optional</span></figcaption>
           </figure>
@@ -311,9 +311,9 @@
           <div><span class="idx small dim">02</span><h3 class="h3 draft">[Finding, stated as a sentence.]</h3><p class="draft">[Two or three sentences of evidence.]</p></div>
           <!-- SLOT finding-2 (optional) -->
           <figure class="slot" style="aspect-ratio: 4/3">
-            <video autoplay muted loop playsinline preload="none" poster="assets/video/finding-2-poster.jpg">
-              <source src="assets/video/finding-2.webm" type="video/webm">
-              <source src="assets/video/finding-2.mp4" type="video/mp4" onerror="slotEmpty(this)">
+            <video autoplay muted loop playsinline preload="none" poster="/agentco/assets/video/finding-2-poster.jpg">
+              <source src="/agentco/assets/video/finding-2.webm" type="video/webm">
+              <source src="/agentco/assets/video/finding-2.mp4" type="video/mp4" onerror="slotEmpty(this)">
             </video>
             <figcaption class="slot-l"><b>Finding 2 loop</b><span>assets/video/finding-2.webm + .mp4</span><span>4:3 · ≤6 s · ≤2 MB · optional</span></figcaption>
           </figure>
@@ -322,9 +322,9 @@
           <div><span class="idx small dim">03</span><h3 class="h3 draft">[Finding, stated as a sentence.]</h3><p class="draft">[Two or three sentences of evidence.]</p></div>
           <!-- SLOT finding-3 (optional) -->
           <figure class="slot" style="aspect-ratio: 4/3">
-            <video autoplay muted loop playsinline preload="none" poster="assets/video/finding-3-poster.jpg">
-              <source src="assets/video/finding-3.webm" type="video/webm">
-              <source src="assets/video/finding-3.mp4" type="video/mp4" onerror="slotEmpty(this)">
+            <video autoplay muted loop playsinline preload="none" poster="/agentco/assets/video/finding-3-poster.jpg">
+              <source src="/agentco/assets/video/finding-3.webm" type="video/webm">
+              <source src="/agentco/assets/video/finding-3.mp4" type="video/mp4" onerror="slotEmpty(this)">
             </video>
             <figcaption class="slot-l"><b>Finding 3 loop</b><span>assets/video/finding-3.webm + .mp4</span><span>4:3 · ≤6 s · ≤2 MB · optional</span></figcaption>
           </figure>
@@ -350,7 +350,7 @@
         <nav class="ft-links" aria-label="Links">
           <a href="#">Paper</a>
           <a href="#">Blog</a>
-          <a href="universe/index.html">Universe</a>
+          <a href="/agentco/universe">Universe</a>
           <a href="mailto:[contact]">Contact</a>
         </nav>
       </div>
@@ -367,20 +367,20 @@
 
 <!-- PY9 data and component core (assets/py9/, copied by tools/sync-py9.py). data.js sets window.PY9 (#tests numbers, site.js section 8);
      core.js sets window.PY9C; app-icons.js sets PY9C.ICONS for both the components and the Cam: the Cam uses these shared icons. -->
-<script src="assets/py9/data.js?v=20261218-1"></script>
-<script src="assets/py9/core.js?v=20261218-1"></script>
-<script src="assets/py9/app-icons.js?v=20261218-1"></script>
+<script src="/agentco/assets/py9/data.js?v=20261218-1"></script>
+<script src="/agentco/assets/py9/core.js?v=20261218-1"></script>
+<script src="/agentco/assets/py9/app-icons.js?v=20261218-1"></script>
 <!-- VIZ: timeline (JS) -->
-<script src="assets/py9/timeline.js?v=20261218-1"></script>
-<script src="assets/js/viz-timeline.js?v=20261218-1"></script>
+<script src="/agentco/assets/py9/timeline.js?v=20261218-1"></script>
+<script src="/agentco/assets/js/viz-timeline.js?v=20261218-1"></script>
 <!-- the example task: its data (window.PY9_TASKRUNS, built by tools/build-task-runs.py), then the section -->
-<script src="assets/data/task-runs.js?v=20261218-1"></script>
-<script src="assets/js/viz-task-v3.js?v=20261218-1"></script>
+<script src="/agentco/assets/data/task-runs.js?v=20261218-1"></script>
+<script src="/agentco/assets/js/viz-task-v3.js?v=20261218-1"></script>
 <!-- the Security Cam: data, meetings, then the component -->
-<script src="assets/cam/cam.js?v=20261218-1"></script>
-<script src="assets/cam/meetings.js?v=20261218-1"></script>
-<script src="assets/cam/floor.js?v=20261218-1"></script>
-<script src="assets/data/leaderboard.js?v=20261218-1"></script>
-<script src="assets/js/site.js?v=20261218-1"></script>
+<script src="/agentco/assets/cam/cam.js?v=20261218-1"></script>
+<script src="/agentco/assets/cam/meetings.js?v=20261218-1"></script>
+<script src="/agentco/assets/cam/floor.js?v=20261218-1"></script>
+<script src="/agentco/assets/data/leaderboard.js?v=20261218-1"></script>
+<script src="/agentco/assets/js/site.js?v=20261218-1"></script>
 </body>
 </html>
