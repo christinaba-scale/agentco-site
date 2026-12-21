@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="/agentco/assets/brand/favicon/apple-touch-icon.png" sizes="180x180">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@400&display=swap" rel="stylesheet">
 <!-- Follows the Scale Labs brand (Corey, 17 Dec 2026): white ground, black ink, brand greys, Evergreen for pressed and primary, Inter 400/500.
      Charts use the Scale Labs data-viz palette (app.js). Layout and copy are the 17 Dec restyle's. -->
 <style>
@@ -23,6 +23,7 @@
   --ink-86: #212121; --ink-80: #212121; --ink-70: #575757; --ink-soft: #575757; --grey-60: #575757; --grey-80: #C7C7C7; --tint: #F2F2F2;
   --paper: var(--ground-2); --evergreen: var(--acc); --tan: var(--ground-3); --data: var(--ink);
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; --display: var(--sans); --mono: var(--sans);
+  --head-font: 'Inter Tight', var(--sans);  /* headings only (Corey, 21 Dec 2026); figures stay on --display */
   --code: ui-monospace, 'SF Mono', Menlo, monospace;
   --m: max(20px, 4vw); --max: 1320px; --wrap: min(var(--max), calc(100% - 2 * var(--m))); --nav: 64px;
   --ease: cubic-bezier(.2,.7,.2,1); --dur: 300ms;
@@ -449,6 +450,8 @@ body.lock { overflow: hidden; }
   .drawer .x { top: 16px; right: 16px; }
   .ft-top { flex-direction: column; align-items: flex-start; }
 }
+/* the face is already tight, so headings drop their tracking; last, so it beats each heading's font shorthand */
+.hero h1, .h2, .h3, .h5, .tr-tab b, .tr-head h3, .tp-t { font-family: var(--head-font); letter-spacing: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after, .btn, .scrim, .drawer, .rtip, #tip { transition: none !important; }
@@ -622,11 +625,11 @@ body.lock { overflow: hidden; }
 </aside>
 <div id="tip" role="tooltip"></div>
 
-<script src="/agentco/universe/data.js?v=20261221-8"></script>
-<script src="/agentco/assets/py9/app-icons.js?v=20261221-8"></script>
-<script src="/agentco/universe/ridgeline.js?v=20261221-8"></script>
-<script src="/agentco/universe/trail.js?v=20261221-8"></script>
-<script src="/agentco/universe/app.js?v=20261221-8"></script>
+<script src="/agentco/universe/data.js?v=20261221-9"></script>
+<script src="/agentco/assets/py9/app-icons.js?v=20261221-9"></script>
+<script src="/agentco/universe/ridgeline.js?v=20261221-9"></script>
+<script src="/agentco/universe/trail.js?v=20261221-9"></script>
+<script src="/agentco/universe/app.js?v=20261221-9"></script>
 <script>
 // The top bar shows a hairline while a grey section (#matrix, #inside) is under it.
 (() => { const nav = document.querySelector('.nav'), on = new Set()

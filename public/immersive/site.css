@@ -396,3 +396,7 @@ svg.lg{fill:currentColor}
 #film .x:hover,#film .x:focus-visible{background:#fff;color:#000;outline:none}
 html.film-open{overflow:hidden}
 #head .ctas .btn .play{position:relative;flex:none;margin-left:-2px}
+
+/* headings in Inter Tight, body in Inter (Corey, 21 Dec 2026); the face is already tight, so headings drop their tracking */
+:root{--head-font:'Inter Tight',var(--sans)}
+#head h1,#res h2,#cost h2,#claim h2,#claim .cols h3,#claim .cols .big,.h2,#close h2,#story h3,.tlv .tls-ch h3,#task .t3-task b,#task .t3-q{font-family:var(--head-font);letter-spacing:0}
