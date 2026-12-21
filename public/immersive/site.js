@@ -121,7 +121,9 @@ function draw(p,q,force){
   cue.style.opacity=(1-clamp(p/.08)).toFixed(3);
   years.style.opacity=clamp((p-.7)/.2).toFixed(3);
   const e=ease(clamp((p-.04)/.76));
-  agent.style.transform=`translate3d(${lerp(A0.x,A1.x,e).toFixed(2)}px,${lerp(A0.y,A1.y,e).toFixed(2)}px,0)`;
+  // at rest (e = 0 or 1) on whole pixels, so the leaderboard's text is sharp; in between, smooth sub-pixel motion
+  const ax=lerp(A0.x,A1.x,e),ay=lerp(A0.y,A1.y,e),rest=e<=0||e>=1;
+  agent.style.transform=`translate3d(${rest?Math.round(ax):ax.toFixed(2)}px,${rest?Math.round(ay):ay.toFixed(2)}px,0)`;
   // s: how far the leaderboard has scrolled away under its own top edge (the panel shortens from below as it goes)
   const s=CV?D2*ease(clamp(q/.75)):0,ah=lerp(A0.h,A1.h,e);
   const aw=lerp(A0.w,A1.w,e);res.style.transform=`translate3d(0,${(-s).toFixed(1)}px,0) scale(${(aw/A1.w).toFixed(4)})`;
@@ -141,7 +143,8 @@ function draw(p,q,force){
   const o=p>.9;if(o!==openState){openState=o;agent.classList.toggle('open',o)}
   if(CV){
     agent.style.opacity=clamp((ah-s)/48).toFixed(3);
-    cost.style.transform=`translate3d(${A1.x.toFixed(2)}px,${(A1.y+D2-s).toFixed(2)}px,0)`;
+    // whole pixels only: the panel is its own layer, and a fractional offset blurs every line and letter in it
+    cost.style.transform=`translate3d(${Math.round(A1.x)}px,${Math.round(A1.y+D2-s)}px,0)`;
     cost.style.opacity=clamp((p-.86)/.14).toFixed(3);
     cost.style.setProperty('--in',clamp(q/.12).toFixed(3));
     const on=q>.5;if(on!==costOn){costOn=on;cost.classList.toggle('on',on);if(costIn)costIn.inert=!on}

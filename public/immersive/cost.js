@@ -41,12 +41,22 @@ const api=window.COSTVIZ={pos:{},driven:false,onchange:null,chip:22,mark:13,layo
 let W=0,H=0,R=11,F=1,L=0,Ykey='pass',cur={},P=[];
 const frontier=list=>new Set(list.filter(a=>!list.some(b=>b!==a&&b.c<=a.c&&b.v>=a.v&&(b.c<a.c||b.v>a.v))).map(a=>a.k));
 
+/* the plot's box can fall between pixels on screen (the panel's padding and headline are fluid sizes, and the pinned
+   stage leaves from a fractional height): nudge it back onto whole pixels, or every grid line, number and the hover
+   box is drawn soft. Measured where it really is: on layout, on hover, and once scrolling stops */
+function snap(){
+  plot.style.translate='';
+  const pr=plot.getBoundingClientRect();if(!pr.width)return;
+  const nx=Math.round(pr.left)-pr.left,ny=Math.round(pr.top)-pr.top;
+  if(Math.abs(nx)>.01||Math.abs(ny)>.01)plot.style.translate=`${nx.toFixed(3)}px ${ny.toFixed(3)}px`;
+}
+let snapT=0;addEventListener('scroll',()=>{clearTimeout(snapT);snapT=setTimeout(snap,160)},{passive:true});
 function layout(){
-  W=plot.clientWidth;H=plot.clientHeight;if(!W||!H)return;
+  W=plot.clientWidth;H=plot.clientHeight;if(!W||!H)return;snap();
   // a point is a disc `chip` wide holding a mark `mark` wide; the copies in flight (#fly) take the same sizes
   const small=W<520,C=small?18:22,mk=small?11:13;R=C/2;api.chip=C;api.mark=mk;
   [root,flyEl].forEach(e=>{if(e){e.style.setProperty('--chip',C+'px');e.style.setProperty('--mark',mk+'px')}});
-  const M=small?{l:34,r:16,t:18,b:34}:{l:44,r:16,t:20,b:38};
+  const M=small?{l:44,r:12,t:24,b:42}:{l:54,r:16,t:26,b:46};
   const rows=D.models.filter(m=>m[st.scope]).map(m=>({k:shown(m),d:m[st.scope]}));
   const pts=rows.filter(r=>r.d[st.c]!=null),unp=rows.filter(r=>r.d[st.c]==null),none=D.models.filter(m=>!m[st.scope]).map(shown);
   // a scope where nothing passes yet has no pass rates to compare: it shows mean score
@@ -85,7 +95,7 @@ function layout(){
 
   // names: the leader, then the frontier, then by score; the first free place around the dot, or none (hover shows it)
   const ctx=(layout.c=layout.c||document.createElement('canvas').getContext('2d'));
-  ctx.font=`400 12px ${getComputedStyle(root).fontFamily}`;
+  const FS=small?12:13;ctx.font=`400 ${FS}px ${getComputedStyle(root).fontFamily}`;
   const boxes=P.map(p=>[p.x-R-2,p.y-R-2,p.x+R+2,p.y+R+2]),line=[];
   for(let i=1;i<fl.length;i++){const a=fl[i-1],b=fl[i],n=Math.ceil(Math.hypot(b.x0-a.x0,b.y0-a.y0)/6);
     for(let k=0;k<=n;k++){const x=a.x0+(b.x0-a.x0)*k/n,y=a.y0+(b.y0-a.y0)*k/n;line.push([x-2,y-2,x+2,y+2])}}
@@ -96,7 +106,7 @@ function layout(){
   const named=new Set(order.slice(0,small?7:99).map(p=>p.k));
   order.forEach(p=>{
     p.label=null;if(!named.has(p.k))return;const own=boxes[P.indexOf(p)];
-    const w=Math.ceil(ctx.measureText(p.k).width),h=14,g=R+5;
+    const w=Math.ceil(ctx.measureText(p.k).width),h=FS+2,g=R+5;
     const ring=[[p.x+g,p.y-h/2],[p.x-g-w,p.y-h/2],[p.x-w/2,p.y-g-h],[p.x-w/2,p.y+g],[p.x+g-3,p.y-g-h+5],[p.x+g-3,p.y+g-5],[p.x-g-w+3,p.y-g-h+5],[p.x-g-w+3,p.y+g-5]];
     const place=onLine=>ring.find(([x,y])=>free([x-2,y-1,x+w+2,y+h+1],onLine,own));
     const at=place(false)||place(true); // clear of the frontier line if it can be; its halo keeps it readable over the line
@@ -104,11 +114,12 @@ function layout(){
   });
 
   // axes, grid and the frontier
-  const s=[],f1=n=>n.toFixed(1);
-  yt.forEach(v=>s.push(`<line class="gl" x1="${M.l}" x2="${W-M.r}" y1="${f1(sy(v))}" y2="${f1(sy(v))}"/><text x="${M.l-8}" y="${f1(sy(v)+4)}" text-anchor="end">${Ykey==='pass'?Math.round(v*100)+'%':v.toFixed(1)}</text>`));
-  xt.forEach(v=>s.push(`<line class="gl gx" x1="${f1(sx(v))}" x2="${f1(sx(v))}" y1="${M.t}" y2="${H-M.b}"/><text x="${f1(sx(v))}" y="${H-M.b+15}" text-anchor="middle">$${v}</text>`));
-  s.push(`<line class="gl bl" x1="${M.l}" x2="${W-M.r}" y1="${H-M.b}" y2="${H-M.b}"/>`);
-  s.push(`<text class="ax" x="0" y="10">${Ykey==='pass'?'Pass rate':'Mean score'}</text><text class="ax" x="${W-M.r}" y="${H-3}" text-anchor="end">${st.c==='mean'?'Mean':'Median'} cost per run, USD (log scale)</text>`);
+  // every 1px line sits on a whole pixel (n + .5), so the grid, the ticks and the axes stay sharp
+  const s=[],f1=n=>n.toFixed(1),px=n=>(Math.round(n)+.5).toFixed(1),TK=5,ax=H-M.b,ox=px(M.l),oy=px(ax);
+  yt.forEach(v=>{const y=px(sy(v));s.push(`<line class="gl" x1="${ox}" x2="${W-M.r}" y1="${y}" y2="${y}"/><line class="tk" x1="${M.l-TK}" x2="${ox}" y1="${y}" y2="${y}"/><text x="${M.l-TK-6}" y="${f1(sy(v)+FS*.36)}" text-anchor="end">${Ykey==='pass'?Math.round(v*100)+'%':v.toFixed(1)}</text>`)});
+  xt.forEach(v=>{const x=px(sx(v));s.push(`<line class="gl gx" x1="${x}" x2="${x}" y1="${M.t}" y2="${oy}"/><line class="tk" x1="${x}" x2="${x}" y1="${oy}" y2="${ax+TK}"/><text x="${f1(sx(v))}" y="${f1(ax+TK+FS+2)}" text-anchor="middle">$${v}</text>`)});
+  s.push(`<line class="axl" x1="${ox}" x2="${ox}" y1="${M.t}" y2="${oy}"/><line class="axl" x1="${M.l}" x2="${W-M.r}" y1="${oy}" y2="${oy}"/>`);
+  s.push(`<text class="ax" x="0" y="${FS}">${Ykey==='pass'?'Pass rate':'Mean score'}</text><text class="ax" x="${W-M.r}" y="${H-3}" text-anchor="end">${st.c==='mean'?'Mean':'Median'} cost per run, USD (log scale)</text>`);
   if(fl.length>1)s.push(`<path class="fr" d="${fl.map((p,i)=>(i?'L':'M')+f1(p.x0)+','+f1(p.y0)).join('')}"/>`);
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s.join('');
   const fp=svg.querySelector('.fr');L=fp?fp.getTotalLength():0;
@@ -120,10 +131,11 @@ function layout(){
     const p=here[k],b=dots[k],l=labels[k];
     if(!p){b.hidden=l.hidden=true;b.classList.remove('in');l.classList.remove('in');state[k]=false;return}
     const d=cur[k].d;
-    b.hidden=false;b.style.transform=`translate(${f1(p.x-R)}px,${f1(p.y-R)}px)`;
+    const bx=Math.round(p.x-R),by=Math.round(p.y-R); // whole pixels, so the ring and the mark stay sharp
+    b.hidden=false;b.style.transform=`translate(${bx}px,${by}px)`;
     b.setAttribute('aria-label',`${k}: ${usd(d[st.c])} ${st.c} cost per run, pass rate ${pct(d.pass)}, mean score ${d.score.toFixed(3)}, ${plural(d.runs,'run')}`);
     l.hidden=!p.label;if(p.label){l.style.left=p.label[0]+'px';l.style.top=p.label[1]+'px'}
-    api.pos[k]={x:plot.offsetLeft+p.x,y:plot.offsetTop+p.y};
+    api.pos[k]={x:plot.offsetLeft+bx+R,y:plot.offsetTop+by+R};
     if(!api.driven){b.classList.add('in');l.classList.add('in');state[k]=true}
   });
 
@@ -155,12 +167,12 @@ function hl(k){
   Object.keys(dots).forEach(x=>{dots[x].classList.toggle('on',x===k);labels[x].classList.toggle('on',x===k)});
 }
 function show(k){
-  const r=cur[k],p=P.find(x=>x.k===k);if(!r||!p)return;hl(k);
+  const r=cur[k],p=P.find(x=>x.k===k);if(!r||!p)return;hl(k);snap();
   const d=r.d,scopeName=(SCOPES.find(x=>x[0]===st.scope)||[0,st.scope])[1],by=LG?LG.maker(k):'';
   tip.innerHTML=`<b>${esc(k)}</b><span>${by?esc(by)+' · ':''}${esc(scopeName)} · ${plural(d.runs,'run')}, ${plural(d.tasks,'task')}</span><dl><dt>Pass rate</dt><dd>${pct(d.pass)}</dd><dt>Mean score</dt><dd>${d.score.toFixed(3)}</dd><dt>Mean cost per run</dt><dd>${usd(d.mean)}</dd><dt>Median cost per run</dt><dd>${usd(d.median)}</dd></dl>`;
   tip.hidden=false;
   const tw=tip.offsetWidth,th=tip.offsetHeight;let x=p.x+R+8;if(x+tw>W)x=p.x-R-8-tw;
-  tip.style.left=clamp(x,0,Math.max(0,W-tw))+'px';tip.style.top=clamp(p.y-th/2,0,Math.max(0,H-th))+'px';
+  tip.style.left=Math.round(clamp(x,0,Math.max(0,W-tw)))+'px';tip.style.top=Math.round(clamp(p.y-th/2,0,Math.max(0,H-th)))+'px';
 }
 let pinned=null;
 const hide=()=>{tip.hidden=true;hl(null)};

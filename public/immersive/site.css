@@ -78,19 +78,21 @@ a{color:inherit}
 #res h2{font-size:clamp(22px,2.6vw,42px);line-height:1.05;margin:clamp(12px,1.6vw,24px) 0 clamp(10px,1.3vw,20px)}
 #rows{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:0;overflow:hidden}
 .r{display:grid;grid-template-columns:2.2em minmax(8.5em,14.5em) 1fr 4.2em;align-items:center;gap:clamp(8px,1.2vw,18px);font-size:clamp(13px,min(1.15vw,1.85vh),22px);padding:.1em 0;white-space:nowrap;border-top:1px solid rgba(244,242,236,.13);will-change:opacity,transform;position:relative;flex:1}
-.r .n{font-family:var(--sans);font-size:.62em;letter-spacing:.1em;color:rgba(244,242,236,.5)}
+.r .n{font-family:var(--sans);font-size:.72em;letter-spacing:.06em;color:rgba(244,242,236,.6);font-variant-numeric:tabular-nums}
 .r .tr{height:.5em;background:rgba(244,242,236,.07);overflow:hidden;position:relative}
 .r .b{position:absolute;left:0;top:0;width:100%;height:100%;background:rgba(244,242,236,.78);transform:scaleX(0);transform-origin:0 50%;will-change:transform;transition:background .25s}
 .r .b2{background:rgba(244,242,236,.22)}
 .r:first-child .b1{background:var(--sand)}
+/* the scores: larger than the names and in the brightest ink, so they read first; line-height 1 keeps the rows' height */
 .r .v{text-align:right;font-variant-numeric:tabular-nums}
+.r:not(.hd) .v{font-size:1.16em;line-height:1;font-weight:500;letter-spacing:-.01em;color:#F4F2EC}
 /* two metrics (leaderboard.js): pass@1 solid and in the first column, pass@3 faint behind it and in the last */
-#res.two .r{grid-template-columns:2.2em minmax(8.5em,14.5em) 1fr 4.2em 4.2em}
-.r .v2{color:rgba(244,242,236,.6)}
+#res.two .r{grid-template-columns:2.2em minmax(8.5em,14.5em) 1fr 4.9em 4.9em}
+.r:not(.hd) .v2{font-weight:400;color:rgba(244,242,236,.72)}
 /* column heads: the grid keeps the rows' em so the columns line up; only the labels are small */
 .r.hd{flex:none;border-top:0;padding:0 0 .45em;will-change:auto}
-.r.hd>span{font-size:.62em;letter-spacing:.02em;color:rgba(244,242,236,.5)}
-.r.hd .n{font-size:.62em}
+.r.hd>span{font-size:.72em;letter-spacing:.01em;color:rgba(244,242,236,.62)}
+.r.hd .n{font-size:.72em}
 .r .tr.ax{height:1.3em;background:none;overflow:visible}
 .r .tr.ax i{position:absolute;top:0;font-style:normal;transform:translateX(-50%);font-variant-numeric:tabular-nums}
 .r .tr.ax i:first-child{transform:none}.r .tr.ax i:last-child{transform:translateX(-100%)}
@@ -252,7 +254,8 @@ footer{padding:26px var(--m) 30px;display:flex;justify-content:space-between;gap
  #bar nav{gap:12px}#bar nav button{font-size:11.5px;white-space:nowrap}#bar img{height:14px}#res .top span{display:none}
  .r:nth-child(n+10){display:none}.r{grid-template-columns:2.2em 1fr 4.2em;row-gap:.35em;padding:.3em 0}.r .tr{grid-column:2/4;grid-row:2}#res .foot span+span{display:none}
  /* two metrics on a phone: all fourteen rows, one line each, the bars a thin rule under the name and scores */
- #res.two .r{grid-template-columns:1.9em 1fr 3.4em 3.4em;line-height:1.1;padding:.12em 0 .42em}
+ #res.two .r{grid-template-columns:1.9em 1fr 4em 4em;line-height:1.1;padding:.12em 0 .42em}
+ #res.two .r:not(.hd) .v{font-size:1.08em}
  #res.two .r .tr{position:absolute;grid-column:2/-1;grid-row:auto;left:0;right:0;bottom:.12em;height:3px}
  #res.two #rows .r:nth-child(n+10){display:grid}#res.two #rows{overflow-y:auto}
  #res.two .r.hd{padding:0 0 .35em}.r.hd .ax{display:none}#res .foot>span{white-space:normal}
@@ -318,12 +321,13 @@ footer{padding:26px var(--m) 30px;display:flex;justify-content:space-between;gap
 #cost .sg button:disabled{opacity:.35;cursor:default}
 #cost .plot{position:relative;flex:1;min-height:0}
 #cost .cg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#cost .cg .gl{stroke:rgba(244,242,236,.1);stroke-width:1}
-#cost .cg .gx{stroke:rgba(244,242,236,.06)}
-#cost .cg .bl{stroke:rgba(244,242,236,.3)}
-#cost .cg text{font:400 11px var(--sans);letter-spacing:.01em;fill:rgba(244,242,236,.5);font-variant-numeric:tabular-nums}
-#cost .cg .ax{fill:rgba(244,242,236,.66)}
-#cost .cg .fr{fill:none;stroke:rgba(244,242,236,.5);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+#cost .cg .gl{stroke:rgba(244,242,236,.1);stroke-width:1;shape-rendering:crispEdges}
+#cost .cg .gx{stroke:rgba(244,242,236,.07)}
+/* the x and y axes and their tick marks */
+#cost .cg .axl,#cost .cg .tk{stroke:rgba(244,242,236,.55);stroke-width:1;shape-rendering:crispEdges}
+#cost .cg text{font:400 13px var(--sans);letter-spacing:0;fill:rgba(244,242,236,.78);font-variant-numeric:tabular-nums}
+#cost .cg .ax{fill:rgba(244,242,236,.9)}
+#cost .cg .fr{fill:none;stroke:rgba(244,242,236,.72);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 #cost .pts{position:absolute;inset:0}
 /* a point: the maker's mark on a disc in the panel's colour (so the grid, the frontier and its neighbours never cut
    through it), ringed by a hairline; the target reaches 3px past the disc */
@@ -335,18 +339,18 @@ footer{padding:26px var(--m) 30px;display:flex;justify-content:space-between;gap
 #cost .pt.lead{color:var(--sand)}#cost .pt.lead .ch{box-shadow:inset 0 0 0 1px var(--sand)}
 #cost .pt:hover .ch,#cost .pt.on .ch{transform:scale(1.22);box-shadow:inset 0 0 0 1px currentColor}
 #cost .pt:hover,#cost .pt.on{z-index:2}
-#cost.hl .pt.in:not(.on){opacity:.35}#cost.hl .lb.in:not(.on){opacity:.25}
-#cost .lb{position:absolute;font-size:12px;line-height:14px;letter-spacing:0;white-space:nowrap;color:rgba(244,242,236,.72);opacity:0;pointer-events:none;transition:opacity .3s;text-shadow:0 0 2px #171715,0 0 3px #171715,0 0 5px #171715}
+#cost.hl .pt.in:not(.on){opacity:.5}#cost.hl .lb.in:not(.on){opacity:.45}
+#cost .lb{position:absolute;font-size:13px;line-height:15px;letter-spacing:0;white-space:nowrap;color:rgba(244,242,236,.84);opacity:0;pointer-events:none;transition:opacity .3s;text-shadow:0 0 2px #171715,0 0 3px #171715,0 0 5px #171715}
 #cost .lb.in{opacity:1}#cost .lb.lead,#cost .lb.on{color:#F4F2EC}
-#cost .tip{position:absolute;z-index:4;min-width:196px;padding:10px 12px;border-radius:8px;background:#242422;box-shadow:inset 0 0 0 1px rgba(244,242,236,.2),0 12px 28px rgba(0,0,0,.45);font-size:12.5px;line-height:1.35;letter-spacing:0;pointer-events:none}
-#cost .tip b{display:block;font-weight:500;font-size:13.5px;color:#F4F2EC}
+#cost .tip{position:absolute;z-index:4;min-width:212px;padding:10px 12px;border-radius:8px;background:#242422;box-shadow:inset 0 0 0 1px rgba(244,242,236,.2),0 12px 28px rgba(0,0,0,.45);font-size:12.5px;line-height:1.35;letter-spacing:0;pointer-events:none}
+#cost .tip b{display:block;font-weight:500;font-size:14.5px;color:#F4F2EC}
 #cost .tip>span{display:block;margin:1px 0 8px;font-size:11.5px;color:rgba(244,242,236,.55)}
 #cost .tip dl{display:grid;grid-template-columns:auto auto;gap:3px 18px;margin:0}
-#cost .tip dt{color:rgba(244,242,236,.6)}#cost .tip dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;color:#F4F2EC}
+#cost .tip dt{color:rgba(244,242,236,.6)}#cost .tip dd{margin:0;text-align:right;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;color:#F4F2EC}
 #cost .note{margin:8px 0 0;font-size:12px;line-height:1.35;letter-spacing:0;color:rgba(244,242,236,.55);text-wrap:pretty}
 #cost .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 28px;padding-top:10px;color:rgba(244,242,236,.5)}
 #cost .foot em{font-style:normal}
-#cost .foot .kl{display:inline-block;width:1.8em;margin-right:.6em;vertical-align:.3em;border-top:1.5px solid rgba(244,242,236,.5)}
+#cost .foot .kl{display:inline-block;width:1.8em;margin-right:.6em;vertical-align:.3em;border-top:2px solid rgba(244,242,236,.72)}
 #cost .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* the marks in flight, clipped at the leaderboard's top edge like the panels (site.js sets the clip): each leaves its
    row as the bare mark, at the row's size, and gains the chart's disc and ring on the way (--g) */
@@ -372,6 +376,8 @@ svg.lg{fill:currentColor}
  #cost .ctl{gap:6px 14px}#cost .seg{gap:6px}
  #cost .sg button{padding:9px 10px;font-size:12px}
  #cost .note{font-size:11.5px;margin-top:6px}
+ #cost .cg text{font-size:12px}
+ #cost .lb{font-size:12px;line-height:14px}
  #cost .foot{padding-top:8px;font-size:11.5px;letter-spacing:0;text-transform:none}
  #cost .foot>span+span{display:none}
 }
