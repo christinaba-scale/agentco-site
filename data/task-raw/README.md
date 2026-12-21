@@ -2,7 +2,7 @@
 
 The raw input for `#task`. `python3 tools/build-task-runs.py` (no argument) reads this folder and writes `public/assets/data/task-runs.js`. It holds only the fields the builder reads. Model and harness names, run metadata, timestamps, rubric weights and scores were stripped out, and both scripts refuse to write a file that still has them.
 
-Full exports come from AgentEnvHub: the task, its runs' trajectories, env changes, verdicts and instances, pulled with the agentenvhub MCP or CLI. The last full pulls are `~/knowledge-base/temp/12-15-26/task-section/raw/betty-10dlc` and `~/knowledge-base/temp/12-16-26/site-iteration-4/taskdata/raw/closing-diligence-v5` (with its `NOTES.md`); put both in one folder, named as the task folders here, to trim. To redo this folder from a full export, run `python3 tools/trim-task-raw.py <full-raw-dir> data/task-raw`, then rebuild. The builder also still reads a full export directly: `python3 tools/build-task-runs.py <full-raw-dir>`.
+Full exports come from AgentEnvHub: the task, its runs' trajectories, env changes, verdicts and instances, pulled with the agentenvhub MCP or CLI. The last full pulls are `~/knowledge-base/temp/12-15-26/task-section/raw/betty-10dlc` and `~/knowledge-base/temp/12-16-26/site-iteration-4/taskdata/raw/closing-diligence-v18` (with its `NOTES.md`); put both in one folder, named as the task folders here, to trim. Rename Upper90, Sivo, Kickstart and Harlem in the long task's copy first (see below), or one context record's find text is missed. To redo this folder from a full export, run `python3 tools/trim-task-raw.py <full-raw-dir> data/task-raw`, then rebuild. The builder also still reads a full export directly: `python3 tools/build-task-runs.py <full-raw-dir>`.
 
 ## Files
 
@@ -15,13 +15,13 @@ betty-10dlc/                single-turn task (S1 2021)
   run-A.env-changes.json    JSON lines, doc edits only: {table_name: 'docs_documents', changed_fields: {body_text: {old, new}}}
   run-A.verdicts.json       [{title, met, justification}]: one per rubric row, in order
   run-B.*                   the same for run B
-closing-diligence/          long-horizon task (S2 2022, v5): 9 milestones, the prompt and 52 follow-ups
+closing-diligence/          long-horizon task (S2 2022, v18): 9 milestones, the prompt and 52 follow-ups
   lines.json                [{id: 'M1.3', text}]: every scripted request in order (M1.1 is the opening prompt)
   run-A.calls.json          [{turn, fn, args, result}]: every tool call. Shell and tool-search calls keep only their name;
                             app calls keep their short arguments (ids, queries, titles); reads keep only the JSON
                             strings around the context finds, writes their first 400 characters and the new id
   run-A.turns.json          {turns: [{n, kind, line}]}: kind is prompt, line, nudge or closing; a nudge's line is null
-  run-A.verdicts.json       [{id, title, milestone, met, justification}]: the 341 checks in rubric order
+  run-A.verdicts.json       [{id, title, milestone, met, justification}]: the 334 checks in rubric order
   run-A.outputs.json        each deliverable as it ended: spreadsheets (the first 5 tabs, first 12 rows, 7 columns,
                             cells cut to 110 characters, with ntabs and nrows), docs (cut to 3,000), email drafts, and
                             the replies to the 19 hedged lines (cut to 900)
@@ -32,7 +32,7 @@ closing-diligence/          long-horizon task (S2 2022, v5): 9 milestones, the p
 
 ## Output (assets/data/task-runs.js)
 
-`window.PY9_TASKRUNS = { asOf, tasks: [...] }`. It has no model names, harness names, run dates, numeric scores or rubric weights. People's names in it are pseudonymised: show them as they are. In the long task, the lender, the other lender and the two seed investors were renamed to invented names (Tallwater, Corvane, Lanternfield, Fernhollow) in this folder and the builder; its other counterparty names (vendors, banks) are real and wait on a data/legal ruling. Re-trimming from a full export brings the real names back, so rename them again.
+`window.PY9_TASKRUNS = { asOf, tasks: [...] }`. It has no model names, harness names, run dates, numeric scores or rubric weights. People's names in it are pseudonymised: show them as they are. In the long task, the lender, the other lender and the two seed investors were renamed to invented names (Tallwater, Corvane, Lanternfield, Fernhollow) in this folder and the builder (Upper90, Sivo, Kickstart, Harlem: replace each in every case form in the full export before trimming). The builder's RENAME map gives the other tying counterparties (investors, banks, counsel, insurers, customers) invented names on the page only, and refuses to write if a real one survives.
 
 ```js
 {

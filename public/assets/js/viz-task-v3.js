@@ -487,7 +487,7 @@
       <div class="t3-col">
         <h3 class="t3-h a" style="--i:0">How it was graded.</h3>
         <p class="t3-lead a" style="--i:1">${long(t) ? `A grader read each run against ${P.rows.length} checks, grouped by milestone. Open a milestone to see its checks: a tick is met, a square is missed.` : `A grader read each run against ${count(P.rows.length, 'check')}. Every column is one check: a tick is met, a square is missed.`}</p>
-        <div class="t3-sum" role="group" aria-label="Result by run">${runs.map((run, k) => `<p class="t3-sum-c a" style="--i:${2 + k}"><span class="t3-lbl">Run ${esc(run.label)}</span><b>${P.runs[k].missed.length ? SVG.miss : SVG.met}${stampText(t, k)}</b></p>`).join('')}</div>
+        <div class="t3-sum${long(t) ? ' t3-sum-long' : ''}" role="group" aria-label="Result by run">${runs.map((run, k) => `<p class="t3-sum-c a" style="--i:${2 + k}"><span class="t3-lbl">Run ${esc(run.label)}</span><b>${P.runs[k].missed.length ? SVG.miss : SVG.met}${stampText(t, k)}</b></p>`).join('')}</div>
         <div class="t3-doms${S.only ? ' only' : ''}${long(t) ? ' t3-mgrps' : ''}" role="group" aria-label="Rubric checks">
           ${long(t) ? P.groups.map((g) => mgrp(t, g, keyTile, dom)).join('') : P.groups.map((g) => `<div class="t3-dgrp"><h4 class="t3-lbl">${esc(g)}</h4><div class="t3-drow">${keyTile}${P.rows.map((r, i) => r.group === g ? dom(r, i) : '').join('')}</div></div>`).join('')}
         </div>

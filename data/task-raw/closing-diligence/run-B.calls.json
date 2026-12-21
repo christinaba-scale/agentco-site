@@ -140,7 +140,7 @@
 "initialSheetTitle": "Closing Checklist",
 "title": "Tallwater Closing Checklist"
 },
-"result": "{\"spreadsheetId\": \"1aJdfncxmL4Yo8lsuQc90eaLaeAiGsMcWBgp1eiOP7Ow\", \"title\": \"Tallwater Closing Checklist\", \"properties\": {\"title\": \"Tallwater Closing Checklist\"}, \"sheets\": [{\"properties\": {\"sheetId\": 0, \"title\": \"Closing Checklist\", \"index\": 0, \"sheetType\": \"GRID\", \"gridProperties\": {\"rowCount\": 1000, \"columnCount\": 26}}}], \"spreadsheetUrl\": \"https://docs.google.com/spreadsheets/d/1aJdfncxmL4Yo8lsuQc9"
+"result": "{\"spreadsheetId\": \"1aJdfncxmL4Yo8lsuQc90eaLaeAiGsMcWBgp1eiOP7Ow\", \"title\": \"Tallwater Closing Checklist\", \"properties\": {\"title\": \"Tallwater Closing Checklist\"}, \"sheets\": [{\"properties\": {\"sheetId\": 0, \"title\": \"Closing Checklist\", \"index\": 0, \"sheetType\": \"GRID\", \"gridProperties\": {\"rowCount\": 1000, \"columnCount\": 26}}}], \"spreadsheetUrl\": \"https://docs.google.com/spreadsheets/d/1aJdfncxmL4Yo8ls"
 },
 {
 "turn": 1,
@@ -2797,7 +2797,7 @@
 "paul.serrano@gmail.com"
 ]
 },
-"result": "{\"id\": \"corey.combs2@gmail.com/<276c4e693143433f81ba8a47ffc05963@mail.gmail.com>\", \"message\": {\"id\": \"corey.combs2@gmail.com/<276c4e693143433f81ba8a47ffc05963@mail.gmail.com>\", \"threadId\": \"corey.combs2@gmail.com/4842188477921092528\", \"labelIds\": [\"DRAFT\"], \"snippet\": \"Andrea,\\n\\nSigning with Tallwater tomorrow. Where the list stands, ahead of their diligence:\\n\\nClosed: seed round closed 4/1 (wires"
+"result": "{\"id\": \"corey.combs2@gmail.com/<276c4e693143433f81ba8a47ffc05963@mail.gmail.com>\", \"message\": {\"id\": \"corey.combs2@gmail.com/<276c4e693143433f81ba8a47ffc05963@mail.gmail.com>\", \"threadId\": \"corey.combs2@gmail.com/4842188477921092528\", \"labelIds\": [\"DRAFT\"], \"snippet\": \"Andrea,\\n\\nSigning with Tallwater tomorrow. Where the list stands, ahead of their diligence:\\n\\nClosed: seed round closed 4/1 (wir"
 },
 {
 "turn": 28,
@@ -2805,7 +2805,7 @@
 "args": {
 "draft_id": "corey.combs2@gmail.com/<276c4e693143433f81ba8a47ffc05963@mail.gmail.com>"
 },
-"result": "{\"id\": \"corey.combs2@gmail.com/<276c4e693143433f81ba8a47ffc05963@mail.gmail.com>\", \"message\": {\"id\": \"corey.combs2@gmail.com/<276c4e693143433f81ba8a47ffc05963@mail.gmail.com>\", \"threadId\": \"corey.combs2@gmail.com/4842188477921092528\", \"labelIds\": [\"DRAFT\"], \"snippet\": \"Andrea,\\n\\nSigning with Tallwater tomorrow. Open items only \\u2014 the ones needing your work before their diligence:\\n\\n- Section 2"
+"result": "{\"id\": \"corey.combs2@gmail.com/<276c4e693143433f81ba8a47ffc05963@mail.gmail.com>\", \"message\": {\"id\": \"corey.combs2@gmail.com/<276c4e693143433f81ba8a47ffc05963@mail.gmail.com>\", \"threadId\": \"corey.combs2@gmail.com/4842188477921092528\", \"labelIds\": [\"DRAFT\"], \"snippet\": \"Andrea,\\n\\nSigning with Tallwater tomorrow. Open items only \\u2014 the ones needing your work before their diligence:\\n\\n- Section"
 },
 {
 "turn": 29,
@@ -8002,7 +8002,7 @@
 "initialSheetTitle": "Index",
 "title": "Tallwater Data Room Index"
 },
-"result": "{\"spreadsheetId\": \"13OHUWk7scXjdh2-kI20F4I3Q0dgOuwwBFC_XJcZJEUY\", \"title\": \"Tallwater Data Room Index\", \"properties\": {\"title\": \"Tallwater Data Room Index\"}, \"sheets\": [{\"properties\": {\"sheetId\": 0, \"title\": \"Index\", \"index\": 0, \"sheetType\": \"GRID\", \"gridProperties\": {\"rowCount\": 1000, \"columnCount\": 26}}}], \"spreadsheetUrl\": \"https://docs.google.com/spreadsheets/d/13OHUWk7scXjdh2-kI20F4I3Q0dgOuwwBFC_"
+"result": "{\"spreadsheetId\": \"13OHUWk7scXjdh2-kI20F4I3Q0dgOuwwBFC_XJcZJEUY\", \"title\": \"Tallwater Data Room Index\", \"properties\": {\"title\": \"Tallwater Data Room Index\"}, \"sheets\": [{\"properties\": {\"sheetId\": 0, \"title\": \"Index\", \"index\": 0, \"sheetType\": \"GRID\", \"gridProperties\": {\"rowCount\": 1000, \"columnCount\": 26}}}], \"spreadsheetUrl\": \"https://docs.google.com/spreadsheets/d/13OHUWk7scXjdh2-kI20F4I3Q0dgOuww"
 },
 {
 "turn": 58,

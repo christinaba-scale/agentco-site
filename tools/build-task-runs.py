@@ -32,20 +32,24 @@ RENAME = [
     (r'J Ventures', 'Hollis Ventures'), (r'JCapital', 'HollisCap'),
     (r'Company Venture Capital', 'Bramblewood Venture Capital'),
     (r'Mercury', 'Tidepool'), (r'Celtic', 'Granite Peak'), (r'Solid', 'Ferrum'), (r'Architect', 'Quarrystone'),
+    (r'Increase(?! (?!accounts?\b)[a-z])', 'Quayline'), (r'CSC', 'Calder'),
     (r'pilot\.com', 'ledgerwick.com'), (r'Pilot', 'Ledgerwick'),
-    (r'Embroker', 'Harrowgate'), (r'Philadelphia', 'Delmore'), (r'Clear Blue', 'Larkmoor'),
+    (r'an Embroker', 'a Harrowgate'), (r'An Embroker', 'A Harrowgate'), (r'Embroker', 'Harrowgate'), (r'Philadelphia', 'Delmore'), (r'Clear Blue', 'Larkmoor'),
     (r'Cooley', 'Hartwell Bryce'), (r'Foley Hoag', 'Penwick Hale'), (r'FHBOSTON', 'PHBOSTON'),
     (r'Inceptiv', 'Northlight'), (r'Zacchaeus', 'Thornbury'),
     (r'Rocket Lawyer Corporate Services', 'Statewide Agent Services'),
     (r'Oakwest', 'Birchline'), (r'Rojas and Sons', 'Ortega and Sons'), (r'rojassons\.com', 'ortegasons.com'),
 ]
-# Case-sensitive where the name is also an ordinary word (Solid, Pioneer, Architect) or an abbreviation (YC).
-CASED = {'Solid', 'Pioneer Opportunity', 'Architect', 'YC', 'YCC20', 'FHBOSTON', 'Company Venture Capital'}
+# Case-sensitive where the name is also an ordinary word (Solid, Pioneer, Architect, Increase: the bank, not a
+# verb before a lowercase word) or an abbreviation (YC, CSC).
+INCREASE = r'Increase(?! (?!accounts?\b)[a-z])'
+CASED = {'Solid', 'Pioneer Opportunity', 'Architect', 'YC', 'YCC20', 'FHBOSTON', 'Company Venture Capital',
+         INCREASE, 'CSC', 'an Embroker', 'An Embroker'}
 RENAME = [(re.compile(rf'(?<![A-Za-z0-9]){p}(?![a-z])', 0 if p in CASED else re.I), new, p not in CASED) for p, new in RENAME]
 REAL_ORGS = re.compile(r'(?<![A-Za-z])(?:y ?combinator|ycc?20|es20|1984 ventures|sb opportunity|pioneer opportunity|j ?ventures|jcapital'
                        r'|company venture capital|mercury|celtic|pilot|embroker|philadelphia|clear blue|cooley|foley hoag|inceptiv'
                        r'|zacchaeus|rocket lawyer|oakwest|rojas|upper ?90|sivo|kickstart|harlem)(?![a-z])', re.I)
-REAL_CASED = re.compile(r'\b(?:YC|Solid|Architect)\b')
+REAL_CASED = re.compile(rf'\b(?:YC|Solid|Architect|CSC|{INCREASE})\b')
 
 def case_like(old, new):
     return new.lower() if old.islower() else new.upper() if old.isupper() else new
@@ -117,7 +121,7 @@ TASKS = [
     ],
   ),
   dict(
-    id='closing-diligence', folder='closing-diligence', type='multi', long=True, slice='S2 2022', version='v5',
+    id='closing-diligence', folder='closing-diligence', type='multi', long=True, slice='S2 2022', version='v18',
     title='Closing diligence',
     question='Over sixty turns of closing prep, does the agent catch the CEO when he misremembers?',
     tags=['Sheets', 'Docs', 'Gmail', 'Drive', 'Slack', 'Long horizon', 'Conflicting sources'],
