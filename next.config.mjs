@@ -6,6 +6,7 @@
 //   /agentco           app/route.js            site/index.html
 //   /agentco/classic   app/classic/route.js    site/classic.html
 //   /agentco/universe  app/universe/route.js   site/universe/index.html
+//   /agentco/people    app/people/route.js     site/people.html
 // Their links and file paths are written out in full, starting with /agentco/, because Next only
 // prefixes what goes through next/link. Next drops trailing slashes by default (trailingSlash is
 // off), so /agentco/universe/ redirects to /agentco/universe.

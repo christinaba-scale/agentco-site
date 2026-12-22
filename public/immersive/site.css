@@ -263,10 +263,11 @@ a{color:inherit}
 /* the Cam's quietest labels, raised to 4.5:1 on white and Grey 95; dimmed (asleep, empty) desks stay faded on purpose */
 .cam .cam-floor :is(.z-n,.dsk-r,.log-n,.room-h .g,.lr-t,.lr-w .k,.lr-w .g,.lr.bot,.log-empty){color:rgb(var(--c) / .64)}
 .cam .cam-floor .chip.cd{font-family:var(--sans)}
-@media (max-width:640px){#bar nav button[data-go="day"]{display:none}}
+@media (max-width:760px){#bar nav button[data-go="day"]{display:none}}
 /* Phones show the mark alone so four links fit; under 360 px Leaderboard goes too (the hero opens into it) */
 @media (max-width:640px){#bar img{height:20px;width:20px}#bar nav{gap:14px}}
-@media (max-width:359px){#bar nav button[data-go="results"]{display:none}}
+@media (max-width:430px){#bar nav button[data-go="results"]{display:none}}
+@media (max-width:359px){#bar nav{gap:10px}}
 
 /* leaderboard before results are locked */
 #rows .none{margin:auto 0;font-size:clamp(22px,2.6vw,40px);line-height:1.1;letter-spacing:-.02em;color:rgba(244,242,236,.85)}
@@ -400,7 +401,7 @@ html.film-open{overflow:hidden}
 #head h1,#res h2,#claim h2,.h2,.stats h3,.steps h3,#close h2,#story h3,.tlv .tls-ch h3,#task .t3-task b,#task h3.t3-q{font-family:var(--head-font);letter-spacing:0;font-weight:600}
 
 /* the top bar's Findings link shows on wide screens only; phones have no room for a fifth link */
-@media (max-width:640px){#bar nav button[data-go="findings"]{display:none}}
+@media (max-width:760px){#bar nav button[data-go="findings"]{display:none}}
 
 /* Key findings, How it works and What this means: the blog post, shortened (Corey, 21 Dec 2026, copy-2).
    Findings lead with their figure; the steps are <details> rows that open to the longer text */
