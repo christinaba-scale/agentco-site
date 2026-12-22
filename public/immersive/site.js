@@ -386,7 +386,7 @@ reelIn.innerHTML=reelHTML;
 let reelX=0,reelHalf=0,lastY=scrollY,vel=0;
 
 /* ---------- nav and the one frame loop ---------- */
-const goY={results:()=>track.offsetTop+dist,findings:()=>$('#findings').offsetTop,day:()=>$('#day').offsetTop-70,company:()=>$('#company').offsetTop,task:()=>$('#task').offsetTop};
+const goY={results:()=>track.offsetTop+dist,findings:()=>$('#findings').offsetTop,day:()=>$('#day').offsetTop,company:()=>$('#company').offsetTop,task:()=>$('#task').offsetTop};
 $$('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const y=goY[b.dataset.go]();if(calm)scrollTo(0,y);else glideY(y)}));
 
 /* hero calls to action: sample tasks glides to #task (a plain #task link without JS); the film opens in a dialog */
@@ -407,7 +407,7 @@ $('#tasksBtn').addEventListener('click',e=>{e.preventDefault();const y=goY.task(
 const navB=$$('#menu [data-go]'),prog=$('#prog');
 let navY=scrollY;const bar=$('#bar');
 function navTick(){
-  bar.classList.toggle('lite',scrollY>=track.offsetTop+track.offsetHeight-64);
+  {const m=scrollY+32,d=$('#day');bar.classList.toggle('lite',scrollY>=track.offsetTop+track.offsetHeight-64&&!(m>=d.offsetTop&&m<d.offsetTop+d.offsetHeight))}
   const y=scrollY+innerHeight*.4,top=q=>$(q).offsetTop;
   const on=y>=top('#close')?'':y>=top('#day')?'day':y>=top('#company')?'company':y>=top('#task')?'task':y>=top('#findings')?'findings':y>=top('#claim')?'':target>.6?'results':'';
   navB.forEach(b=>b.classList.toggle('on',b.dataset.go===on));
@@ -430,12 +430,12 @@ requestAnimationFrame(tick);setTimeout(ambient,1600);
 
 })();
 
-/* Security Cam: the page drives playback (its own autoplay never stops): play when 30% is in view; once fully out, pause and go back to 7:00 */
+/* Security Cam: the page drives playback (its own autoplay never stops): play when 30% is in view; once fully out, pause and go back to where the day opens */
 (()=>{
   const el=document.querySelector('.cz-cam');if(!el||!window.CamFloor)return;
-  const cam=window.CamFloor.mount(el,{autoplay:false,rush:11*3600,rushEase:2.5*3600});
+  const cam=window.CamFloor.mount(el,{autoplay:false,start:11.4*3600,deskHeight:186,rush:23.6*3600,rushEase:1.4*3600,rushDay:7});
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const OPEN=7*3600;
+  const OPEN=11.4*3600;
   new IntersectionObserver(([e])=>{
     if(e.intersectionRatio>=.3){if(!cam.S.playing)cam.setPlaying(true)}
     else if(!e.isIntersecting){cam.seek(OPEN);cam.setPlaying(false)}

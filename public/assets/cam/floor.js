@@ -1,7 +1,10 @@
 /* Office floor: replay one real Quillfern day as squares landing on each persona's desk, one row per app.
  * Entry point: CamFloor.mount(el, opts) -> { destroy, ... }. Data defaults to window.CAM (cam.js) and window.FLOOR_MEETINGS (meetings.js).
  * opts: days (keys or indices, in order), text (default true), autoplay (default true), data { cam, meetings }, postHeight, slug,
+ *   start (seconds of the day a day opens at, with everything before it already on the desks; default 7:00).
+ *   deskHeight (the most a desk's rows of squares may take, in px; default 96: more room, larger squares).
  *   rush (seconds of the day, e.g. 34200 for 9:30: every day races from 7:00 to this time, easing into the chosen speed before it; Replay restarts at 7:00).
+ *   rushDay (seconds a whole day would take at the rush's full speed; default 8).
  *   rushEase (how long the ease lasts, in seconds of the day, ending at rush; default 5400, 90 minutes).
  * Styles live under .cam-floor (floor.css). No dependencies. */
 ;(function () {
@@ -11,7 +14,7 @@
   const ORDER = ['slack', 'gmail', 'github', 'linear', 'gcal', 'drive', 'notion']
   const WHO = { '-1': 'Unattributed', '-2': 'Bot', '-3': 'Outside sender', '-4': 'Quillfern address, no persona' }
   const SPEEDS = [[150, '150 s'], [75, '75 s'], [40, '40 s'], [20, '20 s']]
-  const START = 7 * 3600, DAY = 86400, BIN = 600
+  const DAY = 86400, BIN = 600
   const MIN_RH = 16, BUDGET = { d: 96, z: 120 }, POP_MS = 450, WARM_S = 2400
   const SIZES = [[9, 2], [7, 2], [6, 1], [5, 1], [4, 1], [3, 1]]
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -37,6 +40,7 @@
 
   function mount(root, opts) {
   opts = opts || {}
+  const START = opts.start || 7 * 3600 // where a day opens and Replay returns to
   const data = opts.data || {}, D = data.cam || window.CAM
   const TEXT = opts.text !== false, SLUG = opts.slug || 'cam-floor', uid = 'cf' + ++mounts
   if (!D || !D.days) throw new Error('CamFloor.mount: no cam data (load cam.js or pass opts.data.cam)')
@@ -171,6 +175,7 @@
         '<span class="dsk-r">' + (p[1] ? esc(p[1]) : '&nbsp;') + '</span></span><span class="dsk-c">0</span></div>' +
         '<div class="grid">' + icons(d.apps) + '<canvas></canvas></div></article>'
     }).join('')
+    floor.classList.toggle('lead', deskOrder.filter((w) => d.groups['p' + w]).length % 4 === 3)
     const zones = [['out', 'Outside senders'], ['staff', 'Other employees'], ['un', 'Unattributed']]
       .filter(([k], i) => d.groups[k] || i === 0), zoneApps = {}
     edge.innerHTML = zones.map(([k, label]) => {
@@ -209,7 +214,7 @@
       const width = Math.min(...ws)
       const rows = Math.max(...us.map((u) => u.rows.length)), maxN = Math.max(1, ...us.flatMap((u) => u.rows.map((r) => r.list.length)))
       // Zone squares never outgrow desk squares, so the context reads quieter than the people.
-      const G = sizeFor(width, rows, maxN, BUDGET[kind], kind === 'z' ? deskS : 0)
+      const G = sizeFor(width, rows, maxN, (kind === 'd' && opts.deskHeight) || BUDGET[kind], kind === 'z' ? deskS : 0)
       if (kind === 'd') deskS = G.s
       us.forEach((u) => { u.geo = G; u.el.style.setProperty('--rh', G.rh + 'px'); u.cv.style.height = u.rows.length * G.rh + 'px' })
     })
@@ -342,7 +347,7 @@
     }
     const r = it.r, p = person(r.who)
     return '<div class="lr' + (r.i === S.hl ? ' sel' : '') + '" data-i="' + r.i + '" style="top:' + top + 'px;height:' + h + 'px"><span class="lr-t">' + hm(r.t) + '</span>' +
-      '<span class="lr-i" aria-hidden="true">' + iconHTML(r.app) + '</span><span class="lr-m"><span class="lr-w">' +
+      '<span class="lr-i" data-a="' + r.app + '" aria-hidden="true">' + iconHTML(r.app) + '</span><span class="lr-m"><span class="lr-w">' +
       (!p && r.km && r.km.t === 'extra' && r.kind ? '<span class="xi" title="Not in the core cast">' + esc(initials(r.kind)) + '</span>' : '') + esc(p ? shortName(p[0]) : whoLabel(r)) +
       ' <span class="k">' + esc(r.type) + '</span>' + (r.ctx ? ' <span class="g">' + esc(r.ctx) + '</span>' : '') + '</span>' +
       (r.text || r.body ? '<span class="lr-s">' + esc(r.text || r.body) + '</span>' : '') + (r.text && r.body ? '<span class="lr-b">' + esc(r.body) + '</span>' : '') + '</span></div>'
@@ -529,7 +534,7 @@
   }
   let timer = null, last = 0
   // The rush runs a day in 8 s, then eases (smoothstep on the log of the rate) into the chosen speed over its last rushEase seconds.
-  const RUSH = DAY / 8, EASE = opts.rushEase || 5400
+  const RUSH = DAY / (opts.rushDay || 8), EASE = opts.rushEase || 5400
   function rate(t) {
     const base = DAY / SPEEDS[S.speed][0], cue = days[S.day].cue
     if (!cue || t >= cue || RUSH <= base) return base
