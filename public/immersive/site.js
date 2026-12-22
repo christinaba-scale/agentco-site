@@ -39,10 +39,9 @@ const score=(r,m)=>((r.scores||{})[m]||[0])[0];
 const MODELS=(LBD.rows||[]).map(r=>[r.model,score(r,LBM),LB2?score(r,LB2):null]).sort((x,y)=>y[1]-x[1]);
 const metricName=m=>m.charAt(0).toUpperCase()+m.slice(1),escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const wall=$('#wall'),agent=$('#agent'),seed=$('#seed'),res=$('#res'),head=$('#head'),veil=$('#veil'),cue=$('#cue'),years=$('#years'),track=$('#track'),stage=$('#stage');
-// the second panel (cost.js): the hero slides it up under the leaderboard and flies a dot from each row to its point.
-// P1 and P2 are the two legs of the track in svh: the wall opening into the leaderboard, then the hand-off to the cost chart
-const cost=$('#cost'),flyEl=$('#fly'),CV=(cost&&flyEl&&window.COSTVIZ)||null,costIn=cost&&cost.querySelector('.cin'),P1=110,P2=130;
-if(CV){track.classList.add('two');CV.driven=!calm}
+// the board's Cost Frontier tab (cost.js): on a switch to it, a mark flies from each row to its point on the chart
+const cost=$('#cost'),flyEl=$('#fly'),CV=(cost&&flyEl&&window.COSTVIZ)||null;
+if(CV)CV.driven=true;else{const tl=$('#res .tabs');if(tl)tl.hidden=true}
 splitWords($('#h1'));
 const tiles=[];
 for(let i=0;i<N;i++){
@@ -64,9 +63,10 @@ else{// column heads: the track's scale in quarters, then the metrics
   h.innerHTML=`<span class="n">#</span><span class="nm">Model</span><span class="tr ax">${[0,1,2,3,4].map(q=>`<i style="left:${q*25}%">${+(LBX*q/4).toFixed(1)}${q===4?'%':''}</i>`).join('')}</span><span class="v">${metricName(LBM)}</span>${LB2?`<span class="v v2">${metricName(LB2)}</span>`:''}`;
   $('#rows').before(h);
 }
-if(LBD.updated)$('#lbMeta').textContent=LBD.updated;
+// the AgentEnv tag only follows its link once the board is open; before that a click opens the board like the rest of the tile
+$('#res a.built').addEventListener('click',e=>{if(target<.98)e.preventDefault();else e.stopPropagation()});
 if(CV)rowEls.forEach((r,i)=>{r.name=MODELS[i][0];r.fd=document.createElement('i');r.fd.className=i?'fd':'fd lead';r.fd.innerHTML=LG?LG.svg(r.name):'';r.fon=false;flyEl.appendChild(r.fd)});
-let W=0,H=0,A0,A1,dist=1,dist2=0,D2=0,costOn=null;
+let W=0,H=0,A0,A1,dist=1;
 function layout(){
   W=stage.clientWidth;H=stage.clientHeight;
   const m=Math.max(20,W*.04,(W-1320)/2),portrait=W/H<.8,cols=portrait?3:5,rowsN=portrait?9:5,tw=W/cols,th=H/rowsN;
@@ -85,28 +85,14 @@ function layout(){
   A0=portrait?{x:1,y:8*th+1,w:tw*cols-2,h:th-2}:{x:4*tw+1,y:4*th+1,w:tw-2,h:th-2};
   const py=sb+44;A1={x:m,y:py,w:W-2*m,h:H-py-Math.min(m,56)};
   res.style.width=A1.w+'px';res.style.height=A1.h+'px';
-  const total=track.offsetHeight-H;
-  if(CV){
-    dist2=total*P2/(P1+P2);dist=total-dist2;D2=A1.h+12;
-    cost.style.width=A1.w+'px';cost.style.height=A1.h+'px';
-    // at rest the cost panel's top edge shows in the margin under the leaderboard, with its question when there is room
-    const peek=H-A1.y-D2;cost.style.setProperty('--peek',Math.max(0,peek)+'px');cost.classList.toggle('cue',peek>=26);
-    flyEl.style.clipPath=`inset(${A1.y.toFixed(1)}px 0 0 0)`;
-    CV.layout();
-    // where each row's mark sits inside the leaderboard, and how big it is next to the chart's: the place and size its copy lifts off at
-    const rows=$('#rows');
-    rowEls.forEach(r=>{
-      const nm=r.el.querySelector('.nm'),ls=parseFloat(getComputedStyle(nm).fontSize)*1.15;let x=0,y=0;
-      for(let e=nm;e&&e!==res;e=e.offsetParent){x+=e.offsetLeft;y+=e.offsetTop}
-      r.tx=x+ls/2;r.ty=y-rows.scrollTop+nm.offsetHeight/2;r.ts=ls/(CV.mark||13);
-    });
-  }else dist=total;
-  draw(cur,cur2,true);
+  dist=track.offsetHeight-H;
+  if(CV){flyEl.style.clipPath=`inset(${A1.y}px ${W-A1.x-A1.w}px ${H-A1.y-A1.h}px ${A1.x}px)`;if(!cost.hidden)CV.layout()}
+  draw(cur,true);
 }
-let cur=0,target=0,cur2=0,target2=0,lastP=-1,lastQ=-1,openState=false;
-// p: the wall opens into the leaderboard. q: the leaderboard hands over to the cost chart.
-function draw(p,q,force){
-  if(!force&&Math.abs(p-lastP)<.0002&&Math.abs(q-lastQ)<.0002)return;lastP=p;lastQ=q;
+let cur=0,target=0,lastP=-1,openState=false;
+// p: the wall opens into the leaderboard
+function draw(p,force){
+  if(!force&&Math.abs(p-lastP)<.0002)return;lastP=p;
   for(let i=0;i<N;i++){
     const t=tiles[i],e=ease(clamp((p-.03-i/(N-1)*.18)/.5));
     t.el.style.transform=`translate3d(${lerp(t.a.x,t.b.x,e).toFixed(2)}px,${lerp(t.a.y,t.b.y,e).toFixed(2)}px,0) scale(${lerp(1,t.b.s,e).toFixed(4)})`;
@@ -123,62 +109,96 @@ function draw(p,q,force){
   // at rest (e = 0 or 1) on whole pixels, so the leaderboard's text is sharp; in between, smooth sub-pixel motion
   const ax=lerp(A0.x,A1.x,e),ay=lerp(A0.y,A1.y,e),rest=e<=0||e>=1;
   agent.style.transform=`translate3d(${rest?Math.round(ax):ax.toFixed(2)}px,${rest?Math.round(ay):ay.toFixed(2)}px,0)`;
-  // s: how far the leaderboard has scrolled away under its own top edge (the panel shortens from below as it goes)
-  const s=CV?D2*ease(clamp(q/.75)):0,ah=lerp(A0.h,A1.h,e);
-  const aw=lerp(A0.w,A1.w,e);res.style.transform=`translate3d(0,${(-s).toFixed(1)}px,0) scale(${(aw/A1.w).toFixed(4)})`;
-  agent.style.width=aw.toFixed(2)+'px';agent.style.height=Math.max(0,ah-s).toFixed(2)+'px';
+  const ah=lerp(A0.h,A1.h,e),aw=lerp(A0.w,A1.w,e);res.style.transform=`scale(${(aw/A1.w).toFixed(4)})`;
+  agent.style.width=aw.toFixed(2)+'px';agent.style.height=ah.toFixed(2)+'px';
   agent.style.borderRadius=(e*10).toFixed(1)+'px';
   agent.style.boxShadow=`inset 0 0 0 1px rgba(244,242,236,${lerp(.7,.2,e).toFixed(3)})`;
   seed.style.opacity=(1-clamp((p-.12)/.22)).toFixed(3);
   res.style.opacity=clamp((p-.3)/.22).toFixed(3);
+  // the rows only fade in, all together; the bars filling top to bottom (fillTick) is the motion
+  {const t=out(clamp((p-.44)/.25)).toFixed(3);rowEls.forEach(r=>{r.el.style.opacity=t})}
+  const o=p>.9;if(o!==openState){openState=o;agent.classList.toggle('open',o);fillFrom(o?performance.now():null)}
+}
+/* the bars and scores fill on a clock once the board is open, quickly and top to bottom; they empty when it closes */
+let fillT0=null,filling=false;
+function fillFrom(t0){fillT0=t0;filling=true;fillTick(performance.now())}
+function fillTick(now){
+  if(!filling)return;let more=false;
   rowEls.forEach((r,k)=>{
-    const t=out(clamp((p-.44-k*.01)/.25));
-    r.el.style.opacity=t.toFixed(3);r.el.style.transform=`translate3d(0,${((1-t)*14).toFixed(1)}px,0)`;
+    const t=fillT0==null?0:calm?1:out(clamp((now-fillT0-k*35)/420));if(t<1&&fillT0!=null)more=true;
     r.bar.style.transform=`scaleX(${(t*Math.min(1,r.pct/LBX)).toFixed(4)})`; // the track runs 0 to LBX
     if(r.bar2)r.bar2.style.transform=`scaleX(${(t*Math.min(1,r.pct2/LBX)).toFixed(4)})`;
     const v=(t*r.pct).toFixed(1);if(v!==r.last){r.last=v;r.val.textContent=v+'%'}
     if(r.val2&&r.pct2!=null){const v2=(t*r.pct2).toFixed(1);if(v2!==r.last2){r.last2=v2;r.val2.textContent=v2+'%'}}
   });
-  const o=p>.9;if(o!==openState){openState=o;agent.classList.toggle('open',o)}
-  if(CV){
-    agent.style.opacity=clamp((ah-s)/48).toFixed(3);
-    // whole pixels only: the panel is its own layer, and a fractional offset blurs every line and letter in it
-    cost.style.transform=`translate3d(${Math.round(A1.x)}px,${Math.round(A1.y+D2-s)}px,0)`;
-    cost.style.opacity=clamp((p-.86)/.14).toFixed(3);
-    cost.style.setProperty('--in',clamp(q/.12).toFixed(3));
-    const on=q>.5;if(on!==costOn){costOn=on;cost.classList.toggle('on',on);if(costIn)costIn.inert=!on}
-    // each row's mark lifts off and lands on its point on the chart, the top row first; then the frontier draws
-    const n=rowEls.length;
-    rowEls.forEach((r,i)=>{
-      const pt=CV.pos[r.name],f=calm?1:clamp((q-(.14+i/Math.max(1,n-1)*.28))/.36);
-      CV.land(r.name,f>=1);
-      const on=!!pt&&f>0&&f<1;
-      if(on!==r.fon){r.fon=on;r.fd.style.opacity=on?1:0;r.el.classList.toggle('fl',on)}
-      if(!on)return;
-      const g=ease(f),u=1-g,ax=A1.x+r.tx,ay=A1.y+r.ty-s,bx=A1.x+pt.x,by=A1.y+D2-s+pt.y,cx=(ax+bx)/2,cy=ay-48;
-      r.fd.style.setProperty('--g',clamp(g/.3).toFixed(2)); // the disc behind it fades in as it leaves the row
-      r.fd.style.transform=`translate3d(${(u*u*ax+2*u*g*cx+g*g*bx).toFixed(1)}px,${(u*u*ay+2*u*g*cy+g*g*by).toFixed(1)}px,0) scale(${(lerp(r.ts,1,g)+.35*Math.sin(Math.PI*g)).toFixed(3)})`;
-    });
-    CV.front(calm?1:clamp((q-.82)/.18));
-  }
+  filling=more;
 }
-function readScroll(){const y=scrollY-track.offsetTop;target=clamp(y/dist);target2=dist2?clamp((y-dist)/dist2):0}
+function readScroll(){target=clamp((scrollY-track.offsetTop)/dist)}
 let idle=0,dir=1,prevY=scrollY;
 addEventListener('scroll',()=>{
   if(scrollY!==prevY){dir=scrollY>prevY?1:-1;prevY=scrollY}
   readScroll();clearTimeout(idle);
   // finish the move the way the visitor was going
   if(!glide&&!calm)idle=setTimeout(()=>{// only once the visitor has committed to the move; otherwise the scroll stays theirs
-    if(target2>.02&&target2<.98){const to2=dir>0?(target2>=.1?1:-1):(target2>.9?1:0);if(to2>=0)glideY(track.offsetTop+dist+to2*dist2,500+900*Math.abs(to2-target2),'out');return}
     const to=dir>0?(target>=.2?1:-1):(target>.7?1:0);if(to>=0&&target>.02&&target<.98)glideY(track.offsetTop+to*dist,500+800*Math.abs(to-target),'out')},45);
 },{passive:true});
 const openRes=()=>{if(calm){scrollTo(0,track.offsetTop+dist);return}if(target<.98)glideY(track.offsetTop+dist,400+1300*(1-target),true)};
 agent.addEventListener('click',openRes);
-if(CV){
-  // the cost panel's edge under the leaderboard is a way in; a toggle or a resize in the chart moves the landing points
-  cost.addEventListener('click',()=>{if(target>.98&&target2<.5){const y=track.offsetTop+dist+dist2;if(calm)scrollTo(0,y);else glideY(y,500+900*(1-target2),true)}});
-  CV.onchange=()=>draw(cur,cur2,true);
+
+/* ---------- the board's tabs: Pass Rate | Cost Frontier, swapped in place ---------- */
+const tabs=$$('#res [role=tab]'),views=tabs.map(t=>$('#'+t.getAttribute('aria-controls')));
+let tabAt=0,flyRaf=0,swapT=0,flying=false;
+const landAll=()=>{Object.keys(CV.pos).forEach(k=>CV.land(k,true));CV.front(1)};
+function flyStop(){cancelAnimationFrame(flyRaf);flying=false;rowEls.forEach(r=>{if(r.fd)r.fd.style.opacity=0})}
+// each row's mark lifts off and lands on its point, the top row first; then the frontier draws
+function flyIn(){
+  flyStop();flying=true;
+  const sr=stage.getBoundingClientRect(),cr=cost.getBoundingClientRect(),n=rowEls.length;
+  Object.keys(CV.pos).forEach(k=>CV.land(k,false));CV.front(0);
+  const legs=rowEls.map((r,i)=>{
+    const pt=CV.pos[r.name],mk=r.el.querySelector('.nm .lg')||r.el.querySelector('.nm'),b=mk&&mk.getBoundingClientRect();
+    if(!pt||!b||!b.width)return null;
+    const ax=b.left+b.width/2-sr.left,ay=b.top+b.height/2-sr.top,bx=cr.left-sr.left+pt.x,by=cr.top-sr.top+pt.y;
+    return {r,d:i/Math.max(1,n-1)*.3,ax,ay,bx,by,cx:(ax+bx)/2,cy:Math.min(ay,by)-40,ts:Math.min(b.width,b.height)/(CV.mark||13)};
+  }).filter(Boolean);
+  const t0=performance.now(),MS=750;
+  const step=now=>{
+    const t=(now-t0)/MS;
+    legs.forEach(l=>{
+      const f=clamp((t-l.d)/.55);
+      if(f>=1){if(!l.done){l.done=true;l.r.fd.style.opacity=0;CV.land(l.r.name,true)}return}
+      l.r.fd.style.opacity=f>0?1:0;if(f<=0)return;
+      const g=ease(f),u=1-g;
+      l.r.fd.style.setProperty('--g',clamp(g/.3).toFixed(2)); // the disc behind it fades in as it leaves the row
+      l.r.fd.style.transform=`translate3d(${(u*u*l.ax+2*u*g*l.cx+g*g*l.bx).toFixed(1)}px,${(u*u*l.ay+2*u*g*l.cy+g*g*l.by).toFixed(1)}px,0) scale(${(lerp(l.ts,1,g)+.35*Math.sin(Math.PI*g)).toFixed(3)})`;
+    });
+    CV.front(clamp((t-.5)/.5));
+    if(t<1)flyRaf=requestAnimationFrame(step);else{flying=false;landAll()}
+  };
+  flyRaf=requestAnimationFrame(step);
 }
+function pick(i,focus){
+  if(!CV||i===tabAt)return;
+  const from=views[tabAt],to=views[i];tabAt=i;
+  tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});
+  if(focus)tabs[i].focus();
+  clearTimeout(swapT);flyStop();
+  views.forEach(v=>{if(v!==from&&v!==to){v.hidden=true;v.classList.remove('out')}});
+  to.hidden=false;
+  if(to===cost)CV.layout();
+  if(calm){from.hidden=true;from.classList.remove('out');to.classList.remove('out');if(to===cost)landAll();return}
+  // a short cross-fade in place; the marks fly while the chart fades in
+  to.classList.add('out');
+  if(to===cost)flyIn();else fillFrom(performance.now());
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{to.classList.remove('out');from.classList.add('out')}));
+  swapT=setTimeout(()=>{from.hidden=true;from.classList.remove('out')},300);
+}
+tabs.forEach((t,i)=>t.addEventListener('click',e=>{if(target<.98)return;e.stopPropagation();pick(i)}));// before the board is open, a click opens it
+{const tl=$('#res .tabs');if(tl)tl.addEventListener('keydown',e=>{
+  const k=e.key,n=tabs.length,i=k==='ArrowRight'?(tabAt+1)%n:k==='ArrowLeft'?(tabAt+n-1)%n:k==='Home'?0:k==='End'?n-1:-1;
+  if(i<0||target<.98)return;e.preventDefault();pick(i,true)})}
+// a toggle or a resize inside the chart moves the points: show the ones now in view
+if(CV)CV.onchange=()=>{if(tabAt===1&&!flying)landAll()};
 agent.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&target<.98){e.preventDefault();openRes()}});
 let hovering=null,amb=-1;
 function play(t){
@@ -365,15 +385,14 @@ let lastT=0;
 function tick(now){
   const dt=Math.min(64,now-lastT||16);lastT=now;
   cur+=(target-cur)*(1-Math.exp(-dt/(glide?45:90)));if(Math.abs(target-cur)<.0004)cur=target;
-  cur2+=(target2-cur2)*(1-Math.exp(-dt/(glide?45:90)));if(Math.abs(target2-cur2)<.0004)cur2=target2;
-  draw(cur,cur2);claimTick();navTick();
+  draw(cur);fillTick(now);claimTick();navTick();
   vel+=((scrollY-lastY)-vel)*.2;lastY=scrollY;
   const rr=reelIn.getBoundingClientRect();
   if(rr.top<innerHeight&&rr.bottom>0){if(!reelHalf)reelHalf=reelIn.scrollWidth/2+1;reelX=(reelX+dt*.035+Math.abs(vel)*.6)%reelHalf;reelIn.style.transform=`translate3d(${(-reelX).toFixed(1)}px,0,0)`}
   requestAnimationFrame(tick);
 }
-addEventListener('resize',()=>{const t0=target,q0=target2,inHero=scrollY<=track.offsetTop+dist+dist2+4;layout();if(inHero)scrollTo(0,track.offsetTop+t0*dist+q0*dist2);readScroll();setHead();if(chartOn)sizeChart();reelHalf=0});
-layout();readScroll();cur=target;cur2=target2;draw(cur,cur2,true);
+addEventListener('resize',()=>{const t0=target,inHero=scrollY<=track.offsetTop+dist+4;layout();if(inHero)scrollTo(0,track.offsetTop+t0*dist);readScroll();setHead();if(chartOn)sizeChart();reelHalf=0});
+layout();readScroll();cur=target;draw(cur,true);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(chartOn)kick()});
 requestAnimationFrame(tick);setTimeout(ambient,1600);
 

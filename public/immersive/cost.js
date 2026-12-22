@@ -1,10 +1,9 @@
-/* The hero's second panel (#cost): "And how much would it cost?" One point per model, drawn as its maker's mark
-   (logos.js) on a small disc: its cost per run (USD at list
-   prices, log scale) against its pass rate or mean score, from ../assets/data/cost.js (window.COST). Three toggles, as in
-   the chart the data came from: scope, y axis and cost (mean or median). The line is the cost frontier: the models no
-   other model beats on both cost and score.
-   The hero (site.js) owns the scroll: it slides this panel up under the leaderboard and flies each leaderboard row's mark
-   to its point here, through window.COSTVIZ (pos, land, front, layout). Left alone, the chart simply shows every dot.
+/* The board's Cost Frontier tab (#cost, inside #res). One point per model, drawn as its maker's mark
+   (logos.js) on a small disc: its cost per run (USD at list prices, log scale) against its pass rate or mean score,
+   from ../assets/data/cost.js (window.COST). Three toggles, as in the chart the data came from: scope, y axis and
+   cost (mean or median). The line is the cost frontier: the models no other model beats on both cost and score.
+   The hero (site.js) owns the tabs: on a switch to this one it flies each leaderboard row's mark to its point here,
+   through window.COSTVIZ (pos, land, front, layout). Left alone, the chart simply shows every dot.
    Hover, focus or tap a dot for its numbers; the same numbers are in a table for screen readers. */
 (()=>{
 const root=document.getElementById('cost'),flyEl=document.getElementById('fly'),D=window.COST,LG=window.LOGOS||null;
@@ -23,7 +22,9 @@ const plural=(n,w)=>n+' '+w+(n===1?'':'s');
 const lead=(()=>{const L=window.LEADERBOARD;if(!L||!L.rows||!L.rows.length)return null;const m=(L.metrics||['pass@1'])[0],v=r=>((r.scores||{})[m]||[0])[0];return [...L.rows].sort((a,b)=>v(b)-v(a))[0].model})();
 
 /* ---------- the panel's parts ---------- */
-const seg=(key,label,opts)=>`<span class="seg" role="group" aria-label="${label}"><span class="lab mono">${label}</span><span class="sg">${opts.map(([v,t])=>`<button type="button" data-k="${key}" data-v="${esc(v)}" aria-pressed="false">${esc(t)}</button>`).join('')}</span></span>`;
+// the scopes' full names, shown as a tooltip on their short buttons (Corey, 21 Dec 2026)
+const FULL={ST:'Single Turn',SLH:'Super Long Horizon'};
+const seg=(key,label,opts)=>`<span class="seg" role="group" aria-label="${label}"><span class="lab mono">${label}</span><span class="sg">${opts.map(([v,t])=>{const f=key==='scope'&&FULL[v];return `<button type="button" data-k="${key}" data-v="${esc(v)}" aria-pressed="false"${f?` data-tip="${esc(f)}" aria-label="${esc(f)} (${esc(t)})"`:''}>${esc(t)}</button>`}).join('')}</span></span>`;
 const ctl=$('#costCtl'),plot=$('#costPlot'),note=$('#costNote'),tbl=$('#costTable'),meta=$('#costMeta');
 ctl.innerHTML=seg('scope','Scope',SCOPES)+seg('y','Y axis',YS)+seg('c','Cost',CS);
 if(meta)meta.innerHTML=(D.draft?'Draft':'')+(D.asOf?`<i>${D.draft?' · ':''}runs as of ${esc(D.asOf)}</i>`:'');

@@ -12,13 +12,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/agentco/assets/cam/floor.css?v=20261221-17">
-<link rel="stylesheet" href="/agentco/assets/css/viz.css?v=20261221-17">
-<link rel="stylesheet" href="/agentco/assets/css/viz-timeline.css?v=20261221-17">
-<link rel="stylesheet" href="/agentco/assets/css/viz-task-v3.css?v=20261221-17">
-<link rel="stylesheet" href="/agentco/immersive/restyle.css?v=20261221-17">
-<link rel="stylesheet" href="/agentco/immersive/site.css?v=20261221-17">
-<link rel="stylesheet" href="/agentco/assets/css/labs-footer.css?v=20261221-17">
+<link rel="stylesheet" href="/agentco/assets/cam/floor.css?v=20261221-18">
+<link rel="stylesheet" href="/agentco/assets/css/viz.css?v=20261221-18">
+<link rel="stylesheet" href="/agentco/assets/css/viz-timeline.css?v=20261221-18">
+<link rel="stylesheet" href="/agentco/assets/css/viz-task-v3.css?v=20261221-18">
+<link rel="stylesheet" href="/agentco/immersive/restyle.css?v=20261221-18">
+<link rel="stylesheet" href="/agentco/immersive/site.css?v=20261221-18">
+<link rel="stylesheet" href="/agentco/assets/css/labs-footer.css?v=20261221-18">
 </head>
 <body>
 <div id="prog"></div>
@@ -53,22 +53,24 @@
    <div id="seed"><span class="ring"></span><i class="tri"></i><span class="lab mono">This agent</span></div>
    <div id="res">
     <div class="top mono"><b><i class="tri"></i>Enterprise Atlas: Agentic Co.</b><a class="built" href="https://www.agentenvframework.com/" target="_blank" rel="noopener noreferrer"><svg class="ae" viewBox="0 0 32 32" width="15" height="15" aria-hidden="true"><path opacity=".5" d="M5,2 H11 A3,3 0 0 1 14,5 V11 A3,3 0 0 1 11,14 H5 A3,3 0 0 1 2,11 V5 A3,3 0 0 1 5,2 Z"/><path d="M21,2 H27 A3,3 0 0 1 30,5 V11 A3,3 0 0 1 27,14 H21 A3,3 0 0 1 18,11 V5 A3,3 0 0 1 21,2 Z"/><path opacity=".5" d="M5,18 H11 A3,3 0 0 1 14,21 V27 A3,3 0 0 1 11,30 H5 A3,3 0 0 1 2,27 V21 A3,3 0 0 1 5,18 Z"/></svg><span>Built on AgentEnv</span><svg class="out" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
-    <h2>Which agent is enterprise-ready?</h2>
-    <div id="rows"></div>
-    <div class="foot mono"><span class="key"><em><i class="k"></i>Pass@1: whole task right, first try</em><em><i class="k k2"></i>Pass@3: right in any of three tries</em></span><span>One real company, rebuilt from its own records</span></div>
-   </div>
-  </div>
-  <!-- The second panel: what each model's runs cost against how it scores (immersive/cost.js, from assets/data/cost.js).
-       The hero slides it up as the leaderboard scrolls away, and a dot flies from each leaderboard row to its point. -->
-  <div id="cost" role="region" aria-label="Cost per run against score">
-   <p class="peek mono" aria-hidden="true">And how much would it cost?<i></i></p>
-   <div class="cin">
-    <div class="top mono"><b><i class="tri"></i>Enterprise Atlas: Agentic Co.</b><span class="draft" id="costMeta"></span></div>
-    <div class="hd"><h2>And how much would it cost?</h2><div class="ctl" id="costCtl"></div></div>
-    <div class="plot" id="costPlot"></div>
-    <p class="note" id="costNote" role="status"></p>
-    <div class="foot mono"><span class="key"><em><i class="kl"></i>Cost frontier: no model scores more for less</em></span><span>Model cost per run, at list prices</span></div>
-    <div class="sr" id="costTable"></div>
+    <div class="lbh"><h2>Which agent is enterprise-ready?</h2>
+     <div class="tabs" role="tablist" aria-label="View"><button type="button" role="tab" id="tabLb" aria-controls="lbView" aria-selected="true">Pass Rate</button><button type="button" role="tab" id="tabCost" aria-controls="cost" aria-selected="false" tabindex="-1">Cost Frontier</button></div>
+    </div>
+    <div class="views">
+     <div class="view" id="lbView" role="tabpanel" aria-labelledby="tabLb">
+      <div id="rows"></div>
+      <div class="foot mono"><span class="key"><em><i class="k"></i>Pass@1: whole task right, first try</em><em><i class="k k2"></i>Pass@3: right in any of three tries</em></span><span>One real company, rebuilt from its own records</span></div>
+     </div>
+     <!-- The Cost Frontier tab: what each model's runs cost against how it scores (immersive/cost.js, from assets/data/cost.js).
+          On a switch to it, a mark flies from each leaderboard row to its point (site.js). -->
+     <div class="view" id="cost" role="tabpanel" aria-labelledby="tabCost" hidden>
+      <div class="cbar"><div class="ctl" id="costCtl"></div><span class="draft mono" id="costMeta"></span></div>
+      <div class="plot" id="costPlot"></div>
+      <p class="note" id="costNote" role="status"></p>
+      <div class="foot mono"><span class="key"><em><i class="kl"></i>Cost frontier: no model scores more for less</em></span><span>Model cost per run, at list prices</span></div>
+      <div class="sr" id="costTable"></div>
+     </div>
+    </div>
    </div>
   </div>
   <div id="fly" aria-hidden="true"></div>
@@ -197,20 +199,20 @@
   <div class="lf-links"><a href="https://scale.com/legal/terms" target="_blank" rel="noopener noreferrer">Terms</a><a href="https://scale.com/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy</a></div>
  </div>
 </footer>
-<script src="/agentco/assets/data/leaderboard.js?v=20261221-17"></script>
-<script src="/agentco/assets/data/cost.js?v=20261221-17"></script>
-<script src="/agentco/assets/py9/data.js?v=20261221-17"></script>
-<script src="/agentco/assets/py9/core.js?v=20261221-17"></script>
-<script src="/agentco/assets/py9/app-icons.js?v=20261221-17"></script>
-<script src="/agentco/assets/py9/timeline.js?v=20261221-17"></script>
-<script src="/agentco/immersive/viz-timeline.js?v=20261221-17"></script>
-<script src="/agentco/assets/data/task-runs.js?v=20261221-17"></script>
-<script src="/agentco/assets/js/viz-task-v3.js?v=20261221-17"></script>
-<script src="/agentco/assets/cam/cam.js?v=20261221-17"></script>
-<script src="/agentco/assets/cam/meetings.js?v=20261221-17"></script>
-<script src="/agentco/assets/cam/floor.js?v=20261221-17"></script>
-<script src="/agentco/immersive/logos.js?v=20261221-17"></script>
-<script src="/agentco/immersive/cost.js?v=20261221-17"></script>
-<script src="/agentco/immersive/site.js?v=20261221-17"></script>
+<script src="/agentco/assets/data/leaderboard.js?v=20261221-18"></script>
+<script src="/agentco/assets/data/cost.js?v=20261221-18"></script>
+<script src="/agentco/assets/py9/data.js?v=20261221-18"></script>
+<script src="/agentco/assets/py9/core.js?v=20261221-18"></script>
+<script src="/agentco/assets/py9/app-icons.js?v=20261221-18"></script>
+<script src="/agentco/assets/py9/timeline.js?v=20261221-18"></script>
+<script src="/agentco/immersive/viz-timeline.js?v=20261221-18"></script>
+<script src="/agentco/assets/data/task-runs.js?v=20261221-18"></script>
+<script src="/agentco/assets/js/viz-task-v3.js?v=20261221-18"></script>
+<script src="/agentco/assets/cam/cam.js?v=20261221-18"></script>
+<script src="/agentco/assets/cam/meetings.js?v=20261221-18"></script>
+<script src="/agentco/assets/cam/floor.js?v=20261221-18"></script>
+<script src="/agentco/immersive/logos.js?v=20261221-18"></script>
+<script src="/agentco/immersive/cost.js?v=20261221-18"></script>
+<script src="/agentco/immersive/site.js?v=20261221-18"></script>
 </body>
 </html>
