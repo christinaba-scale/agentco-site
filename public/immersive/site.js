@@ -43,7 +43,7 @@ const MODELS=(LBD.rows||[]).map(r=>[r.model,score(r,LBM),LB2?score(r,LB2):null,c
 const HASCI=MODELS.some(m=>m[3]),f1=v=>(+v).toFixed(1),u01=x=>Math.min(1,Math.max(0,x));
 const metricName=m=>m.charAt(0).toUpperCase()+m.slice(1),escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const wall=$('#wall'),agent=$('#agent'),seed=$('#seed'),res=$('#res'),head=$('#head'),veil=$('#veil'),cue=$('#cue'),sign=$('#sign'),years=$('#years'),track=$('#track'),stage=$('#stage');
-// the board's Cost Frontier tab (cost.js): on a switch to it, a mark flies from each row to its point on the chart
+// the board's Cost Frontier tab (cost.js): on a switch to it, the points fade in in place, left to right
 const cost=$('#cost'),flyEl=$('#fly'),CV=(cost&&flyEl&&window.COSTVIZ)||null;
 if(CV)CV.driven=true;else{const tl=$('#res .tabs');if(tl)tl.hidden=true}
 splitWords($('#h1'));
@@ -77,7 +77,7 @@ else{// column heads: the track's scale in quarters, then the metrics
 }
 // the AgentEnv tag only follows its link once the board is open; before that a click opens the board like the rest of the tile
 $('#res a.built').addEventListener('click',e=>{if(target<.98)e.preventDefault();else e.stopPropagation()});
-if(CV)rowEls.forEach((r,i)=>{r.name=MODELS[i][0];r.fd=document.createElement('i');r.fd.className=i?'fd':'fd lead';r.fd.innerHTML=LG?LG.svg(r.name):'';r.fon=false;flyEl.appendChild(r.fd)});
+if(CV)rowEls.forEach((r,i)=>{r.name=MODELS[i][0]});
 let W=0,H=0,A0,A1,dist=1;
 function layout(){
   W=stage.clientWidth;H=stage.clientHeight;
@@ -167,31 +167,20 @@ agent.addEventListener('click',openRes);
 const tabs=$$('#res [role=tab]'),views=tabs.map(t=>$('#'+t.getAttribute('aria-controls')));
 let tabAt=0,flyRaf=0,swapT=0,flying=false;
 const landAll=()=>{Object.keys(CV.pos).forEach(k=>CV.land(k,true));CV.front(1)};
-function flyStop(){cancelAnimationFrame(flyRaf);flying=false;rowEls.forEach(r=>{if(r.fd)r.fd.style.opacity=0})}
-// each row's mark lifts off and lands on its point, the top row first; then the frontier draws
+const placeOnly=calm||/[?&]still\b/.test(location.search);
+function flyStop(){cancelAnimationFrame(flyRaf);flying=false;cost.classList.remove('place')}
+// the points fade in where they sit, left to right, with the frontier drawing under them; .place stops them sliding into position
 function flyIn(){
-  flyStop();flying=true;
-  const sr=stage.getBoundingClientRect(),cr=cost.getBoundingClientRect(),n=rowEls.length;
+  if(placeOnly){landAll();requestAnimationFrame(()=>requestAnimationFrame(()=>cost.classList.remove('place')));return}
+  flying=true;
   Object.keys(CV.pos).forEach(k=>CV.land(k,false));CV.front(0);
-  const legs=rowEls.map((r,i)=>{
-    const pt=CV.pos[r.name],mk=r.el.querySelector('.nm .lg')||r.el.querySelector('.nm'),b=mk&&mk.getBoundingClientRect();
-    if(!pt||!b||!b.width)return null;
-    const ax=b.left+b.width/2-sr.left,ay=b.top+b.height/2-sr.top,bx=cr.left-sr.left+pt.x,by=cr.top-sr.top+pt.y;
-    return {r,d:i/Math.max(1,n-1)*.3,ax,ay,bx,by,cx:(ax+bx)/2,cy:Math.min(ay,by)-40,ts:Math.min(b.width,b.height)/(CV.mark||13)};
-  }).filter(Boolean);
-  const t0=performance.now(),MS=750;
+  const ks=Object.keys(CV.pos).sort((a,b)=>CV.pos[a].x-CV.pos[b].x),GAP=Math.min(40,480/Math.max(1,ks.length)),END=ks.length*GAP+250;
+  const t0=performance.now();
   const step=now=>{
-    const t=(now-t0)/MS;
-    legs.forEach(l=>{
-      const f=clamp((t-l.d)/.55);
-      if(f>=1){if(!l.done){l.done=true;l.r.fd.style.opacity=0;CV.land(l.r.name,true)}return}
-      l.r.fd.style.opacity=f>0?1:0;if(f<=0)return;
-      const g=ease(f),u=1-g;
-      l.r.fd.style.setProperty('--g',clamp(g/.3).toFixed(2)); // the disc behind it fades in as it leaves the row
-      l.r.fd.style.transform=`translate3d(${(u*u*l.ax+2*u*g*l.cx+g*g*l.bx).toFixed(1)}px,${(u*u*l.ay+2*u*g*l.cy+g*g*l.by).toFixed(1)}px,0) scale(${(lerp(l.ts,1,g)+.35*Math.sin(Math.PI*g)).toFixed(3)})`;
-    });
-    CV.front(clamp((t-.5)/.5));
-    if(t<1)flyRaf=requestAnimationFrame(step);else{flying=false;landAll()}
+    const t=now-t0;
+    ks.forEach((k,i)=>{if(t>=i*GAP)CV.land(k,true)});
+    CV.front(clamp(t/END));
+    if(t<END)flyRaf=requestAnimationFrame(step);else{flyStop();landAll()}
   };
   flyRaf=requestAnimationFrame(step);
 }
@@ -203,9 +192,9 @@ function pick(i,focus){
   clearTimeout(swapT);flyStop();
   views.forEach(v=>{if(v!==from&&v!==to){v.hidden=true;v.classList.remove('out')}});
   to.hidden=false;
-  if(to===cost)CV.layout();
+  if(to===cost){cost.classList.add('place');CV.layout();CV.layout()} // the first pass changes the plot's height; the second settles it, so no point jumps later
   if(calm){from.hidden=true;from.classList.remove('out');to.classList.remove('out');if(to===cost)landAll();return}
-  // a short cross-fade in place; the marks fly while the chart fades in
+  // a short cross-fade in place; the points fade in while the chart does
   to.classList.add('out');
   if(to===cost)flyIn();else fillFrom(performance.now());
   requestAnimationFrame(()=>requestAnimationFrame(()=>{to.classList.remove('out');from.classList.add('out')}));

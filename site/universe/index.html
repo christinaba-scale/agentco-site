@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PY9 · Quillfern Systems · Universe</title>
+<title>Universe · Enterprise Atlas: Agentic Co.</title>
 <link rel="icon" href="/agentco/assets/brand/favicon/favicon.ico" sizes="48x48">
 <link rel="icon" href="/agentco/assets/brand/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/agentco/assets/brand/favicon/favicon-32x32.png" type="image/png" sizes="32x32">
@@ -12,10 +12,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/agentco/assets/css/top-bar.css?v=20261222-61">
-<link rel="stylesheet" href="/agentco/assets/css/labs-footer.css?v=20261222-61">
+<link rel="stylesheet" href="/agentco/assets/css/top-bar.css?v=20261222-64">
+<link rel="stylesheet" href="/agentco/assets/css/labs-footer.css?v=20261222-64">
 <!-- Follows the Scale Labs brand (Corey, 17 Dec 2026): white ground, black ink, brand greys, Evergreen for pressed and primary, Inter 400/500.
-     Charts use the Scale Labs data-viz palette (app.js). Layout and copy are the 17 Dec restyle's. -->
+     Charts use the front page's app colours, other apps grey (app.js). Layout and copy are the 17 Dec restyle's. -->
 <style>
 
 :root {
@@ -29,8 +29,11 @@
   --code: ui-monospace, 'SF Mono', Menlo, monospace;
   --m: max(20px, 4vw); --max: 1320px; --wrap: min(var(--max), calc(100% - 2 * var(--m))); --nav: 64px;
   --ease: cubic-bezier(.2,.7,.2,1); --dur: 300ms;
+  /* the front page's type scale (immersive/site.css): use these instead of a new size */
+  --t-sub: clamp(18px, 1.5vw, 22px)/1.4; --t-h3: clamp(22px, 2.2vw, 32px)/1.12; --t-body: clamp(16px, 1.2vw, 18px)/1.5; --t-small: 13px/1.3;
+  --r: 14px; --r-sm: 10px;  /* corners: panels, and the cards inside a section */
 }
-/* #matrix and #inside sit on Grey 95, alternating with the white sections; their cells and cards flip to white. */
+/* #people sits on Grey 95 between the white sections; its cards flip to white. */
 .cream { --ground: #F2F2F2; --ground-2: #FFFFFF; background: var(--ground); color: var(--ink); }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -40,30 +43,27 @@ a { color: inherit; }
 b, strong { font-weight: 400; }
 button { font: inherit; color: inherit; letter-spacing: inherit; }
 .wrap { width: var(--wrap); margin: 0 auto; }
-.mono { font: 400 13px/18px var(--sans); letter-spacing: 0; }
+.mono { font: 400 var(--t-small) var(--sans); letter-spacing: 0; }
 /* Eyebrow: a small triangle mark before a label. */
 .over { display: flex; align-items: center; gap: 10px; font: 400 13px/18px var(--sans); letter-spacing: 0; margin: 0 0 18px; color: var(--ink-70); }
 .over::before { content: ''; flex: none; width: 0; height: 0; border-left: var(--s, 9px) solid transparent; border-top: var(--s, 9px) solid currentColor; }
 h1, h2, h3, h4, h5 { font-weight: 400; margin: 0; }
-.h2 { font: 400 clamp(28px, 3.2vw, 40px)/1.15 var(--display); letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+.h2 { font: 400 clamp(34px, 5vw, 80px)/1.02 var(--display); letter-spacing: -.01em; margin: 0; max-width: 16em; text-wrap: balance; }
 .h3 { font: 400 clamp(26px, 3vw, 46px)/1.05 var(--display); letter-spacing: -.01em; }
-.h5 { font: 400 clamp(20px, 1.8vw, 26px)/1.15 var(--display); letter-spacing: -.01em; }
-.lead { font-size: 17px; line-height: 1.45; letter-spacing: 0; color: var(--ink-soft); margin: 0; }
+.h5 { font: 400 22px/1.2 var(--display); letter-spacing: -.01em; }
+.lead { font: 400 var(--t-body) var(--sans); letter-spacing: 0; color: var(--ink-80); margin: 0; max-width: 38em; }
 .small { font-size: 14px; line-height: 20px; color: var(--ink-soft); }
 .num { font-variant-numeric: tabular-nums; }
 :focus-visible { outline: 1.5px solid currentColor; outline-offset: 3px; }
-section { scroll-margin-top: var(--nav); }
+section, #network { scroll-margin-top: var(--nav); }
 .sec { padding: clamp(90px, 14vh, 170px) 0; }
-/* The one section header: eyebrow on its own row, then headline | subheader, top-aligned; one column under 900 px. */
-.sec-hd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 16px 64px; align-items: start; margin-bottom: clamp(34px, 4.5vw, 64px); }
-.sec-hd .over { grid-column: 1 / -1; margin: 0; }
-.sec-hd .lead { padding-top: 6px; }
-@media (max-width: 899px) { .sec-hd { grid-template-columns: minmax(0, 1fr); } .sec-hd .lead { padding-top: 0; } }
+/* The one section header: headline | text on the front page's two equal columns (.duo); one column under 1000 px. */
+.sec-hd { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px clamp(40px, 6vw, 96px); align-items: start; margin-bottom: clamp(34px, 4.5vw, 64px); }
+.sec-hd .lead { margin-top: 20px; }
+@media (max-width: 999px) { .sec-hd { grid-template-columns: minmax(0, 1fr); } .sec-hd .lead { margin-top: 0; font: 400 var(--t-sub) var(--sans); } }
 
-/* the top bar is assets/css/top-bar.css; here it sits under the drawer, and its sections end with the universe's "now" date */
+/* the top bar is assets/css/top-bar.css */
 #bar { z-index: 30; }
-#bar .now { display: inline-flex; align-items: center; gap: 8px; font: 400 13px/1.3 var(--sans); white-space: nowrap; color: var(--off); }
-#bar .now i { width: 6px; height: 6px; background: var(--sand); }
 
 /* buttons and chips: outline pills whose fill wipes up from the bottom; the primary is Evergreen wiping to black. */
 .btn { position: relative; isolation: isolate; overflow: hidden; font: 400 16px/1.2 var(--sans); letter-spacing: -.01em; padding: 14px 22px; border-radius: 30px; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; text-decoration: none; transition: color .35s var(--ease), border-color .35s var(--ease); }
@@ -87,10 +87,9 @@ section { scroll-margin-top: var(--nav); }
 /* App logos from the shared set (assets/py9/app-icons.js), sized to the text they label, as on the front page. */
 .ai { display: inline-flex; width: 14px; height: 14px; flex: none; vertical-align: -3px; }
 .ai img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.rtip .ap .ai, .ridge-ft .key .ai, .legend .ai, #tip td .ai, .d-lg .ai, .tr-meta .ai, .tp-sec .ai { margin-right: 6px; }
-.rtip .ap .ai, .ridge-ft .key .ai, .legend .ai, #tip td .ai, .d-lg .ai, .tp-sec .ai { width: 12px; height: 12px; vertical-align: -2px; }
-.ridge-ft .key i + .ai, .legend i + .ai, #tip td i + .ai, .d-lg i + .ai { margin-left: -2px; }
-.heat thead th .ai { width: 16px; height: 16px; }
+.rtip .ap .ai, .ridge-ft .key .ai, #tip td .ai, .tr-meta .ai, .tp-sec .ai { margin-right: 6px; }
+.rtip .ap .ai, .ridge-ft .key .ai, #tip td .ai, .tp-sec .ai { width: 12px; height: 12px; vertical-align: -2px; }
+.ridge-ft .key i + .ai, #tip td i + .ai { margin-left: -2px; }
 .inside .ah h3 .ai { width: 18px; height: 18px; margin-right: -4px; }
 /* near-black logos (GitHub, Linear) go light on the Evergreen band, except on a pressed white chip */
 .band.world .ai-github img, .band.world .ai-linear img { filter: brightness(0) invert(1); }
@@ -98,15 +97,20 @@ section { scroll-margin-top: var(--nav); }
 .chip[aria-pressed="false"].off { color: var(--ink-70); }
 .chip[aria-pressed="false"].off i { opacity: .3; }
 .lab { color: var(--ink-soft); }
-.redact { display: inline-flex; align-items: center; gap: 8px; font: 400 13px/18px var(--sans); letter-spacing: .02em; color: var(--ink-70); border: 1px dashed var(--grey-60); border-radius: 0; padding: 3px 8px; white-space: nowrap; }
+.redact { display: inline-flex; align-items: center; gap: 8px; font: 400 13px/18px var(--sans); letter-spacing: .02em; color: var(--ink-70); background: rgba(0,0,0,.07); border-radius: 20px; padding: 4px 11px; white-space: nowrap; }
 .redact::before { content: ''; width: 28px; height: 8px; background: var(--ink-70); flex: none; }
 
 /* hero */
 .band { --rule: var(--line); }
-.hero { padding: calc(var(--nav) + clamp(72px, 12vh, 150px)) 0 0; }
-.hero-figs { padding: clamp(64px, 9vh, 110px) 0 clamp(90px, 14vh, 170px); scroll-margin-top: calc(var(--nav) + 48px); }
-.fig-src { margin: 0 0 18px; color: var(--grey-60); }
-.world { padding: clamp(90px, 14vh, 170px) 0; }
+/* On wide screens the header fills the window less a strip, so the World band's green always starts just above the fold. */
+#top { display: flex; flex-direction: column; justify-content: space-between; }
+@media (min-width: 1024px) { #top { min-height: calc(100vh - 80px); min-height: calc(100svh - 80px); } }
+.hero { padding: calc(var(--nav) + clamp(28px, 6vh, 80px)) 0 0; }
+.hero-figs { padding: clamp(28px, 5vh, 64px) 0 calc(clamp(24px, 4vh, 48px) + 28px); scroll-margin-top: calc(var(--nav) + 48px); }
+.fig-src { margin: 0 0 12px; color: var(--grey-60); }
+/* As on the front page, the dark band rises over the section before it as a sheet, and the next section rises over the band. */
+.world { position: relative; margin-top: -28px; border-radius: 28px 28px 0 0; padding: clamp(90px, 14vh, 170px) 0 calc(clamp(90px, 14vh, 170px) + 28px); }
+.world + section { position: relative; margin-top: -28px; border-radius: 28px 28px 0 0; background: var(--ground); }
 /* The World band keeps the original viewer's Evergreen ground and ridgeline (Corey, 2026-12-17). */
 .band.world { background: #193A29; color: #fff; --rule: rgba(255,255,255,.16); }
 .band.world .over, .band.world .ridge-bar .seg .mono, .band.world .ridge-ft { color: rgba(255,255,255,.72); }
@@ -125,13 +129,11 @@ section { scroll-margin-top: var(--nav); }
 .h2 .roll > span { display: inline-block; white-space: pre; }
 .h2 .roll > span.out { position: absolute; left: 0; top: 0; }
 .h2 .roll i { display: inline-block; font-style: normal; white-space: pre; }
-.hero-top { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px clamp(24px, 5vw, 80px); align-items: end; }
-.hero .over { --s: 11px; font-size: clamp(12px, 1.05vw, 15px); letter-spacing: 0; }
-.hero h1 { font: 400 clamp(38px, 6.4vw, 104px)/.98 var(--display); letter-spacing: -.01em; }
-.hero .premise { font-size: clamp(17px, 1.7vw, 26px); line-height: 1.3; letter-spacing: -.01em; color: var(--ink-86); margin: 0 0 28px; max-width: 22em; }
-.hero .facts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 32px; }
-.hero .facts span { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(0,0,0,.28); color: var(--ink-80); border-radius: 20px; padding: 9px 13px; }
-.hero .facts span.now::before { content: ''; width: 6px; height: 6px; background: var(--sand); }
+.hero-top { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px clamp(24px, 5vw, 80px); align-items: end; }
+.hero .now { display: flex; align-items: center; gap: 10px; margin: 16px 0 0; font: 400 var(--t-body) var(--sans); color: var(--ink-70); }
+.hero .now i { flex: none; width: 7px; height: 7px; background: var(--evergreen); }
+.hero h1 { font: 400 clamp(38px, 5.4vw, 92px)/1 var(--display); letter-spacing: -.01em; }
+.hero .premise { font: 400 var(--t-sub) var(--sans); letter-spacing: -.01em; color: var(--ink-86); margin: 0 0 18px; max-width: 26em; }
 .ridge-bar { padding: 18px 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; }
 .ridge-bar .seg { display: flex; gap: 6px; align-items: center; }
 .ridge-bar .seg .mono { color: var(--ink-soft); margin-right: 8px; }
@@ -157,32 +159,22 @@ section { scroll-margin-top: var(--nav); }
 .ridge-ft .pause:hover { border-color: var(--ink); color: var(--ink); }
 /* figures: a hairline stat row, the record count as the wide hero cell */
 .figs { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 3fr); gap: clamp(14px, 2.5vw, 40px); border-top: 1px solid var(--line); }
-.figs .hero-fig { padding: 18px 0 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
-.fig-l { display: block; color: var(--ink-soft); margin-bottom: 14px; }
+.figs .hero-fig { padding: 14px 0 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+.fig-l { display: block; color: var(--ink-soft); margin-bottom: 8px; }
 .hero-fig b { display: block; font: 400 clamp(34px, 5.2vw, 84px)/1 var(--display); letter-spacing: -.01em; }
 .hero-fig p { margin: 0; max-width: 26em; }
 .fig-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(14px, 2.5vw, 40px); }
-.fig-grid > div { padding: 18px 0 28px; }
+.fig-grid > div { padding: 14px 0 16px; }
 .fig-grid > div:nth-child(n+4) { border-top: 1px solid var(--line-soft); }
-.fig-grid b { display: block; font: 400 clamp(24px, 2.8vw, 44px)/1 var(--display); letter-spacing: -.01em; }
-.fig-grid small { display: block; font-size: 14px; line-height: 20px; color: var(--ink-soft); margin-top: 10px; }
-/* The definition of a record, as the page's one quote-style aside under the figures. */
-.figs-low { border-top: 1px solid var(--line); padding-top: clamp(22px, 3vw, 40px); }
-.note { margin: 0; max-width: 46em; padding-left: 14px; border-left: 2px solid var(--sand); color: var(--ink-80); font-size: clamp(16px, 1.35vw, 20px); line-height: 1.45; }
-.note b { font-weight: 400; color: var(--ink); }
+.fig-grid b { display: block; font: 400 clamp(24px, 2.4vw, 38px)/1 var(--display); letter-spacing: -.01em; }
+.fig-grid small { display: block; font-size: 13px; line-height: 18px; color: var(--ink-soft); margin-top: 6px; }
+/* The record count carries its definition in a tooltip (app.js); the small i says so. */
+.fig-tip { display: inline-flex; align-items: flex-start; gap: 8px; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: help; }
+.fig-tip svg { flex: none; color: var(--ink-soft); transition: color var(--dur) var(--ease); }
+.fig-tip:hover svg, .fig-tip:focus-visible svg { color: var(--ink); }
 
-/* shared chart bits */
-.chart { position: relative; }
-.chart canvas { display: block; width: 100%; }
-.axis { position: relative; height: 18px; margin-top: 8px; color: var(--ink-soft); font: 13px/18px var(--sans); letter-spacing: 0; }
-.axis span { position: absolute; transform: translateX(-50%); }
-.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--ink-70); font: 13px/18px var(--sans); letter-spacing: 0; }
-.legend i { display: inline-block; width: 9px; height: 9px; margin-right: 8px; vertical-align: -1px; }
-.legend .k-slack { background: #E27553; } .legend .k-mail { background: #65C2B9; }
-
-/* bar lists (drawer, inside): leaderboard-style rows */
+/* bar lists (inside): leaderboard-style rows */
 .bar { display: grid; grid-template-columns: 7rem minmax(48px, 1fr) 5.5rem 3.5rem; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(0,0,0,.13); font-size: 14px; line-height: 20px; }
-.cream .bar { border-top-color: var(--line); }
 .bar-l { display: flex; align-items: center; gap: 8px; color: var(--ink-80); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bar-l i { width: 8px; height: 8px; flex: none; }
 .bar-l small { color: var(--grey-60); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -193,7 +185,7 @@ section { scroll-margin-top: var(--nav); }
 
 /* storyline trail */
 /* Tabs are equal columns that share borders, so any count from 3 to 8 fits one row; the chosen one is Evergreen. */
-.tr-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(140px, 1fr); margin-top: 8px; border: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.tr-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(140px, 1fr); margin-top: 8px; border: 1px solid var(--line); border-radius: var(--r); overflow-x: auto; scrollbar-width: none; }
 .tr-tab { display: grid; align-content: start; gap: 10px; text-align: left; border: 0; border-left: 1px solid var(--line); background: none; padding: 16px 18px 20px; cursor: pointer; color: var(--ink-80); transition: color .3s var(--ease), background-color .3s var(--ease); }
 .tr-tab:first-child { border-left: 0; }
 .tr-tab .mono { color: var(--ink-soft); }
@@ -203,15 +195,15 @@ section { scroll-margin-top: var(--nav); }
 .tr-tab[aria-selected="true"] { background: var(--acc); color: var(--on-acc); }
 .tr-tab[aria-selected="true"] .mono { color: rgba(255,255,255,.82); }
 .tr-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 48px; align-items: end; padding: 40px 0 32px; }
-.tr-head h3 { font: 400 clamp(22px, 2.2vw, 32px)/1.15 var(--display); letter-spacing: -.01em; margin: 18px 0 0; max-width: 30em; }
-.tr-head p { margin: 14px 0 0; font-size: clamp(16px, 1.35vw, 20px); line-height: 1.45; color: var(--ink-80); max-width: 40em; }
+.tr-head h3 { font: 400 var(--t-h3) var(--display); letter-spacing: -.01em; margin: 18px 0 0; max-width: 30em; text-wrap: balance; }
+.tr-head p { margin: 14px 0 0; font: 400 var(--t-body) var(--sans); color: var(--ink-80); max-width: 40em; }
 .tr-meta { display: flex; flex-wrap: wrap; gap: 6px; }
 .tr-meta > span { font: 13px/18px var(--sans); letter-spacing: 0; border: 1px solid var(--line); color: var(--ink-80); border-radius: 20px; padding: 6px 11px; }
 .tr-meta span i { display: inline-block; width: 7px; height: 7px; margin-right: 7px; vertical-align: 0; }
 .tr-strip { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--grey-80) transparent; padding-bottom: 4px; }
 .tr-in { position: relative; min-width: 100%; width: max-content; }
-.tr-chips { position: relative; display: flex; gap: 2px; align-items: stretch; }
-.trc { position: relative; flex: 1 1 0; min-width: 128px; display: flex; flex-direction: column; gap: 8px; text-align: left; border: 0; background: var(--ground-2); box-shadow: inset 0 0 0 1px rgba(0,0,0,.22); border-radius: 0; padding: 14px 12px; cursor: pointer; color: var(--ink-70); transition: box-shadow .35s var(--ease), color .35s var(--ease), background-color .35s var(--ease); }
+.tr-chips { position: relative; display: flex; gap: 6px; align-items: stretch; }
+.trc { position: relative; flex: 1 1 0; min-width: 128px; display: flex; flex-direction: column; gap: 8px; text-align: left; border: 0; background: var(--ground-2); box-shadow: inset 0 0 0 1px rgba(0,0,0,.22); border-radius: var(--r-sm); padding: 14px 12px; cursor: pointer; color: var(--ink-70); transition: box-shadow .35s var(--ease), color .35s var(--ease), background-color .35s var(--ease); }
 .trc:hover { box-shadow: inset 0 0 0 1px rgba(0,0,0,.5); color: var(--ink-86); }
 .trc[aria-pressed="true"] { background: var(--ground); box-shadow: inset 0 0 0 1.5px var(--acc); color: var(--ink); }
 .trc .a { display: flex; align-items: center; gap: 6px; font: 13px/18px var(--sans); letter-spacing: 0; color: var(--ink-80); }
@@ -229,12 +221,12 @@ section { scroll-margin-top: var(--nav); }
 .tr-ax span { position: absolute; top: 7px; padding-left: 4px; font-size: 12px; line-height: 14px; }
 .tr-ax span::before { content: ''; position: absolute; left: 0; top: -7px; width: 1px; height: 6px; background: var(--grey-80); }
 .tr-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(24px, 4vw, 56px); margin-top: 40px; align-items: start; }
-.tr-panel { background: var(--ground-2); box-shadow: inset 0 0 0 1px var(--line); border-radius: 0; padding: 28px 32px 32px; min-height: 420px; }
+.tr-panel { background: var(--ground-2); box-shadow: inset 0 0 0 1px var(--line); border-radius: var(--r); padding: 28px 32px 32px; min-height: 420px; }
 .tp-h { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 .tp-h .app { display: inline-flex; align-items: center; gap: 8px; font: 13px/18px var(--sans); letter-spacing: 0; }
 .tp-h .app i { width: 8px; height: 8px; }
 .tp-h .when { margin-left: auto; font: 13px/18px var(--sans); letter-spacing: 0; color: var(--ink-soft); }
-.tp-t { font: 400 clamp(22px, 2.2vw, 30px)/1.1 var(--display); letter-spacing: -.01em; margin: 20px 0 8px; }
+.tp-t { font: 400 22px/1.2 var(--display); letter-spacing: -.01em; margin: 20px 0 8px; }
 .tp-sub { margin: 0 0 8px; font-size: 14px; line-height: 20px; color: var(--ink-soft); }
 .msgs { margin-top: 14px; }
 .msg { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 12px; padding: 14px 0; border-top: 1px solid var(--line-soft); }
@@ -280,45 +272,58 @@ section { scroll-margin-top: var(--nav); }
 .tr-help { margin: 0; line-height: 24px; }
 .tr-help .redact { font-size: 13px; }
 
-.d-lg { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font: 13px/18px var(--sans); color: var(--ink-soft); }
-.d-lg i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; }
-
 .av { width: 36px; height: 36px; border-radius: 50%; background: var(--line); color: var(--ink-80); display: flex; align-items: center; justify-content: center; font: 13px/18px var(--sans); }
-.pr { text-align: right; font: 13px/18px var(--sans); font-variant-numeric: tabular-nums; }
-/* heat */
-.heat-wrap { overflow-x: auto; }
-table.heat { border-collapse: separate; border-spacing: 2px; width: 100%; min-width: 760px; font-size: 12px; }
-.heat th { font: 400 13px/18px var(--sans); letter-spacing: 0; color: var(--ink-soft); text-align: center; padding: 4px; vertical-align: bottom; }
-.heat thead th:first-child { text-align: left; }
-.heat thead th > span { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; }
-.heat thead th i { width: 9px; height: 9px; }
-.heat tbody th { text-align: left; color: var(--ink-80); font: 400 14px/20px var(--sans); letter-spacing: -.01em; text-transform: none; white-space: nowrap; padding-right: 16px; }
-.heat tbody th small { color: var(--ink-soft); margin-left: 8px; font-size: 12px; }
-.heat td { height: 32px; min-width: 52px; text-align: center; background: var(--ground-2); color: var(--ink); font: 12px/18px var(--sans); font-variant-numeric: tabular-nums; transition: box-shadow .25s cubic-bezier(.2,.7,.2,1); }
-.heat tbody tr:hover td[data-a] { box-shadow: inset 0 0 0 1px var(--ink-70); }
-
-.heat td.n { background: none; text-align: right; color: var(--ink-soft); padding-right: 12px; }
-.heat tbody tr { cursor: pointer; }
-.heat .hp { display: inline-flex; align-items: center; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; white-space: nowrap; cursor: pointer; }
-.heat .hp .go { flex: none; margin-left: 8px; opacity: .3; transition: opacity .25s var(--ease); }
-.heat tbody tr:hover th, .heat .hp:focus-visible { color: var(--ink); }
-.heat tbody tr:hover .nm, .heat .hp:focus-visible .nm { text-decoration: underline; text-underline-offset: 3px; }
-.heat tbody tr:hover .go, .heat .hp:focus-visible .go { opacity: 1; }
-.more { margin-top: 20px; }
-
-/* network */
-.net { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; }
-.net-c { height: 520px; }
-.pairs h3 { margin-bottom: 16px; }
-.pair { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; cursor: default; }
-.pair:last-child { border-bottom: 1px solid var(--line); }
-.pair b { font-weight: 400; }
-.pair .pr { align-self: center; font: 13px/18px var(--sans); font-variant-numeric: tabular-nums; color: var(--ink-80); }
-.pair .split { grid-column: 1 / -1; display: flex; gap: 1px; height: 6px; background: rgba(0,0,0,.07); }
-.pair .split i { display: block; height: 100%; }
-.pair { transition: opacity .3s cubic-bezier(.2,.7,.2,1); }
-.pair.dim { opacity: .35; }
-
+/* people cards: a sideways row that runs to both edges of the window, its first card on the page's column */
+.pc-ctl { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; scroll-margin-top: calc(var(--nav) + 20px); }
+.pc-pos { margin: 0; font: 400 14px/20px var(--sans); color: var(--ink-soft); }
+.pc-arrows { display: flex; gap: 8px; }
+.pc-arrows button { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--acc); color: var(--on-acc); cursor: pointer; display: grid; place-items: center; transition: background-color .35s var(--ease), color .35s var(--ease); }
+.pc-arrows button:hover { background: var(--ink); }
+.pc-arrows button[aria-disabled="true"] { background: rgba(0,0,0,.08); color: rgba(0,0,0,.4); cursor: default; }
+.pc-row { --side: max(var(--m), (100% - var(--max)) / 2); position: relative; display: flex; gap: 16px; align-items: flex-start; margin: 0; padding: 4px var(--side) 26px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); }
+.pc-row:focus-visible { outline-offset: -2px; }
+/* webkit only: it keeps the bar in view on a Mac, where the system hides it */
+.pc-row::-webkit-scrollbar { height: 12px; }
+.pc-row::-webkit-scrollbar-track { margin-inline: var(--m); background: linear-gradient(rgba(0,0,0,.12), rgba(0,0,0,.12)) center / 100% 2px no-repeat; }
+.pc-row::-webkit-scrollbar-thumb { background: #767676; border: 3px solid var(--ground); border-radius: 8px; }
+.pc-row::-webkit-scrollbar-thumb:hover { background: var(--ink); }
+.pc { --w: min(348px, calc(100vw - 2 * var(--m) - 28px)); flex: none; width: var(--w); background: var(--ground-2); border-radius: var(--r); padding: 22px 24px; scroll-snap-align: start; box-shadow: inset 0 0 0 1.5px transparent; transition: box-shadow .5s var(--ease); }
+.pc:focus { outline: none; }
+.pc.hit, .pc:focus-visible { box-shadow: inset 0 0 0 1.5px var(--acc); }
+.pc-hd { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 14px; align-items: start; min-height: 66px; }
+.pc-hd .av { width: 44px; height: 44px; font-size: 15px; }
+.pc-hd h3 { font: 600 20px/24px var(--head-font); letter-spacing: 0; }
+.pc-hd p { margin: 2px 0 0; font: 400 14px/20px var(--sans); color: var(--ink-soft); }
+.pc-figs { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 14px; font-size: 14px; line-height: 20px; white-space: nowrap; }
+.pc-figs b { font: 400 28px/1 var(--display); letter-spacing: -.01em; margin-right: 6px; }
+.pc-figs small { font-size: 13px; color: var(--ink-soft); }
+.pc h4 { display: flex; justify-content: space-between; gap: 12px; font: 400 13px/18px var(--sans); color: var(--ink-soft); margin: 16px 0 8px; }
+.pc-chart canvas { display: block; width: 100%; height: 72px; }
+.pc .axis { position: relative; height: 16px; margin-top: 6px; font: 12px/16px var(--sans); color: var(--ink-soft); }
+.pc .axis span { position: absolute; transform: translateX(-50%); }
+.pc .axis span:first-child { transform: none; }
+.pc-apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 26px; gap: 6px 20px; min-height: 122px; margin: 0; padding: 0; list-style: none; align-content: start; }
+.pc-apps li { display: grid; grid-template-columns: 14px 1fr auto; gap: 0 6px; align-items: center; font-size: 13px; line-height: 18px; }
+.pc-apps .ai { vertical-align: 0; }
+.pc-apps .t { grid-column: 1 / -1; height: 4px; background: var(--tint); }
+.pc-apps .t i { display: block; height: 100%; min-width: 2px; }
+.pc-btn { margin-top: 14px; }
+/* Opened, a card keeps its size: the blurb and contacts come in above the chart, and the body scrolls. */
+.pc-body { border-top: 1px solid var(--line-soft); margin-top: 10px; }
+.pc.open .pc-body { overflow-y: auto; scrollbar-width: none; }
+.pc.open .pc-body.more { -webkit-mask-image: linear-gradient(#000 calc(100% - 48px), transparent); mask-image: linear-gradient(#000 calc(100% - 48px), transparent); }
+.pc-info { display: none; font-size: 14px; line-height: 20px; padding: 14px 0; margin-bottom: 14px; border-bottom: 1px solid var(--line-soft); }
+.pc.open .pc-info { display: block; animation: pc-in .4s var(--ease); }
+@keyframes pc-in { from { opacity: 0; } }
+.pc-info p { margin: 0; font-size: 15px; line-height: 22px; }
+.pc-info .pc-at { margin-top: 8px; font-size: 13px; line-height: 18px; color: var(--ink-soft); }
+.pc-info table { width: 100%; border-collapse: collapse; margin-top: 18px; }
+.pc-info th, .pc-info td { font-weight: 400; text-align: right; padding: 0 0 6px 12px; }
+.pc-info thead th { font-size: 13px; line-height: 18px; color: var(--ink-soft); padding-bottom: 10px; }
+.pc-info th:first-child { text-align: left; padding-left: 0; }
+.pc-go { padding: 0; border: 0; background: none; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--grey-80); text-underline-offset: 3px; transition: text-decoration-color .3s var(--ease); }
+.pc-go:hover { text-decoration-color: currentColor; }
+.pc-note { margin: 18px 0 0; max-width: 62em; }
 
 /* inside */
 .inside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
@@ -367,38 +372,6 @@ table.heat { border-collapse: separate; border-spacing: 2px; width: 100%; min-wi
 #tip td:last-child { text-align: right; padding-left: 16px; }
 #tip td i { display: inline-block; width: 7px; height: 7px; margin-right: 6px; }
 
-/* drawer: the one raised panel */
-.scrim { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.32); opacity: 0; pointer-events: none; transition: opacity .45s var(--ease); }
-.drawer { position: fixed; z-index: 41; top: 0; right: 0; bottom: 0; width: min(600px, 100%); background: var(--ground); color: var(--ink); box-shadow: inset 1px 0 0 var(--line); transform: translateX(100%); transition: transform .5s var(--ease); overflow-y: auto; padding: 40px; }
-.open .scrim { opacity: 1; pointer-events: auto; }
-.open .drawer { transform: none; }
-.drawer .x { position: absolute; top: 24px; right: 24px; width: 40px; height: 40px; border-radius: 500px; background: none; border: 1px solid rgba(0,0,0,.4); color: var(--ink); cursor: pointer; font-size: 14px; line-height: 38px; transition: background-color .35s var(--ease), color .35s var(--ease); }
-.drawer .x:hover { background: var(--ink); color: var(--on-acc); }
-.drawer .over { margin-bottom: 18px; }
-.drawer h3 { padding-right: 48px; }
-.drawer .role { margin: 12px 0 22px; font-size: 16px; color: var(--ink-80); }
-.drawer .chips span { display: inline-flex; line-height: 14px; border: 1px solid rgba(0,0,0,.28); color: var(--ink-80); border-radius: 20px; padding: 7px 12px; }
-.drawer .chips span.k { background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
-.d-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 28px 0 0; border-top: 1px solid var(--line); padding-top: 18px; }
-.d-figs b { display: block; font: 400 32px/1 var(--display); letter-spacing: -.01em; margin-bottom: 8px; }
-.d-figs small { font-size: 13px; color: var(--ink-soft); }
-.drawer h4 { font: 400 13px/18px var(--sans); letter-spacing: 0; color: var(--ink-soft); margin: 36px 0 12px; }
-.drawer .brief { font-size: 16px; line-height: 1.45; margin: 0; color: var(--ink-80); }
-.drawer .dm-c { height: 150px; }
-.drawer .bar { grid-template-columns: 7rem minmax(48px, 1fr) 4.5rem; padding: 8px 0; }
-.drawer .bar:last-child { border-bottom: 1px solid rgba(0,0,0,.13); }
-.drawer .bar-t i { clip-path: inset(0 100% 0 0); }
-.open .drawer .bar-t i { animation: wipe .6s var(--ease) both; animation-delay: calc(var(--i) * 60ms + 300ms); }
-@keyframes wipe { to { clip-path: inset(0); } }
-.contact { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 16px; padding: 10px 0; border-top: 1px solid rgba(0,0,0,.13); font-size: 14px; line-height: 20px; }
-.contact:last-child { border-bottom: 1px solid rgba(0,0,0,.13); }
-.contact .pr { color: var(--ink-soft); }
-.drawer .none { font-size: 14px; color: var(--ink-soft); margin: 0; }
-body.lock { overflow: hidden; }
-
-@media (max-width: 1180px) {
-  .net { grid-template-columns: minmax(0, 1fr); }
-}
 @media (max-width: 1023px) {
   .hero-top, .figs { grid-template-columns: minmax(0, 1fr); }
   .figs { row-gap: 0; }
@@ -410,9 +383,8 @@ body.lock { overflow: hidden; }
   .caveats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  .btn.more { white-space: normal; }  /* "Show all 40 people with records" is wider than a 320 px screen's column */
   .tr-head { grid-template-columns: minmax(0, 1fr); padding: 28px 0 24px; }
-  .tr-tabs { grid-auto-columns: minmax(176px, 1fr); margin-right: calc(-1 * var(--m)); border-right: 0; }
+  .tr-tabs { grid-auto-columns: minmax(176px, 1fr); margin-right: calc(-1 * var(--m)); border-right: 0; border-radius: var(--r) 0 0 var(--r); }
   .tr-tab { padding: 14px 14px 16px; }
   .trc { flex: 0 0 168px; }
   .tr-body { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 20px; }
@@ -421,33 +393,56 @@ body.lock { overflow: hidden; }
   .msg .who time { margin-left: 0; width: 100%; }
   .tr-people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stage canvas { aspect-ratio: 5 / 4; }
-  .fig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fig-grid > div:nth-child(n+3) { border-top: 1px solid var(--line-soft); }
+  /* the counts alone, three to a row: the World band has to show near the fold */
+  .fig-grid small, .hero-fig p { display: none; }
+  .fig-grid > div { padding: 12px 0; }
+  .figs .hero-fig { padding: 12px 0; }
   .caveats { grid-template-columns: minmax(0, 1fr); }
   .bar { grid-template-columns: 6.5rem minmax(32px, 1fr) 4.8rem; }
   .bar .bar-s { display: none; }
   .bar-l small { display: none; }
-  .net-c { height: 420px; }
   .inside .bar { grid-template-columns: 7.5rem minmax(32px, 1fr) 4rem; }
-  .drawer { padding: 28px 20px; }
-  .d-figs b { font-size: 24px; }
-  .drawer .x { top: 16px; right: 16px; }
+  .pc { padding: 20px; }
+  .pc-hd h3 { font-size: 18px; }
+  .pc-figs { flex-direction: column; gap: 4px; }
   .ft-top { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 359px) {
+  .pc { width: calc(100vw - 2 * var(--m) - 14px); padding: 18px 16px; }
+  .pc-hd { grid-template-columns: 36px minmax(0, 1fr); gap: 0 10px; }
+  .pc-hd .av { width: 36px; height: 36px; font-size: 13px; }
+  .pc-hd h3 { font-size: 17px; }
+  .pc-hd p { font-size: 13px; }
+  .pc h4 { font-size: 12px; }
+  .pc-apps { column-gap: 14px; }
 }
 /* the face is already tight, so headings drop their tracking; last, so it beats each heading's font shorthand */
 .hero h1, .h2, .h3, .h5, .tr-tab b, .tr-head h3, .tp-t { font-family: var(--head-font); font-weight: 600; letter-spacing: 0; }
+/* Load-in and reveal: the front page's (immersive/site.css: wordin, fadein, [data-r]) at about half the travel and blur.
+   .anim is set in <head>, never with reduced motion; app.js adds .in as each block scrolls into view. */
+@keyframes wordin { from { opacity: 0; transform: translateY(.22em); filter: blur(5px); } }
+@keyframes fadein { from { opacity: 0; } }
+@keyframes risein { from { opacity: 0; transform: translateY(10px); } }
+.anim .hero h1 .w { display: inline-block; animation: wordin .8s var(--ease) calc(.15s + var(--i) * .09s) backwards; }
+.anim .hero .now { animation: fadein .8s .4s backwards; }
+.anim .hero .premise { animation: fadein .8s .5s backwards; }
+.anim .hero .btn { animation: fadein .8s .62s backwards; }
+.anim .fig-src { animation: fadein .7s .6s backwards; }
+.anim .hero-fig, .anim .fig-grid > div { animation: risein .6s var(--ease) calc(.68s + var(--k, 0) * 50ms) backwards; }
+.anim [data-r] { opacity: 0; transform: translateY(12px); transition: opacity .6s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--d, 0) * 80ms); }
+.anim [data-r].in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
+  .pc.open .pc-info { animation: none; }
   html { scroll-behavior: auto; }
-  *, *::before, *::after, .btn, .scrim, .drawer, .rtip, #tip { transition: none !important; }
-  .open .drawer .bar-t i { animation: none; clip-path: none; }
+  *, *::before, *::after, .btn, .rtip, #tip { transition: none !important; }
 }
 </style>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
 </head>
 <body>
 <header id="bar" class="lite">
  <a class="logo" href="https://labs.scale.com/"><picture><source media="(max-width:640px)" srcset="/agentco/assets/brand/scale-labs-mark-white.svg"><img src="/agentco/immersive/assets/brand/scale_labs_white.png" alt="Scale Labs"></picture></a>
  <a class="name" href="/agentco">Enterprise Atlas: Agentic Co.</a>
- <span class="now" title="The universe's current date: every record after it is cut"><i></i>Now · 14 Jul 2025</span>
  <button class="open" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
  <nav id="menu" aria-label="Site">
   <ul>
@@ -455,17 +450,17 @@ body.lock { overflow: hidden; }
     <ul>
      <li><a href="/agentco#results">Leaderboard</a></li>
      <li><a href="/agentco#findings">Key Findings</a></li>
-     <li><a href="/agentco#task">Two tasks</a></li>
      <li><a href="/agentco#company">The company</a></li>
      <li><a href="/agentco#day">One day</a></li>
+     <li><a href="/agentco#task">Two tasks</a></li>
     </ul></li>
    <li><a class="page" href="/agentco/universe" aria-current="page">Universe<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <ul>
-     <li><a href="/agentco/universe#numbers">Numbers</a></li>
-     <li><a href="/agentco/universe#world">World</a></li>
-     <li><a href="/agentco/universe#trail">Trail</a></li>
-     <li><a href="/agentco/universe#network">Network</a></li>
-     <li><a href="/agentco/universe#inside">Inside</a></li>
+     <li><a href="/agentco/universe#numbers">Stats</a></li>
+     <li><a href="/agentco/universe#world">Overview</a></li>
+     <li><a href="/agentco/universe#trail">Stories</a></li>
+     <li><a href="/agentco/universe#people">People</a></li>
+     <li><a href="/agentco/universe#inside">Breakdown</a></li>
     </ul></li>
    <li><a class="page" href="/agentco/people">People</a></li>
   </ul>
@@ -476,29 +471,25 @@ body.lock { overflow: hidden; }
   <div class="wrap hero">
     <div class="hero-top">
       <div>
-        <p class="over">PY9 · Universe v10</p>
-        <h1>Quillfern<br>Systems</h1>
-        <div class="facts mono" id="heroFacts"></div>
+        <h1><span class="w" style="--i:0">Quillfern</span> <span class="w" style="--i:1">Systems</span></h1>
+        <p class="now" title="The universe's current date: every record after it is cut"><i></i>Now · 14 Jul 2025</p>
       </div>
       <div>
         <p class="premise">Every record, person and app in the universe the benchmark runs on, explored.</p>
-        <a class="btn brand" href="#matrix">Meet the people <svg viewBox="0 0 17 16" width="17" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.83 8h9.34M8.5 12.67 13.17 8 8.5 3.33"/></svg></a>
+        <a class="btn brand" href="#people">Meet the people <svg viewBox="0 0 17 16" width="17" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.83 8h9.34M8.5 12.67 13.17 8 8.5 3.33"/></svg></a>
       </div>
     </div>
   </div>
   <div class="wrap hero-figs" id="numbers">
-    <p class="fig-src mono">Counted from the published universe, py9 v10, frozen at its “now”: 14 Jul 2025, 14:21 UTC</p>
+    <p class="fig-src mono">Counted from the published universe, frozen at its “now”: 14 Jul 2025, 14:21 UTC</p>
     <div class="figs">
       <div class="hero-fig">
-        <div><span class="fig-l mono">Records</span><b class="num" id="figRecords"></b></div>
+        <div><span class="fig-l mono">Records</span>
+          <button class="fig-tip" id="recBtn" type="button" aria-describedby="recordDef"><b class="num" id="figRecords"></b><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M8 7.4v3.6M8 4.9v.1"/></svg></button>
+          <span id="recordDef" hidden></span></div>
         <p class="small" id="figRecordsSub"></p>
       </div>
       <div class="fig-grid" id="figGrid"></div>
-    </div>
-    <div class="figs-low">
-      <div>
-        <p class="note" id="recordDef"></p>
-      </div>
     </div>
   </div>
 </header>
@@ -507,11 +498,10 @@ body.lock { overflow: hidden; }
 <section class="band world" id="world">
   <div class="wrap">
     <div class="sec-hd">
-      <p class="over">The world</p>
-      <h2 class="h2" id="worldT"><span class="roll" id="worldWho">Nine apps</span>, 90 months, one ridge each</h2>
-      <p class="lead" id="worldLede">Every dated app, Feb 2018 to Jul 2025: each ribbon rises with that app’s records per month, on a square-root scale so the small ones still show. Pick an app to light it up, or switch to People.</p>
+      <h2 class="h2" data-r id="worldT"><span class="roll" id="worldWho">Nine apps,</span> 90 months</h2>
+      <p class="lead" data-r style="--d:1" id="worldLede">Every app, Feb 2018 to Jul 2025: each ribbon rises with that app’s records per month, on a square-root scale so the small ones still show. Pick an app to light it up, or switch to People.</p>
     </div>
-    <div class="ridge-bar">
+    <div class="ridge-bar" data-r>
       <div class="seg" role="group" aria-label="Terrain rows">
         <span class="mono">Terrain</span>
         <button class="chip" type="button" data-mode="apps" aria-pressed="true">Apps</button>
@@ -519,11 +509,11 @@ body.lock { overflow: hidden; }
       </div>
       <div class="chips" id="ridgeApps" role="group" aria-label="Highlight an app"></div>
     </div>
-    <div class="stage" id="ridgeStage">
+    <div class="stage" data-r id="ridgeStage">
       <canvas id="ridge" role="img" aria-label="Isometric ridgeline terrain: one ribbon per person (or per app), running along the months from February 2018 to July 2025 and receding in depth. Each ribbon rises with that row's records per month. Hover a ribbon for its month and value."></canvas>
       <div class="rtip" id="ridgeTip"></div>
     </div>
-    <div class="ridge-ft mono">
+    <div class="ridge-ft mono" data-r>
       <span class="key" id="ridgeKey"></span>
       <button class="pause" type="button" id="ridgePause">Pause</button>
     </div>
@@ -533,73 +523,62 @@ body.lock { overflow: hidden; }
 <section id="trail">
   <div class="wrap sec">
     <div class="sec-hd">
-      <p class="over">A story, followed</p>
-      <h2 class="h2">One story, every app</h2>
-      <p class="lead">Storyline cards tie each beat to the records behind it. These come from the two early cuts of the company, April 2021 and May 2022. Follow one from ticket to pull request to chat, in the team's own words.</p>
+      <h2 class="h2" data-r>Five stories from the company</h2>
+      <p class="lead" data-r style="--d:1">Storyline cards tie each scenario to the evidence behind them. These come from the two early cuts of the company, April 2021 and May 2022. Follow one from ticket from pull request to chat, in the team's own words.</p>
     </div>
-    <div class="tr-figs">
+    <div class="tr-figs" data-r>
       <div><b>5</b><small>cuts of the company, 2021 to 2025</small></div>
       <div><b>200</b><small>storylines, 40 in each cut</small></div>
       <div><b>1,356</b><small>beats across the storylines</small></div>
       <div><b>7,644</b><small>record links that resolve, of 7,656</small></div>
     </div>
-    <div class="tr-tabs" role="tablist" aria-label="Storylines" id="trTabs"></div>
-    <div class="tr-head" id="trHead"></div>
-    <div class="tr-strip" id="trStrip">
+    <div class="tr-tabs" data-r role="tablist" aria-label="Storylines" id="trTabs"></div>
+    <div class="tr-head" data-r id="trHead"></div>
+    <div class="tr-strip" data-r id="trStrip">
       <div class="tr-in" id="trIn">
         <div class="tr-chips" id="trChips" role="group" aria-label="Beats: click one to read its records"></div>
         <svg class="tr-lead" id="trLead" aria-hidden="true"></svg>
         <div class="tr-ax mono" id="trAx" aria-hidden="true"></div>
       </div>
     </div>
-    <div class="tr-body">
+    <div class="tr-body" data-r>
       <article class="tr-panel" id="trPanel" aria-live="polite"></article>
       <aside class="tr-side">
         <p class="mono lab">People in this story</p>
         <div class="tr-people" id="trPeople"></div>
         <p class="mono lab">Reading the labels</p>
-        <p class="small tr-help"><span class="redact">#channel withheld</span> a channel name that stays withheld. "…" marks a trim, and left-out messages are counted where they were.</p>
+        <p class="small tr-help">"…" marks a trim, and left-out messages are counted where they were.</p>
       </aside>
     </div>
   </div>
 </section>
 
-<section class="cream" id="matrix">
-  <div class="wrap sec">
-    <div class="sec-hd">
-      <p class="over">Who works where</p>
-      <h2 class="h2">Person by app</h2>
-      <p class="lead">Records each person authored in each app. Darker means more; the scale is logarithmic, so a dozen calendar invites still show next to forty thousand messages.</p>
-    </div>
-    <div class="heat-wrap"><table class="heat" id="heat"></table></div>
-    <button class="btn quiet more" type="button" id="heatMore">Show all people</button>
-  </div>
-</section>
-
-<section id="network">
-  <div class="wrap sec">
-    <div class="sec-hd">
-      <p class="over">Who talks to whom</p>
-      <h2 class="h2">The forty loudest lines</h2>
-      <p class="lead">The forty busiest directed lines by Slack DMs, mentions and email, joined into pairs. People sit in order of first appearance; wider arcs carry more. Hover a person to isolate them, click to open their file.</p>
-    </div>
-    <div class="net">
-      <div>
-        <!-- These two swatches repeat the arc colours that app.js draws. Change them together with the script. -->
-        <div class="legend" style="margin-bottom:12px"><span><i class="k-slack"></i>Mostly Slack (DMs and mentions)</span><span><i class="k-mail"></i>Mostly email</span><span>Width: messages</span></div>
-        <div class="chart"><canvas class="net-c" id="netC" role="img" aria-label="Arc diagram of the forty busiest directed conversation pairs between personas."></canvas></div>
+<section class="cream" id="people">
+  <span id="network"></span><!-- the other pages' menus still link to #network -->
+  <div class="sec">
+    <div class="wrap">
+      <div class="sec-hd">
+        <h2 class="h2" data-r>The people</h2>
+        <p class="lead" data-r style="--d:1">Everyone who drove the work forward at Quillfern Systems. Each card shows when they were around and which apps they work in. Open one to see what they do and who they talk to most.</p>
       </div>
-      <div class="pairs"><h3 class="h5">Busiest pairs, both ways</h3><div id="pairs"></div></div>
+      <div class="pc-ctl" data-r id="pcCtl">
+        <p class="pc-pos" id="pcPos"></p>
+        <div class="pc-arrows">
+          <button type="button" id="pcPrev" aria-label="Earlier people" aria-controls="pcRow"><svg viewBox="0 0 17 16" width="17" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.17 8H3.83M8.5 12.67 3.83 8 8.5 3.33"/></svg></button>
+          <button type="button" id="pcNext" aria-label="More people" aria-controls="pcRow"><svg viewBox="0 0 17 16" width="17" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.83 8h9.34M8.5 12.67 13.17 8 8.5 3.33"/></svg></button>
+        </div>
+      </div>
     </div>
+    <ul class="pc-row" data-r id="pcRow" tabindex="0" aria-label="People, busiest first. Left and right arrow keys move through them."></ul>
+    <div class="wrap"><p class="small pc-note" data-r id="pcNote"></p></div>
   </div>
 </section>
 
-<section class="cream" id="inside">
+<section id="inside">
   <div class="wrap sec">
     <div class="sec-hd">
-      <p class="over">Inside the apps</p>
-      <h2 class="h2">What the records are made of</h2>
-      <p class="lead">Channel types, message kinds, ticket states and code review. Channel names that could point at a real organization stay withheld.</p>
+      <h2 class="h2" data-r>What the records are made of</h2>
+      <p class="lead" data-r style="--d:1">Channel types, message kinds, ticket states and code review. Channel names that could point at a real organization stay private.</p>
     </div>
     <div class="inside" id="insideGrid"></div>
   </div>
@@ -609,9 +588,9 @@ body.lock { overflow: hidden; }
 
 <div class="ft-meta">
   <div class="wrap">
-    <div class="ft-top"><a class="ft-logo" href="https://labs.scale.com/" aria-label="Scale Labs"></a><span class="mono lab">PY9 · Quillfern Systems · universe v10 · now 14 Jul 2025 14:21 UTC</span></div>
+    <div class="ft-top"><a class="ft-logo" href="https://labs.scale.com/" aria-label="Scale Labs"></a><span class="mono lab">Quillfern Systems · now 14 Jul 2025 14:21 UTC</span></div>
     <ul class="caveats" id="caveats"></ul>
-    <div class="ft-bot mono"><span>Fake identities throughout. Withheld labels stay withheld.</span><span id="genAt"></span></div>
+    <div class="ft-bot mono"><span>Fake identities throughout. Private labels stay private.</span><span id="genAt"></span></div>
   </div>
 </div>
 <!-- The Scale Labs footer, as on labs.scale.com (21 Dec 2026); the same markup is on the front page and the universe viewer,
@@ -623,18 +602,13 @@ body.lock { overflow: hidden; }
  </div>
 </footer>
 
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dName" tabindex="-1">
-  <button class="x" type="button" id="dClose" aria-label="Close">✕</button>
-  <div id="dBody"></div>
-</aside>
 <div id="tip" role="tooltip"></div>
 
-<script src="/agentco/universe/data.js?v=20261222-61"></script>
-<script src="/agentco/assets/py9/app-icons.js?v=20261222-61"></script>
-<script src="/agentco/universe/ridgeline.js?v=20261222-61"></script>
-<script src="/agentco/universe/trail.js?v=20261222-61"></script>
-<script src="/agentco/universe/app.js?v=20261222-61"></script>
-<script src="/agentco/assets/js/top-bar.js?v=20261222-61"></script>
+<script src="/agentco/universe/data.js?v=20261222-64"></script>
+<script src="/agentco/assets/py9/app-icons.js?v=20261222-64"></script>
+<script src="/agentco/universe/ridgeline.js?v=20261222-64"></script>
+<script src="/agentco/universe/trail.js?v=20261222-64"></script>
+<script src="/agentco/universe/app.js?v=20261222-64"></script>
+<script src="/agentco/assets/js/top-bar.js?v=20261222-64"></script>
 </body>
 </html>

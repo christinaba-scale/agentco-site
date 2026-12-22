@@ -35,7 +35,7 @@
 
   function drawRidgeline(canvas, opts) {
     const o = Object.assign({
-      band: '#193A29', highlight: '#E27553', ink: '#FFFFFF',
+      band: '#193A29', highlight: '#FFFFFF', ink: '#FFFFFF',
       depth: 0.62, height: 5.5, thickness: 0.34, labelEvery: 4,
       font: '"Inter", system-ui, sans-serif', fontSize: 13,
       unit: 'records', animate: true, duration: 1700,
@@ -164,6 +164,7 @@
         if (hm < 0 || Math.abs(i - hm) > 5) text(P(xAt(i), LY + pad + sp * 0.9, 0), -Math.PI / 6, t, inkA(hm < 0 ? 0.64 : 0.4), 'right')
       })
 
+      const anyHi = rows.some((r) => r.highlight)
       const pinned = pinOn && !hover ? pinTarget() : null
       for (let r = 0; r < N; r++) {
         const p = prof[r], k = rowGrow(r), yb = r * sp + (sp - th) / 2, yf = yb + th, n = p.length
@@ -173,7 +174,7 @@
           const dm = (c) => rgb(mix(BAND, c, d))
           top = dm(HI); wall = dm(mix(HI, BAND, 0.5)); cap = dm(mix(HI, BAND, 0.28)); edge = dm(mix(HI, INK, 0.25 + 0.35 * h))
         } else {
-          const b = busy[r]
+          const b = anyHi ? 0 : busy[r]  // with one ridge lit white, the others stay quiet
           top = over(lerp(0.3 + 0.6 * b, 1, h) * d); wall = over(lerp(0.08 + 0.2 * b, 0.28, h) * d)
           cap = over(lerp(0.16 + 0.34 * b, 0.62, h) * d); edge = over(lerp(0.42 + 0.58 * b, 1, h) * d)
         }

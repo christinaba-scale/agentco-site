@@ -12,20 +12,17 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
   const NOW = '2025-07-14', NOW_M = '2025-07'
 
-  // Chrome follows the page's tokens (black on white); charts use the Scale Labs data-viz palette, apps in its categorical order.
+  // Chrome follows the page's tokens (black on white); the three big apps wear the front page's
+  // colours, every other app is grey: the rest of the data-viz palette stands for AI developers (orange, teal, blue and on).
   const tok = (el, n, f) => { const v = getComputedStyle(el).getPropertyValue(n).trim(); return /^#[0-9a-f]{6}$/i.test(v) ? v : f }
   const de = document.documentElement
-  const GROUND = tok(de, '--ground', '#FFFFFF'), INK = tok(de, '--ink', '#000000')
-  const BLUE = '#598DD2', TERRA = '#E27553', TEAL = '#65C2B9'
-  const MONO = '"Inter", system-ui, sans-serif'
+  const INK = tok(de, '--ink', '#000000')
+  const EVERGREEN = '#193A29', SLATE = '#839CB2', TAN = '#A8927C', OTHER = '#929292'
   const hx = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
-  const mixHex = (a, b, t) => '#' + hx(a).map((v, i) => Math.round(v + (hx(b)[i] - v) * t).toString(16).padStart(2, '0')).join('')
-  const over = (a) => mixHex(GROUND, INK, a)
   const inkA = (a) => 'rgba(' + hx(INK).join(',') + ',' + a + ')'
-  const PALETTE = ['#E27553', '#65C2B9', '#598DD2', '#D1B745', '#A37CAD', '#E072AF', '#6FCBEF', '#79C96E', '#8D86E8', '#E09A3B', '#E39CAB']
   const NAME = { slack: 'Slack', gmail: 'Gmail', github: 'GitHub', gdrive: 'Drive', gcal: 'Calendar', notion: 'Notion', linear: 'Linear', contacts: 'Contacts', gsheets: 'Sheets', gdocs: 'Docs', gslides: 'Slides' }
   const APPS = D.apps.slice().sort((a, b) => b.total_records - a.total_records)
-  const COL = {}; APPS.forEach((a, i) => { COL[a.name] = PALETTE[i] })
+  const COL = {}; APPS.forEach((a) => { COL[a.name] = { slack: EVERGREEN, gmail: SLATE, github: TAN }[a.name] || OTHER })
   const ICONS = (window.PY9C && window.PY9C.ICONS) || {}
   const logo = (a) => (ICONS[a] ? '<span class="ai ai-' + a + '" aria-hidden="true">' + ICONS[a] + '</span>' : '')
   const ico = (a) => logo(a) || '<i style="background:' + COL[a] + '"></i>'
@@ -65,7 +62,6 @@
   const TEAM_L = { '—': 'Unknown' }
 
   // ---------- hero ----------
-  $('#heroFacts').innerHTML = '<span class="now">Now · 14 Jul 2025</span>'
 
   const ridgeCv = $('#ridge'), ridgeTip = $('#ridgeTip'), ridgeKey = $('#ridgeKey'), pauseBtn = $('#ridgePause')
   const activeMonths = (v) => v.filter((x) => x > 0).length
@@ -99,8 +95,8 @@
       ridgeKey.innerHTML = '<span><i style="background:rgba(255,255,255,.3)"></i>Quiet</span><span><i style="background:#fff"></i>Busy</span><span>12 busiest people · back row joined first · height: records per month</span>'
     } else {
       rows = appRows.map((r) => Object.assign({}, r, { highlight: r.app === selApp }))
-      opts = { pin: { row: NAME[selApp], month: 'peak' }, labelEvery: 1, highlight: COL[selApp], height: 3.4, depth: 0.95, thickness: 0.32 }
-      ridgeKey.innerHTML = '<span>' + sw(COL[selApp]) + logo(selApp) + NAME[selApp] + '</span><span><i style="background:rgba(255,255,255,.5)"></i>Other apps</span><span>Height: √ records per month, so small apps show</span>'
+      opts = { pin: { row: NAME[selApp], month: 'peak' }, labelEvery: 1, highlight: '#FFFFFF', height: 3.4, depth: 0.95, thickness: 0.32 }
+      ridgeKey.innerHTML = '<span>' + sw('#fff') + logo(selApp) + NAME[selApp] + '</span><span><i style="background:rgba(255,255,255,.35)"></i>Other apps</span><span>Height: √ records per month, so small apps show</span>'
     }
     const narrow = innerWidth < 640
     if (narrow) {
@@ -123,9 +119,9 @@
   const word = (n) => WORD[n] || String(n)
   const span = mLabel(months[0]) + ' to ' + mLabel(months[NM - 1])
   const COPY = {
-    apps: [word(DATED.length) + ' apps',
+    apps: [word(DATED.length) + ' apps,',
       'Every dated app, ' + span + ': each ribbon rises with that app’s records per month, on a square-root scale so the small ones still show. Pick an app to light it up, or switch to People.'],
-    people: [word(peopleRows.length) + ' people',
+    people: [word(peopleRows.length) + ' people,',
       'The ' + word(peopleRows.length).toLowerCase() + ' busiest people, ' + span + ': each ribbon rises with that person’s records per month, and the back row joined first. Switch to Apps for one ridge per app.'],
   }
   const whoEl = $('#worldWho'), ledeEl = $('#worldLede'), titleEl = $('#worldT')
@@ -176,11 +172,12 @@
     if (paused) { clearTimeout(timer); ridge.stop(); if (innerWidth >= 640) ridge.pin(true) } else intro()
   })
   new IntersectionObserver((es) => { inView = es[0].isIntersecting }).observe(ridgeCv)
-  buildRidge(true)
+  buildRidge(false)
+  // the terrain first grows when a reader can see it, not while it is still below the fold
+  const firstLook = new IntersectionObserver((es) => { if (es[0].isIntersecting) { firstLook.disconnect(); intro() } }, { threshold: 0.25 })
+  firstLook.observe(ridgeCv)
 
   // ---------- figures ----------
-  const netKey = (k, app) => { const el = $('.legend ' + k); if (el) el.insertAdjacentHTML('afterend', logo(app)) }
-  netKey('.k-slack', 'slack'); netKey('.k-mail', 'gmail')
   $('#figRecords').textContent = fmt(D.meta.total_records)
   $('#figRecordsSub').textContent = fmt(D.meta.total_records_dated) + ' dated, ' + fmt(D.undated) + ' undated contacts. ' + fmt(D.attributed) + ' (' + Math.round(D.attributed / D.meta.total_records * 100) + '%) are attributed to a named persona.'
   const sl = APP.slack.other_counts, gh = APP.github.other_counts
@@ -192,195 +189,185 @@
     [gh.repositories, 'Repositories', fmt(gh.branches) + ' branches, ' + fmt(APP.github.record_types.pull_request) + ' pull requests'],
     [fmt(APP.gmail.other_counts.threads), 'Email threads', fmt(APP.gmail.total_records) + ' unique messages'],
   ]
-  $('#figGrid').innerHTML = figs.map(([v, l, s]) => '<div><span class="fig-l mono">' + l + '</span><b class="num">' + v + '</b><small>' + s + '</small></div>').join('')
-  $('#recordDef').innerHTML = '<b>A record</b> is one item an app serves: a Slack message (join and topic events excluded), a unique email, a calendar event, a Drive file or folder, a doc, sheet or slide, a Linear issue, a GitHub commit, PR, review or comment, a Notion page or database, or a contact.'
+  $('#figGrid').innerHTML = figs.map(([v, l, s], k) => '<div style="--k:' + (k + 1) + '"><span class="fig-l mono">' + l + '</span><b class="num">' + v + '</b><small>' + s + '</small></div>').join('')
+  const REC = '<b>A record</b> is one item an app serves: a Slack message (join and topic events excluded), a unique email, a calendar event, a Drive file or folder, a doc, sheet or slide, a Linear issue, a GitHub commit, PR, review or comment, a Notion page or database, or a contact.'
+  const recBtn = $('#recBtn')
+  $('#recordDef').innerHTML = REC
+  bindTip(recBtn, () => REC)
+  const recTip = () => { const b = recBtn.getBoundingClientRect(); showTip(REC, b.left - 16, b.bottom - 8) }
+  recBtn.addEventListener('focus', () => { if (recBtn.matches(':focus-visible')) recTip() })
+  recBtn.addEventListener('click', recTip)  // a tap has no hover
+  recBtn.addEventListener('blur', hideTip)
+  recBtn.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideTip() })
+  addEventListener('scroll', () => { if (document.activeElement === recBtn) hideTip() }, { passive: true })
 
-  // ---------- drawer ----------
-  const rank = P.filter((p) => p.total).sort((a, b) => b.total - a.total).map((p) => p.id)
-  const root = document.documentElement, drawer = $('#drawer')
-  let lastFocus = null
+  // ---------- people ----------
+  const people = P.filter((p) => p.total >= 50).sort((a, b) => b.total - a.total)
   const edges = D.extras.interaction_graph_top40
   function contactsOf(id) {
     const m = {}
     edges.forEach((e) => {
-      if (e.from_id === id) (m[e.to_id] = m[e.to_id] || { out: 0, inn: 0 }).out += e.count
-      if (e.to_id === id) (m[e.from_id] = m[e.from_id] || { out: 0, inn: 0 }).inn += e.count
+      const o = e.from_id === id ? e.to_id : e.to_id === id ? e.from_id : null
+      if (!o) return
+      const c = m[o] = m[o] || { id: o, total: 0, out: 0, inn: 0, dm: 0, mention: 0, email: 0 }
+      c.total += e.count; c[e.from_id === id ? 'out' : 'inn'] += e.count
+      c.dm += e.by_channel.slack_dm || 0; c.mention += e.by_channel.slack_mention || 0; c.email += e.by_channel.email || 0
     })
-    return Object.entries(m).sort((a, b) => (b[1].out + b[1].inn) - (a[1].out + a[1].inn))
+    return Object.values(m).sort((a, b) => b.total - a.total)
   }
-  const dOrder = (p) => APPS.map((a) => a.name).filter((a) => p.monthly_by_app && p.monthly_by_app[a] && p.monthly_by_app[a].some((x) => x))
-  function openDrawer(id, from) {
-    const p = PID[id]
-    lastFocus = from || document.activeElement
-    const apps = Object.entries(p.apps).sort((a, b) => b[1] - a[1]), amax = apps.length ? apps[0][1] : 1
-    const cs = contactsOf(id), rk = rank.indexOf(id)
-    $('#dBody').innerHTML =
-      '<p class="over">' + esc(TEAM_L[p.team] || p.team) + '</p>' +
-      '<h3 class="h3" id="dName">' + esc(p.name) + '</h3><p class="role">' + esc(p.role) + '</p>' +
-      '<div class="chips mono">' +
-      (p.start ? '<span>Tenure ' + mLabel(p.start) + ' – ' + mLabel(p.end) + '</span>' : '<span>No tenure dates</span>') +
-      (p.linear_teams.length ? '<span>Linear · ' + p.linear_teams.length + ' team' + (p.linear_teams.length > 1 ? 's' : '') + '</span>' : '') + '</div>' +
-      '<div class="d-figs"><div><b class="num">' + fmt(p.total) + '</b><small>records authored</small></div><div><b>' + apps.length + '</b><small>apps used</small></div><div><b>' + (rk >= 0 ? '#' + (rk + 1) : '—') + '</b><small>' + (rk >= 0 ? 'of ' + rank.length + ' by records' : 'no records') + '</small></div></div>' +
-      '<h4>Role</h4><p class="brief">' + esc(p.brief || (p.total ? 'Role from the research notes; the data carries no job titles.' : 'Joins after the universe\'s now, so there is nothing of theirs in it.')) + '</p>' +
-      '<h4>Seen in the universe</h4><p class="brief">' + (p.first ? dLabel(p.first) + ' – ' + dLabel(p.last > NOW ? NOW : p.last) + (p.last > NOW ? ' <span class="small">(a few later recurring calendar instances exist)</span>' : '') : 'Never: no records') + '</p>' +
-      (p.monthly ? '<h4>Records per month, by app</h4><div class="chart"><canvas class="dm-c" id="dmC" role="img" aria-label="Records per month for ' + esc(p.name) + ', stacked by app"></canvas></div><div class="axis mono" id="dmAx"></div>' +
-        '<div class="d-lg">' + dOrder(p).map((a) => '<span>' + sw(COL[a]) + logo(a) + NAME[a] + '</span>').join('') + '</div>' : '') +
-      (apps.length ? '<h4>Records by app</h4><div>' + apps.map(([a, v], i) => '<div class="bar" style="--i:' + i + '"><span class="bar-l">' + ico(a) + NAME[a] + '</span><span class="bar-t"><i style="width:' + (v / amax * 100) + '%;background:' + COL[a] + '"></i></span><span class="bar-v">' + fmt(v) + '</span></div>').join('') + '</div>' : '') +
-      '<h4>Top contacts</h4>' + (cs.length ? '<div>' + cs.slice(0, 6).map(([o, c]) => '<div class="contact"><span>' + esc(PID[o].name) + ' <span class="small">· ' + esc(PID[o].role) + '</span></span><span class="pr" title="sent to them">→ ' + fmt(c.out) + '</span><span class="pr" title="received from them">← ' + fmt(c.inn) + '</span></div>').join('') + '</div>' : '<p class="none">Not in the forty busiest conversation pairs.</p>') +
-      (p.monthly || !p.total ? '' : '<p class="none" style="margin-top:28px">Their only records are undated (address-book contacts), so there is no monthly series.</p>')
-    root.classList.add('open'); document.body.classList.add('lock')
-    drawer.inert = false; drawer.setAttribute('aria-hidden', 'false')
-    setTimeout(() => $('#dClose').focus(), reduce ? 0 : 60)
-    if (p.monthly) {
-      const cv = $('#dmC')
-      const draw = () => {
-        const c = prep(cv); if (!c) return
-        const { g, w, h } = c, v = p.monthly, mx = Math.max(...v), bw = w / NM, by = p.monthly_by_app, ord = dOrder(p)
-        v.forEach((x, i) => {
-          if (!x) return
-          let y = h - 1
-          ord.forEach((a) => { const n = by[a][i]; if (!n) return; const bh = Math.max(1, (h - 4) * n / mx); g.fillStyle = cv._h >= 0 && cv._h !== i ? rgba(COL[a], 0.35) : COL[a]; g.fillRect(i * bw + 0.5, y - bh, Math.max(1, bw - 1), bh); y -= bh })
-        })
-        g.fillStyle = inkA(0.18); g.fillRect(0, h - 1, w, 1)
-      }
-      $('#dmAx').innerHTML = months.map((m, i) => m.endsWith('-01') && +m.slice(0, 4) % 2 === 0 ? '<span style="left:' + (i / NM * 100) + '%">' + m.slice(0, 4) + '</span>' : '').join('')
-      new ResizeObserver(draw).observe(cv)
-      bindTip(cv, (e) => {
-        const b = cv.getBoundingClientRect(), i = Math.max(0, Math.min(NM - 1, Math.floor((e.clientX - b.left) / b.width * NM))); cv._h = i; draw()
-        const rows = dOrder(p).filter((a) => p.monthly_by_app[a][i]).map((a) => tipRow(COL[a], NAME[a], fmt(p.monthly_by_app[a][i]), a)).join('')
-        return '<span class="m">' + mLabel(months[i]) + (months[i] === NOW_M ? ' · to 14 Jul' : '') + '</span><b>' + fmt(p.monthly[i]) + '</b> records' + (rows ? '<table>' + rows + '</table>' : '')
-      }, () => { cv._h = -1; draw() })
+  // One blurb a person, written by hand from the storyline and persona notes; data.js has text for only a few.
+  const BLURB = {
+    employee_0071: 'Runs the company: investors, customers, hiring, design direction and growth. Led it from construction staffing to a charge card and then to an AI product.',
+    employee_0048: 'Ran operations and member experience. Recruited plumbers for the early marketplace, then handled repayment plans and limit requests for the card.',
+    employee_0040: 'Built the first apps and led technology until spring 2023, from the staffing site to the charge card.',
+    employee_0062: 'Runs engineering: writes the backlog, reviews most pull requests, and ships the agent service, infrastructure and security.',
+    employee_0037: 'Ran growth in the card years: website, partnerships and outreach to customers.',
+    employee_0005: 'Started in testing and moved into engineering on the card platform.',
+    employee_0026: 'Looked after day-to-day operations and support, including reimbursements and demo calls.',
+    employee_0063: 'Owns sign-up, the Home page and end-to-end tests. One of three people kept on when the card shut down.',
+    employee_0007: 'Found demand for the early marketplaces and looked after the last staffing customers.',
+    employee_0033: 'Built the company’s mobile app.',
+    employee_0043: 'Owns the store, payroll, CRM and accounting integrations, and the data models behind them.',
+    employee_0013: 'Managed accounts for card customers and helped with underwriting.',
+    employee_0018: 'Built parts of the card product: category limits, fraud checks and CSV export.',
+    employee_0050: 'Builds the AI agent’s inner workings: memory, caching and the knowledge bank.',
+    employee_0036: 'Ran marketing campaigns and compared competitors.',
+    employee_0042: 'Built the banking page and the onboarding screens.',
+    employee_0058: 'Wrote and ran the end-to-end tests.',
+    person_49179: 'Designs the app, the website and investor graphics, working almost only with the CEO.',
+    employee_0041: 'Ran backlog planning and team retrospectives.',
+    person_48232: 'Gives part-time advice on website design, positioning and demos.',
+    employee_0021: 'Handled early recruiting and partner conversations.',
+    employee_0019: 'Decided credit limit changes, answered the lender’s questions and wrote the credit policy.',
+    employee_0009: 'Worked on underwriting and with the collections agency.',
+    employee_0016: 'Handled bank statements and payment accounts.',
+    employee_0023: 'Contacted customers who had fallen behind on payments.',
+  }
+  const CONTACTS = Object.fromEntries(people.map((p) => [p.id, contactsOf(p.id)]))
+  const first = (p) => p.name.split(' ')[0]
+  const byCount = (p) => Object.entries(p.apps).sort((a, b) => b[1] - a[1])
+  const appsIn = (p) => APPS.map((a) => a.name).filter((a) => p.monthly_by_app[a])
+  const lastSeen = (p) => (p.last > NOW ? NOW : p.last)
+  const range = (a, b) => (a === b ? a : a + ' – ' + b)
+  // Only the busiest one-way lines are counted, so a missing direction is unknown, not zero.
+  const known = (n) => (n ? fmt(n) : '–')
+
+  function cardHTML(p, i) {
+    const cs = CONTACTS[p.id], apps = byCount(p), pk = Math.max(...p.monthly)
+    const start = p.start ? 'at the company ' + (p.end > NOW ? 'since ' + dLabel(p.start) : range(dLabel(p.start), dLabel(p.end))) : ''
+    const at = [TEAM_L[p.team] ? '' : p.team, start].filter(Boolean).join(' · ')
+    const head = '<div class="pc-hd"><span class="av" aria-hidden="true">' + initials(p.name) + '</span><div><h3>' + esc(p.name) + '</h3><p>' + esc(p.role) + '</p></div></div>'
+    const face = '<div class="pc-figs"><span><b>' + fmt(p.total) + '</b><small>record' + (p.total > 1 ? 's' : '') + '</small></span><span>' + range(mLabel(p.first), mLabel(lastSeen(p))) + '</span></div>' +
+      '<h4><span>Records per month</span><span>Peak ' + fmt(pk) + ', ' + mLabel(months[p.monthly.indexOf(pk)]) + '</span></h4>' +
+      '<div class="pc-chart"><canvas role="img" aria-label="Records per month for ' + esc(p.name) + ', stacked by app"></canvas></div>' +
+      '<div class="axis" aria-hidden="true">' + months.map((m, k) => (k === 0 || (m.endsWith('-01') && +m.slice(0, 4) % 2 === 0) ? '<span style="left:' + (k / NM * 100) + '%">' + m.slice(0, 4) + '</span>' : '')).join('') + '</div>' +
+      '<h4><span>Records by app</span></h4><ul class="pc-apps">' + apps.map(([a, v]) =>
+        '<li>' + ico(a) + '<span>' + NAME[a] + '</span><span>' + fmt(v) + '</span><span class="t"><i style="width:' + (v / apps[0][1] * 100) + '%;background:' + COL[a] + '"></i></span></li>').join('') + '</ul>'
+    const more = '<button class="btn quiet pc-btn" type="button" aria-expanded="false" aria-controls="pc-' + p.id + '">More about ' + esc(first(p)) + '</button>'
+    const info = '<p>' + esc(BLURB[p.id] || p.brief || p.role) + '</p><p class="pc-at">' + esc(at.charAt(0).toUpperCase() + at.slice(1)) + '</p>' +
+      (cs.length ? '<table><thead><tr><th scope="col">Frequently chats with</th><th scope="col">Sent</th><th scope="col">Received</th></tr></thead><tbody>' +
+        cs.map((c) => '<tr data-ct="' + c.id + '"><th scope="row"><button class="pc-go" type="button" data-go="' + c.id + '">' + esc(PID[c.id].name) + '</button></th><td>' + known(c.out) + '</td><td>' + known(c.inn) + '</td></tr>').join('') + '</tbody></table>' : '')
+    return '<li class="pc" data-id="' + p.id + '" tabindex="-1" aria-label="' + esc(p.name) + ', ' + (i + 1) + ' of ' + people.length + '">' +
+      head + '<div class="pc-body"><div class="pc-info" id="pc-' + p.id + '">' + info + '</div>' + face + '</div>' + more + '</li>'
+  }
+  const pcRow = $('#pcRow')
+  pcRow.innerHTML = people.map(cardHTML).join('')
+  const cards = $$('.pc', pcRow)
+  const withContacts = people.filter((p) => CONTACTS[p.id].length).length
+  $('#pcNote').textContent = 'Each chart is scaled to that person’s own busiest month. “Frequently chats with” counts Slack direct messages, Slack mentions and email in the ' + edges.length + ' busiest directions between two people, which covers ' + withContacts + ' of the ' + people.length + '; a dash means that direction isn’t among them.'
+
+  cards.forEach((card, n) => {
+    const p = people[n], cv = $('canvas', card), ord = appsIn(p)
+    let hov = -1
+    const draw = () => {
+      const c = prep(cv); if (!c) return
+      const { g, w, h } = c, mx = Math.max(...p.monthly), bw = w / NM
+      p.monthly.forEach((x, i) => {
+        if (!x) return
+        let y = h - 1
+        ord.forEach((a) => { const v = p.monthly_by_app[a][i]; if (!v) return; const bh = Math.max(1, (h - 2) * v / mx); g.fillStyle = hov >= 0 && hov !== i ? rgba(COL[a], 0.35) : COL[a]; g.fillRect(i * bw + 0.5, y - bh, Math.max(1.5, bw - 1), bh); y -= bh })
+      })
+      g.fillStyle = inkA(0.18); g.fillRect(0, h - 1, w, 1)
     }
-  }
-  function closeDrawer() {
-    if (!root.classList.contains('open')) return
-    root.classList.remove('open'); document.body.classList.remove('lock'); drawer.setAttribute('aria-hidden', 'true'); drawer.inert = true; hideTip()
-    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true })
-  }
-  drawer.setAttribute('aria-hidden', 'true'); drawer.inert = true
-  $('#dClose').addEventListener('click', closeDrawer)
-  $('#scrim').addEventListener('click', closeDrawer)
-  addEventListener('keydown', (e) => {
-    if (!root.classList.contains('open')) return
-    if (e.key === 'Escape') closeDrawer()
-    if (e.key === 'Tab') {
-      const f = $$('button, [href], [tabindex]:not([tabindex="-1"])', drawer); if (!f.length) return
-      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus() } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus() }
-    }
+    new ResizeObserver(draw).observe(cv)
+    bindTip(cv, (e) => {
+      const b = cv.getBoundingClientRect(); hov = Math.max(0, Math.min(NM - 1, Math.floor((e.clientX - b.left) / b.width * NM))); draw()
+      const rows = ord.filter((a) => p.monthly_by_app[a][hov]).map((a) => tipRow(COL[a], NAME[a], fmt(p.monthly_by_app[a][hov]), a)).join('')
+      return '<span class="m">' + mLabel(months[hov]) + (months[hov] === NOW_M ? ' · to 14 Jul' : '') + '</span><b>' + fmt(p.monthly[hov]) + '</b> records' + (rows ? '<table>' + rows + '</table>' : '')
+    }, () => { hov = -1; draw() })
+    cv.addEventListener('pointermove', (e) => e.stopPropagation())
+  })
+  bindTip(pcRow, (e) => {
+    const el = e.target.closest('[data-ct]')
+    if (!el) return null
+    const id = el.closest('.pc').dataset.id, c = CONTACTS[id].find((x) => x.id === el.dataset.ct)
+    return '<span class="m">' + esc(first(PID[id])) + ' and ' + esc(first(PID[c.id])) + '</span><b>' + fmt(c.total) + '</b> messages<table>' +
+      [['Slack direct messages', c.dm, 'slack'], ['Slack mentions', c.mention, 'slack'], ['Email', c.email, 'gmail']].filter((r) => r[1]).map(([l, v, a]) => tipRow(COL[a], l, fmt(v), a)).join('') + '</table>'
   })
 
-  // ---------- heatmap ----------
-  const HCOLS = APPS.map((a) => a.name).filter((a) => P.some((p) => p.apps[a]))
-  const hp = P.filter((p) => p.total).sort((a, b) => b.total - a.total)
-  const hmax = Math.max(...hp.flatMap((p) => Object.values(p.apps)))
-  let heatAll = false
-  // #matrix is the cream section: read its flipped tokens
-  const HM = $('#matrix') || de, HG = tok(HM, '--ground', GROUND)
-  function renderHeat() {
-    const rows = heatAll ? hp : hp.slice(0, 15)
-    const ARR = '<svg class="go" viewBox="0 0 17 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.83 8h9.34M8.5 12.67 13.17 8 8.5 3.33"/></svg>'
-    $('#heat').innerHTML = '<thead><tr><th>Person</th><th>Total</th>' + HCOLS.map((a) => '<th><span>' + ico(a) + NAME[a] + '</span></th>').join('') + '</tr></thead><tbody>' +
-      rows.map((p) => '<tr data-id="' + p.id + '"><th scope="row"><button class="hp" type="button" aria-label="Open ' + esc(p.name) + '’s file"><span class="nm">' + esc(p.name) + '</span><small>' + esc(TEAM_L[p.team] || p.team) + '</small>' + ARR + '</button></th><td class="n">' + fmt(p.total) + '</td>' + HCOLS.map((a) => {
-        const v = p.apps[a] || 0; if (!v) return '<td data-a="' + a + '"></td>'
-        let al = 0.08 + 0.84 * Math.log(1 + v) / Math.log(1 + hmax)
-        // no tint between 50% and 60%, where neither ink nor ground figures reach 4.5:1; the busiest cell is sand
-        al = al < 0.55 ? Math.min(al, 0.5) : Math.max(al, 0.6)
-        return '<td data-a="' + a + '" class="' + (v === hmax ? 'top' : '') + '" style="background:' + (v === hmax ? TERRA : mixHex(HG, BLUE, al)) + '">' + kfmt(v) + '</td>'
-      }).join('') + '</tr>').join('') + '</tbody>'
-    $('#heatMore').textContent = heatAll ? 'Show the top 15' : 'Show all ' + hp.length + ' people with records'
+  // Moving through the row. aim holds the card a smooth scroll is heading for, so quick presses add up.
+  let aim = null, settle = 0
+  const padL = () => parseFloat(getComputedStyle(pcRow).paddingLeft)
+  const leftOf = (i) => cards[i].offsetLeft - padL()
+  const nearest = () => cards.reduce((b, _, i) => (Math.abs(leftOf(i) - pcRow.scrollLeft) < Math.abs(leftOf(b) - pcRow.scrollLeft) ? i : b), 0)
+  function toCard(i, smooth) {
+    aim = Math.max(0, Math.min(cards.length - 1, i))
+    pcRow.scrollTo({ left: leftOf(aim), behavior: smooth && !reduce ? 'smooth' : 'instant' })
   }
-  renderHeat()
-  $('#heatMore').addEventListener('click', () => { heatAll = !heatAll; renderHeat() })
-  $('#heat').addEventListener('click', (e) => { const r = e.target.closest('tbody tr'); if (r) openDrawer(r.dataset.id, r.querySelector('.hp')) })
-  bindTip($('#heat'), (e) => {
-    const td = e.target.closest('td[data-a]'); if (!td) return null
-    const p = PID[td.closest('tr').dataset.id], a = td.dataset.a, v = p.apps[a] || 0
-    return '<span class="m">' + esc(p.name) + ' · ' + NAME[a] + '</span><b>' + fmt(v) + '</b> records' + (v ? ' · ' + Math.round(v / p.total * 100) + '% of theirs' : '') + '<br>' + esc(APP[a].attributed_on || '')
+  const whole = () => {
+    const b = pcRow.getBoundingClientRect()
+    return cards.map((c, i) => [c.getBoundingClientRect(), i]).filter(([r]) => r.left >= b.left - 1 && r.right <= b.right + 1).map(([, i]) => i)
+  }
+  function position() {
+    const v = whole(); if (!v.length) v.push(nearest())
+    const a = v[0], z = v[v.length - 1]
+    $('#pcPos').textContent = (a === z ? a + 1 : (a + 1) + '–' + (z + 1)) + ' of ' + cards.length + ' highlighted employees'
+    $('#pcPrev').setAttribute('aria-disabled', String(a === 0)); $('#pcNext').setAttribute('aria-disabled', String(z === cards.length - 1))
+    // Tab visits the cards in view, not all of them; the arrow keys bring in the rest.
+    cards.forEach((c, i) => $$('button', c).forEach((b) => { b.tabIndex = i >= a && i <= z ? 0 : -1 }))
+  }
+  pcRow.addEventListener('scroll', () => { position(); clearTimeout(settle); settle = setTimeout(() => { aim = null }, 160) }, { passive: true })
+  onSize(pcRow, position)
+  const step = (n) => toCard((aim == null ? nearest() : aim) + n, true)
+  $('#pcPrev').addEventListener('click', () => step(-Math.max(1, whole().length)))
+  $('#pcNext').addEventListener('click', () => step(Math.max(1, whole().length)))
+  pcRow.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { const c = e.target.closest('.pc.open'); if (c) { flip(c, false); $('.pc-btn', c).focus() } return }
+    if (e.altKey || e.ctrlKey || e.metaKey) return
+    const go = { ArrowRight: () => step(1), ArrowLeft: () => step(-1), Home: () => toCard(0, true), End: () => toCard(cards.length - 1, true) }[e.key]
+    if (!go) return
+    e.preventDefault()
+    if (e.target !== pcRow) pcRow.focus({ preventScroll: true })
+    go()
   })
 
-  // ---------- network ----------
-  const nodeIds = [...new Set(edges.flatMap((e) => [e.from_id, e.to_id]))].sort((a, b) => (PID[a].first || '').localeCompare(PID[b].first || ''))
-  const pairMap = {}
-  edges.forEach((e) => {
-    const [a, b] = [e.from_id, e.to_id].sort((x, y) => nodeIds.indexOf(x) - nodeIds.indexOf(y)), k = a + '|' + b
-    const q = pairMap[k] = pairMap[k] || { a, b, total: 0, dm: 0, mention: 0, email: 0, dir: {} }
-    q.total += e.count; q.dm += e.by_channel.slack_dm || 0; q.mention += e.by_channel.slack_mention || 0; q.email += e.by_channel.email || 0
-    q.dir[e.from_id] = e.count
+  const fade = (b) => b.classList.toggle('more', b.scrollHeight - b.scrollTop - b.clientHeight > 4)
+  function flip(card, on) {
+    if (card.classList.contains('open') === on) return
+    const body = $('.pc-body', card), b = $('.pc-btn', card)
+    body.style.height = on ? body.offsetHeight + 'px' : ''
+    card.classList.toggle('open', on)
+    body.scrollTop = 0; fade(body)
+    if (on) body.tabIndex = 0; else body.removeAttribute('tabindex')
+    b.setAttribute('aria-expanded', String(on))
+    b.textContent = on ? 'Show less' : 'More about ' + first(PID[card.dataset.id])
+  }
+  cards.forEach((c) => $('.pc-body', c).addEventListener('scroll', (e) => fade(e.target), { passive: true }))
+  let hitTimer = 0
+  function showPerson(id, fromPage) {
+    const i = people.findIndex((p) => p.id === id), card = cards[i]; if (!card) return
+    cards.forEach((c) => flip(c, false))
+    toCard(i, !fromPage)
+    if (fromPage || $('#pcCtl').getBoundingClientRect().top < 0) $('#pcCtl').scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'start' })
+    card.focus({ preventScroll: true })
+    cards.forEach((c) => c.classList.toggle('hit', c === card))
+    clearTimeout(hitTimer); hitTimer = setTimeout(() => card.classList.remove('hit'), 2600)
+  }
+  pcRow.addEventListener('click', (e) => {
+    const go = e.target.closest('[data-go]'), more = e.target.closest('.pc-btn')
+    if (go) { hideTip(); showPerson(go.dataset.go) }
+    if (more) { const c = more.closest('.pc'); flip(c, !c.classList.contains('open')) }
   })
-  const pairs = Object.values(pairMap).sort((x, y) => y.total - x.total)
-  const pmax = pairs[0].total
-  let hoverNode = null, hoverPair = null, netGeo = null
-  const shortName = (n) => { const w = n.split(' '); return w[0] + ' ' + w[w.length - 1][0] + '.' }
-  // Slack-led pairs are terracotta, email-led pairs teal; whatever the reader points at turns black.
-  const slackLed = (q) => (q.dm + q.mention) / q.total >= 0.5
-  function drawNet() {
-    const cv = $('#netC'), c = prep(cv); if (!c) return
-    const { g, w, h } = c, pad = 72, base = h - 120, n = nodeIds.length
-    const X = (id) => pad + nodeIds.indexOf(id) / (n - 1) * (w - pad * 2)
-    const maxRx = (w - pad * 2) / 2
-    netGeo = { X, base, pad, arcs: [] }
-    g.fillStyle = inkA(0.18); g.fillRect(pad, base, w - pad * 2, 1)
-    pairs.slice().reverse().forEach((q) => {
-      const x0 = X(q.a), x1 = X(q.b), cx = (x0 + x1) / 2, rx = Math.abs(x1 - x0) / 2, ry = (base - 16) * Math.pow(rx / maxRx, 0.75)
-      const lw = 1 + 11 * Math.sqrt(q.total / pmax)
-      const on = hoverPair ? hoverPair === q : hoverNode ? q.a === hoverNode || q.b === hoverNode : true
-      g.beginPath(); g.ellipse(cx, base, rx, ry, 0, Math.PI, Math.PI * 2)
-      g.strokeStyle = !on ? inkA(0.05) : hoverPair ? INK : rgba(slackLed(q) ? TERRA : TEAL, hoverNode ? 0.95 : 0.8); g.lineWidth = lw; g.stroke()
-      netGeo.arcs.push({ q, cx, rx, ry, lw })
-    })
-    g.font = '12px ' + MONO; g.letterSpacing = '0px'; g.textBaseline = 'middle'; g.textAlign = 'right'
-    nodeIds.forEach((id) => {
-      const x = X(id), on = !hoverNode || hoverNode === id || pairs.some((q) => (q.a === hoverNode && q.b === id) || (q.b === hoverNode && q.a === id))
-      g.beginPath(); g.arc(x, base, hoverNode === id ? 6 : 4.5, 0, Math.PI * 2); g.fillStyle = on ? INK : inkA(0.25); g.fill()
-      g.save(); g.translate(x + 4, base + 14); g.rotate(-Math.PI / 4); g.fillStyle = on ? (hoverNode === id ? INK : inkA(0.7)) : inkA(0.3)
-      g.fillText(shortName(PID[id].name), 0, 0); g.restore()
-    })
-  }
-  function pickNet(e) {
-    const cv = $('#netC'), b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top
-    if (!netGeo) return {}
-    if (y > netGeo.base - 10) {
-      let best = null, bd = 24
-      nodeIds.forEach((id) => { const d = Math.abs(netGeo.X(id) - x + (y - netGeo.base) * 0.7); if (d < bd) { bd = d; best = id } })
-      if (best) return { node: best }
-    }
-    for (let i = netGeo.arcs.length - 1; i >= 0; i--) {
-      const a = netGeo.arcs[i], t = (x - a.cx) / a.rx
-      if (Math.abs(t) > 1) continue
-      const ay = netGeo.base - a.ry * Math.sqrt(1 - t * t)
-      if (Math.abs(y - ay) <= a.lw / 2 + 3) return { pair: a.q }
-    }
-    return {}
-  }
-  bindTip($('#netC'), (e) => {
-    const hit = pickNet(e)
-    if (hit.node !== hoverNode || hit.pair !== hoverPair) { hoverNode = hit.node || null; hoverPair = hit.pair || null; drawNet(); markPairs() }
-    if (hit.node) {
-      const p = PID[hit.node], mine = pairs.filter((q) => q.a === hit.node || q.b === hit.node)
-      $('#netC').style.cursor = 'pointer'
-      return '<span class="m">' + esc(p.role) + '</span><b>' + esc(p.name) + '</b><br>' + mine.length + ' of the busiest pairs · ' + fmt(mine.reduce((s, q) => s + q.total, 0)) + ' messages<br><span style="color:' + inkA(0.64) + '">Click to open their file</span>'
-    }
-    $('#netC').style.cursor = ''
-    if (hit.pair) return pairTip(hit.pair)
-    return null
-  }, () => { hoverNode = null; hoverPair = null; drawNet(); markPairs() })
-  $('#netC').addEventListener('click', (e) => { const h = pickNet(e); if (h.node) openDrawer(h.node, $('#netC')) })
-  const SPLIT = [TERRA, rgba(TERRA, 0.5), TEAL]
-  function pairTip(q) {
-    const A = PID[q.a].name, B = PID[q.b].name
-    return '<span class="m">' + fmt(q.total) + ' messages</span><b>' + esc(A) + ' ↔ ' + esc(B) + '</b><table>' +
-      tipRow(INK, shortName(A) + ' → ' + shortName(B), fmt(q.dir[q.a] || 0)) + tipRow(INK, shortName(B) + ' → ' + shortName(A), fmt(q.dir[q.b] || 0)) +
-      tipRow(SPLIT[0], 'Slack DMs', fmt(q.dm), 'slack') + tipRow(SPLIT[1], 'Slack mentions', fmt(q.mention), 'slack') + tipRow(SPLIT[2], 'Email', fmt(q.email), 'gmail') + '</table>'
-  }
-  $('#pairs').innerHTML = pairs.slice(0, 8).map((q, i) => '<div class="pair" data-i="' + i + '"><span><b>' + esc(shortName(PID[q.a].name)) + '</b> ↔ <b>' + esc(shortName(PID[q.b].name)) + '</b></span><span class="pr">' + fmt(q.total) + '</span>' +
-    '<span class="split"><i style="width:' + (q.dm / q.total * 100) + '%;background:' + SPLIT[0] + '"></i><i style="width:' + (q.mention / q.total * 100) + '%;background:' + SPLIT[1] + '"></i><i style="width:' + (q.email / q.total * 100) + '%;background:' + SPLIT[2] + '"></i></span></div>').join('')
-  function markPairs() { $$('#pairs .pair').forEach((el) => { const q = pairs[+el.dataset.i]; el.classList.toggle('dim', !!((hoverNode && q.a !== hoverNode && q.b !== hoverNode) || (hoverPair && hoverPair !== q))) }) }
-  $$('#pairs .pair').forEach((el) => {
-    el.addEventListener('pointerenter', () => { hoverPair = pairs[+el.dataset.i]; hoverNode = null; drawNet(); markPairs() })
-    el.addEventListener('pointerleave', () => { hoverPair = null; drawNet(); markPairs() })
-  })
-  bindTip($('#pairs'), (e) => { const el = e.target.closest('.pair'); return el ? pairTip(pairs[+el.dataset.i]) : null })
-  onSize($('#netC'), drawNet)
 
   // ---------- inside the apps ----------
   const steps = [1, 0.66, 0.4, 0.22, 0.12]
@@ -398,7 +385,7 @@
   const head2 = (app, sub) => '<div class="ah"><h3 class="h5">' + ico(app) + NAME[app] + '</h3><span class="mono lab">' + fmt(APP[app].total_records) + ' records</span></div><p class="small sub">' + sub + '</p>'
   const chanLabel = (l) => {
     const m = /^channel-(\d+) \(name withheld\)$/.exec(l)
-    return m ? '<span class="redact" title="Channel name withheld">Withheld · ' + m[1] + '</span>' : esc(l)
+    return m ? '<span class="redact">Private channel</span>' : esc(l)
   }
   const ex = D.extras, rt = APP.slack.record_types, gr = APP.github.record_types, PRIO = { 0: 'No priority', 1: 'Urgent', 2: 'High', 3: 'Medium', 4: 'Low' }
   $('#insideGrid').innerHTML = [
@@ -436,16 +423,12 @@
   // ---------- footer ----------
   $('#caveats').innerHTML = [
     ['Attribution', 'Slack by message user, Gmail by From, Calendar by organizer, Drive, Docs and Sheets by owner, Linear by creator, GitHub by author login, then email or name.'],
-    ['Notion', 'unattributed: pages have no author field. A few dozen pages carry a synthetic Jan 1 midnight date.'],
-    ['GitHub', 'partial: many commits carry git identities that match no persona, so persona totals undercount code.'],
-    ['Double counting', 'Docs and Sheets also appear as Drive files, so app totals count those items twice.'],
     ['Undated', fmt(D.undated) + ' contacts have no date and sit outside the time charts. ' + fmt(D.after_now_calendar) + ' recurring calendar instances dated after now are left out of them too.'],
     ['Now', 'the universe stops at 14 Jul 2025 14:21 UTC; July 2025 is a partial month. The hatched zone after now is held back and is not part of the universe.'],
-    ['Teams and roles', 'from research notes, not the data: py9 has no job titles, managers or org tree. "Here at now" means seen in the six weeks before now with tenure running past it.'],
-    ['Identities', 'every person is a consistent fake. Channel names and other labels that could point at a real organization are withheld.'],
-    ['Network', 'the forty busiest directed pairs only, counted from Slack DMs, Slack mentions and email.'],
+    ['Teams and roles', 'from research notes, not the data: the company has no job titles, managers or org tree. "Here at now" means seen in the six weeks before now with tenure running past it.'],
+    ['Identities', 'every person is a consistent fake. Channel names and other labels that could point at a real organization are kept private.'],
   ].map(([k, v]) => '<li><b>' + k + '</b> · ' + esc(v) + '</li>').join('')
-  $('#genAt').textContent = 'py9 v' + D.meta.version + ' · ' + fmt(D.meta.total_records) + ' records · ' + D.meta.total_personas + ' personas · ' + D.meta.total_services + ' apps'
+  $('#genAt').textContent = fmt(D.meta.total_records) + ' records · ' + D.meta.total_personas + ' personas · ' + D.meta.total_services + ' apps'
 
   // ---------- storyline trail ----------
   const TR = window.PY9_TRAILS || []
@@ -474,7 +457,7 @@
   function renderPanel() {
     const t = trOf(tk), b = t.beats[tb], app = b.app
     let h = '<div class="tp-h"><span class="app">' + ico(app) + (TYPE_APP[app] || NAME[app]) + ' · ' + esc(b.feat ? t.convo.kind : b.type) + '</span>' +
-      (app === 'slack' ? '<span class="redact">#channel withheld</span>' : '') + '<span class="when">' + dLabel(b.date) + ' · beat ' + (tb + 1) + ' of ' + t.beats.length + '</span></div>'
+      (app === 'slack' ? '<span class="redact">Private channel</span>' : '') + '<span class="when">' + dLabel(b.date) + ' · beat ' + (tb + 1) + ' of ' + t.beats.length + '</span></div>'
     if (b.feat) {
       const c = t.convo, n = c.msgs.length, gaps = c.msgs.reduce((a, x) => a + (x.gap || 0), 0) + (c.after || 0)
       h += '<h3 class="tp-t">' + esc(c.gist) + '</h3><p class="tp-sub">' + esc(b.gist) + ' · ' + n + ' messages shown' + (gaps ? ', ' + gaps + ' left out' : '') + '</p>'
@@ -482,7 +465,7 @@
     } else {
       h += '<h3 class="tp-t">' + esc(b.gist) + '</h3><p class="tp-sub">' + esc(PID[b.actor].name) + ' · ' + esc(b.type) + ' ' + esc(b.ref) + '</p>'
       if (b.items) h += '<div class="recs">' + b.items.map(recHTML).join('') + '</div>'
-      if (b.msgs) h += '<p class="tp-sec">' + logo('slack') + 'In Slack' + (b.app === 'slack' ? '' : ' around it') + ' · <span class="redact">#channel withheld</span></p><div class="msgs">' + b.msgs.map(msgHTML).join('') + (b.gap ? '<div class="gapr">' + b.gap + ' more not shown</div>' : '') + '</div>'
+      if (b.msgs) h += '<p class="tp-sec">' + logo('slack') + 'In Slack' + (b.app === 'slack' ? '' : ' around it') + ' · <span class="redact">Private channel</span></p><div class="msgs">' + b.msgs.map(msgHTML).join('') + (b.gap ? '<div class="gapr">' + b.gap + ' more not shown</div>' : '') + '</div>'
       if (b.note) h += '<p class="tp-note">' + esc(b.note) + '</p>'
     }
     $('#trPanel').innerHTML = h
@@ -529,7 +512,7 @@
     $('#trChips').innerHTML = t.beats.map((b, i) => '<button class="trc" type="button" data-i="' + i + '" aria-pressed="false" aria-label="Beat ' + (i + 1) + ': ' + esc(b.gist) + '">' +
       '<span class="a">' + ico(b.app) + (TYPE_APP[b.app] || NAME[b.app]) + '</span><span class="r">' + esc(b.type) + ' · ' + tDate(b.date) + '</span><span class="g">' + esc(b.gist) + '</span>' +
       (b.feat ? '<span class="f">Conversation</span>' : '') + '</button>').join('')
-    $('#trPeople').innerHTML = t.people.map((id) => { const p = PID[id]; return '<button class="tr-pp" type="button" data-id="' + id + '" aria-label="Open ' + esc(p.name) + '\'s file"><span class="av" aria-hidden="true">' + initials(p.name) + '</span><span><b>' + esc(p.name) + '</b><small>' + esc(p.role) + '</small></span></button>' }).join('')
+    $('#trPeople').innerHTML = t.people.map((id) => { const p = PID[id]; return '<button class="tr-pp" type="button" data-id="' + id + '" aria-label="Go to ' + esc(p.name) + '\'s card"><span class="av" aria-hidden="true">' + initials(p.name) + '</span><span><b>' + esc(p.name) + '</b><small>' + esc(p.role) + '</small></span></button>' }).join('')
     renderPanel(); trLayout(); showBeat(false)
   }
   if (TR.length) {
@@ -541,7 +524,7 @@
       renderTrail(TR[j].k); $('#trTabs .tr-tab[data-k="' + TR[j].k + '"]').focus()
     })
     $('#trChips').addEventListener('click', (e) => { const c = e.target.closest('.trc'); if (!c) return; tb = +c.dataset.i; renderPanel(); trLayout(); showBeat(true) })
-    $('#trPeople').addEventListener('click', (e) => { const b = e.target.closest('.tr-pp'); if (b) openDrawer(b.dataset.id, b) })
+    $('#trPeople').addEventListener('click', (e) => { const b = e.target.closest('.tr-pp'); if (b) showPerson(b.dataset.id, true) })
     renderTrail(tk)
     document.fonts.ready.then(() => showBeat(false))
     onSize($('#trIn'), trLayout)
@@ -549,11 +532,20 @@
   } else $('#trail').hidden = true
 
   // ---------- nav ----------
-  // #matrix isn't in the nav but is watched too, so it clears the underline.
   const links = $$('#menu a[href^="/agentco/universe#"]'), secs = $$('#numbers, main > section')
   const navIO = new IntersectionObserver((es) => {
     es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.hash === '#' + e.target.id)) })
   }, { rootMargin: '-45% 0px -50% 0px' })
   secs.forEach((s) => navIO.observe(s))
+
+  // ---------- top bar: dark while it sits over the World band, as over the front page's dark sections ----------
+  const bar = $('#bar'), world = $('#world')
+  const tint = () => { const r = world.getBoundingClientRect(); bar.classList.toggle('lite', !(r.top <= 32 && r.bottom - 28 > 32)) }
+  addEventListener('scroll', tint, { passive: true }); addEventListener('resize', tint); tint()
+
+  // ---------- reveal on scroll ----------
+  $$('#insideGrid > div').forEach((el) => el.setAttribute('data-r', ''))
+  const revealIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target) } }), { rootMargin: '0px 0px -8% 0px' })
+  $$('[data-r]').forEach((el) => revealIO.observe(el))
 })()
 

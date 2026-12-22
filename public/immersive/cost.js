@@ -4,7 +4,7 @@
    or the model's output tokens per run), y axis and cost (mean or median; the tokens are a mean only, so it is off
    on that axis). The line is the frontier: the models no other model beats on both the x axis (cost or tokens) and
    score. Models with no list price are plotted on the token axis only.
-   The hero (site.js) owns the tabs: on a switch to this one it flies each leaderboard row's mark to its point here,
+   The hero (site.js) owns the tabs: on a switch to this one it fades the points in where they sit, left to right,
    through window.COSTVIZ (pos, land, front, layout). Left alone, the chart simply shows every dot.
    Hover, focus or tap a dot for its numbers; the same numbers are in a table for screen readers. */
 (()=>{
