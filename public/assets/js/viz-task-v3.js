@@ -153,7 +153,7 @@
   const who = (run) => run.model ? `<span class="t3-who">${mark0(run)}<span class="t3-who-n">${esc(run.model)}</span></span>` : ''
   const oneModel = (t) => { const r = t.runs || []; return r.length > 1 && r[0].model && r.every((x) => x.model === r[0].model) }
   const requester = (t) => (t.people || []).find((p) => /requester/i.test(p.role)) || (t.people || [])[0] || { name: 'The requester', role: '' }
-  // people are drawn, not photographed: the names are pseudonyms, so each gets a plain line portrait. Hair and colour only tell
+  // people are drawn, not photographed: the names are pseudonyms, so each gets a plain silhouette with no features. Hair and colour only tell
   // people apart; they are dealt out in the order the tasks introduce them. A pair ("A and B") shares one circle
   const CROP = 'M12.1 16.4c-.3-5.8 3.3-9 7.9-9s8.2 3.2 7.9 9c-1.3-2.5-2.5-3.7-3.6-4.3-2.7 1.5-6.6 1.7-9.3 1.1-1.2.8-2.2 1.8-2.9 3.2z'
   const HAIR = [
@@ -161,9 +161,9 @@
     `<path d="${CROP}"/>`,
     `<circle cx="13.4" cy="13.2" r="3"/><circle cx="16.2" cy="9.9" r="3.2"/><circle cx="20.6" cy="8.7" r="3.4"/><circle cx="24.7" cy="10.5" r="3.2"/><circle cx="27" cy="14" r="2.6"/>`,
     `<path d="M12 17.2c-.7-6.5 3-10.2 8.4-10.2 4.9 0 8 3.5 7.6 9.6-3-.4-6.5-2-8.3-4.5-1.4 2.5-4.5 4.1-7.7 5.1z"/>`,
-    `<path d="${CROP}"/><g fill="none" stroke="#111" stroke-width="1.1"><circle cx="16.9" cy="17.8" r="2.5"/><circle cx="23.1" cy="17.8" r="2.5"/><path d="M19.4 17.6h1.2"/></g>`,
+    `<path d="M12.2 17.4c-1.2-3.2-.8-7.4 2.3-9.6 3.7-2.6 9.6-2.2 12.3 1.1 1.9 2.3 1.9 5.7 1 8.5-.5-2-1.2-3.6-2.3-4.8-3.8.6-7.6.2-10.6-1.2-1.5 1.5-2.4 3.5-2.7 6z"/>`,
     `<path d="${CROP}"/><circle cx="20" cy="6.4" r="3.2"/>`,
-    `<path d="M12.2 16.7 11.6 11l3.1 1.2.7-4.2 3.2 2.3L20.8 6l2.1 3.9 3.5-1.7.2 3.9 2.5.2-1.3 4.4c-2-2.6-4.5-3.7-7.7-3.7s-5.7 1.1-7.9 3.7z"/>`,
+    `<path d="M12.3 16.8v-4.4c0-3.6 2.7-5.6 7.7-5.6s7.7 2 7.7 5.6v4.4c-.5-1.9-1.2-3.1-2.2-3.9h-11c-1 .8-1.7 2-2.2 3.9z"/>`,
     `<path d="M10.8 30V16.4c0-5.8 3.9-9.4 9.2-9.4s9.2 3.6 9.2 9.4V30h-3.2V16.5c-2.2-.3-4.3-1.7-6-4.1-1.7 2.4-3.8 3.8-6 4.1V30z"/>`,
   ]
   const TINT = [['#DAE5F5', '#598DD2'], ['#EFE5D6', '#C4A47C'], ['#D9E2DD', '#193A29'], ['#E3E3E3', '#8A8A8A']]
@@ -172,7 +172,7 @@
   const portrait = (name) => {
     let i = CAST.indexOf(name); if (i < 0) i = CAST.push(name) - 1
     const [bg, cloth] = TINT[i % TINT.length]
-    return `<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="${bg}"/><path d="M5 41c0-8.5 6.4-12.8 15-12.8S35 32.5 35 41z" fill="${cloth}"/><path d="M17.2 23h5.6v5.6q-2.8 2.4-5.6 0z" fill="#fff"/><ellipse cx="20" cy="17.2" rx="7.3" ry="8" fill="#fff"/><circle cx="17" cy="17.9" r=".95"/><circle cx="23" cy="17.9" r=".95"/><path d="M17.9 21.3q2.1 1.5 4.2 0" fill="none" stroke="#111" stroke-width="1.1" stroke-linecap="round"/>${HAIR[i % HAIR.length]}</svg>`
+    return `<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="${bg}"/><path d="M5 41c0-8.5 6.4-12.8 15-12.8S35 32.5 35 41z" fill="${cloth}"/><path d="M17.2 23h5.6v5.6q-2.8 2.4-5.6 0z" fill="#fff"/><ellipse cx="20" cy="17.2" rx="7.3" ry="8" fill="#fff"/>${HAIR[i % HAIR.length]}</svg>`
   }
   const face = (name, cls) => { const who = String(name || '').split(' and '); return `<span class="t3-face ${cls || ''}${who.length > 1 ? ' duo' : ''}" aria-hidden="true">${who.slice(0, 2).map(portrait).join('')}</span>` }
   const runToggle = (t) => `<div class="t3-runs" role="group" aria-label="Which run">${(t.runs || []).map((r, i) => `<button type="button" class="t3-runb" data-act="run" data-i="${i}" aria-pressed="${i === S.run}"${r.model ? ` aria-label="Run ${esc(r.label)}, ${esc(r.model)}"` : ''}>Run ${esc(r.label)}${r.model ? ` <span class="t3-runb-m">${who(r)}</span>` : ''}</button>`).join('')}</div>`
