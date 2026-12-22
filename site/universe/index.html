@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/agentco/assets/css/top-bar.css?v=20261222-66">
-<link rel="stylesheet" href="/agentco/assets/css/labs-footer.css?v=20261222-66">
+<link rel="stylesheet" href="/agentco/assets/css/top-bar.css?v=20261222-67">
+<link rel="stylesheet" href="/agentco/assets/css/labs-footer.css?v=20261222-67">
 <!-- Follows the Scale Labs brand (Corey, 17 Dec 2026): white ground, black ink, brand greys, Evergreen for pressed and primary, Inter 400/500.
      Charts use the front page's app colours, other apps grey (app.js). Layout and copy are the 17 Dec restyle's. -->
 <style>
@@ -262,6 +262,8 @@ section, #network { scroll-margin-top: var(--nav); }
 .tp-sec { margin: 26px 0 0; font: 13px/18px var(--sans); letter-spacing: 0; color: var(--ink-soft); }
 .tr-side .lab { color: var(--ink-soft); margin: 0 0 12px; }
 .tr-side .lab + .tr-people { margin-bottom: 32px; }
+/* phones skip the cast list; the storyline names its people in the messages (Corey, 2026-12-22) */
+@media (max-width: 760px) { .tr-side .lab:first-child, .tr-side .lab:first-child + .tr-people { display: none; } }
 .tr-people { display: grid; gap: 2px; }
 .tr-pp { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 12px; align-items: center; text-align: left; border: 0; background: none; padding: 8px; margin: 0 -8px; border-radius: 0; cursor: pointer; color: var(--ink-80); transition: background-color .3s var(--ease), opacity .3s var(--ease); }
 .tr-pp:hover { background: var(--tint); }
@@ -603,11 +605,11 @@ section, #network { scroll-margin-top: var(--nav); }
 
 <div id="tip" role="tooltip"></div>
 
-<script src="/agentco/universe/data.js?v=20261222-66"></script>
-<script src="/agentco/assets/py9/app-icons.js?v=20261222-66"></script>
-<script src="/agentco/universe/ridgeline.js?v=20261222-66"></script>
-<script src="/agentco/universe/trail.js?v=20261222-66"></script>
-<script src="/agentco/universe/app.js?v=20261222-66"></script>
-<script src="/agentco/assets/js/top-bar.js?v=20261222-66"></script>
+<script src="/agentco/universe/data.js?v=20261222-67"></script>
+<script src="/agentco/assets/py9/app-icons.js?v=20261222-67"></script>
+<script src="/agentco/universe/ridgeline.js?v=20261222-67"></script>
+<script src="/agentco/universe/trail.js?v=20261222-67"></script>
+<script src="/agentco/universe/app.js?v=20261222-67"></script>
+<script src="/agentco/assets/js/top-bar.js?v=20261222-67"></script>
 </body>
 </html>

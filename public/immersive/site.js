@@ -446,7 +446,9 @@ requestAnimationFrame(tick);setTimeout(ambient,1600);
 (()=>{
   const el=document.querySelector('.cz-cam');if(!el||!window.CamFloor)return;
   // 9:00 to midnight in about 31 s: a day-in-40-s pace that eases over 8 h into the 75 s pace by 23:36
-  const cam=window.CamFloor.mount(el,{autoplay:false,start:9*3600,deskHeight:186,rush:23.6*3600,rushEase:8*3600,rushDay:40});
+  // phones keep three desks (one, then two) and fold the rest of the cast into "Other employees"
+  const phone=matchMedia('(max-width:760px)');
+  const cam=window.CamFloor.mount(el,{autoplay:false,start:9*3600,deskHeight:186,rush:23.6*3600,rushEase:8*3600,rushDay:40,desks:()=>phone.matches?3:0});
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const OPEN=9*3600;
   new IntersectionObserver(([e])=>{

@@ -6,6 +6,8 @@
  *   rush (seconds of the day, e.g. 34200 for 9:30: every day races from 7:00 to this time, easing into the chosen speed before it; Replay restarts at 7:00).
  *   rushDay (seconds a whole day would take at the rush's full speed; default 8).
  *   rushEase (how long the ease lasts, in seconds of the day, ending at rush; default 5400, 90 minutes).
+ *   desks (the most desks to show, or a function returning it, read on every resize; default all): the rest of the cast
+ *     is counted under "Other employees".
  * Styles live under .cam-floor (floor.css). No dependencies. */
 ;(function () {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -164,27 +166,44 @@
   })
 
   // ---- build the room for a day ----
+  // With a desk cap, the cast members with the most records that day keep a desk (busiest first) and the others fold into "Other employees".
+  const maxDesks = () => { const n = typeof opts.desks === 'function' ? opts.desks() : opts.desks; return n > 0 ? n : Infinity }
+  let capN = maxDesks()
+  function groupsFor(d) {
+    const cast = deskOrder.filter((w) => d.groups['p' + w])
+    if (cast.length <= capN) return { g: d.groups, order: deskOrder }
+    const key = 'cap' + capN
+    if (!d[key]) {
+      const n = (w) => d.groups['p' + w].all.length, by1 = cast.slice().sort((a, b) => n(b) - n(a) || cast.indexOf(a) - cast.indexOf(b))
+      const keep = by1.slice(0, capN), fold = by1.slice(capN), g = Object.assign({}, d.groups)
+      const all = [].concat((d.groups.staff || { all: [] }).all, ...fold.map((w) => d.groups['p' + w].all)).sort((a, b) => a.t - b.t), by = {}
+      all.forEach((r) => (by[r.app] = by[r.app] || []).push(r))
+      fold.forEach((w) => delete g['p' + w]); g.staff = { all, by }
+      d[key] = { g, order: keep }
+    }
+    return d[key]
+  }
   function build() {
-    const d = days[S.day]
+    const d = days[S.day], cap = groupsFor(d), groups = cap.g
     const icons = (apps) => '<div class="ics" aria-hidden="true">' + apps.map((a) => '<span title="' + (NAME[a] || a) + '">' + iconHTML(a) + '</span>').join('') + '</div>'
-    floor.innerHTML = deskOrder.map((w) => {
-      const p = D.people[w], g = d.groups['p' + w]
+    floor.innerHTML = cap.order.map((w) => {
+      const p = D.people[w], g = groups['p' + w]
       return '<article class="dsk' + (g ? '' : ' empty') + '" data-g="p' + w + '" tabindex="0" aria-label="' + esc(p[0]) + (p[1] ? ', ' + esc(p[1]) : '') + '">' +
         '<div class="st" aria-hidden="true"><span class="chip rm" title="In a meeting">📅</span><span class="chip cd">&lt;/&gt;</span><span class="chip dots"><i></i><i></i><i></i></span></div>' +
         '<div class="dsk-h"><span class="av" aria-hidden="true">' + esc(initials(p[0])) + '<span class="zz"><i>z</i><i>z</i></span></span><span class="dsk-n">' + esc(shortName(p[0])) +
         '<span class="dsk-r">' + (p[1] ? esc(p[1]) : '&nbsp;') + '</span></span><span class="dsk-c">0</span></div>' +
         '<div class="grid">' + icons(d.apps) + '<canvas></canvas></div></article>'
     }).join('')
-    floor.classList.toggle('lead', deskOrder.filter((w) => d.groups['p' + w]).length % 4 === 3)
+    floor.classList.toggle('lead', cap.order.filter((w) => groups['p' + w]).length % 4 === 3)
     const zones = [['out', 'Outside senders'], ['staff', 'Other employees'], ['un', 'Unattributed']]
-      .filter(([k], i) => d.groups[k] || i === 0), zoneApps = {}
+      .filter(([k], i) => groups[k] || i === 0), zoneApps = {}
     edge.innerHTML = zones.map(([k, label]) => {
-      const g = d.groups[k], apps = (zoneApps[k] = g ? ORDER.concat(Object.keys(g.by).filter((a) => !ORDER.includes(a))).filter((a) => g.by[a]) : [])
+      const g = groups[k], apps = (zoneApps[k] = g ? ORDER.concat(Object.keys(g.by).filter((a) => !ORDER.includes(a))).filter((a) => g.by[a]) : [])
       return '<div class="zone" data-g="' + k + '" tabindex="0"><div class="zone-h"><span class="z-l">' + label + '</span><span class="z-n"></span></div>' +
         (apps.length ? '<div class="grid">' + icons(apps) + '<canvas></canvas></div>' : '<span class="z-n">None this day</span>') + '</div>'
     }).join('')
     units = [...floor.querySelectorAll('.dsk'), ...edge.querySelectorAll('.zone')].map((el) => {
-      const key = el.dataset.g, g = d.groups[key], zone = el.classList.contains('zone')
+      const key = el.dataset.g, g = groups[key], zone = el.classList.contains('zone')
       const apps = zone ? zoneApps[key] : d.apps
       const cv = $('canvas', el)
       const st = !zone && { rm: $('.chip.rm', el), cd: $('.chip.cd', el), ty: $('.chip.dots', el), w: +key.slice(1), on: {} }
@@ -286,7 +305,7 @@
     const landed = drawUnits(now)
     const bk = byT(d.botList, S.t)
     K('botN').textContent = d.botList.length ? fmt(bk) + ' of ' + fmt(d.botList.length) + ' automated records' : 'None this day'
-    K('tally').innerHTML = '<b>' + fmt(landed) + '</b>of ' + fmt(d.human.length) + ' records that day'
+    K('tally').innerHTML = '<b>' + fmt(landed) + '</b>of ' + fmt(d.human.length) + ' records<span class="td"> that day</span>'
     bots(); strip(); renderLog(); renderRooms(); paintPins()
   }
 
@@ -312,7 +331,11 @@
     const b = e.target.closest('.pin'); if (!b) return
     const m = days[S.day].meetings[+b.dataset.m], r = b.getBoundingClientRect()
     seek(m.a); showTip(pinTip(m), r.left + 6, r.bottom)
+    pinsEl.querySelectorAll('.pin.sel').forEach((x) => x.classList.remove('sel')); b.classList.add('sel')
   })
+  // An opened meeting closes on a press anywhere else, inside the Cam or out (pins stop their own pointerdown).
+  const onDocDown = () => { const sel = pinsEl.querySelector('.pin.sel'); if (sel) { sel.classList.remove('sel'); hideTip() } }
+  document.addEventListener('pointerdown', onDocDown)
 
   // ---- meeting rooms: one card per slot; lit while its meeting runs, else "next: …" or done ----
   const roomsEl = K('rooms')
@@ -435,7 +458,7 @@
   function strip() {
     const c = prep(stripCv); if (!c) return
     const d = days[S.day], { g, w, h } = c, top = 10
-    const fg = S.focus ? (d.groups[S.focus] || { all: [] }).all : null
+    const fg = S.focus ? (groupsFor(d).g[S.focus] || { all: [] }).all : null
     const b = fg ? d.binsOf(fg) : d.binsAll, hb = fg ? b : d.binsHuman
     const n = b.length, bw = w / n
     const y = sqrtScale(Math.max(1, ...b), h - top)
@@ -573,7 +596,7 @@
 
   // ---- embed: report height only when asked; autoplay once when the floor scrolls into view ----
   function post() { if (!opts.postHeight || dead) return; try { parent.postMessage({ type: 'viz-height', slug: SLUG, h: document.documentElement.scrollHeight }, '*') } catch (e) {} }
-  const ro = new ResizeObserver(() => { if (dead) return; layout(); post(); paint() })
+  const ro = new ResizeObserver(() => { if (dead) return; const n = maxDesks(); if (n !== capN) { capN = n; S.focus = null; build() } layout(); post(); paint() })
   ro.observe(root)
   if (opts.postHeight) addEventListener('load', post)
   loadDay(0, false)
@@ -588,7 +611,7 @@
     dead = true
     if (timer) { timer.stop(); timer = null }
     ro.disconnect(); if (io) io.disconnect()
-    removeEventListener('keydown', onKey); removeEventListener('load', post)
+    removeEventListener('keydown', onKey); removeEventListener('load', post); document.removeEventListener('pointerdown', onDocDown)
     root.innerHTML = ''; root.classList.remove('cam-floor')
   }
   return { destroy, seek, loadDay, setPlaying, S, renderLog, focus: (k) => { S.focus = k; applyFocus(); strip() } }

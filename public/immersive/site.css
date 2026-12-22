@@ -628,6 +628,18 @@ html.film-open{overflow:hidden}
 .cam .cam-floor .lr:not(:hover):not(.sel){overflow:hidden}
 @media (max-width:760px){.night .cam .cam-floor .floor.lead .dsk:not(.empty):first-child{grid-column:1/-1}}
 @media (max-width:640px){.cam .cam-floor .tapes{display:grid;grid-template-columns:1fr 1fr;width:100%}}
+/* Cam on phones (Corey, 2026-12-22): the count sits by Play, the timeline sticks under the top bar until the Cam ends, smaller log text */
+@media (max-width:760px){
+ .cam .cam-floor .play{order:0}
+ .cam .cam-floor .tally{order:1;flex-basis:auto;margin-left:0;text-align:left}
+ .cam .cam-floor .tally .td{display:none}
+ .cam .cam-floor .clock{order:2;flex-basis:100%;min-width:0}
+ .cam .cam-floor .speed{order:3}
+ .cam .cam-floor .strip{position:sticky;top:64px;z-index:3;margin-top:0;padding-top:2px;background:var(--slate)}
+ .cam .cam-floor .strip-axis{position:sticky;top:106px;z-index:3;margin-top:0;padding-top:2px;height:18px;background:var(--slate)}
+ .cam .cam-floor .lr{font-size:11.5px}.cam .cam-floor .lr-t{font-size:11px}.cam .cam-floor :is(.lr-s,.lr-b){font-size:12px}
+ .cam .cam-floor .log-list{height:260px}
+}
 
 /* Four facts have changed (22 Dec 2026): the first task's difficulty in one table, on the day replay's black */
 #changed{position:relative;padding:clamp(88px,10.5vh,116px) var(--m) clamp(84px,11vh,124px);overflow:hidden;--miss:#EE9C80}
