@@ -144,9 +144,13 @@ a{color:inherit}
 /* in #task, --cream is the paper (Grey 95) and --slate the pressed control on it (Evergreen); the stage itself is white */
 #task.task-v3{--slate:var(--acc);--cream:var(--tint);--body:var(--sans);font-family:var(--sans);letter-spacing:-.011em;padding-left:0;padding-right:0}
 #task .t3{--surface:var(--bg);--ring:var(--ink)}
+/* the cards share a height; a button centres its text, so start both from the top */
+#task .t3-task{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
 #task .t3-task[aria-selected="true"]{box-shadow:inset 0 2px 0 rgb(var(--pos))}
 #task.task-v3>.wrap{padding:0 var(--m);max-width:calc(1320px + 2*var(--m))}
-#task .t3{letter-spacing:-.011em;margin-top:clamp(40px,5vw,64px)}
+/* the viewer takes the page's content width, so its edges line up with the heading; --bleed (how far a sliding chapter may reach
+   past it) stays inside the page margin */
+#task .t3{letter-spacing:-.011em;width:min(1320px,calc(100% - 2*var(--m)));margin-top:clamp(40px,5vw,64px);--bleed:min(56px,var(--m))}
 #task .t3 b,#task .t3 strong,#task .t3 h3,#task .t3 h4{font-weight:400}
 
 #cuts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
