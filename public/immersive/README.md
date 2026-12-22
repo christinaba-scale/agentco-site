@@ -17,7 +17,7 @@ In page order (Corey, 21 Dec 2026). Seat by seat was taken off the page that day
 | Cost Frontier tab | `cost.js`, data in `../assets/data/cost.js` (draft, 18 Dec 2026). On a switch to it, each row's mark flies to its point (instant with reduced motion). Cost per run (log scale) against pass rate or mean score, toggles for scope, y axis and mean or median cost, and the cost frontier. |
 | Claim | "Agents are now deployed in 41% of real companies. They’re tested in fake ones.", its words lit by scroll | `site.js` |
 | Key findings | The blog post's five Key Findings, in its own words (marketing doc, 21 Dec 2026): each lead in a side column, its paragraph beside it. Figures that disagree with the board or elsewhere in the doc are wrapped in `draft` | `site.css` (`.blog`) |
-| How it works | The blog post's five steps as written, text only | `site.css` (`.blog`) |
+| How it works | One real task (`betty-10dlc`) in four giant lines. A black bar hides a real name, underlines the request, marks the figure the agent wrote and breaks into the run's 27 checks; it plays once, in about four seconds. Picking $50 or $240 shows the other run. The names, figures and checks are from `assets/data/task-runs.js`; the blog post's full text is under "The full method" | `site.css`, `site.js` (`#hw`, `.hw`) |
 | Two tasks | The task viewer, loaded from `../assets/js/viz-task-v3.js` and `../assets/data/task-runs.js` as is |
 | The company | This page's chart of records per month, placed inside the timeline component (`../assets/py9/timeline.js`), which supplies the readout, the app filter and the people rows |
 | One day | The Security Cam, loaded from `../assets/cam/` as is |

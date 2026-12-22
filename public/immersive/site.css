@@ -398,43 +398,23 @@ html.film-open{overflow:hidden}
 
 /* headings in Inter Tight semi-bold, body in Inter (Corey, 21 Dec 2026); the face is already tight, so headings drop their tracking */
 :root{--head-font:'Inter Tight',var(--sans)}
-#head h1,#res h2,#claim h2,.h2,.stats h3,.steps h3,#close h2,#story h3,.tlv .tls-ch h3,#task .t3-task b,#task h3.t3-q{font-family:var(--head-font);letter-spacing:0;font-weight:600}
+#head h1,#res h2,#claim h2,.h2,.stats h3,.hw h3,.hw-t,.hw-pick b,.hw-v,.hw-more h3,#close h2,#story h3,.tlv .tls-ch h3,#task .t3-task b,#task h3.t3-q{font-family:var(--head-font);letter-spacing:0;font-weight:600}
 
 /* the top bar's Findings link shows on wide screens only; phones have no room for a fifth link */
 @media (max-width:760px){#bar nav button[data-go="findings"]{display:none}}
 
 /* Key findings, How it works and What this means: the blog post, shortened (Corey, 21 Dec 2026, copy-2).
    Findings lead with their figure; the steps are <details> rows that open to the longer text */
-.stats,.steps{list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0;border-top:1px solid var(--line)}
+.stats{list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0;border-top:1px solid var(--line)}
 .stats>li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:start;padding:clamp(20px,2vw,28px) 0;border-bottom:1px solid var(--line)}
 .stats .fig{margin:0;font-size:clamp(36px,3.4vw,48px);font-weight:500;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stats .fig small{display:block;margin-top:8px;font-size:13px;font-weight:400;letter-spacing:0;line-height:1.3;color:var(--soft);white-space:normal}
-.stats h3,.steps h3{margin:0;font-size:clamp(19px,1.6vw,22px);line-height:1.2}
-.stats p:not(.fig),.steps .more p,.steps .more li{font-size:16px;line-height:1.55;color:var(--ink2)}
-.steps .more :is(p,li){max-width:none}
+.stats h3{margin:0;font-size:clamp(19px,1.6vw,22px);line-height:1.2}
+.stats p:not(.fig){font-size:16px;line-height:1.55;color:var(--ink2)}
 .stats div>p{margin:8px 0 0}
-.steps details{border-bottom:1px solid var(--line)}
-.steps summary{list-style:none;display:grid;grid-template-columns:28px 190px minmax(0,1fr) 20px;gap:clamp(12px,2vw,28px);align-items:baseline;padding:18px 0;cursor:pointer}
-.steps summary::-webkit-details-marker{display:none}
-.steps summary:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
-.steps .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;position:relative;top:-3px}
-.steps .line{font-size:16px;line-height:1.45;color:var(--ink2)}
-.steps .cue{position:relative;width:14px;height:14px;align-self:center}
-.steps .cue::before,.steps .cue::after{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--ink);transition:transform var(--dur,.3s) ease}
-.steps .cue::after{transform:rotate(90deg)}
-.steps details[open] .cue::after{transform:rotate(0)}
-.steps summary:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.steps .more{padding:0 0 24px calc(28px + 190px + 2*clamp(12px,2vw,28px))}
-.steps .more p{margin:0}.steps .more p+p,.steps .more p+ul,.steps .more ul+p{margin-top:12px}
-.steps .more ul{margin:0;padding-left:1.2em}.steps .more li+li{margin-top:6px}
-.steps .more a{color:var(--acc);text-underline-offset:3px;overflow-wrap:anywhere}
-@media (prefers-reduced-motion:reduce){.steps .cue::before,.steps .cue::after{transition:none}}
 @media (max-width:760px){
  .stats>li{grid-template-columns:1fr;gap:10px}
  .stats .fig{display:flex;align-items:baseline;gap:12px}.stats .fig small{margin:0}
- .steps summary{grid-template-columns:28px minmax(0,1fr) 16px;column-gap:12px;row-gap:4px}
- .steps summary h3{grid-column:2}.steps .cue{grid-row:1;grid-column:3}.steps .line{grid-column:2}
- .steps .more{padding-left:40px}
 }
 .blog.wtm{margin-top:clamp(28px,3vw,44px)}
 .blog.wtm p{font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:var(--ink2)}
@@ -450,3 +430,58 @@ html.film-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){#res .top a.built{transition:none}}
 #head.gone .from a{pointer-events:none}
 @media (max-width:359px){#res .top{flex-wrap:wrap;row-gap:6px}}
+
+/* How It Works: one black bar runs down four lines of one real task (assets/data/task-runs.js, betty-10dlc). It hides a real
+   name, underlines the request, marks the figure the agent wrote, then breaks into the run's 27 checks. Each stop leaves its
+   piece behind (.hw-b), so the finished picture is what is in the page; site.js plays the bar's trip once. Picking the other
+   figure shows the other run */
+.hw{position:relative;list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0;border-bottom:1px solid var(--line);--miss:#B4492A}
+.hw>li{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(16px,2.8vw,40px);align-items:center;min-height:clamp(120px,10.6vw,156px);padding:18px 0;border-top:1px solid var(--line)}
+.hw h3{font-size:22px;line-height:1.2}
+.hw-s p{margin-top:6px;font:400 var(--t-body,16px/1.45) var(--sans);color:var(--ink2)}
+.hw-r{min-width:0}
+.hw-t{display:flex;align-items:center;font-size:clamp(36px,7.2vw,104px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap;transition:opacity .35s}
+.hw-b{display:block;background:#000}
+#hwName .hw-b{flex:none;width:.42em;height:.74em;margin:.06em 0 0 .2em}
+#hwAsk span{position:relative}#hwAsk .hw-b{position:absolute;left:.4em;right:.4em;bottom:-.13em;height:.085em}
+.hw-pick{position:relative;display:flex;gap:clamp(8px,1.4vw,20px);margin-left:calc(-1*clamp(12px,1.6vw,22px))}
+.hw-pick button{position:relative;display:flex;align-items:center;gap:clamp(8px,1vw,16px);padding:clamp(4px,.6vw,8px) clamp(12px,1.6vw,22px);color:var(--ink);text-align:left;transition:color .3s,opacity .35s}
+.hw-pick b{font-size:clamp(36px,7.2vw,104px);line-height:1.1;letter-spacing:-.02em}
+.hw-pick span{font-size:clamp(13px,1.25vw,18px);line-height:1.3;color:var(--soft);transition:color .3s}
+.hw-pick button[aria-pressed="true"],.hw-pick button[aria-pressed="true"] span{color:#fff}
+.hw-pick button[aria-pressed="false"]{box-shadow:inset 0 0 0 1px var(--line)}.hw-pick button[aria-pressed="false"]:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.hw-pick .hw-b{position:absolute;left:0;top:0;width:100px;height:100px;background:var(--acc);transform-origin:0 0}
+.hw-m{display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:clamp(3px,.6vw,8px);height:clamp(44px,4.6vw,66px);align-items:end}
+.hw-m i{height:100%;background:#000;transition:height .35s cubic-bezier(.2,.7,.2,1),background-color .25s;transition-delay:var(--d,0ms)}
+.hw-m i.x{height:calc(100%/2.4);background:var(--miss)}
+.hw-v{margin-top:14px;font-size:clamp(18px,1.7vw,24px);line-height:1.2;transition:opacity .35s}
+.hw-v b{font-weight:inherit;color:var(--miss)}
+/* the travelling bar, and what waits for it */
+#hwBar{position:absolute;left:0;top:0;width:100px;height:100px;background:#000;transform-origin:0 0;pointer-events:none;z-index:2}
+.hw.wait :is(.hw-b,.hw-m){visibility:hidden}.hw.wait .hw-v{opacity:0}
+.hw.wait #hwAsk,.hw.wait .hw-pick button{opacity:.16}
+.hw.wait .hw-pick button{color:var(--ink)}.hw.wait .hw-pick button span{color:var(--soft)}.hw.wait .hw-pick button{box-shadow:none}
+.hw.s1 #hwName .hw-b,.hw.s2 #hwAsk .hw-b,.hw.s3 .hw-pick .hw-b,.hw.s4 .hw-m{visibility:visible}
+.hw.wait.g2 #hwAsk,.hw.wait.g3 :is(#hwPick,.hw-pick) button{opacity:1}
+.hw.s3 .hw-pick button[aria-pressed="true"],.hw.s3 .hw-pick button[aria-pressed="true"] span{color:#fff}.hw.s3 .hw-pick button[aria-pressed="false"]{box-shadow:inset 0 0 0 1px var(--line)}
+.hw.s4 .hw-v{opacity:1;transition-delay:.45s}
+.hw-more{border-bottom:1px solid var(--line)}
+.hw-more summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:20px 0;font-size:16px;cursor:pointer}
+.hw-more summary::-webkit-details-marker{display:none}
+.hw-more summary:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.hw-more summary:hover span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.hw-more .cue{position:relative;width:14px;height:14px}
+.hw-more .cue::before,.hw-more .cue::after{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--ink);transition:transform .3s}
+.hw-more .cue::after{transform:rotate(90deg)}.hw-more[open] .cue::after{transform:none}
+.hw-g{display:grid;grid-template-columns:1fr 1fr;gap:36px clamp(28px,5vw,80px);padding:12px 0 36px}
+.hw-g h3{font-size:18px;line-height:1.2;margin-bottom:10px}
+.hw-g :is(p,li){font:400 var(--t-body,16px/1.55) var(--sans);color:var(--ink2)}
+.hw-g p+p,.hw-g p+ul,.hw-g ul+p{margin-top:12px}.hw-g ul{margin:0;padding-left:1.2em}.hw-g li+li{margin-top:6px}.hw-g b{font-weight:600}
+.hw-g a{color:var(--acc);text-underline-offset:3px;overflow-wrap:anywhere}
+@media (max-width:860px){
+ .hw>li{grid-template-columns:minmax(0,1fr);gap:16px;padding:22px 0 26px}
+ .hw-pick button{flex-direction:column;align-items:flex-start;gap:0;padding-block:8px 10px}
+ .hw h3{font-size:19px}.hw-t,.hw-pick b{font-size:clamp(36px,10.6vw,84px)}
+ .hw-g{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.hw *,.hw-more .cue::before,.hw-more .cue::after{transition:none!important}}

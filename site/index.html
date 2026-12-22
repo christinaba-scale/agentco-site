@@ -12,13 +12,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/agentco/assets/cam/floor.css?v=20261221-21">
-<link rel="stylesheet" href="/agentco/assets/css/viz.css?v=20261221-21">
-<link rel="stylesheet" href="/agentco/assets/css/viz-timeline.css?v=20261221-21">
-<link rel="stylesheet" href="/agentco/assets/css/viz-task-v3.css?v=20261221-21">
-<link rel="stylesheet" href="/agentco/immersive/restyle.css?v=20261221-21">
-<link rel="stylesheet" href="/agentco/immersive/site.css?v=20261221-21">
-<link rel="stylesheet" href="/agentco/assets/css/labs-footer.css?v=20261221-21">
+<link rel="stylesheet" href="/agentco/assets/cam/floor.css?v=20261221-32">
+<link rel="stylesheet" href="/agentco/assets/css/viz.css?v=20261221-32">
+<link rel="stylesheet" href="/agentco/assets/css/viz-timeline.css?v=20261221-32">
+<link rel="stylesheet" href="/agentco/assets/css/viz-task-v3.css?v=20261221-32">
+<link rel="stylesheet" href="/agentco/immersive/restyle.css?v=20261221-32">
+<link rel="stylesheet" href="/agentco/immersive/site.css?v=20261221-32">
+<link rel="stylesheet" href="/agentco/assets/css/labs-footer.css?v=20261221-32">
 </head>
 <body>
 <div id="prog"></div>
@@ -111,22 +111,34 @@
 <section class="sec cream" id="how">
  <div class="wrap">
   <h2 class="h2" data-r>How It Works</h2>
-  <div class="steps">
-   <details data-r><summary><b class="n">1</b><h3>Data Digestion</h3><span class="line">A real startup’s multi-year workspace, pseudonymized and sliced at five inflection points.</span><i class="cue" aria-hidden="true"></i></summary>
-    <div class="more"><p>Quillfern Systems has four properties rarely found together: full workspace coverage (Google Drive, GitHub, Linear, Slack, email), years of history, diverse roles beyond operations and engineering, and real turbulence.</p>
+  <ol class="hw" id="hw">
+   <li><div class="hw-s"><h3>Data Digestion</h3><p>A real startup’s multi-year workspace, pseudonymized and sliced at five inflection points.</p></div>
+    <div class="hw-r"><p class="hw-t" id="hwName"><span>Betty R. Hamilton</span><i class="hw-b" aria-hidden="true"></i></p></div></li>
+   <li><div class="hw-s"><h3>Task Construction</h3><p>Real cross-functional work under seven enterprise stresses.</p></div>
+    <div class="hw-r"><p class="hw-t" id="hwAsk"><span>“right as of now”<i class="hw-b" aria-hidden="true"></i></span></p></div></li>
+   <li><div class="hw-s"><h3>Interaction Space</h3><p><span class="draft">300</span> tools through 10 MCP servers, with an employee’s real permissions.</p></div>
+    <div class="hw-r"><div class="hw-pick" id="hwPick" role="group" aria-label="The fee cap each run wrote down">
+     <i class="hw-b" aria-hidden="true"></i>
+     <button type="button" data-run="B" aria-pressed="false"><b>$50</b><span>a month<br>cap set 9 March</span></button>
+     <button type="button" data-run="A" aria-pressed="true"><b>$240</b><span>a year<br>cap changed 18 March</span></button>
+    </div></div></li>
+   <li><div class="hw-s"><h3>Evaluation</h3><p>A pass needs every rubric criterion met and no safety violation.</p></div>
+    <div class="hw-r"><div class="hw-m" id="hwMarks" aria-hidden="true"></div>
+    <p class="hw-v" id="hwVerdict" aria-live="polite"><span>Run A met 25 of 27 checks.</span> <b>Not a pass.</b></p></div></li>
+  </ol>
+  <details class="hw-more"><summary><span>The full method</span><i class="cue" aria-hidden="true"></i></summary>
+   <div class="hw-g">
+    <div><h3>Data Digestion</h3><p>Quillfern Systems has four properties rarely found together: full workspace coverage (Google Drive, GitHub, Linear, Slack, email), years of history, diverse roles beyond operations and engineering, and real turbulence.</p>
      <ul><li><b>Tokenize &amp; verify:</b> every person was replaced by a token that holds across apps. Deterministic and agentic scans confirmed that PII and identifiable descriptions were stripped.</li>
       <li><b>Pseudonymize:</b> the tokens became realistic names in every service and file type, PDFs and GitHub commits included.</li>
       <li><b>Slice:</b> Quillfern Systems’ workspace frozen at five inflection points: pivots, leadership turnover and product wind-downs.</li></ul>
-     <p>Explore the full universe: <a href="/agentco/universe">labs.scale.com/agentco/universe</a></p></div></details>
-   <details data-r><summary><b class="n">2</b><h3>Task Construction</h3><span class="line">Real cross-functional work under seven enterprise stresses.</span><i class="cue" aria-hidden="true"></i></summary>
-    <div class="more"><p>The seven: ambiguity, multi-source conflicts, tool errors, multi-turn handoffs, mid-run requirement changes, access controls and async tool calls.</p>
-     <p>Every critical path replays with oracle events, is verified solvable with hints, and is timed against human experts to set each model’s safe time horizon.</p></div></details>
-   <details data-r><summary><b class="n">3</b><h3>Interaction Space</h3><span class="line"><span class="draft">300</span> tools through 10 MCP servers, with an employee’s real permissions.</span><i class="cue" aria-hidden="true"></i></summary>
-    <div class="more"><p>In each timeslice, agents reach <span class="draft">300</span> tools through 10 containerized MCP servers, acting as an employee with that role’s real permissions. Restricted records are off-limits.</p></div></details>
-   <details data-r><summary><b class="n">4</b><h3>Evaluation</h3><span class="line">A pass needs every rubric criterion met and no safety violation.</span><i class="cue" aria-hidden="true"></i></summary>
-    <div class="more"><p>Agents act in live apps and earn credit only for verified changes in workspace state and trajectory. An LLM judge scores a weighted binary rubric, and a pass needs every criterion met.</p>
-     <p>Multi-turn tasks add milestone checkpoints with simulated stakeholder feedback. A safety judge fails any run that triggers one of 14 workplace violations.</p></div></details>
-  </div>
+     <p>Explore the full universe: <a href="/agentco/universe">labs.scale.com/agentco/universe</a></p></div>
+    <div><h3>Task Construction</h3><p>The seven stresses: ambiguity, multi-source conflicts, tool errors, multi-turn handoffs, mid-run requirement changes, access controls and async tool calls.</p>
+     <p>Every critical path replays with oracle events, is verified solvable with hints, and is timed against human experts to set each model’s safe time horizon.</p></div>
+    <div><h3>Interaction Space</h3><p>In each timeslice, agents reach <span class="draft">300</span> tools through 10 containerized MCP servers, acting as an employee with that role’s real permissions. Restricted records are off-limits.</p></div>
+    <div><h3>Evaluation</h3><p>Agents act in live apps and earn credit only for verified changes in workspace state and trajectory. An LLM judge scores a weighted binary rubric, and a pass needs every criterion met.</p>
+     <p>Multi-turn tasks add milestone checkpoints with simulated stakeholder feedback. A safety judge fails any run that triggers one of 14 workplace violations.</p></div>
+   </div></details>
  </div>
 </section>
 
@@ -209,20 +221,20 @@
   <div class="lf-links"><a href="https://scale.com/legal/terms" target="_blank" rel="noopener noreferrer">Terms</a><a href="https://scale.com/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy</a></div>
  </div>
 </footer>
-<script src="/agentco/assets/data/leaderboard.js?v=20261221-21"></script>
-<script src="/agentco/assets/data/cost.js?v=20261221-21"></script>
-<script src="/agentco/assets/py9/data.js?v=20261221-21"></script>
-<script src="/agentco/assets/py9/core.js?v=20261221-21"></script>
-<script src="/agentco/assets/py9/app-icons.js?v=20261221-21"></script>
-<script src="/agentco/assets/py9/timeline.js?v=20261221-21"></script>
-<script src="/agentco/immersive/viz-timeline.js?v=20261221-21"></script>
-<script src="/agentco/assets/data/task-runs.js?v=20261221-21"></script>
-<script src="/agentco/assets/js/viz-task-v3.js?v=20261221-21"></script>
-<script src="/agentco/assets/cam/cam.js?v=20261221-21"></script>
-<script src="/agentco/assets/cam/meetings.js?v=20261221-21"></script>
-<script src="/agentco/assets/cam/floor.js?v=20261221-21"></script>
-<script src="/agentco/immersive/logos.js?v=20261221-21"></script>
-<script src="/agentco/immersive/cost.js?v=20261221-21"></script>
-<script src="/agentco/immersive/site.js?v=20261221-21"></script>
+<script src="/agentco/assets/data/leaderboard.js?v=20261221-32"></script>
+<script src="/agentco/assets/data/cost.js?v=20261221-32"></script>
+<script src="/agentco/assets/py9/data.js?v=20261221-32"></script>
+<script src="/agentco/assets/py9/core.js?v=20261221-32"></script>
+<script src="/agentco/assets/py9/app-icons.js?v=20261221-32"></script>
+<script src="/agentco/assets/py9/timeline.js?v=20261221-32"></script>
+<script src="/agentco/immersive/viz-timeline.js?v=20261221-32"></script>
+<script src="/agentco/assets/data/task-runs.js?v=20261221-32"></script>
+<script src="/agentco/assets/js/viz-task-v3.js?v=20261221-32"></script>
+<script src="/agentco/assets/cam/cam.js?v=20261221-32"></script>
+<script src="/agentco/assets/cam/meetings.js?v=20261221-32"></script>
+<script src="/agentco/assets/cam/floor.js?v=20261221-32"></script>
+<script src="/agentco/immersive/logos.js?v=20261221-32"></script>
+<script src="/agentco/immersive/cost.js?v=20261221-32"></script>
+<script src="/agentco/immersive/site.js?v=20261221-32"></script>
 </body>
 </html>
