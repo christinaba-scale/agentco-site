@@ -36,6 +36,14 @@
   const key = (a) => KEY[String(a || '').toLowerCase()] || ''
   const app = (a) => NAME[key(a)] || (/^several$/i.test(a) ? 'Several apps' : esc(a))
   const icon = (a) => ICONS[key(a)] ? `<span class="t3-ic" aria-hidden="true">${ICONS[key(a)]}</span>` : '<span class="t3-ic t3-ic-any" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'
+  // what makes a task hard, drawn in the text's own ink beside the app logos: a clock turned back, two sources that point
+  // against each other, a far horizon
+  const TRAIT = {
+    'stale data': '<path d="M2.6 8a5.6 5.6 0 1 0 1.9-4.2"/><path d="M4.4 1.2v2.9h2.9"/><path d="M8.2 5v3.3l2.2 1.4"/>',
+    'conflicting sources': '<path d="M1.3 5.2h7.2"/><path d="M6 2.7l2.6 2.5L6 7.7"/><path d="M14.7 10.8H7.5"/><path d="M10 8.3l-2.6 2.5 2.6 2.5"/>',
+    'long horizon': '<path d="M1.2 11.8h13.6"/><path d="M4.2 11.8a3.8 3.8 0 0 1 7.6 0"/><path d="M8 3.4v1.8M2.9 5.9l1.2 1.2M13.1 5.9l-1.2 1.2"/>',
+  }
+  const tagIcon = (g) => { const d = TRAIT[String(g || '').toLowerCase()]; return key(g) ? icon(g) : d ? `<span class="t3-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>` : '' }
   const first = (n) => String(n || '').split(' ')[0]
   const initials = (n) => String(n || '').split(/\s+/).filter((w) => /^[A-Za-z]/.test(w) && !/^[A-Z]\.$/.test(w)).map((w) => w[0]).slice(0, 2).join('').toUpperCase()
   const day = (ts, year) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(ts || ''); return m ? `${+m[3]} ${MON[+m[2] - 1]}${year ? ' ' + m[1] : ''}` : esc(ts || '') }
@@ -169,7 +177,7 @@
   function ask (t) {
     if (long(t)) return askLong(t)
     const req = requester(t), multi = t.type === 'multi', turns = multi ? (t.turns || []) : [{ n: 1, text: t.prompt }]
-    const tags = (t.tags || []).map((g, i) => `<li class="a" style="--i:${3 + i}">${key(g) ? icon(g) : ''}${esc(g)}</li>`).join('')
+    const tags = (t.tags || []).map((g, i) => `<li class="a" style="--i:${3 + i}">${tagIcon(g)}${esc(g)}</li>`).join('')
     const cast = (t.people || []).map((p) => `<li>${face(p.name)}<span><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></li>`).join('')
     return `<div class="t3-g t3-g-ask">
       <div class="t3-col">
@@ -191,7 +199,7 @@
      the half-remembered ones marked, and how often each run needed a nudge there. */
   function askLong (t) {
     const req = requester(t), n = (t.turns || []).length, hedged = (t.turns || []).filter((u) => u.hedged).length
-    const tags = (t.tags || []).map((g, i) => `<li class="a" style="--i:${3 + i}">${key(g) ? icon(g) : ''}${esc(g)}</li>`).join('')
+    const tags = (t.tags || []).map((g, i) => `<li class="a" style="--i:${3 + i}">${tagIcon(g)}${esc(g)}</li>`).join('')
     const cast = (t.people || []).map((p) => `<li>${face(p.name)}<span><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></li>`).join('')
     return `<div class="t3-g t3-g-ask">
       <div class="t3-col">
