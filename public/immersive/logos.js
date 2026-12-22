@@ -20,7 +20,9 @@ const M={
  beam:{n:"",d:"M24 12a5.718 5.718 0 1 1-11.437 0A5.718 5.718 0 0 1 24 12M5.718 6.282a5.718 5.718 0 1 0 0 11.436 5.718 5.718 0 0 0 0-11.436M10.31 12a4.591 4.591 0 1 1-9.182 0 4.591 4.591 0 0 1 9.182 0"}
 };
 M.thinkingmachines=M.thinking;M.reflection=M.beam; // the results sheet's company codes for the same two marks
-const lab=model=>{const r=((window.LEADERBOARD||{}).rows||[]).find(r=>r.model===model);return r&&M[r.lab]?M[r.lab]:null};
+// the results sheet writes "GPT 6.2 Astra" and "Claude Fable 5.2", the tasks "GPT-6.2 Astra": compare names without case, spaces, hyphens or "Claude"
+ const plain=n=>String(n||'').toLowerCase().replace(/^claude\s+/,'').replace(/[\s-]+/g,'');
+ const lab=model=>{const r=((window.LEADERBOARD||{}).rows||[]).find(r=>plain(r.model)===plain(model));return r&&M[r.lab]?M[r.lab]:null};
 return {
   // the mark as inline SVG; `cls` is its class
   svg(model,cls){const m=lab(model);return `<svg class="${cls||'lg'}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${m&&m.d?`<path${m.e?' fill-rule="evenodd"':''} d="${m.d}"/>`:m?'<circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/>':'<circle cx="12" cy="12" r="5"/>'}</svg>`},
