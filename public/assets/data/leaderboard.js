@@ -1,17 +1,17 @@
 /* Leaderboard data, read by immersive/site.js (the front page, index.html) and assets/js/site.js (classic.html).
 
-   Scores and intervals: the team's live "Commercial Bench leaderboard" page (Kai Hackney's, the source of truth for
+   Scores and intervals: the team's live "Commercial Bench leaderboard" page (the source of truth for
    the ranking), read on 22 Dec 2026: pass@1 over all 55 tasks, three runs each, with its 95% bootstrap interval.
-   Names, agents and effort labels: Christina's leaderboard results sheet of 21 Dec 2026 ("Model (Agent) effort", the
+   Names, agents and effort labels: the leaderboard results sheet of 21 Dec 2026 ("Model (Agent) effort", the
    Labs naming policy; here that is three fields). The sheet's scores are older than the ones here.
    What moved from the sheet: Gemini 4 Neon 16.4 to 22.4 (its 50 single-turn tasks were rerun at xhigh effort, so its
    label is xhigh here; its 5 long tasks are still the earlier runs), Claude Fable 5.2 13.3 to 12.7, GPT 6.3 Astra 10.9
    to 10.3 and Kimi K3.1 Pro 2.4 to 3.0. The order did not change.
-   Later on 22 Dec (Christina, from the team's final results table): Gemini 4 Neon 22.4 to 23.6 (39 of 165 runs,
-   after its last xhigh reruns landed; unfilled runs count as failed). The table gives no interval; Christina gave
-   Neon's the same day: 15.2 to 32.7 (it replaces 13.3 to 32.1, which went with 22.4). The other 13 rows are the
+   Later on 22 Dec (from the team's final results table): Gemini 4 Neon 22.4 to 23.6 (39 of 165 runs,
+   after its last xhigh reruns landed; unfilled runs count as failed). The table gives no interval; Neon's came
+   the same day: 15.2 to 32.7 (it replaces 13.3 to 32.1, which went with 22.4). The other 13 rows are the
    same in that table.
-   Gemini 4 Carbon's effort label is high, not max (Christina, 22 Dec 2026); Gemini 4 Neon's is xhigh.
+   Gemini 4 Carbon's effort label is high, not max (22 Dec 2026); Gemini 4 Neon's is xhigh.
    Rows that scored 0 carry a 0 to 0 interval at the source; they are copied as given.
    The board may still move (reruns, regrades), so re-read it before launch, together with cost.js: the two match.
    Never put placeholder or guessed models or scores here: this file ships as is.
@@ -28,7 +28,7 @@
    its own column on the front page. classic.html shows one at a time, with tabs.
    `interval`: the label for the interval, used in the key under the board. With it set and three numbers on a row,
    the front page draws an error bar over the row's bar and lists the bounds in the last column.
-   `scale`: the score at the end of each bar's track on the front page: 100, so a full-width bar is 100% (Christina, 18 Dec 2026;
+   `scale`: the score at the end of each bar's track on the front page: 100, so a full-width bar is 100% (18 Dec 2026;
    it was 40 for a day). classic.html ignores it and always uses 0–100%. */
 
 window.LEADERBOARD = {

@@ -1,5 +1,5 @@
 /* The Scale Labs site footer, matched to labs.scale.com (read 21 Dec 2026): the copyright row with Terms and
-   Privacy (the newsletter row was dropped, Corey 2026-12-21). Loaded by the front page and the universe viewer, which carry the same markup; scoped to .labs-foot. */
+   Privacy (the newsletter row was dropped, 2026-12-21). Loaded by the front page and the universe viewer, which carry the same markup; scoped to .labs-foot. */
 .labs-foot{width:100%;background:#fff;border-top:1px solid #D9D9D9;color:#111;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:24px;letter-spacing:0;text-align:left}
 .labs-foot *{box-sizing:border-box;margin:0}
 .labs-foot .lf-row{max-width:1400px;margin:0 auto;padding:24px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:16px}

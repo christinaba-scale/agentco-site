@@ -22,7 +22,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- hero: the wall ---------- */
 // The wall, left to right and top to bottom: a century of office work in one row, today's enterprise in the next two,
-// then the agentic enterprise: the same office, emptying, its screens still on (crops of Christina's clip2.mp4). CREDITS.md lists every source.
+// then the agentic enterprise: the same office, emptying, its screens still on (crops of clip2.mp4). CREDITS.md lists every source.
 // [clip and poster name, label, agent?]
 const TILES=[
   ['s01','1910'],['s03','1932'],['s07','1951'],['s13','1986'],['s16','2002'],

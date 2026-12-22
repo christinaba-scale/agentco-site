@@ -253,7 +253,7 @@
       let k = 0, lastT = -1e9
       u.rows.forEach((row) => { row.k = byT(row.list, S.t); k += row.k; if (row.k) lastT = Math.max(lastT, row.list[row.k - 1].t) })
       landed += k
-      u.cnt.textContent = u.zone ? fmt(k) + ' of ' + fmt(u.all.length) : fmt(k)
+      u.cnt.textContent = u.zone ? fmt(k) + ' of ' + fmt(u.all.length) + ' records' : fmt(k)
       const warm = u.zone ? 0 : Math.max(0, 1 - (S.t - lastT) / WARM_S)
       u.el.style.setProperty('--warm', (0.1 + 0.62 * warm).toFixed(3))
       u.el.classList.toggle('in', k > 0)
@@ -305,7 +305,7 @@
     const landed = drawUnits(now)
     const bk = byT(d.botList, S.t)
     K('botN').textContent = d.botList.length ? fmt(bk) + ' of ' + fmt(d.botList.length) + ' automated records' : 'None this day'
-    K('tally').innerHTML = '<b>' + fmt(landed) + '</b>of ' + fmt(d.human.length) + ' records<span class="td"> that day</span>'
+    K('tally').innerHTML = '<b>' + fmt(landed) + '</b>of ' + fmt(d.human.length) + ' records<span class="td"> by people that day</span>'
     bots(); strip(); renderLog(); renderRooms(); paintPins()
   }
 

@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Universe · Enterprise Atlas: Agentic Co.</title>
+<meta name="description" content="Explore the company behind Agentic Co.: its people, apps and records, as the agents see them.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Universe · Enterprise Atlas: Agentic Co.">
+<meta property="og:description" content="Explore the company behind Agentic Co.: its people, apps and records, as the agents see them.">
+<meta property="og:url" content="https://labs.scale.com/agentco/universe">
+<meta property="og:image" content="https://labs.scale.com/agentco/immersive/assets/film/film-poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/agentco/assets/brand/favicon/favicon.ico" sizes="48x48">
 <link rel="icon" href="/agentco/assets/brand/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/agentco/assets/brand/favicon/favicon-32x32.png" type="image/png" sizes="32x32">
@@ -12,9 +21,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/agentco/assets/css/top-bar.css?v=20261222-72">
-<link rel="stylesheet" href="/agentco/assets/css/labs-footer.css?v=20261222-72">
-<!-- Follows the Scale Labs brand (Corey, 17 Dec 2026): white ground, black ink, brand greys, Evergreen for pressed and primary, Inter 400/500.
+<link rel="stylesheet" href="/agentco/assets/css/top-bar.css?v=20261222-73">
+<link rel="stylesheet" href="/agentco/assets/css/labs-footer.css?v=20261222-73">
+<!-- Follows the Scale Labs brand (17 Dec 2026): white ground, black ink, brand greys, Evergreen for pressed and primary, Inter 400/500.
      Charts use the front page's app colours, other apps grey (app.js). Layout and copy are the 17 Dec restyle's. -->
 <style>
 
@@ -25,7 +34,7 @@
   --ink-86: #212121; --ink-80: #212121; --ink-70: #575757; --ink-soft: #575757; --grey-60: #575757; --grey-80: #C7C7C7; --tint: #F2F2F2;
   --paper: var(--ground-2); --evergreen: var(--acc); --tan: var(--ground-3); --data: var(--ink);
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; --display: var(--sans); --mono: var(--sans);
-  --head-font: 'Inter Tight', var(--sans);  /* headings only (Corey, 21 Dec 2026); figures stay on --display */
+  --head-font: 'Inter Tight', var(--sans);  /* headings only (21 Dec 2026); figures stay on --display */
   --code: ui-monospace, 'SF Mono', Menlo, monospace;
   --m: max(20px, 4vw); --max: 1320px; --wrap: min(var(--max), calc(100% - 2 * var(--m))); --nav: 64px;
   --ease: cubic-bezier(.2,.7,.2,1); --dur: 300ms;
@@ -111,7 +120,7 @@ section, #network { scroll-margin-top: var(--nav); }
 /* As on the front page, the dark band rises over the section before it as a sheet, and the next section rises over the band. */
 .world { position: relative; margin-top: -28px; border-radius: 28px 28px 0 0; padding: clamp(90px, 14vh, 170px) 0 calc(clamp(90px, 14vh, 170px) + 28px); }
 .world + section { position: relative; margin-top: -28px; border-radius: 28px 28px 0 0; background: var(--ground); }
-/* The World band keeps the original viewer's Evergreen ground and ridgeline (Corey, 2026-12-17). */
+/* The World band keeps the original viewer's Evergreen ground and ridgeline (2026-12-17). */
 .band.world { background: #193A29; color: #fff; --rule: rgba(255,255,255,.16); }
 .band.world .over, .band.world .ridge-bar .seg .mono, .band.world .ridge-ft { color: rgba(255,255,255,.72); }
 .band.world .h2 { color: #fff; }
@@ -262,7 +271,7 @@ section, #network { scroll-margin-top: var(--nav); }
 .tp-sec { margin: 26px 0 0; font: 13px/18px var(--sans); letter-spacing: 0; color: var(--ink-soft); }
 .tr-side .lab { color: var(--ink-soft); margin: 0 0 12px; }
 .tr-side .lab + .tr-people { margin-bottom: 32px; }
-/* phones skip the cast list; the storyline names its people in the messages (Corey, 2026-12-22) */
+/* phones skip the cast list; the storyline names its people in the messages (2026-12-22) */
 @media (max-width: 760px) { .tr-side .lab:first-child, .tr-side .lab:first-child + .tr-people { display: none; } }
 .tr-people { display: grid; gap: 2px; }
 .tr-pp { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 12px; align-items: center; text-align: left; border: 0; background: none; padding: 8px; margin: 0 -8px; border-radius: 0; cursor: pointer; color: var(--ink-80); transition: background-color .3s var(--ease), opacity .3s var(--ease); }
@@ -529,7 +538,7 @@ section, #network { scroll-margin-top: var(--nav); }
   <div class="wrap sec">
     <div class="sec-hd">
       <h2 class="h2" data-r>Five stories from the company</h2>
-      <p class="lead" data-r style="--d:1">Storyline cards tie each scenario to the evidence behind them. These come from the two early cuts of the company, April 2021 and May 2022. Follow one from ticket from pull request to chat, in the team's own words.</p>
+      <p class="lead" data-r style="--d:1">Storyline cards tie each scenario to the evidence behind them. These come from the two early cuts of the company, April 2021 and May 2022. Follow one from ticket to pull request to chat, in the team's own words.</p>
     </div>
     <div class="tr-figs" data-r>
       <div><b>5</b><small>cuts of the company, 2021 to 2025</small></div>
@@ -608,11 +617,11 @@ section, #network { scroll-margin-top: var(--nav); }
 
 <div id="tip" role="tooltip"></div>
 
-<script src="/agentco/universe/data.js?v=20261222-72"></script>
-<script src="/agentco/assets/py9/app-icons.js?v=20261222-72"></script>
-<script src="/agentco/universe/ridgeline.js?v=20261222-72"></script>
-<script src="/agentco/universe/trail.js?v=20261222-72"></script>
-<script src="/agentco/universe/app.js?v=20261222-72"></script>
-<script src="/agentco/assets/js/top-bar.js?v=20261222-72"></script>
+<script src="/agentco/universe/data.js?v=20261222-73"></script>
+<script src="/agentco/assets/py9/app-icons.js?v=20261222-73"></script>
+<script src="/agentco/universe/ridgeline.js?v=20261222-73"></script>
+<script src="/agentco/universe/trail.js?v=20261222-73"></script>
+<script src="/agentco/universe/app.js?v=20261222-73"></script>
+<script src="/agentco/assets/js/top-bar.js?v=20261222-73"></script>
 </body>
 </html>

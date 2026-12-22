@@ -1,4 +1,4 @@
-// Renders /agentco/people from team.js (Minglai's draft, restyled to the site 21 Dec 2026).
+// Renders /agentco/people from team.js (a draft, restyled to the site 21 Dec 2026).
 (() => {
   "use strict";
 

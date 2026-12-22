@@ -185,7 +185,7 @@
     }
   }
 
-  /* 5. Top bar ink. The bar's fade is only 35% white, so slate ink nearly vanishes over dark ground (Christina, 2026-12-14):
+  /* 5. Top bar ink. The bar's fade is only 35% white, so slate ink nearly vanishes over dark ground (2026-12-14):
      it turns white (.on-dark, scale.css) while the bar's middle is over the hero, the video panel or a slate panel. */
   const bar = document.querySelector('.top');
   const darks = [...document.querySelectorAll('.hero, .pin, .panel:not(.cream):not(.welcome)')];
@@ -202,7 +202,7 @@
   /* 6. Hero load-in video. No loop, so it stops on its last frame. With reduced motion (section 3 has already paused it),
      a load error, or autoplay refused (some phones in low-power mode), it's hidden and the Figma photo shows.
      The title and lines (hidden by site.css until .text-in) appear when the video brightens to the photo, and the top bar with them
-     (Christina, 2026-12-14). If the reader scrolls before then, or the page opens part-way down, the bar comes in at once. */
+     (2026-12-14). If the reader scrolls before then, or the page opens part-way down, the bar comes in at once. */
   const hero = document.querySelector('.hero');
   const intro = document.querySelector('.hero-intro');
   const showBar = () => { if (bar) bar.classList.add('text-in'); };

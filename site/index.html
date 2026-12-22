@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Enterprise Atlas: Agentic Co.</title>
+<meta name="description" content="A benchmark that tests AI agents on real requests inside one company’s de-identified workspace, frozen at five moments in its history.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Enterprise Atlas: Agentic Co.">
+<meta property="og:description" content="A benchmark that tests AI agents on real requests inside one company’s de-identified workspace, frozen at five moments in its history.">
+<meta property="og:url" content="https://labs.scale.com/agentco">
+<meta property="og:image" content="https://labs.scale.com/agentco/immersive/assets/film/film-poster.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/agentco/assets/brand/favicon/favicon.ico" sizes="48x48">
 <link rel="icon" href="/agentco/assets/brand/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/agentco/assets/brand/favicon/favicon-32x32.png" type="image/png" sizes="32x32">
@@ -12,14 +21,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Inter+Tight:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/agentco/assets/cam/floor.css?v=20261222-72">
-<link rel="stylesheet" href="/agentco/assets/css/viz.css?v=20261222-72">
-<link rel="stylesheet" href="/agentco/assets/css/viz-timeline.css?v=20261222-72">
-<link rel="stylesheet" href="/agentco/assets/css/viz-task-v3.css?v=20261222-72">
-<link rel="stylesheet" href="/agentco/immersive/restyle.css?v=20261222-72">
-<link rel="stylesheet" href="/agentco/immersive/site.css?v=20261222-72">
-<link rel="stylesheet" href="/agentco/assets/css/top-bar.css?v=20261222-72">
-<link rel="stylesheet" href="/agentco/assets/css/labs-footer.css?v=20261222-72">
+<link rel="stylesheet" href="/agentco/assets/cam/floor.css?v=20261222-73">
+<link rel="stylesheet" href="/agentco/assets/css/viz.css?v=20261222-73">
+<link rel="stylesheet" href="/agentco/assets/css/viz-timeline.css?v=20261222-73">
+<link rel="stylesheet" href="/agentco/assets/css/viz-task-v3.css?v=20261222-73">
+<link rel="stylesheet" href="/agentco/immersive/restyle.css?v=20261222-73">
+<link rel="stylesheet" href="/agentco/immersive/site.css?v=20261222-73">
+<link rel="stylesheet" href="/agentco/assets/css/top-bar.css?v=20261222-73">
+<link rel="stylesheet" href="/agentco/assets/css/labs-footer.css?v=20261222-73">
 </head>
 <body>
 <div id="prog"></div>
@@ -78,7 +87,7 @@
     <div class="views">
      <div class="view" id="lbView" role="tabpanel" aria-labelledby="tabLb">
       <div id="rows"></div>
-      <div class="foot mono"><span class="key"><em><i class="k"></i>Pass@1: whole task right, first try</em></span><span>One real company, rebuilt from its own records</span></div>
+      <div class="foot mono"><span class="key"><em><i class="k"></i>Pass@1: runs that get the whole task right</em></span><span>One real company, rebuilt from its own records</span></div>
      </div>
      <!-- The Cost Frontier tab: what each model's runs cost (or how many output tokens they take) against how it scores (immersive/cost.js, from assets/data/cost.js).
           On a switch to it, a mark flies from each leaderboard row to its point (site.js). -->
@@ -104,8 +113,7 @@
  </div>
 </section>
 
-<!-- Key findings and How it works: shortened from the blog post in the marketing doc "Enterprise Atlas Commercial - Scale Labs
-     Marketing Content" (Corey, 21 Dec 2026; copy-2). Every figure is the doc's; figures that disagree with the board or elsewhere are draft. -->
+<!-- Key findings and How it works: shortened from the blog post (21 Dec 2026). Every figure is the post's; figures that disagree with the board or elsewhere are draft. -->
 <section class="sec" id="findings">
  <div class="wrap">
   <h2 class="h2" data-r>Key Findings</h2>
@@ -165,10 +173,10 @@
     </div>
     <h3><b>2</b>Task Construction</h3><p>Real cross-functional work under seven enterprise stresses.</p></li>
    <li class="hw-c"><div class="hw-p hw-p3">
-     <div class="hw-app" id="hwApps"><i class="ic" data-app="slack"></i><i class="ic" data-app="gmail"></i><i class="ic" data-app="gdocs"></i><i class="ic" data-app="github"></i><i class="ic" data-app="notion"></i><i class="ic" data-app="gdrive"></i><i class="ic" data-app="gsheets"></i><i class="ic" data-app="linear"></i><i class="ic" data-app="gcal"></i><svg class="hw-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5l14.5 8.2-6.3 1.7-3.2 5.9z" fill="#193A29" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
-     <p class="hw-lock"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.8 7V5a3.2 3.2 0 0 1 6.4 0v2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="7" width="10" height="7" rx="1.2" fill="currentColor"/></svg>Restricted records</p>
+     <div class="hw-app" id="hwApps" role="img" aria-label="Slack, Gmail, Docs, GitHub, Notion, Drive, Sheets, Linear and Calendar"><i class="ic" data-app="slack"></i><i class="ic" data-app="gmail"></i><i class="ic" data-app="gdocs"></i><i class="ic" data-app="github"></i><i class="ic" data-app="notion"></i><i class="ic" data-app="gdrive"></i><i class="ic" data-app="gsheets"></i><i class="ic" data-app="linear"></i><i class="ic" data-app="gcal"></i><svg class="hw-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5l14.5 8.2-6.3 1.7-3.2 5.9z" fill="#193A29" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+     <p class="hw-lock"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.8 7V5a3.2 3.2 0 0 1 6.4 0v2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="7" width="10" height="7" rx="1.2" fill="currentColor"/></svg>Restricted records off-limits</p>
     </div>
-    <h3><b>3</b>Interaction Space</h3><p><span class="draft">300</span> tools through 10 MCP servers, with an employee’s real permissions.</p></li>
+    <h3><b>3</b>Interaction Space</h3><p>303 tools through 10 MCP servers, with an employee’s real permissions.</p></li>
    <li class="hw-c"><div class="hw-p hw-p4">
      <ul class="hw-chk"><li>AT&amp;T text fee: $0.002</li><li>Fees start May 1, 2021</li><li>Budget: $240 a year</li><li class="x">Industry in the doc<b>Missed</b></li><li class="x">Industry in the DM<b>Missed</b></li></ul>
      <p class="hw-res"><span>25 of 27 checks met</span><b>Fail</b></p>
@@ -177,14 +185,14 @@
   </ol>
   <details class="hw-more"><summary><span>The full method</span><i class="cue" aria-hidden="true"></i></summary>
    <div class="hw-g">
-    <div><h3>Data Digestion</h3><p>Quillfern Systems has four properties rarely found together: full workspace coverage (Google Drive, GitHub, Linear, Slack, email), years of history, diverse roles beyond operations and engineering, and real turbulence.</p>
+    <div><h3>Data Digestion</h3><p>Quillfern Systems has four properties rarely found together: full workspace coverage (Google Drive, GitHub, Linear, Slack, email), years of history, diverse roles beyond finance, operations and engineering, and real turbulence.</p>
      <ul><li><b>Tokenize &amp; verify:</b> every person was replaced by a token that holds across apps. Deterministic and agentic scans confirmed that PII and identifiable descriptions were stripped.</li>
       <li><b>Pseudonymize:</b> the tokens became realistic names in every service and file type, PDFs and GitHub commits included.</li>
       <li><b>Slice:</b> Quillfern Systems’ workspace frozen at five inflection points: pivots, leadership turnover and product wind-downs.</li></ul>
      <p>Explore the full universe: <a href="/agentco/universe">labs.scale.com/agentco/universe</a></p></div>
     <div><h3>Task Construction</h3><p>The seven stresses: ambiguity, multi-source conflicts, tool errors, multi-turn handoffs, mid-run requirement changes, access controls and async tool calls.</p>
      <p>Every critical path replays with oracle events, is verified solvable with hints, and is timed against human experts to set each model’s safe time horizon.</p></div>
-    <div><h3>Interaction Space</h3><p>In each timeslice, agents reach <span class="draft">300</span> tools through 10 containerized MCP servers, acting as an employee with that role’s real permissions. Restricted records are off-limits.</p></div>
+    <div><h3>Interaction Space</h3><p>In each timeslice, agents reach 303 tools through 10 containerized MCP servers, acting as an employee with that role’s real permissions. Restricted records are off-limits.</p></div>
     <div><h3>Evaluation</h3><p>Agents act in live apps and earn credit only for verified changes in workspace state and trajectory. An LLM judge scores a weighted binary rubric, and a pass needs every criterion met.</p>
      <p>Multi-turn tasks add milestone checkpoints with simulated stakeholder feedback. A safety judge fails any run that triggers one of 14 workplace violations.</p></div>
    </div></details>
@@ -247,7 +255,7 @@
 <section class="sec task-v3" id="task">
  <div class="wrap">
   <h2 class="h2" data-r>Real requests against the company’s records</h2>
-  <p class="lede" data-r style="--d:1"><span class="draft">One is a single request; the other runs a whole afternoon, about sixty turns in nine milestones.</span> Each task is told in five chapters: what was asked, where the answer hid, what the agent did, what it handed in and how it was graded.</p>
+  <p class="lede" data-r style="--d:1"><span class="draft">One is a single request; the other runs a whole afternoon, over fifty turns in nine milestones.</span> Each task is told in five chapters: what was asked, where the answer hid, what the agent did, what it handed in and how it was graded.</p>
  </div>
  <div id="t3Mount"></div>
 </section>
@@ -257,7 +265,7 @@
   <h2 id="closeH">Would you trust this agent?</h2>
   <div class="blog wtm draft" data-r data-quick>
    <p>Real work depends on knowing which facts still hold when records go stale, owners leave and updates sit buried in old threads. <em>Agentic Co.</em> measures exactly that.</p>
-   <p>The strongest model finishes just <span class="draft">23.6%</span> of tasks. It does most of the job, then misses the one fact that makes the deliverable wrong. Across all 14 models, the bottleneck isn’t tool calling, reasoning or safety. Four in five failures come down to evidence: a missed deciding record, or an outdated one used without checking what changed.</p>
+   <p>The strongest model finishes just <span class="draft">23.6%</span> of attempts. It does most of the job, then misses the one fact that makes the deliverable wrong. Across all 14 models, the bottleneck isn’t tool calling, reasoning or safety. Four in five failures come down to evidence: a missed deciding record, or an outdated one used without checking what changed.</p>
    <p>Until agents can verify what’s true, enterprise deployment stays a job for forward deployed engineers.</p>
   </div>
   <div class="row" data-r style="--d:8">
@@ -285,21 +293,21 @@
   <div class="lf-links"><a href="https://scale.com/legal/terms" target="_blank" rel="noopener noreferrer">Terms</a><a href="https://scale.com/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy</a></div>
  </div>
 </footer>
-<script src="/agentco/assets/data/leaderboard.js?v=20261222-72"></script>
-<script src="/agentco/assets/data/cost.js?v=20261222-72"></script>
-<script src="/agentco/assets/py9/data.js?v=20261222-72"></script>
-<script src="/agentco/assets/py9/core.js?v=20261222-72"></script>
-<script src="/agentco/assets/py9/app-icons.js?v=20261222-72"></script>
-<script src="/agentco/assets/py9/timeline.js?v=20261222-72"></script>
-<script src="/agentco/immersive/viz-timeline.js?v=20261222-72"></script>
-<script src="/agentco/assets/data/task-runs.js?v=20261222-72"></script>
-<script src="/agentco/assets/js/viz-task-v3.js?v=20261222-72"></script>
-<script src="/agentco/assets/cam/cam.js?v=20261222-72"></script>
-<script src="/agentco/assets/cam/meetings.js?v=20261222-72"></script>
-<script src="/agentco/assets/cam/floor.js?v=20261222-72"></script>
-<script src="/agentco/immersive/logos.js?v=20261222-72"></script>
-<script src="/agentco/immersive/cost.js?v=20261222-72"></script>
-<script src="/agentco/immersive/site.js?v=20261222-72"></script>
-<script src="/agentco/assets/js/top-bar.js?v=20261222-72"></script>
+<script src="/agentco/assets/data/leaderboard.js?v=20261222-73"></script>
+<script src="/agentco/assets/data/cost.js?v=20261222-73"></script>
+<script src="/agentco/assets/py9/data.js?v=20261222-73"></script>
+<script src="/agentco/assets/py9/core.js?v=20261222-73"></script>
+<script src="/agentco/assets/py9/app-icons.js?v=20261222-73"></script>
+<script src="/agentco/assets/py9/timeline.js?v=20261222-73"></script>
+<script src="/agentco/immersive/viz-timeline.js?v=20261222-73"></script>
+<script src="/agentco/assets/data/task-runs.js?v=20261222-73"></script>
+<script src="/agentco/assets/js/viz-task-v3.js?v=20261222-73"></script>
+<script src="/agentco/assets/cam/cam.js?v=20261222-73"></script>
+<script src="/agentco/assets/cam/meetings.js?v=20261222-73"></script>
+<script src="/agentco/assets/cam/floor.js?v=20261222-73"></script>
+<script src="/agentco/immersive/logos.js?v=20261222-73"></script>
+<script src="/agentco/immersive/cost.js?v=20261222-73"></script>
+<script src="/agentco/immersive/site.js?v=20261222-73"></script>
+<script src="/agentco/assets/js/top-bar.js?v=20261222-73"></script>
 </body>
 </html>

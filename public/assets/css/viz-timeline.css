@@ -17,7 +17,7 @@
 .tlv .chip:hover { background: rgb(var(--fg) / .22); }
 .tlv .chip[aria-pressed="true"]:hover { background: var(--slate-hover); }
 .tlv .chip[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
-/* app logos in brand colour, as in #task and the Cam (Corey, 2026-12-16): the shared PY9C.ICONS, not greyed */
+/* app logos in brand colour, as in #task and the Cam (2026-12-16): the shared PY9C.ICONS, not greyed */
 .tlv .ai { display: inline-flex; width: 14px; height: 14px; flex: none; }
 .tlv .ai img, .tlv .ai svg { width: 100%; height: 100%; object-fit: contain; }
 .tlv .ai i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink) !important; align-self: center; }
@@ -92,7 +92,7 @@
 .tlv .notch { position: absolute; top: 0; bottom: 0; z-index: 2; width: 0; pointer-events: none; }
 .tlv .notch::before, .tlv .notch::after { content: ''; position: absolute; left: -.5px; width: 1px; height: 7px; background: var(--grey-60); }
 .tlv .notch::before { top: 0; } .tlv .notch::after { bottom: 0; }
-/* slice marks under the eras (Corey, 2026-12-16: more prominent): small pills on a tick, the pressed one slate with
+/* slice marks under the eras (2026-12-16: more prominent): small pills on a tick, the pressed one slate with
    cream text like the slice row above, so they read as the same buttons */
 .tlv .slm { position: relative; height: 30px; }
 .tlv .slm button { position: absolute; top: 6px; z-index: 6; transform: translateX(-50%); height: 22px; padding: 0 8px; border: 0; border-radius: 500px; background: var(--ink-12); color: var(--ink); font: 400 13px/22px var(--body); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
@@ -225,7 +225,7 @@
 .tlv-how .tlv-arc { margin-bottom: 10px; font-size: 20px; line-height: 1.4; letter-spacing: -.02em; color: rgb(var(--fg) / .85); }
 .tlv-how .draft { width: fit-content; margin-top: 12px; }
 .tlv .tls, .tlv .tls-turn .mono { font-variant-numeric: tabular-nums; }
-/* the dated event markers (Shutdown, Rebuild, FP&A co-pilot) muddle slice filtering (Corey): hide their pills, leaders,
+/* the dated event markers (Shutdown, Rebuild, FP&A co-pilot) muddle slice filtering: hide their pills, leaders,
    chart lines and the rail notch. Cut markers are .k; Now is always the last event (leaders are drawn in reverse) */
 .tlv .ev span:not(.k):not(:last-child), .tlv .lead-l path[stroke-dasharray]:not(:first-child),
 .tlv .tl-ov .evl:not(.k):not(:last-of-type), .tlv .notch { display: none; }
@@ -267,7 +267,7 @@
 /* the By app list shows one to three rows depending on the slice: hold it at three so the head never reflows */
 .tlv .rd-top { height: 54px; align-content: start; overflow: hidden; }
 
-/* ---- apps: a click shows only that app, a click on the active one shows all (Corey, 2026-12-16); the others fade
+/* ---- apps: a click shows only that app, a click on the active one shows all (2026-12-16); the others fade
    and the active one gets a slate ring. Tooltips sit above, since the sticky head clips anything below it ---- */
 .tlv .tl-apps { display: flex; flex-wrap: nowrap; gap: 4px; margin-left: -7px; }
 .tlv .tl-app { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 500px; background: none; cursor: pointer; transition: background-color var(--dur) var(--ease); }

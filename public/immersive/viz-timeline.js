@@ -21,7 +21,7 @@
   const quiet = () => el.querySelectorAll('.prow[data-id]').forEach((r) => { r.tabIndex = -1; r.removeAttribute('aria-label') })
   quiet()
   new MutationObserver(quiet).observe(el.querySelector('#plist'), { childList: true })
-  // Only clicks change what the timeline shows (Corey, 2026-12-16). Hovering or pressing the tracks used to
+  // Only clicks change what the timeline shows (2026-12-16). Hovering or pressing the tracks used to
   // move a crosshair, rewrite the readout and even switch the slice; stop those events before the component sees them
   const tracks = el.querySelector('#tlTracks')
   ;['pointermove', 'pointerdown', 'pointerleave'].forEach((t) => el.addEventListener(t, (e) => { if (tracks.contains(e.target)) e.stopPropagation() }, true))
@@ -30,7 +30,7 @@
   el.querySelector('#tlSegs').setAttribute('aria-label', 'Eras')
   el.querySelectorAll('#tlSegs .es[data-era]').forEach((s) => { s.tabIndex = -1; s.removeAttribute('aria-pressed') })
   // apps: a row of logos; a click shows only that app (chart and readout, through the component's own app filter),
-  // a click on the active one shows all again (Corey, 2026-12-16). Hover never changes the timeline
+  // a click on the active one shows all again (2026-12-16). Hover never changes the timeline
   const apps = el.querySelector('#tlApps')
   apps.setAttribute('aria-label', 'Show one app')
   apps.innerHTML = [...apps.querySelectorAll('.chip[data-a]')].filter((b) => b.dataset.a).map((b) =>
@@ -73,8 +73,7 @@
     s2: { era: 'Card era', h: 'A charge card for contractors.',
       p: 'Eight months after its first customer, the card is the business and the team is near its largest. The work is a lender’s work: a bank link that keeps failing, a declined card at a supply store, repayments that bounce, collections.',
       wk: 'The first fraud controls have just shipped, and a late-night bug has the CEO and the founding engineer redesigning the limit check.',
-      turn: { k: 'Pivot', when: 'Sep 2021', h: 'First charge-card customer.', p: 'From here the product is credit for tradespeople, and the work turns to underwriting, limits and collections.',
-        why: '[Why the card won out over the marketplace: to confirm; the records show the turn, not the reasoning.]' } },
+      turn: { k: 'Pivot', when: 'Sep 2021', h: 'First charge-card customer.', p: 'From here the product is credit for tradespeople, and the work turns to underwriting, limits and collections.' } },
     s3: { era: 'Card era, past the peak', h: 'Past the peak, looking at banking.',
       p: 'A CTO and a CRO now work beside the CEO, with underwriting and customer success on the card. The team is weighing what to sell next: bank accounts, alongside the card.',
       wk: 'The product and operations lead reports a customer interview about bank accounts; the CTO, CRO and CEO pick it apart.',
@@ -85,7 +84,7 @@
     s5: { era: 'The rebuild, now', h: 'An AI co-pilot for finance teams.',
       p: 'The universe’s “now”, and the rebuild’s smallest point: the two founders, four engineers (one on a work trial) and two design contractors. Only the founders and one engineer remain from the card years.',
       wk: 'In the cut week, the AI engineer ships streaming for the co-pilot’s agent while the CTO holds deploys for a customer demo.',
-      // Shutdown and Rebuild share one card (Corey, 2026-12-16), which also keeps S5 from being the tallest chapter
+      // Shutdown and Rebuild share one card (2026-12-16), which also keeps S5 from being the tallest chapter
       turn: { k: 'Pivot', when: 'Apr–Nov 2024', h: 'Shutdown, then rebuild.',
         p: 'On 15 Apr 2024 the CEO shuts the platform down, banking and card alike, and lays off most of the team; records per month fall ' + drop + '% within two months. In November the founders start again on AI, by May 2025 an FP&A co-pilot.',
         why: 'In the CEO’s words, “to pivot the business”. The records give no other reason.' } },
@@ -103,7 +102,7 @@
   head.className = 'tlv-head'
   read.before(head)
   head.append(read, fl)
-  // Slice label above its row, no Apps label, both rows flush left (Corey, 2026-12-16); the .sep divider goes
+  // Slice label above its row, no Apps label, both rows flush left (2026-12-16); the .sep divider goes
   fl.querySelector('.sep')?.remove()
   const lab = el.querySelector('#tlSlice > .mono')
   lab.className = 'mono tl-fl-l'

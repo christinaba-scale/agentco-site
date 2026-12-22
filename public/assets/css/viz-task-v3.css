@@ -99,7 +99,7 @@
 .t3-g > * { min-width: 0; }
 .t3-g-ask { grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); }
 .t3-g-catch { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; }
-/* References: the record pager stays put as records change; the reader fills the row and the record text box has a fixed height (Corey, 2026-12-16) */
+/* References: the record pager stays put as records change; the reader fills the row and the record text box has a fixed height (2026-12-16) */
 .t3-g-catch { align-items: stretch; }
 .t3-reader { display: flex; flex-direction: column; }
 .t3-reader .t3-paper { display: flex; flex-direction: column; height: 530px; }
@@ -425,7 +425,7 @@
 .t3-keyhint kbd { font: inherit; font-size: 11px; line-height: 1; padding: 3px 5px; border: 1px solid rgb(var(--fg) / .35); color: rgb(var(--fg) / var(--dim)); }
 @media (hover: none) { .t3-keyhint { display: none; } }
 
-/* Rounded corners (Corey, 2026-12-15: not committing to square). Set --r / --r-sm to 0 to go back to square.
+/* Rounded corners (2026-12-15: not committing to square). Set --r / --r-sm to 0 to go back to square.
    The missed marks stay square on purpose: a square is missed, a tick is met. */
 #task.task-v3 { --r: 12px; --r-sm: 6px; }
 .t3-paper, .t3-chat, .t3-stepcard { border-radius: var(--r); }
@@ -434,7 +434,7 @@
 .t3-cal { overflow: hidden; }
 .t3-keyhint kbd { border-radius: 4px; }
 
-/* A long task (Corey, 2026-12-17): requests on a spine of milestones, records grouped by milestone, sheets as tables,
+/* A long task (2026-12-17): requests on a spine of milestones, records grouped by milestone, sheets as tables,
    checks folded into one row per milestone that opens into its columns */
 /* the front page has no list reset of its own */
 :where(.t3) :where(ul, ol) { margin: 0; padding: 0; list-style: none; }

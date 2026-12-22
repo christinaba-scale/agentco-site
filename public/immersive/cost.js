@@ -27,7 +27,7 @@ const plural=(n,w)=>n+' '+w+(n===1?'':'s');
 const lead=(()=>{const L=window.LEADERBOARD;if(!L||!L.rows||!L.rows.length)return null;const m=(L.metrics||['pass@1'])[0],v=r=>((r.scores||{})[m]||[0])[0];return [...L.rows].sort((a,b)=>v(b)-v(a))[0].model})();
 
 /* ---------- the panel's parts ---------- */
-// the scopes' full names, shown as a tooltip on their short buttons (Corey, 21 Dec 2026)
+// the scopes' full names, shown as a tooltip on their short buttons (21 Dec 2026)
 const FULL={ST:'Single Turn',SLH:'Super Long Horizon'};
 const seg=(key,label,opts)=>`<span class="seg" role="group" aria-label="${label}"><span class="lab mono">${label}</span><span class="sg">${opts.map(([v,t])=>{const f=key==='scope'&&FULL[v];return `<button type="button" data-k="${key}" data-v="${esc(v)}" aria-pressed="false"${f?` data-tip="${esc(f)}" aria-label="${esc(f)} (${esc(t)})"`:''}>${esc(t)}</button>`}).join('')}</span></span>`;
 const ctl=$('#costCtl'),plot=$('#costPlot'),note=$('#costNote'),tbl=$('#costTable'),meta=$('#costMeta'),keyEl=$('#costKey'),basisEl=$('#costBasis');
@@ -150,7 +150,9 @@ function layout(){
   // the line under the chart, and the table behind it
   const rs=pts.map(r=>r.d.runs),a=Math.min(...rs),b=Math.max(...rs),bits=[];
   if(forced)bits.push('No model passes a task in this scope yet, so this shows mean score.');
+  bits.push('ST is single-turn tasks, SLH super-long-horizon tasks, All both.');
   bits.push(a===b?`${plural(a,'run')} per model.`:`${a} to ${b} runs per model.`);
+  bits.push('Pass rate counts three runs per task; a run that did not finish counts as a fail.');
   if(unp.length)bits.push((onCost?'No list price, not plotted: ':'No token count, not plotted: ')+unp.map(r=>r.k).join(', ')+'.');
   if(none.length)bits.push('No runs here: '+none.join(', ')+'.');
   note.textContent=bits.join(' ');

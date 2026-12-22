@@ -24,14 +24,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/agentco/assets/css/scale.css?v=20261222-72"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
-<link rel="stylesheet" href="/agentco/assets/css/site.css?v=20261222-72">
-<link rel="stylesheet" href="/agentco/assets/cam/floor.css?v=20261222-72">
-<link rel="stylesheet" href="/agentco/assets/css/viz.css?v=20261222-72"><!-- shared layer for the PY9 components in assets/py9/ -->
+<link rel="stylesheet" href="/agentco/assets/css/scale.css?v=20261222-73"><!-- bump ?v= on all four links whenever a CSS or JS file changes, or browsers keep the old copy -->
+<link rel="stylesheet" href="/agentco/assets/css/site.css?v=20261222-73">
+<link rel="stylesheet" href="/agentco/assets/cam/floor.css?v=20261222-73">
+<link rel="stylesheet" href="/agentco/assets/css/viz.css?v=20261222-73"><!-- shared layer for the PY9 components in assets/py9/ -->
 <!-- VIZ: timeline (CSS) -->
-<link rel="stylesheet" href="/agentco/assets/css/viz-timeline.css?v=20261222-72">
+<link rel="stylesheet" href="/agentco/assets/css/viz-timeline.css?v=20261222-73">
 <!-- the example task (#task): the storybook, v3 -->
-<link rel="stylesheet" href="/agentco/assets/css/viz-task-v3.css?v=20261222-72">
+<link rel="stylesheet" href="/agentco/assets/css/viz-task-v3.css?v=20261222-73">
 <script>
   document.documentElement.classList.add('js');
   // ?still in the URL: every animation in its finished state, for screenshots (scale.css, site.js, viz-task-v3.js).
@@ -44,7 +44,7 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <!-- ============================================================ TOP BAR (Figma 10:57 "Group 2 · White" and the link line 19:66).
-     On a white fade, 35% at the top to clear below (Christina, 2026-12-14; Figma has no fill): the mark left, the links right, slate or white by the section under them. Fixed over every panel. -->
+     On a white fade, 35% at the top to clear below (2026-12-14; Figma has no fill): the mark left, the links right, slate or white by the section under them. Fixed over every panel. -->
 <header class="top">
   <a class="top-home" href="https://labs.scale.com/" aria-label="Scale Labs"><span class="mark"></span></a>
   <nav class="top-links" aria-label="Sections">
@@ -53,7 +53,7 @@
     <a href="#findings">Results</a>
     <a class="ext" href="#">Paper</a><!-- TODO: paper URL -->
     <a href="#task">Tasks</a>
-    <a href="/agentco/universe">Universe</a><!-- not in Figma: Christina, 2026-12-14 -->
+    <a href="/agentco/universe">Universe</a><!-- not in Figma -->
   </nav>
 </header>
 
@@ -64,7 +64,7 @@
   <div class="hero-bg" aria-hidden="true">
     <!-- The photo from the Figma frame, resized to 2560 px wide. Shown with reduced motion, or if the load-in video can't play. -->
     <img src="/agentco/assets/img/hero.jpg" alt="">
-    <!-- Load-in motion (Christina's ent_atlas_video.mp4: sound track removed, upscaled to 1920×1080 and sharpened): plays once on load and stops on its last frame.
+    <!-- Load-in motion (ent_atlas_video.mp4: sound track removed, upscaled to 1920×1080 and sharpened): plays once on load and stops on its last frame.
          The title and lines fade in as the video brightens to the photo. site.js section 6. -->
     <video class="hero-intro" autoplay muted playsinline preload="auto" disablepictureinpicture>
       <source src="/agentco/assets/video/hero-intro.mp4" type="video/mp4">
@@ -155,7 +155,7 @@
   <div class="wrap">
     <h2 class="h2 reveal">A company, frozen <span class="tail">in time.</span></h2>
     <hr class="rule">
-    <!-- The numbers (moved here from #tests on 2026-12-16, Corey): records (the headline) plus the two counts stated nowhere else on the page.
+    <!-- The numbers (moved here from #tests on 2026-12-16): records (the headline) plus the two counts stated nowhere else on the page.
          People, apps and months are left to the timeline below, which shows each in full. Records, its subline and its unit squares come from
          assets/py9/data.js (site.js section 8); tasks and tools keep their brackets until the results owner confirms them (hard rule 1). -->
     <div class="cz-figs reveal">
@@ -180,7 +180,7 @@
 </section>
 
 <!-- ============================================================ INTERACTION SPACE ("what it tests"; its numbers moved to #universe on 2026-12-16)
-     The header, then the Cam at the content column's width. No scroll effect (dropped 2026-12-15, Corey). -->
+     The header, then the Cam at the content column's width. No scroll effect (dropped 2026-12-15). -->
 <section class="panel cz" id="tests">
   <div class="wrap">
     <!-- Header after the Cam's gallery page (eyebrow, headline, lede). -->
@@ -223,10 +223,10 @@
     <hr class="rule">
     <div class="row">
       <p class="aside">Real requests, the company’s own records, two runs each.</p>
-      <p class="t3-intro reveal"><span class="draft">One is a single request; the other runs a whole afternoon, about sixty turns in nine milestones.</span> Each task is told in five chapters: what was asked, where the answer hid, what the agent did, what it handed in and how it was graded.</p>
+      <p class="t3-intro reveal"><span class="draft">One is a single request; the other runs a whole afternoon, over fifty turns in nine milestones.</span> Each task is told in five chapters: what was asked, where the answer hid, what the agent did, what it handed in and how it was graded.</p>
     </div>
   </div>
-  <!-- task cards and the five-chapter stage (assets/js/viz-task-v3.js mounts window.PY9_TASKRUNS here). Each run carries its model name and maker mark (Corey, 2026-12-21). -->
+  <!-- task cards and the five-chapter stage (assets/js/viz-task-v3.js mounts window.PY9_TASKRUNS here). Each run carries its model name and maker mark (2026-12-21). -->
   <div class="reveal" id="t3Mount"></div>
   <div class="t3-notes">
     <p>[todo] Sample records; data/legal clearance pending.</p>
@@ -371,20 +371,20 @@
 
 <!-- PY9 data and component core (assets/py9/, copied by tools/sync-py9.py). data.js sets window.PY9 (#tests numbers, site.js section 8);
      core.js sets window.PY9C; app-icons.js sets PY9C.ICONS for both the components and the Cam: the Cam uses these shared icons. -->
-<script src="/agentco/assets/py9/data.js?v=20261222-72"></script>
-<script src="/agentco/assets/py9/core.js?v=20261222-72"></script>
-<script src="/agentco/assets/py9/app-icons.js?v=20261222-72"></script>
+<script src="/agentco/assets/py9/data.js?v=20261222-73"></script>
+<script src="/agentco/assets/py9/core.js?v=20261222-73"></script>
+<script src="/agentco/assets/py9/app-icons.js?v=20261222-73"></script>
 <!-- VIZ: timeline (JS) -->
-<script src="/agentco/assets/py9/timeline.js?v=20261222-72"></script>
-<script src="/agentco/assets/js/viz-timeline.js?v=20261222-72"></script>
+<script src="/agentco/assets/py9/timeline.js?v=20261222-73"></script>
+<script src="/agentco/assets/js/viz-timeline.js?v=20261222-73"></script>
 <!-- the example task: its data (window.PY9_TASKRUNS, built by tools/build-task-runs.py), then the section -->
-<script src="/agentco/assets/data/task-runs.js?v=20261222-72"></script>
-<script src="/agentco/assets/js/viz-task-v3.js?v=20261222-72"></script>
+<script src="/agentco/assets/data/task-runs.js?v=20261222-73"></script>
+<script src="/agentco/assets/js/viz-task-v3.js?v=20261222-73"></script>
 <!-- the Security Cam: data, meetings, then the component -->
-<script src="/agentco/assets/cam/cam.js?v=20261222-72"></script>
-<script src="/agentco/assets/cam/meetings.js?v=20261222-72"></script>
-<script src="/agentco/assets/cam/floor.js?v=20261222-72"></script>
-<script src="/agentco/assets/data/leaderboard.js?v=20261222-72"></script>
-<script src="/agentco/assets/js/site.js?v=20261222-72"></script>
+<script src="/agentco/assets/cam/cam.js?v=20261222-73"></script>
+<script src="/agentco/assets/cam/meetings.js?v=20261222-73"></script>
+<script src="/agentco/assets/cam/floor.js?v=20261222-73"></script>
+<script src="/agentco/assets/data/leaderboard.js?v=20261222-73"></script>
+<script src="/agentco/assets/js/site.js?v=20261222-73"></script>
 </body>
 </html>

@@ -11,14 +11,14 @@
   --slate-hover: #384654;   /* not in Figma: hover on slate buttons */
   --slate-well: #3B4A58;    /* not in Figma: the video frame's fill while its file is missing */
 
-  /* Type. Every font is Inter (Christina, 2026-12-15). Figma set IBM Plex Sans for --display and Geist for --body; the comments
+  /* Type. Every font is Inter (2026-12-15). Figma set IBM Plex Sans for --display and Geist for --body; the comments
      below that name them give Figma's sizes and spacing, which still apply. The two roles keep their own sizes and letter-spacing. */
   --display: 'Inter', 'Helvetica Neue', Arial, sans-serif;   /* headlines and the italic lines */
   --body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;   /* running text, buttons, the video headline */
   --display-inter: var(--display); --body-inter: var(--body);   /* the same two, under names the Cam's own tokens don't shadow (site.css #tests) */
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;   /* the citation block only; a system font, nothing is loaded */
 
-  --head: 64px;     /* the fixed top bar: a white fade, the mark and links centred in its top 64 px (Christina, 2026-12-14) */
+  --head: 64px;     /* the fixed top bar: a white fade, the mark and links centred in its top 64 px (2026-12-14) */
   --ease: cubic-bezier(.4, 0, .2, 1);
   --dur: 300ms;
 }
@@ -76,7 +76,7 @@ ul, ol { padding: 0; list-style: none; }
 .chip:hover { background: rgb(var(--fg) / .24); }
 .chip[aria-pressed="true"] { background: rgb(var(--fg)); color: var(--slate); cursor: default; }
 
-/* Top bar. Figma drew it with no fill (the mark and five links floating top left and right). Christina asked on 2026-12-14 for a
+/* Top bar. Figma drew it with no fill (the mark and five links floating top left and right). On 2026-12-14 it became a
    white band of a reasonable height, then for it to be 30% see-through and to fade out downward: white at 35% at the top, 27.5% at the
    bar's foot, clear 32 px below it, with a blur that fades the same way. The ink is slate, white over the dark sections (below). Fixed over the whole page: the hero and
    the pinned panel leave var(--head) for it. People who ask for reduced transparency get a solid white band. */
@@ -90,7 +90,7 @@ ul, ol { padding: 0; list-style: none; }
 .top-home { display: block; }
 .top-links { display: flex; gap: 30px; font: 400 18px/1.35 var(--body); letter-spacing: -.02em; }
 .top-links a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-/* The Scale Labs logo: the brand kit's one-colour white file (scale-labs-logo-white-mono.svg; Christina, 2026-12-15), at the size
+/* The Scale Labs logo: the brand kit's one-colour white file (scale-labs-logo-white-mono.svg; 2026-12-15), at the size
    labs.scale.com's header shows it, 140 × 19.5. It's a mask, so it takes the bar's ink: white over the dark sections, slate over the
    light ones, where white would vanish. Phones get the kit's white mark alone, at Figma's 27 px, since the full logo won't fit beside the links. */
 .mark { display: block; width: 140px; height: 19.5px; background: currentColor; transition: background-color var(--dur) var(--ease); -webkit-mask: url('../brand/scale-labs-logo-white-mono.svg') left center / contain no-repeat; mask: url('../brand/scale-labs-logo-white-mono.svg') left center / contain no-repeat; }

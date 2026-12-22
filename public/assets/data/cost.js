@@ -2,8 +2,8 @@
    cost?", immersive/cost.js).
 
    DRAFT until the results owner confirms. Copied on 22 Dec 2026 from the team's "Commercial Bench: cost vs score"
-   chart (its saved snapshot and its cost_vs_score.csv, which agree), as given there. Re-copied later the same day
-   (Christina): against the earlier copy only Gemini 4 Neon moved, and every Neon number below is now the chart's.
+   chart (its saved snapshot and its cost_vs_score.csv, which agree), as given there. Re-copied later the same day:
+   against the earlier copy only Gemini 4 Neon moved, and every Neon number below is now the chart's.
    The older snapshots are in git history.
    The chart's own notes on these numbers:
      - pass and score count three slots for every task and model; a slot still unfilled at the lock counts as not
