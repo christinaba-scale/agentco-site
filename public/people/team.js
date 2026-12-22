@@ -16,9 +16,9 @@ window.PEOPLE_DIRECTORY = {
         { "name": "Minglai Yang", "photo": "/agentco/people/portraits/minglai-yang-crop.jpeg", "link": "https://ymingl.com/" },
         { "name": "Christina Ba", "photo": "/agentco/people/portraits/christina-ba.png", "link": "https://www.linkedin.com/in/christinaba/" },
         { "name": "Evan Honggo Widjojo", "photo": "/agentco/people/portraits/evan-honggo-widjojo.png", "link": "https://www.linkedin.com/in/evanedreo/" },
-        { "name": "Kai Hackney", "photo": "/agentco/people/portraits/kai-hackney.png" },
+        { "name": "Kai Hackney", "photo": "/agentco/people/portraits/kai-hackney.png", "link": "https://www.linkedin.com/in/kai-hackney/" },
         { "name": "Corey Boornazian", "photo": "/agentco/people/portraits/corey-boornazian.png", "link": "https://www.linkedin.com/in/corey-boornazian-002830159/" },
-        { "name": "Helen Li", "photo": "/agentco/people/portraits/helen-li.jpeg" }
+        { "name": "Helen Li", "photo": "/agentco/people/portraits/helen-li.jpeg", "link": "https://www.linkedin.com/in/helenisgreat/" }
       ]
     },
     {
