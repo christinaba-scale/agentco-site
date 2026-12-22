@@ -57,7 +57,7 @@ js = rd('assets/js/viz-timeline.js')
 # black on Grey 95; the By app bar takes the Scale Labs data-viz colours in the universe viewer's app order
 for a, b in (("'#455666'", "'#000000'"), ("'#F7F4EB'", "'#F2F2F2'"),
              ("OTHER = C.hexMix(CREAM, TEAL, 0.4)", "OTHER = '#C7C7C7'"),
-             ("{ slack: SLATE, gmail: tint(0.45), github: TEAL }", "{ slack: '#E27553', gmail: '#65C2B9', github: '#598DD2' }"),
+             ("{ slack: SLATE, gmail: tint(0.45), github: TEAL }", "{ slack: '#193A29', gmail: '#839CB2', github: '#A8927C' }"),
              # heat cells top out at Grey #767676, so their black figures (site.css) hold 4.5:1 at every strength
              ("ground: CREAM, paper: CREAM, data: SLATE,", "ground: CREAM, paper: CREAM, data: '#767676',")):
     assert a in js, a; js = js.replace(a, b)

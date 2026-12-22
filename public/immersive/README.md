@@ -29,7 +29,8 @@ Since 17 December 2026 the page follows the Scale Labs brand: white ground (the 
 black ink and the brand greys (`#212121`, `#575757` for small text), Evergreen `#193A29` as the accent (pressed
 buttons, the agent desks), Cloud Slate `#839CB2`, in italic, for the claim's lit last line (Christina, 22 Dec 2026; it was upright Evergreen),
 Inter from Google Fonts. The hero and its leaderboard keep their dark film look.
-Charts use the Scale Labs data-viz colours (Slack `#E27553`, Gmail `#65C2B9`, GitHub `#598DD2`, other apps `#C7C7C7`);
+Charts use Brand's category colours (Slack Evergreen Core `#193A29`, Gmail Cloud Slate `#839CB2`, GitHub Foundry Tan `#A8927C`, other apps
+grey `#C7C7C7`). Orange `#E27553`, teal `#65C2B9` and blue `#598DD2` are kept for Anthropic, OpenAI and Google models;
 the task viewer keeps its teal and terracotta in their light variants (`#1F7069`, `#B4492A`). Tokens are at the top of
 `site.css`; the shared components' mapping is in `restyle.py`.
 
