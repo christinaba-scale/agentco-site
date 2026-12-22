@@ -11,6 +11,7 @@
    after its last xhigh reruns landed; unfilled runs count as failed). The table gives no interval; Christina gave
    Neon's the same day: 15.2 to 32.7 (it replaces 13.3 to 32.1, which went with 22.4). The other 13 rows are the
    same in that table.
+   Gemini 4 Carbon's effort label is high, not max (Christina, 22 Dec 2026); Gemini 4 Neon's is xhigh.
    Rows that scored 0 carry a 0 to 0 interval at the source; they are copied as given.
    The board may still move (reruns, regrades), so re-read it before launch, together with cost.js: the two match.
    Never put placeholder or guessed models or scores here: this file ships as is.
@@ -38,7 +39,7 @@ window.LEADERBOARD = {
   rows: [
     { model: "Gemini 4 Neon",         agent: "Antigravity CLI", effort: "xhigh", lab: "google",         scores: { "pass@1": [23.6, 15.2, 32.7] } },
     { model: "Claude Fable 5.2",      agent: "Claude Code",     effort: "max", lab: "anthropic",        scores: { "pass@1": [12.7, 6.1, 21.2] } },
-    { model: "Gemini 4 Carbon",       agent: "Antigravity CLI", effort: "max", lab: "google",           scores: { "pass@1": [11.5, 5.5, 18.2] } },
+    { model: "Gemini 4 Carbon",       agent: "Antigravity CLI", effort: "high", lab: "google",          scores: { "pass@1": [11.5, 5.5, 18.2] } },
     { model: "GPT 6.3 Astra",         agent: "Codex",           effort: "max", lab: "openai",           scores: { "pass@1": [10.3, 4.2, 17] } },
     { model: "GPT 6.2 Astra",         agent: "Codex",           effort: "max", lab: "openai",           scores: { "pass@1": [5.5, 0.6, 10.9] } },
     { model: "Kimi K3.1 Pro",         agent: "OpenCode",        effort: "max", lab: "moonshot",         scores: { "pass@1": [3, 0, 6.7] } },

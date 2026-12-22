@@ -2,17 +2,23 @@
    cost?", immersive/cost.js).
 
    DRAFT until the results owner confirms. Copied on 22 Dec 2026 from the team's "Commercial Bench: cost vs score"
-   chart (cost_vs_score.csv), as given there. Against the 21 Dec snapshot only Gemini 4 Neon moved: its ST runs are now
-   the xhigh reruns (their cost is over the 143 of 150 that have one). The older snapshots are in git history.
+   chart (its saved snapshot and its cost_vs_score.csv, which agree), as given there. Re-copied later the same day
+   (Christina): against the earlier copy only Gemini 4 Neon moved, and every Neon number below is now the chart's.
+   The older snapshots are in git history.
    The chart's own notes on these numbers:
      - pass and score count three slots for every task and model; a slot still unfilled at the lock counts as not
        passing. runs, cost and tokens cover only the counted runs that completed, so runs can be below 150 (ST) or 15 (SLH).
      - SLH is thin and uneven (2 to 15 completed runs per model) and no model passes an SLH task, so SLH means are
        not comparable across models; "all" mixes ST and SLH runs in different proportions per model.
      - its pass rates match the leaderboard's (leaderboard.js) for every model.
-   Later on 22 Dec (Christina, the team's final results table): Gemini 4 Neon's pass rate is 39 passes, 0.26 of its
-   150 ST slots and 0.2364 of all 165, to match leaderboard.js. Its score, cost and tokens here are still the chart's
-   from before those last reruns (the table gives ST only: rubric 76.8%, $10.98 per run): re-copy them with the chart.
+     - Gemini 4 Neon is its xhigh reruns, as on the leaderboard. ST: 150 runs, with cost and tokens over the 143
+       that have a cost record. SLH: 15 runs, of which 2 finished and count at their graded score; the other 13
+       were still running at their 8-hour check-in and count at a grade of the conversation up to then (steps not
+       reached score 0, so that score is a floor). Its SLH cost and tokens are the 2 finished runs only, and its
+       "all" cost and tokens are the 145 runs with a cost record (143 ST and 2 SLH), though `runs` says 165.
+   Neon over all runs: pass rate 0.2364 (39 of 165, as leaderboard.js) and mean score 0.7424 (the front page's
+   first Key Findings card says 74.2%). The team's results table gives Neon's ST runs as rubric 76.8% and $10.98
+   per run; the chart's 0.7634 and $10.476 are what is plotted.
    Set `draft` to false once the results owner confirms the numbers.
 
    Per model and scope:
@@ -34,9 +40,9 @@ window.COST = {
   scopes: [["ST", "ST"], ["SLH", "SLH"], ["all", "All"]],
   models: [
     { name: "Gemini 4 Neon",
-      ST:  { runs: 150, tasks: 50, pass: 0.26,   score: 0.7396, mean: 10.476,  median: 8.439,   outK: 260.7 },
-      SLH: { runs: 12,  tasks: 4,  pass: 0,      score: 0.6544, mean: 81.797,  median: 75.254,  outK: 1904.9 },
-      all: { runs: 165, tasks: 55, pass: 0.2364, score: 0.7319, mean: 15.997,  median: 8.698,   outK: 388 } },
+      ST:  { runs: 150, tasks: 50, pass: 0.26,   score: 0.7634, mean: 10.476,  median: 8.439,   outK: 260.7 },
+      SLH: { runs: 15,  tasks: 5,  pass: 0,      score: 0.5316, mean: 97.555,  median: 97.555,  outK: 2676.7 },
+      all: { runs: 165, tasks: 55, pass: 0.2364, score: 0.7424, mean: 11.677,  median: 8.439,   outK: 294 } },
     { name: "Fable 5.2", lb: "Claude Fable 5.2",
       ST:  { runs: 150, tasks: 50, pass: 0.14,   score: 0.6679, mean: 27.653,  median: 18.018,  outK: 146 },
       SLH: { runs: 2,   tasks: 1,  pass: 0,      score: 0.2808, mean: 176.378, median: 176.378, outK: 1510.1 },

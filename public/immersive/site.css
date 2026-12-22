@@ -380,14 +380,20 @@ svg.lg{fill:currentColor}
 }
 @media (prefers-reduced-motion:reduce){#cost .pt,#cost .pt .ch,#cost .lb,#cost .sg button,#res .tabs button,#res .view{transition:none}}
 
-/* hero calls to action: the shared .btn pill, re-inked for the dark film; the wipe fills white (outline) or Evergreen (solid) */
+/* hero calls to action: the shared .btn pill, re-inked for the dark film. On hover both pills end as the same see-through
+   white, filling from the bottom over 0.6 s (Christina, 2026-12-22; it was a quick wipe to solid white or solid Evergreen).
+   The outline pill gains a white tint (::before rises). The white pill is that same glass and tint underneath, with its
+   solid white as ::before, which lifts away from the bottom up; its label goes from black to white as it does. */
 #head .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:clamp(22px,2.8vw,40px) 0 0;opacity:0;animation:fadein 1s 1.1s forwards}
 #head .ctas .btn{pointer-events:auto;text-shadow:none;color:#fff;border-color:rgba(255,255,255,.78);background:rgba(11,11,10,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-#head .ctas .btn::before{background:#fff}
-#head .ctas .btn:hover{color:#000;border-color:#fff}
-#head .ctas .btn.solid{background:#fff;color:#000;border-color:#fff}
-#head .ctas .btn.solid::before{background:var(--acc)}
-#head .ctas .btn.solid:hover{color:#fff;border-color:var(--acc)}
+#head .ctas .btn{transition:color .6s,border-color .6s}
+#head .ctas .btn::before{background:rgba(255,255,255,.26);transition:transform .6s cubic-bezier(.4,0,.2,1)}
+#head .ctas .btn:hover{color:#fff;border-color:#fff}
+#head .ctas .btn.solid{background:linear-gradient(rgba(255,255,255,.26),rgba(255,255,255,.26)),rgba(11,11,10,.28);color:#000;border-color:#fff}
+#head .ctas .btn.solid::before{background:#fff;transform:none}
+#head .ctas .btn.solid:hover{color:#fff}
+#head .ctas .btn.solid:hover::before{transform:translateY(-101%)}
+@media (prefers-reduced-motion:reduce){#head .ctas .btn,#head .ctas .btn::before{transition:none}}
 #head .ctas .btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #head.gone .ctas .btn{pointer-events:none}
 @media (max-width:640px){#head .ctas{gap:8px}#head .ctas .btn{padding:12px 16px;font-size:15px;gap:8px}}
