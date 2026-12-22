@@ -402,8 +402,6 @@ $('#tasksBtn').addEventListener('click',e=>{e.preventDefault();const y=goY.task(
   dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});// the backdrop
   dlg.addEventListener('close',()=>{vid.pause();if(src)vid.currentTime=0;document.documentElement.classList.remove('film-open');btn.focus()});
 }
-// a menu link from another page arrives as /agentco#findings: go there once everything above it has its height
-{const k=location.hash.slice(1);if(goY[k])addEventListener('load',()=>setTimeout(()=>scrollTo(0,goY[k]()),60))}
 const navB=$$('#menu [data-go]'),prog=$('#prog');
 let navY=scrollY;const bar=$('#bar');
 function navTick(){
@@ -427,6 +425,27 @@ addEventListener('resize',()=>{const t0=target,inHero=scrollY<=track.offsetTop+d
 layout();readScroll();cur=target;draw(cur,true);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(chartOn)kick()});
 requestAnimationFrame(tick);setTimeout(ambient,1600);
+
+/* ---------- addresses: /agentco#<section> ---------- */
+// Stays on the section while late fonts, video and charts move the page, until the reader takes over or 3 s after load.
+// viz-task-v3.js opens #task/<task>/<chapter>; this only holds the place.
+{let to=null,timer=0;
+  const jump=y=>scrollTo({top:y,behavior:'instant'}),hold=()=>{if(to)to()},drop=()=>{to=null};
+  const goHash=()=>{
+    const k=location.hash.slice(1),sec=/^[\w-]+$/.test(k)&&$('main>section#'+k),board=['leaderboard','results','cost'].includes(k);
+    to=board?()=>jump(goY.results()):k.startsWith('task/')?()=>$('#t3Mount').scrollIntoView({block:'start',behavior:'instant'}):sec?()=>jump(sec.offsetTop):null;
+    if(!to)return;
+    stopGlide();
+    if(board&&CV){pick(k==='cost'?1:0);if(k==='cost'){flyStop();landAll()}}
+    hold();clearTimeout(timer);if(document.readyState==='complete')timer=setTimeout(drop,3000);
+  };
+  ['wheel','touchstart','pointerdown','keydown'].forEach(e=>addEventListener(e,drop,{passive:true}));
+  addEventListener('hashchange',goHash);
+  addEventListener('load',()=>{hold();timer=setTimeout(drop,3000)});
+  if(window.ResizeObserver)new ResizeObserver(hold).observe(document.body);
+  goHash();
+}
+
 
 })();
 

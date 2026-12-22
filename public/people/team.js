@@ -1,10 +1,10 @@
-// The people page's roster (/agentco/people), from Minglai's draft (21 Dec 2026). Grouped and ordered as the
-// paper's author list (Core Contributors = the paper's "*", then Contributors, then Senior Advisors; Corey and
-// Isaac, 21 Dec 2026). page.js shows them as stored, so keep new names in paper order.
+// The people page's roster (/agentco/people), from Minglai's draft (21 Dec 2026). Groups follow the paper's
+// author list (Core Contributors = the paper's "*"; Isaac, 21 Dec 2026), with Senior Advisors above Contributors
+// (Corey, 22 Dec 2026). page.js shows them as stored, so keep each group's names in paper order.
 window.PEOPLE_DIRECTORY = {
   "brand": "Enterprise Atlas: Agentic Co.",
   "subtitle": "The team behind the Agentic Co. benchmark.",
-  "note": "Listed in paper author order.",
+  "note": "Each group is listed in paper author order.",
   "groups": [
     {
       "id": "core-contributors",
@@ -19,6 +19,15 @@ window.PEOPLE_DIRECTORY = {
         { "name": "Kai Hackney", "photo": "/agentco/people/portraits/kai-hackney.png" },
         { "name": "Corey Boornazian", "photo": "/agentco/people/portraits/corey-boornazian.png", "link": "https://www.linkedin.com/in/corey-boornazian-002830159/" },
         { "name": "Helen Li", "photo": "/agentco/people/portraits/helen-li.jpeg" }
+      ]
+    },
+    {
+      "id": "senior-advisors",
+      "title": "Senior Advisors",
+      "members": [
+        { "name": "Daniel Zhang", "photo": "/agentco/people/portraits/daniel-zhang.jpeg", "link": "https://happydzhang.github.io/" },
+        { "name": "Yuan (Emily) Xue", "photo": "/agentco/people/portraits/yuan-emily-xue.jpeg", "link": "https://yuanxue.github.io/" },
+        { "name": "Mohamed Elfeki", "photo": "/agentco/people/portraits/mohamed-elfeki.jpeg", "link": "https://m-elfeki.github.io/" }
       ]
     },
     {
@@ -43,15 +52,6 @@ window.PEOPLE_DIRECTORY = {
         { "name": "Corey Hu", "link": "https://www.coreyhu.com/" },
         { "name": "Soham Dinesh Tiwari" },
         { "name": "Sunjie Hou", "link": "https://www.linkedin.com/in/sunjie-hou-51107065/" }
-      ]
-    },
-    {
-      "id": "senior-advisors",
-      "title": "Senior Advisors",
-      "members": [
-        { "name": "Daniel Zhang", "photo": "/agentco/people/portraits/daniel-zhang.jpeg", "link": "https://happydzhang.github.io/" },
-        { "name": "Yuan (Emily) Xue", "photo": "/agentco/people/portraits/yuan-emily-xue.jpeg", "link": "https://yuanxue.github.io/" },
-        { "name": "Mohamed Elfeki", "photo": "/agentco/people/portraits/mohamed-elfeki.jpeg", "link": "https://m-elfeki.github.io/" }
       ]
     }
   ]
