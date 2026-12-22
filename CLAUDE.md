@@ -42,7 +42,7 @@ Since 2026-12-21 the three HTML pages are in `site/` and the files they load in 
 index.html                 front page since 2026-12-17: Isaac's immersive page (its files in immersive/)
 classic.html               the previous benchmark page (Figma design): every section, slot and placeholder in place
 immersive/                 the front page's own CSS, JS, media and fonts; restyle.py regenerates restyle.css and viz-timeline.js; cost.js draws the cost chart, logos.js holds the model makers' marks
-assets/data/cost.js        the cost chart's data: cost and output tokens per run (draft, the team chart's snapshot of the board locked 21 Dec 2026); the leaderboard's is assets/data/leaderboard.js
+assets/data/cost.js        the cost chart's data: cost and output tokens per run (draft, the team chart as of 22 Dec 2026); the leaderboard's is assets/data/leaderboard.js
 universe/index.html        the viewer (copied from the original; see "Viewer" below). New fonts and top bar; the original viewer's colours.
 universe/*.js              the viewer's data and scripts, extracted 2026-12-14 from ~/Downloads/py9-universe-landing.html
 assets/css/scale.css       tokens, type, buttons, top bar, slots, reveal
@@ -64,7 +64,7 @@ lab/                       dev harnesses for #task: task-v3.html (the shipped se
 _share/                    a one-file preview for the team (top bar, hero, pinned panel, welcome, plus the universe viewer) and the script that builds it; delete before hand-off
 ```
 
-`index.html` loads its CSS and JS with a version tag (`?v=20261221-48`, the same on `classic.html`; and on `universe/index.html`). After changing any of those files, bump the tag on every link that carries it (all of them, Cam and viz files included), or browsers keep showing the old copy (the tag is the only thing that tells a browser the file changed).
+`index.html` loads its CSS and JS with a version tag (`?v=20261222-51`, the same on `classic.html`; and on `universe/index.html`). After changing any of those files, bump the tag on every link that carries it (all of them, Cam and viz files included), or browsers keep showing the old copy (the tag is the only thing that tells a browser the file changed).
 
 Page order: top bar, hero, pinned video panel (`#pin`), welcome (`#welcome`), leaderboard (`#results`), universe band, timeslices (`#universe`, "A company, frozen in time.": the headline numbers, then the timeline; moved above #tests on 2026-12-16, Corey, and the numbers moved back into it from #tests the same day), interaction space (`#tests`, "Real work is messy.": the Security Cam, the three points), example task (`#task`), method (`#method`), findings (`#findings`), footer. After the welcome section (light blue-grey `#F1F5F9`), sections alternate slate and cream, except #tests and #task, both slate, split by a hairline (`#task { border-top }`); `.panel.cream` flips the ink colour through `--fg`. The top bar is fixed, on a white fade; its ink is slate over the light sections and white over the hero, the video panel and the slate panels (`site.js` section 5).
 
@@ -146,7 +146,7 @@ Raise these five at brand sign-off, and the clay-model art direction with them.
 7. **Universe stats** on the benchmark page: fill the records and apps counts from `universe/data.js` (`app.js` computes `figRecords`). Better: load `data.js` on the benchmark page and compute them, so the numbers can't drift.
 8. **Example task (#task).** Built (v3). Left to do: data/legal clearance of the sample records; lock the draft questions, tags and summaries (both are `[todo]` lines on the page); rebuild `task-runs.js` with runs of the final task versions once results lock, and decide then whether the runs are named; delete `lab/` and the v2 / layout B files, and rename `viz-task-v3.*` to `viz-task.*`.
 9. **Method figures**, as SVG or canvas in tints of one colour.
-10. **Leaderboard:** refreshed 2026-12-21 from the team's leaderboard results sheet, with its confidence intervals. Confirm with the results owner that these are the locked results before launch, re-read them, ask what level the interval is and how it was computed (the page says only "Confidence interval"), and confirm the cost chart's numbers (`assets/data/cost.js`, the team chart's 21 Dec locked snapshot since 2026-12-21; its pass rates differ a little from the sheet's), then set its `draft` to false. Brand and legal should approve the makers' marks.
+10. **Leaderboard:** refreshed 2026-12-22 from the team's live "Commercial Bench leaderboard" page (Kai's), with its 95% bootstrap intervals; names and labels are from Christina's sheet. Confirm with the results owner that these are the locked results before launch, re-read them, confirm the effort labels of the two Gemini rows, and confirm the cost chart's numbers (`assets/data/cost.js`, the team chart as of 2026-12-22; its pass rates match the board's), then set its `draft` to false. Brand and legal should approve the makers' marks.
 11. **Fonts and logos.** Self-host Inter (regular, italic, semibold) in `assets/fonts/` and drop the Google Fonts link; replace the hero's and footers' Figma logo export with the brand team's official file (the top bars already use the kit's); the favicon is in since 2026-12-21: the brand kit's set (`~/Downloads/scale-labs-brand-kit/favicon/`) is in `public/assets/brand/favicon/` and linked from all three pages; its web manifest, Android icons and `theme-color` tag were left out.
 12. **Share card and meta tags:** set an absolute `og:image` URL on the launch domain.
 13. **QA:**
@@ -185,5 +185,5 @@ ls lab                         # the folder should be gone
 - **Hero photo:** its source and licence.
 - **Button hover:** Figma's hover variant couldn't be read; the page darkens the slate to `#384654`.
 - **Numbers:** which are locked. The drafts are 83 tasks, 11 apps and about 284 tools.
-- **Metrics:** the front page shows pass@1 with its confidence interval (2026-12-21; pass@3 went because the results sheet has none). Open: the interval's level and method, whether pass@3 comes back, and the key's wording ("Pass@1: whole task right, first try", "Confidence interval").
+- **Metrics:** the front page shows pass@1 with its confidence interval (2026-12-21; pass@3 went because the results sheet has none). The interval is a 95% bootstrap (2026-12-22). Open: whether pass@3 comes back, and the key's wording ("Pass@1: whole task right, first try", "95% confidence interval").
 - **Launch:** the date (Figma's hero has none; the prototype said December 15, 2026), the hosting location and final URL.

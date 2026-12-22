@@ -1,15 +1,15 @@
 /* Cost and output tokens per run against score, for the front page's second hero panel ("And how much would it
    cost?", immersive/cost.js).
 
-   DRAFT until the results owner confirms. Copied on 21 Dec 2026 from the team's "Commercial Bench: cost vs score"
-   chart, as given there: its saved snapshot of the board it calls locked at 2:30 PM ET on 21 Dec 2026 (pulled
-   21:07 UTC). It replaced the 18 Dec draft (31 ST tasks per model), which is in git history.
+   DRAFT until the results owner confirms. Copied on 22 Dec 2026 from the team's "Commercial Bench: cost vs score"
+   chart (cost_vs_score.csv), as given there. Against the 21 Dec snapshot only Gemini 4 Neon moved: its ST runs are now
+   the xhigh reruns (their cost is over the 143 of 150 that have one). The older snapshots are in git history.
    The chart's own notes on these numbers:
      - pass and score count three slots for every task and model; a slot still unfilled at the lock counts as not
        passing. runs, cost and tokens cover only the counted runs that completed, so runs can be below 150 (ST) or 15 (SLH).
      - SLH is thin and uneven (2 to 15 completed runs per model) and no model passes an SLH task, so SLH means are
        not comparable across models; "all" mixes ST and SLH runs in different proportions per model.
-     - its pass rates are a little off the leaderboard sheet's on the page (leaderboard.js) for some models.
+     - its pass rates match the leaderboard's (leaderboard.js) for every model.
    Set `draft` to false once the results owner confirms the numbers.
 
    Per model and scope:
@@ -25,15 +25,15 @@
    `scopes` is [key, button label] in button order; `scope` is the one shown first.
    `lb` is the model's name on the leaderboard (leaderboard.js) where the two sources spell it differently. */
 window.COST = {
-  asOf: "21 Dec 2026",
+  asOf: "22 Dec 2026",
   draft: true,
   scope: "all",
   scopes: [["ST", "ST"], ["SLH", "SLH"], ["all", "All"]],
   models: [
     { name: "Gemini 4 Neon",
-      ST:  { runs: 149, tasks: 50, pass: 0.1733, score: 0.7025, mean: 6.804,   median: 5.594,   outK: 159.3 },
+      ST:  { runs: 150, tasks: 50, pass: 0.2467, score: 0.7396, mean: 10.476,  median: 8.439,   outK: 260.7 },
       SLH: { runs: 12,  tasks: 4,  pass: 0,      score: 0.6544, mean: 81.797,  median: 75.254,  outK: 1904.9 },
-      all: { runs: 161, tasks: 54, pass: 0.1576, score: 0.6982, mean: 12.394,  median: 5.85,    outK: 289.5 } },
+      all: { runs: 165, tasks: 55, pass: 0.2242, score: 0.7319, mean: 15.997,  median: 8.698,   outK: 388 } },
     { name: "Fable 5.2", lb: "Claude Fable 5.2",
       ST:  { runs: 150, tasks: 50, pass: 0.14,   score: 0.6679, mean: 27.653,  median: 18.018,  outK: 146 },
       SLH: { runs: 2,   tasks: 1,  pass: 0,      score: 0.2808, mean: 176.378, median: 176.378, outK: 1510.1 },
