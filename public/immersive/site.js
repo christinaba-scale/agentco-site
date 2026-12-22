@@ -33,10 +33,14 @@ const TILES=[
 const N=TILES.length, FIRST_AGENT=TILES.findIndex(t=>t[2]);
 const poster=id=>`/agentco/immersive/assets/posters/${id}.${id[0]==='s'?'webp':'jpg'}`;
 // rows come from the repo's assets/data/leaderboard.js: its first metric ranks the rows and is the solid bar,
-// its second (pass@3) the faint bar behind it and the last column; `scale` is the score at the end of the track
+// a second one (if given) the faint bar behind it and its own column; `scale` is the score at the end of the track.
+// A row with three numbers [score, lo, hi] carries an interval: an error bar over its bar and the bounds in the last column
 const LBD=window.LEADERBOARD||{rows:[]},LBMS=(LBD.metrics&&LBD.metrics.length?LBD.metrics:['pass@1']).slice(0,2),LBM=LBMS[0],LB2=LBMS[1],LBX=+LBD.scale||100;
 const score=(r,m)=>((r.scores||{})[m]||[0])[0];
-const MODELS=(LBD.rows||[]).map(r=>[r.model,score(r,LBM),LB2?score(r,LB2):null]).sort((x,y)=>y[1]-x[1]);
+const ciOf=r=>{const s=(r.scores||{})[LBM]||[];return s.length>2&&isFinite(s[1])&&isFinite(s[2])?[+s[1],+s[2]]:null};
+const suffix=r=>[r.agent?`(${r.agent})`:'',r.effort||''].filter(Boolean).join(' '); // "(Agent) effort": the rest of the row's name
+const MODELS=(LBD.rows||[]).map(r=>[r.model,score(r,LBM),LB2?score(r,LB2):null,ciOf(r),suffix(r)]).sort((x,y)=>y[1]-x[1]);
+const HASCI=MODELS.some(m=>m[3]),f1=v=>(+v).toFixed(1),u01=x=>Math.min(1,Math.max(0,x));
 const metricName=m=>m.charAt(0).toUpperCase()+m.slice(1),escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const wall=$('#wall'),agent=$('#agent'),seed=$('#seed'),res=$('#res'),head=$('#head'),veil=$('#veil'),cue=$('#cue'),sign=$('#sign'),years=$('#years'),track=$('#track'),stage=$('#stage');
 // the board's Cost Frontier tab (cost.js): on a switch to it, a mark flies from each row to its point on the chart
@@ -50,17 +54,25 @@ for(let i=0;i<N;i++){
   wall.appendChild(t);tiles.push({el:t,inner:t.firstChild,id,video:null,a:null,b:null});
 }
 const LG=window.LOGOS||null; // the makers' marks (logos.js)
-const rowEls=MODELS.map(([name,k,k2],i)=>{
+const rowEls=MODELS.map(([name,k,k2,ci,ag],i)=>{
   const r=document.createElement('div');r.className='r';
-  r.innerHTML=`<span class="n">${String(i+1).padStart(2,'0')}</span><span class="nm">${LG?LG.svg(name):''}<span class="mn">${escH(name)}</span></span><span class="tr">${k2!=null?'<i class="b b2"></i>':''}<i class="b b1"></i></span><span class="v">0.0%</span>${LB2?'<span class="v v2">0.0%</span>':''}`;
+  // the error bar spans lo to hi on the track: light, and dark where it crosses the bar (--at: where the bar ends along it)
+  const w=ci&&ci[1]>ci[0]?`<i class="w" style="left:${(u01(ci[0]/LBX)*100).toFixed(3)}%;width:${((u01(ci[1]/LBX)-u01(ci[0]/LBX))*100).toFixed(3)}%;--at:${(u01((k-ci[0])/(ci[1]-ci[0]))*100).toFixed(2)}%"><i></i><i></i></i>`:'';
+  r.innerHTML=`<span class="n">${String(i+1).padStart(2,'0')}</span><span class="nm">${LG?LG.svg(name):''}<span class="mn">${escH(name)}</span>${ag?` <span class="ag">${escH(ag)}</span>`:''}</span><span class="tr">${k2!=null?'<i class="b b2"></i>':''}<i class="b b1"></i>${w}</span><span class="v">0.0%</span>${LB2?'<span class="v v2">0.0%</span>':''}${HASCI?`<span class="v ci">${ci?f1(ci[0])+'–'+f1(ci[1]):''}</span>`:''}`;
   $('#rows').appendChild(r);
-  return {el:r,bar:r.querySelector('.b1'),bar2:r.querySelector('.b2'),val:r.querySelector('.v'),val2:r.querySelector('.v2'),pct:k,pct2:k2,last:-1,last2:-1};
+  return {el:r,bar:r.querySelector('.b1'),bar2:r.querySelector('.b2'),w:r.querySelector('.w'),wo:'',val:r.querySelector('.v'),val2:r.querySelector('.v2'),pct:k,pct2:k2,last:-1,last2:-1};
 });
 if(!rowEls.length)$('#rows').innerHTML='<p class="none">Results publish at launch.</p>';
 else{// column heads: the track's scale in quarters, then the metrics
   if(LB2)res.classList.add('two');
+  if(HASCI)res.classList.add('ci');
+  if(MODELS.some(m=>m[4]))res.classList.add('ag');
+  // the key under the board names what the data carries: a second metric, the interval
+  const key=$('#res .foot .key');
+  if(key&&LB2)key.insertAdjacentHTML('beforeend','<em><i class="k k2"></i>Pass@3: right in any of three tries</em>');
+  if(key&&HASCI)key.insertAdjacentHTML('beforeend',`<em><i class="kw"></i>${escH(LBD.interval||'Interval')}</em>`);
   const h=document.createElement('div');h.className='r hd';h.setAttribute('aria-hidden','true');
-  h.innerHTML=`<span class="n">#</span><span class="nm">Model</span><span class="tr ax">${[0,1,2,3,4].map(q=>`<i style="left:${q*25}%">${+(LBX*q/4).toFixed(1)}${q===4?'%':''}</i>`).join('')}</span><span class="v">${metricName(LBM)}</span>${LB2?`<span class="v v2">${metricName(LB2)}</span>`:''}`;
+  h.innerHTML=`<span class="n">#</span><span class="nm">Model</span><span class="tr ax">${[0,1,2,3,4].map(q=>`<i style="left:${q*25}%">${+(LBX*q/4).toFixed(1)}${q===4?'%':''}</i>`).join('')}</span><span class="v">${metricName(LBM)}</span>${LB2?`<span class="v v2">${metricName(LB2)}</span>`:''}${HASCI?'<span class="v ci">Interval</span>':''}`;
   $('#rows').before(h);
 }
 // the AgentEnv tag only follows its link once the board is open; before that a click opens the board like the rest of the tile
@@ -129,6 +141,7 @@ function fillTick(now){
     const t=fillT0==null?0:calm?1:out(clamp((now-fillT0-k*35)/420));if(t<1&&fillT0!=null)more=true;
     r.bar.style.transform=`scaleX(${(t*Math.min(1,r.pct/LBX)).toFixed(4)})`; // the track runs 0 to LBX
     if(r.bar2)r.bar2.style.transform=`scaleX(${(t*Math.min(1,r.pct2/LBX)).toFixed(4)})`;
+    if(r.w){const o=clamp((t-.82)/.18).toFixed(2);if(o!==r.wo){r.wo=o;r.w.style.opacity=o}} // the error bar comes in as the bar arrives
     const v=(t*r.pct).toFixed(1);if(v!==r.last){r.last=v;r.val.textContent=v+'%'}
     if(r.val2&&r.pct2!=null){const v2=(t*r.pct2).toFixed(1);if(v2!==r.last2){r.last2=v2;r.val2.textContent=v2+'%'}}
   });
