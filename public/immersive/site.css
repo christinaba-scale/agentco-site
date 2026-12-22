@@ -376,14 +376,15 @@ svg.lg{fill:currentColor}
 @media (max-width:640px){#head .ctas{gap:8px}#head .ctas .btn{padding:12px 16px;font-size:15px;gap:8px}}
 @media (prefers-reduced-motion:reduce){#head .ctas{animation:none;opacity:1}}
 
-/* the film viewer */
-#film{width:min(1100px,92vw);max-width:none;max-height:none;padding:0;border:0;background:transparent;color:#fff;overflow:visible}
-#film::backdrop{background:rgba(0,0,0,.88)}
-#film .frame{position:relative;aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center}
-#film video{width:100%;height:100%;display:block;background:#000}
+/* the film viewer: the whole window, black, the 16:9 film as large as fits; the frame hugs the film, so a click on the black lands on the dialog */
+#film{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff;overflow:hidden;overscroll-behavior:contain}
+#film[open]{display:grid;place-items:center}
+#film::backdrop{background:#000}
+#film .frame{width:min(100vw,177.78vh);width:min(100vw,177.78dvh);aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center}
+#film video{width:100%;height:100%;display:block;object-fit:contain;background:#000;outline:none}
 #film .soon{margin:0;font-size:clamp(17px,1.7vw,24px);color:rgba(255,255,255,.82)}
 #film:not(.empty) .soon,#film.empty video{display:none}
-#film .x{position:absolute;right:0;top:-52px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#film .x{position:absolute;z-index:1;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.6);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
 #film .x:hover,#film .x:focus-visible{background:#fff;color:#000;outline:none}
 html.film-open{overflow:hidden}
 #head .ctas .btn .play{position:relative;flex:none;margin-left:-2px}

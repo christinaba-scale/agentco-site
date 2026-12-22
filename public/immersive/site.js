@@ -386,11 +386,14 @@ $('#tasksBtn').addEventListener('click',e=>{e.preventDefault();const y=goY.task(
   btn.addEventListener('click',()=>{
     if(src&&!vid.getAttribute('src')){if(dlg.dataset.poster)vid.poster=dlg.dataset.poster;vid.src=src}
     document.documentElement.classList.add('film-open');dlg.showModal();
-    if(src){vid.focus();if(!calm)vid.play().catch(()=>{})}else x.focus();
+    if(src){vid.focus();vid.play().catch(()=>{})}else x.focus();// if the browser refuses, the controls are there to start it
   });
   x.addEventListener('click',()=>dlg.close());
-  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});// the backdrop
-  dlg.addEventListener('close',()=>{vid.pause();if(src)vid.currentTime=0;document.documentElement.classList.remove('film-open');btn.focus()});
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});// the black around the film
+  // Esc closes the viewer, but the Esc that leaves fullscreen only does that
+  let fsEnd=-1e3;document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)fsEnd=performance.now()});
+  dlg.addEventListener('cancel',e=>{if(document.fullscreenElement||performance.now()-fsEnd<300)e.preventDefault()});
+  dlg.addEventListener('close',()=>{vid.pause();document.documentElement.classList.remove('film-open');btn.focus({preventScroll:true})});
 }
 const navB=$$('#menu [data-go]'),prog=$('#prog');
 let navY=scrollY;const bar=$('#bar');
