@@ -12,7 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/agentco/assets/css/labs-footer.css?v=20261221-27">
+<link rel="stylesheet" href="/agentco/assets/css/top-bar.css?v=20261221-25">
+<link rel="stylesheet" href="/agentco/assets/css/labs-footer.css?v=20261221-25">
 <!-- Follows the Scale Labs brand (Corey, 17 Dec 2026): white ground, black ink, brand greys, Evergreen for pressed and primary, Inter 400/500.
      Charts use the Scale Labs data-viz palette (app.js). Layout and copy are the 17 Dec restyle's. -->
 <style>
@@ -59,22 +60,10 @@ section { scroll-margin-top: var(--nav); }
 .sec-hd .lead { padding-top: 6px; }
 @media (max-width: 899px) { .sec-hd { grid-template-columns: minmax(0, 1fr); } .sec-hd .lead { padding-top: 0; } }
 
-/* nav: a white fade with backdrop blur, as on the benchmark page; links underline from the left. */
-.nav { position: fixed; inset: 0 0 auto 0; z-index: 30; height: var(--nav); color: var(--ink); background: linear-gradient(to bottom, rgb(255 255 255 / .88), rgb(255 255 255 / .74)); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1); border-bottom: 1px solid transparent; transition: background-color .4s var(--ease), border-color .4s var(--ease), color .4s var(--ease); }
-.nav.on-cream { border-bottom-color: var(--line-soft); }
-@media (prefers-reduced-transparency: reduce) { .nav { background: #FFFFFF; } }
-.nav .wrap { width: 100%; max-width: none; height: 100%; padding: 0 var(--m); display: flex; align-items: center; gap: clamp(14px, 2.2vw, 34px); }
-.nav .logo { display: block; flex: none; color: inherit; text-decoration: none; }
-.nav .mark { display: block; width: 115px; height: 16px; background: currentColor; -webkit-mask: url('/agentco/assets/brand/scale-labs-logo-white-mono.svg') left center / contain no-repeat; mask: url('/agentco/assets/brand/scale-labs-logo-white-mono.svg') left center / contain no-repeat; }  /* the Scale Labs logo, brand kit's one-colour file (Christina, 2026-12-15); the kit's mark alone under 640 px */
-.pill { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-.pill .dot { width: 6px; height: 6px; background: var(--sand); }
-.nav ul { list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; gap: clamp(14px, 2.2vw, 34px); }
-.nav .back, .nav ul a { position: relative; display: inline-block; padding: 6px 0; font: 400 13px/18px var(--sans); letter-spacing: 0; color: var(--ink-70); text-decoration: none; white-space: nowrap; transition: color .35s var(--ease); }
-.nav .back::after, .nav ul a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s var(--ease); }
-.nav .back:hover, .nav ul a:hover, .nav ul a.on { color: var(--ink); }
-.nav .back:hover::after, .nav ul a:hover::after, .nav ul a.on::after { transform: scaleX(1); }
-/* The universe's "now" date, as plain text at the end of the bar. */
-.nav .pill.nowchip { color: var(--ink-70); }
+/* the top bar is assets/css/top-bar.css; here it sits under the drawer, and its sections end with the universe's "now" date */
+#bar { z-index: 30; }
+#bar .now { display: inline-flex; align-items: center; gap: 8px; font: 400 13px/1.3 var(--sans); white-space: nowrap; color: var(--off); }
+#bar .now i { width: 6px; height: 6px; background: var(--sand); }
 
 /* buttons and chips: outline pills whose fill wipes up from the bottom; the primary is Evergreen wiping to black. */
 .btn { position: relative; isolation: isolate; overflow: hidden; font: 400 16px/1.2 var(--sans); letter-spacing: -.01em; padding: 14px 22px; border-radius: 30px; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; text-decoration: none; transition: color .35s var(--ease), border-color .35s var(--ease); }
@@ -408,12 +397,9 @@ table.heat { border-collapse: separate; border-spacing: 2px; width: 100%; min-wi
 body.lock { overflow: hidden; }
 
 @media (max-width: 1180px) {
-  .nav .wrap, .nav ul { gap: 18px; }
   .net { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 1023px) {
-  .nav ul { display: none; }
-  .nav .nowchip { margin-left: auto; }
   .hero-top, .figs { grid-template-columns: minmax(0, 1fr); }
   .figs { row-gap: 0; }
   .figs .hero-fig { border-bottom: 1px solid var(--line-soft); }
@@ -434,9 +420,6 @@ body.lock { overflow: hidden; }
   .msg.re { margin-left: 20px; }
   .msg .who time { margin-left: 0; width: 100%; }
   .tr-people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .nav .wrap { gap: 14px; }
-  .nav .pill.nowchip { font-size: 12px; }
-  .nav .mark { width: 20px; height: 20px; -webkit-mask-image: url('/agentco/assets/brand/scale-labs-mark-white.svg'); mask-image: url('/agentco/assets/brand/scale-labs-mark-white.svg'); }
   .stage canvas { aspect-ratio: 5 / 4; }
   .fig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fig-grid > div:nth-child(n+3) { border-top: 1px solid var(--line-soft); }
@@ -453,7 +436,6 @@ body.lock { overflow: hidden; }
 }
 /* the face is already tight, so headings drop their tracking; last, so it beats each heading's font shorthand */
 .hero h1, .h2, .h3, .h5, .tr-tab b, .tr-head h3, .tp-t { font-family: var(--head-font); font-weight: 600; letter-spacing: 0; }
-@media (max-width: 359px) { .nav .wrap { gap: 10px; } }  /* People and the date chip fit a 320 px bar */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after, .btn, .scrim, .drawer, .rtip, #tip { transition: none !important; }
@@ -462,21 +444,37 @@ body.lock { overflow: hidden; }
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="Sections">
-  <div class="wrap">
-    <a class="logo" href="https://labs.scale.com/" aria-label="Scale Labs"><span class="mark" aria-hidden="true"></span></a>
-    <a class="back" href="/agentco">← Benchmark</a>
-    <a class="back" href="/agentco/people">People</a>
+<header id="bar" class="lite">
+ <a class="logo" href="https://labs.scale.com/"><picture><source media="(max-width:640px)" srcset="/agentco/assets/brand/scale-labs-mark-white.svg"><img src="/agentco/immersive/assets/brand/scale_labs_white.png" alt="Scale Labs"></picture></a>
+ <span class="now" title="The universe's current date: every record after it is cut"><i></i>Now · 14 Jul 2025</span>
+ <button class="open" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+ <nav id="menu" aria-label="Site">
+  <ul>
+   <li><a class="page" href="/agentco">Benchmark<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <ul>
-      <li><a href="#numbers">Numbers</a></li>
-<li><a href="#world">World</a></li>
-      <li><a href="#trail">Trail</a></li>
-      <li><a href="#network">Network</a></li>
-      <li><a href="#inside">Inside</a></li>
-    </ul>
-    <span class="pill dark mono nowchip" title="The universe's current date: every record after it is cut"><span class="dot"></span>Now · 14 Jul 2025</span>
-  </div>
-</nav>
+     <li><a href="/agentco#results">Leaderboard</a></li>
+     <li><a href="/agentco#findings">Key Findings</a></li>
+     <li><a href="/agentco#task">Two tasks</a></li>
+     <li><a href="/agentco#company">The company</a></li>
+     <li><a href="/agentco#day">One day</a></li>
+    </ul></li>
+   <li><a class="page" href="/agentco/universe" aria-current="page">Universe<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <ul>
+     <li><a href="/agentco/universe#numbers">Numbers</a></li>
+     <li><a href="/agentco/universe#world">World</a></li>
+     <li><a href="/agentco/universe#trail">Trail</a></li>
+     <li><a href="/agentco/universe#network">Network</a></li>
+     <li><a href="/agentco/universe#inside">Inside</a></li>
+    </ul></li>
+   <li><a class="page" href="/agentco/people">People<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <ul>
+     <li><a href="/agentco/people#core-contributors">Core Contributors</a></li>
+     <li><a href="/agentco/people#contributors">Contributors</a></li>
+     <li><a href="/agentco/people#senior-advisors">Senior Advisors</a></li>
+    </ul></li>
+  </ul>
+ </nav>
+</header>
 
 <header id="top">
   <div class="wrap hero">
@@ -636,16 +634,11 @@ body.lock { overflow: hidden; }
 </aside>
 <div id="tip" role="tooltip"></div>
 
-<script src="/agentco/universe/data.js?v=20261221-27"></script>
-<script src="/agentco/assets/py9/app-icons.js?v=20261221-27"></script>
-<script src="/agentco/universe/ridgeline.js?v=20261221-27"></script>
-<script src="/agentco/universe/trail.js?v=20261221-27"></script>
-<script src="/agentco/universe/app.js?v=20261221-27"></script>
-<script>
-// The top bar shows a hairline while a grey section (#matrix, #inside) is under it.
-(() => { const nav = document.querySelector('.nav'), on = new Set()
-  const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? on.add(e.target) : on.delete(e.target))); nav.classList.toggle('on-cream', on.size > 0) }, { rootMargin: '0px 0px -94% 0px' })
-  document.querySelectorAll('section.cream').forEach((c) => io.observe(c)) })()
-</script>
+<script src="/agentco/universe/data.js?v=20261221-25"></script>
+<script src="/agentco/assets/py9/app-icons.js?v=20261221-25"></script>
+<script src="/agentco/universe/ridgeline.js?v=20261221-25"></script>
+<script src="/agentco/universe/trail.js?v=20261221-25"></script>
+<script src="/agentco/universe/app.js?v=20261221-25"></script>
+<script src="/agentco/assets/js/top-bar.js?v=20261221-25"></script>
 </body>
 </html>

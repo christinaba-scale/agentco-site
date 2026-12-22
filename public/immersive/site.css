@@ -11,18 +11,7 @@ a{color:inherit}
 #stage .mono{font-size:11px;letter-spacing:.1em;text-transform:uppercase}
 :focus-visible{outline:1.5px solid currentColor;outline-offset:3px}
 
-/* top bar */
-#bar{position:fixed;left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--m);z-index:50;background:rgba(11,11,10,.32);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);border-bottom:1px solid rgba(244,242,236,.1);transition:background .4s,border-color .4s,color .4s}
-#bar.lite{background:rgba(255,255,255,.78);border-bottom-color:var(--line2)}
-#bar.lite img{filter:invert(1)}
-#bar.lite nav :is(button,a){color:var(--soft)}#bar.lite nav :is(button,a):hover,#bar.lite nav :is(button,a).on{color:#000}#bar.lite nav :is(button,a)::after{background:#000}
-#bar img{height:17px;display:block;transition:filter .4s}
-#bar nav{display:flex;gap:clamp(14px,2.2vw,34px)}
-#bar nav a{display:block;text-decoration:none}
-#bar nav :is(button,a){position:relative;padding:8px 0;font-size:14px;color:rgba(244,242,236,.72);transition:color .25s}
-#bar nav :is(button,a)::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:1px;background:#F4F2EC;transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-#bar nav :is(button,a):hover,#bar nav :is(button,a).on{color:#F4F2EC}
-#bar nav :is(button,a):hover::after,#bar nav :is(button,a).on::after{transform:scaleX(1)}
+/* top bar: assets/css/top-bar.css */
 #prog{position:fixed;left:0;top:0;height:2px;width:100%;background:#F4F2EC;transform-origin:0 50%;transform:scaleX(0);z-index:51;mix-blend-mode:difference;pointer-events:none}
 
 /* hero wall */
@@ -229,7 +218,7 @@ a{color:inherit}
 #inl .sc{opacity:1!important;transform:none}
 @media (max-width:640px){
  #modes{display:grid;grid-template-columns:1fr 1fr;border-radius:18px;width:100%}#modes button{white-space:normal;padding:10px 8px}
- #bar nav{gap:12px}#bar nav :is(button,a){font-size:11.5px;white-space:nowrap}#bar img{height:14px}#res .top>span{display:none}
+ #res .top>span{display:none}
  .r:nth-child(n+10){display:none}.r{grid-template-columns:2.2em 1fr 4.2em;row-gap:.35em;padding:.3em 0}.r .tr{grid-column:2/4;grid-row:2}#res .foot span+span{display:none}
  /* two metrics on a phone: all fourteen rows, one line each, the bars a thin rule under the name and scores */
  #res.two .r{grid-template-columns:1.9em 1fr 4em 4em;line-height:1.1;padding:.12em 0 .42em}
@@ -245,7 +234,6 @@ a{color:inherit}
 @media (max-width:640px){#axis span:nth-child(2){display:none}}
 .ln.pin .m{box-shadow:inset 0 0 0 5px var(--tint)}
 @media (max-height:560px){#rows{overflow-y:auto;justify-content:flex-start}.r{flex:none}}
-@media (max-width:640px){#bar nav :is(button,a){padding:16px 0}}
 .r .nm{display:flex;align-items:center;gap:.6em;min-width:0}
 #res.two .r .nm{display:block;overflow:hidden;text-overflow:ellipsis}
 .r .lg{width:1.15em;height:1.15em;flex:none;display:block}
@@ -266,11 +254,6 @@ a{color:inherit}
 /* the Cam's quietest labels, raised to 4.5:1 on white and Grey 95; dimmed (asleep, empty) desks stay faded on purpose */
 .cam .cam-floor :is(.z-n,.dsk-r,.log-n,.room-h .g,.lr-t,.lr-w .k,.lr-w .g,.lr.bot,.log-empty){color:rgb(var(--c) / .64)}
 .cam .cam-floor .chip.cd{font-family:var(--sans)}
-@media (max-width:760px){#bar nav button[data-go="day"]{display:none}}
-/* Phones show the mark alone so four links fit; under 360 px Leaderboard goes too (the hero opens into it) */
-@media (max-width:640px){#bar img{height:20px;width:20px}#bar nav{gap:14px}}
-@media (max-width:430px){#bar nav button[data-go="results"]{display:none}}
-@media (max-width:359px){#bar nav{gap:10px}}
 
 /* leaderboard before results are locked */
 #rows .none{margin:auto 0;font-size:clamp(22px,2.6vw,40px);line-height:1.1;letter-spacing:-.02em;color:rgba(244,242,236,.85)}
@@ -403,8 +386,6 @@ html.film-open{overflow:hidden}
 :root{--head-font:'Inter Tight',var(--sans)}
 #head h1,#res h2,#claim h2,.h2,.stats h3,.steps h3,#close h2,#story h3,.tlv .tls-ch h3,#task .t3-task b,#task h3.t3-q{font-family:var(--head-font);letter-spacing:0;font-weight:600}
 
-/* the top bar's Findings link shows on wide screens only; phones have no room for a fifth link */
-@media (max-width:760px){#bar nav button[data-go="findings"]{display:none}}
 
 /* Key findings, How it works and What this means: the blog post, shortened (Corey, 21 Dec 2026, copy-2).
    Findings lead with their figure; the steps are <details> rows that open to the longer text */

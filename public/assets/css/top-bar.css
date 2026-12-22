@@ -1,0 +1,50 @@
+/* The top bar, the same on all three pages (site/index.html, site/universe/index.html, site/people.html); top-bar.js opens it.
+   The links on the right go to the pages; the one you are on has aria-current="page" and an underline. Pointing at a page, or
+   tabbing to it, drops a menu of that page's sections; on the page itself the section in view gets .on. On narrow or touch
+   screens a Menu button opens one panel with every page and its sections.
+   Dark by default for the front page's film hero; .lite is the bar over white. */
+#bar{position:fixed;left:0;right:0;top:0;z-index:50;height:64px;display:flex;align-items:center;gap:24px;padding:0 max(20px,4vw);border-bottom:1px solid rgba(244,242,236,.1);transition:border-color .4s;--on:#F4F2EC;--off:rgba(244,242,236,.78);--panel:#161614;--edge:rgba(244,242,236,.18);--wash:rgba(244,242,236,.1)}
+/* the blur is on a layer of its own: a filter on #bar would trap the phone panel inside the bar */
+#bar::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(11,11,10,.32);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);transition:background .4s}
+#bar.lite{border-bottom-color:#EAEAEA;--on:#000;--off:#575757;--panel:#fff;--edge:#DADADA;--wash:#F2F2F2}
+#bar.lite::before{background:rgba(255,255,255,.78)}
+#bar .logo{display:block;flex:none}
+#bar img{display:block;height:17px;transition:filter .4s}
+#bar.lite img{filter:invert(1)}
+#bar :is(ul,li){list-style:none;margin:0;padding:0}
+#bar :is(nav a,.open){font:500 14px/1.3 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;color:var(--off);text-decoration:none;white-space:nowrap;transition:color .25s}
+#menu{margin-left:auto}
+#menu>ul{display:flex;gap:clamp(20px,2.4vw,36px)}
+#menu>ul>li{position:relative}
+#menu .page{position:relative;display:flex;align-items:center;gap:7px;height:63px}
+#menu .page svg{opacity:.7;transition:transform .25s}
+#menu .page::after{content:"";position:absolute;left:0;right:17px;bottom:20px;height:1px;background:var(--on);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+#menu .page[aria-current]::after{transform:none}
+#menu :is(.page[aria-current],li:hover>.page,li:focus-within>.page){color:var(--on)}
+#menu li li a{display:block;padding:9px 14px;border-radius:8px;font-weight:400}
+#menu li li a:hover,#menu li li a:focus-visible{color:var(--on);background:var(--wash)}
+#menu li li a.on{color:var(--on);font-weight:500}
+#bar .open{display:none}
+@media (min-width:761px) and (hover:hover){
+ #menu li ul{position:absolute;right:-14px;top:100%;min-width:190px;padding:6px;border-radius:12px;background:var(--panel);box-shadow:0 0 0 1px var(--edge),0 18px 40px -12px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .16s .1s,transform .2s .1s,visibility 0s .3s}
+ #menu>ul>li:not(.shut):is(:hover,:focus-within) ul{opacity:1;visibility:visible;transform:none;transition:opacity .16s,transform .2s,visibility 0s}
+ /* moving from one page to the next swaps the menus at once */
+ #menu>ul:hover>li:not(:hover) ul{opacity:0;visibility:hidden;transition:none}
+ #menu>ul>li:not(.shut):is(:hover,:focus-within)>.page svg{transform:rotate(180deg)}
+}
+@media (max-width:760px),(hover:none){
+ #bar .open{display:block;margin:0 -10px 0 auto;padding:14px 10px;border:0;background:none;color:var(--on);cursor:pointer}
+ #menu{position:absolute;left:0;right:0;top:64px;max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain;margin:0;padding:8px max(20px,4vw) 28px;background:var(--panel);border-bottom:1px solid var(--edge);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+ #bar.menu::before{background:var(--panel)!important}
+ #bar.menu #menu{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .2s,visibility 0s}
+ #menu>ul{display:block}
+ #menu>ul>li+li{border-top:1px solid var(--edge)}
+ #menu .page{height:auto;padding:16px 0 6px;font-size:18px;color:var(--on)}
+ #menu .page :is(svg),#menu .page::after{display:none}
+ #menu .page[aria-current]::before{content:"";width:7px;height:7px;background:currentColor}
+ #menu li ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;padding-bottom:12px}
+ #menu li li a{padding:12px 0;font-size:15px;white-space:normal}#menu li li a:hover{background:none}
+}
+@media (max-width:640px){#bar img{width:20px;height:20px}#bar .now{display:none}}
+@media (prefers-reduced-transparency:reduce){#bar::before{background:#0b0b0a}#bar.lite::before{background:#fff}}
+@media (prefers-reduced-motion:reduce){#bar,#bar *,#bar::before,#menu .page::after{transition:none!important}}
