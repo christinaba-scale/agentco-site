@@ -576,3 +576,24 @@ html.film-open{overflow:hidden}
 #plist.few .prow:nth-child(n+7){display:none}@media (max-width:640px){#plist.few .prow:nth-child(n+6){display:none}}
 #plist.grow :is(.ten,.seen){transform-origin:0 50%;animation:ten .9s cubic-bezier(.2,.7,.2,1) both}@keyframes ten{from{transform:scaleX(0)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){#plist.grow :is(.ten,.seen){animation:none}}
+
+/* One day, after dark (22 Dec 2026): the replay on the hero's black, rising over the company as a sheet. The day opens at 11:24 with the
+   morning's records on the desks and runs to midnight in a few seconds (site.js); the Cam's own tokens do the re-inking */
+.night{background:var(--hero);color:#F4F2EC}.night .lede{color:rgba(244,242,236,.82)}.night .camnote{color:rgba(244,242,236,.62)}
+#company{padding-bottom:calc(clamp(90px,14vh,170px) + 28px)}
+#day{margin-top:-28px;border-radius:28px 28px 0 0;padding-bottom:clamp(48px,8vh,88px)}#day .cam{margin-top:clamp(26px,3vw,44px)}
+@media (min-width:1000px){#day .h2{white-space:nowrap}}
+.night .cam .cam-floor{--slate:#0b0b0a;--cream:#F4F2EC;--slate-hover:#1d1d1a;--well:#161614;--c:244 242 236}
+.night .cam .cam-floor .dsk:not(.in){opacity:.8}
+/* people with nothing that day stand aside; with seven left, the first takes two places so the room has no hole */
+.night .cam .cam-floor .dsk.empty{display:none}.night .cam .cam-floor .floor.lead .dsk:not(.empty):first-child{grid-column:span 2}
+/* no sleep marks, no key: a desk with nothing yet is only dimmer, and hovering says the rest */
+.night .cam-floor :is(.zz,.key){display:none}
+.night .cam .cam-floor .chip.rm{font-size:0;padding:0 6px}.night .cam .cam-floor .chip.rm::before{content:"Call";font:400 10px/1 var(--sans)}
+.night .cam-floor :is(.ics span:is([title=GitHub],[title=Notion],[title=Linear]),.lr-i:is([data-a=github],[data-a=notion],[data-a=linear])) img{filter:invert(1)}
+.night .cam .cam-floor .tip .q{border-color:rgba(0,0,0,.2)}
+.night .cam .cam-floor .clock-t{font-size:clamp(30px,3.2vw,46px);line-height:1}.night .cam .cam-floor .tally{font-size:15px}.night .cam .cam-floor .tally b{font:600 clamp(30px,3.2vw,46px)/1 var(--head-font);margin-right:10px}
+.night .cam .cam-floor :is(.z-n,.dsk-r,.log-n,.room-h .g,.lr-t,.lr-w .k,.lr-w .g,.lr.bot,.log-empty,.strip-axis,.z-l,.clock-d){color:rgb(var(--c) / .72)}
+.cam .cam-floor .lr:not(:hover):not(.sel){overflow:hidden}
+@media (max-width:760px){.night .cam .cam-floor .floor.lead .dsk:not(.empty):first-child{grid-column:1/-1}}
+@media (max-width:640px){.cam .cam-floor .tapes{display:grid;grid-template-columns:1fr 1fr;width:100%}}
