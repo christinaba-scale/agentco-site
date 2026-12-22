@@ -81,7 +81,7 @@ if(CV)rowEls.forEach((r,i)=>{r.name=MODELS[i][0];r.fd=document.createElement('i'
 let W=0,H=0,A0,A1,dist=1;
 function layout(){
   W=stage.clientWidth;H=stage.clientHeight;
-  const m=Math.max(20,W*.04,(W-1320)/2),portrait=W/H<.8,cols=portrait?3:5,rowsN=portrait?9:5,tw=W/cols,th=H/rowsN;
+  const m=Math.max(20,W*.04,(W-1320)/2),portrait=W/H<.8,phone=portrait&&W<=640,cols=portrait?3:5,rowsN=portrait?9:5,tw=W/cols,th=H/rowsN;
   const perRow=portrait?12:24,sRows=N/perRow,sw=(W-2*m)/perRow,s=sw/tw,sh=th*s,sy=72;
   tiles.forEach((t,i)=>{
     t.el.style.width=tw+'px';t.el.style.height=th+'px';
@@ -95,12 +95,16 @@ function layout(){
   years.style.left=m+'px';years.style.width=(W-2*m)+'px';years.style.top=(sb+10)+'px';
   {const now=years.querySelector('.now');if(now){now.hidden=portrait;now.style.left=(FIRST_AGENT*sw)+'px'}}
   A0=portrait?{x:1,y:8*th+1,w:tw*cols-2,h:th-2}:{x:4*tw+1,y:4*th+1,w:tw-2,h:th-2};
-  const py=sb+44;A1={x:m,y:py,w:W-2*m,h:H-py-Math.min(m,56)};
+  // a phone has no years line under the strip (site.css), so the panel starts right under it and runs nearly to the foot
+  const py=sb+(phone?12:44);A1={x:m,y:py,w:W-2*m,h:H-py-(phone?10:Math.min(m,56))};
   res.style.width=A1.w+'px';res.style.height=A1.h+'px';
   dist=track.offsetHeight-H;
   if(CV){flyEl.style.clipPath=`inset(${A1.y}px ${W-A1.x-A1.w}px ${H-A1.y-A1.h}px ${A1.x}px)`;if(!cost.hidden)CV.layout()}
-  draw(cur,true);
+  draw(cur,true);moreRows();
 }
+// on a short phone the rows and the cost chart scroll inside the panel: .more fades the foot of each while there is more below
+const moreBoxes=[$('#rows'),$('#cost')];function moreRows(){moreBoxes.forEach(b=>b.classList.toggle('more',b.scrollHeight-b.clientHeight-b.scrollTop>3))}
+moreBoxes.forEach(b=>{b.addEventListener('scroll',moreRows,{passive:true});if(window.ResizeObserver)new ResizeObserver(moreRows).observe(b)});
 let cur=0,target=0,lastP=-1,openState=false;
 // p: the wall opens into the leaderboard
 function draw(p,force){
