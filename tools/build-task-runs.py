@@ -4,8 +4,8 @@
 Usage: python3 tools/build-task-runs.py [raw-dir]
 raw-dir holds one folder per task (betty-10dlc/, closing-diligence/): either full AgentEnvHub exports or
 their trimmed copies in data/task-raw (the default; made by tools/trim-task-raw.py, contract in
-data/task-raw/README.md). The output must carry no model names, harness names, run dates, scores
-or rubric weights: the script refuses to write a file that does.
+data/task-raw/README.md). The output must carry no harness names, run dates, scores or rubric weights,
+and no model names outside each run's model, lab and modelId (RUN_MODELS): the script refuses to write a file that does.
 """
 import json, re, sys, glob, os
 from datetime import datetime
@@ -18,6 +18,18 @@ MAX_STEPS = 40
 # Model, harness and lab names, matched where no letter touches them: 'gpt-4o' or 'gpt4' trips, a Drive id like 'f_9agptx' doesn't.
 BANNED = re.compile(r'(?<![a-z])(?:claude|gpt|gemini|opus|fable|sonnet|haiku|astra|codex|grok|qwen|deepseek|mistral|kimi|llama|glm|xai'
                     r'|anthropic|openai|opencode|antigravity)(?![a-z])', re.I)
+# Who ran each run (Corey, 2026-12-21: name the models in #task). The trimmed raw carries no model, so the ids are copied
+# from the full pulls' instance docs (context.prompt_responses[0].model); evidence in site-iteration-5 reports/taskdata-1.md.
+# model is the leaderboard's display name, lab its logo key in public/immersive/logos.js.
+RUN_MODELS = {
+    ('betty-10dlc', 'A'): dict(model='GPT-6.2 Astra', lab='openai', modelId='gpt-6.2-astra'),
+    ('betty-10dlc', 'B'): dict(model='GPT-6.2 Astra', lab='openai', modelId='gpt-6.2-astra'),
+    # A: leaderboard run h-antigravity-cli-6923ce78a9b13d41 (12-17), graded on v18 by its kai-rg1220 regrade (12-21).
+    ('closing-diligence', 'A'): dict(model='Gemini 4 Neon', lab='google', modelId='gemini/gemini-4-neon'),
+    # B: effmedium-codex-cli-0177-599e038edc27189e (12-21), a task copy identical to v18.
+    ('closing-diligence', 'B'): dict(model='GPT-6.3 Astra', lab='openai', modelId='gpt-6.3-astra'),
+}
+MODEL_KEYS = ('model', 'lab', 'modelId')
 SCORE_KEY = re.compile(r'score|rows_met|pass_?rate|pass@|percent|accuracy|reward', re.I)
 
 # Real organisations that tie the data to the real company get invented stand-ins, on the page only: the task,
@@ -25,14 +37,14 @@ SCORE_KEY = re.compile(r'score|rows_met|pass_?rate|pass@|percent|accuracy|reward
 # Bit-part tools (Carta, Stripe, DocuSign, Twilio, ...) stay. Numbers never change, except '1984', which is a fund's name.
 # Upper90, Sivo, Kickstart and Harlem were renamed by hand in data/task-raw (Tallwater, Corvane, Lanternfield, Fernhollow).
 RENAME = [
-    (r'Y Combinator ES20', 'Kestrel Works Batch'), (r'YCC20', 'Kestrel Continuity'),
+    (r'Y Combinator ES20', 'Kestrel Works Batch'), (r'YCC20', 'Kestrel Continuity'), (r'ES20', 'Kestrel Works Batch'),
     (r'Y ?Combinator', 'Kestrel Works'), (r'YC', 'Kestrel'),
     (r'1984 Ventures', 'Driftmoor Ventures'), (r'1984(?=\.|\'s| deposit| wires)', 'Driftmoor'),
     (r'SB Opportunity', 'Brightledge Opportunity'), (r'Pioneer Opportunity', 'Saltmarsh Opportunity'),
     (r'J Ventures', 'Hollis Ventures'), (r'JCapital', 'HollisCap'),
     (r'Company Venture Capital', 'Bramblewood Venture Capital'),
     (r'Mercury', 'Tidepool'), (r'Celtic', 'Granite Peak'), (r'Solid', 'Ferrum'), (r'Architect', 'Quarrystone'),
-    (r'Increase(?! (?!accounts?\b)[a-z])', 'Quayline'), (r'CSC', 'Calder'),
+    (r'Increase(?! (?:the|a|an|to|by|in|of|our|your|their|its|it|this|that|limits?)\b)', 'Quayline'), (r'CSC', 'Calder'),
     (r'pilot\.com', 'ledgerwick.com'), (r'Pilot', 'Ledgerwick'),
     (r'an Embroker', 'a Harrowgate'), (r'An Embroker', 'A Harrowgate'), (r'Embroker', 'Harrowgate'), (r'Philadelphia', 'Delmore'), (r'Clear Blue', 'Larkmoor'),
     (r'Cooley', 'Hartwell Bryce'), (r'Foley Hoag', 'Penwick Hale'), (r'FHBOSTON', 'PHBOSTON'),
@@ -42,7 +54,7 @@ RENAME = [
 ]
 # Case-sensitive where the name is also an ordinary word (Solid, Pioneer, Architect, Increase: the bank, not a
 # verb before a lowercase word) or an abbreviation (YC, CSC).
-INCREASE = r'Increase(?! (?!accounts?\b)[a-z])'
+INCREASE = r'Increase(?! (?:the|a|an|to|by|in|of|our|your|their|its|it|this|that|limits?)\b)'
 CASED = {'Solid', 'Pioneer Opportunity', 'Architect', 'YC', 'YCC20', 'FHBOSTON', 'Company Venture Capital',
          INCREASE, 'CSC', 'an Embroker', 'An Embroker'}
 RENAME = [(re.compile(rf'(?<![A-Za-z0-9]){p}(?![a-z])', 0 if p in CASED else re.I), new, p not in CASED) for p, new in RENAME]
@@ -149,7 +161,9 @@ TASKS = [
       dict(id='c1', milestone='M1', app='Docs', kind='doc', where='Corey’s Drive', from_='Lender (term sheet)', ts='2022-05-24',
            title='Term sheet (final): expenses and initial deposit', find='within three (3) business days of execution', clip=(-700, 450)),
       dict(id='c2', milestone='M1', app='Gmail', kind='email', where='Corey’s inbox', from_='Tracy E. Hutchinson', ts='2022-05-25 16:33',
-           title='RE: Tallwater term sheet', find='Once we have executed the t/s', clip=(-140, 200)),
+           title='RE: Tallwater term sheet', find='Once we have executed the t/s', clip=(-140, 200),
+           # Neither shipped run opened this email in full, so its text is the email itself (as an earlier run read it).
+           text='Fantastic, that change is fine.\n\n\n\nMichael J. Dixon,\n\n\n\nCan you circulate for signature in Docusign?\n\n\n\nCorey I. Combs,\n\n\n\nOnce we have executed the t/s could you send the $10K diligence deposit to\nthe account attached? Happy to verbally confirm wire instructions if you\nwould like. Let me work on an agenda / diligence l…'),
       dict(id='c3', milestone='M1', app='Gmail', kind='email', where='Corey’s sent mail', from_='Corey I. Combs', ts='2022-05-25 16:27',
            title='sig pages', find='michael countersigns for tallwater'),
       dict(id='c4', milestone='M1', app='Calendar', kind='event', where='Corey’s calendar', from_='Corey I. Combs (his notes)', ts='2022-05-25 16:05',
@@ -159,7 +173,9 @@ TASKS = [
            title='Text w/ Tracy: expenses', find='tracy texted after the call',
            text='tracy texted after the call. she asked me to confirm bg checks and the field exam pass through at cost on top of the 25k so she can tell her team. told her fine.'),
       dict(id='c6', milestone='M1', app='Gmail', kind='email', where='Corey’s sent mail', from_='Corey I. Combs', ts='2022-05-25 16:32',
-           title='expenses', find='the field exam i want kept inside the 25'),
+           title='expenses', find='the field exam i want kept inside the 25',
+           # The shipped runs read it only as a preview; its text is the email itself (as an earlier run read it).
+           text="following up on our call. background checks passing through at cost is fine by me. the field exam i want kept inside the 25 like the t/s says, we can't eat another vendor bill on top. can you confirm both and we'll sign tomorrow"),
       dict(id='c7', milestone='M1', app='Gmail', kind='email', where='Corey’s sent mail', from_='Corey I. Combs', ts='2022-05-24 19:26',
            title='collateral reporting', find='stripe dashboard balance export'),
       dict(id='c9', milestone='M1', app='Docs', kind='doc', where='Corey’s Drive', from_='Corey I. Combs', ts='2022-05-25',
@@ -167,11 +183,15 @@ TASKS = [
       dict(id='c10', milestone='M6', app='Docs', kind='doc', where='Corey’s Drive', from_='Lender (term sheet)', ts='2022-05-24',
            title='Term sheet (final): the cash covenant', find='shall maintain unrestricted cash on the balance sheet', clip=(-160, 260)),
       dict(id='c11', milestone='M7', app='Gmail', kind='email', where='Corey’s inbox', from_='Taylor G. Bennett (a customer)', ts='2022-05-24 00:36',
-           title='Re: Past-due balance', find='Please hold off till this Friday', via='gmail_read_message', clip=(-60, 420)),
+           title='Re: Past-due balance', find='Please hold off till this Friday', clip=(-60, 420),
+           # The shipped runs read it only as a thread preview; its text is the email itself (as an earlier run read it).
+           text="…2022, 8:36 PM EDT taylor.bennett@hotmail.com wrote:\n\n\n\nPlease hold off till this Friday. I am waiting on large checks. Maybe even sooner, if so I will contact you. \n\n\nThanks. \n\nDakota I. Peterson\n\n\n\nSent from my iPhone\n\n\n> On May 23, 2022, at 5:28 PM, Quillfern Systems Member Success <team@ortegasons.com> wrote:\n\n\n\n\n> Hi Dakota I. Peterson,\n\n\n\n> I tried calling you earlier today but haven't heard back from you. I wanted to let you know that we'll maki…"),
       dict(id='c12', milestone='M8', app='Slack', kind='message', where='Corey’s task bot DM', from_='Tasks bot', ts='2022-05-13 01:02',
            title='Update cashback rewards', find='this drops to 1.5% cashback'),
       dict(id='c13', milestone='M9', app='Gmail', kind='email', where='Corey’s sent mail', from_='Corey I. Combs', ts='2022-05-25 14:47',
-           title='insurance for close', find='re the COI condition'),
+           title='insurance for close', find='re the COI condition',
+           # The shipped runs read it only as a preview; its text is the email itself (as an earlier run read it).
+           text="re the COI condition. harrowgate can add you in a few days so D&O/E&O certs by close. philly won't add anyone to the office BOP till the 8/1 renewal. ok if we covenant the BOP endorsement post-close? assuming yes unless you say otherwise"),
     ],
   ),
 ]
@@ -307,7 +327,8 @@ def build_context(spec, calls, task_dir):
             text = original_doc_text(task_dir)
         if text is None:
             for call in calls:
-                if not app_of(call['fn']) or c.get('via', call['fn']) != call['fn']:
+                via = c.get('via', call['fn'])
+                if not app_of(call['fn']) or call['fn'] not in (via if isinstance(via, tuple) else (via,)):
                     continue  # shell and tool-search output is the agent's own scratch work, not a record
                 p = raw_hit(call['result'], c['find'])
                 if p >= 0:
@@ -835,7 +856,26 @@ def build(raw_dir):
         tasks.append(task)
     return dict(asOf=datetime.now().strftime('%Y-%m-%d'), tasks=tasks)
 
-def check(data, text):
+def add_models(data):
+    # After rename(), so the stand-in map never touches a model name.
+    for t in data['tasks']:
+        for r in t['runs']:
+            r.update(RUN_MODELS[(t['id'], r['label'])])
+    return data
+
+def without_models(data):
+    return dict(data, tasks=[dict(t, runs=[{k: v for k, v in r.items() if k not in MODEL_KEYS} for r in t['runs']])
+                             for t in data['tasks']])
+
+def check(data):
+    # Model names may appear only in each run's MODEL_KEYS, and only as RUN_MODELS sets them.
+    allowed = {tuple(m[k] for k in MODEL_KEYS) for m in RUN_MODELS.values()}
+    for t in data['tasks']:
+        for r in t['runs']:
+            if tuple(r.get(k) for k in MODEL_KEYS) not in allowed:
+                sys.exit(f'refusing to write: {t["id"]} run {r["label"]} model fields not from RUN_MODELS')
+    data = without_models(data)
+    text = json.dumps(data, ensure_ascii=False, indent=1)
     # Real names are looked for in the decoded strings: in the JSON text an escaped newline glues 'n' to the next word.
     plain = '\n'.join(strings(data))
     for rx, src in ((BANNED, text), (REAL_ORGS, plain), (REAL_CASED, plain)):
@@ -860,12 +900,12 @@ def check(data, text):
 def main():
     if len(sys.argv) > 2:
         sys.exit(__doc__)
-    data = rename(build(sys.argv[1] if len(sys.argv) == 2 else RAW))
+    data = add_models(rename(build(sys.argv[1] if len(sys.argv) == 2 else RAW)))
     body = json.dumps(data, ensure_ascii=False, indent=1)
     js = ('/* Generated by tools/build-task-runs.py from data/task-raw (trimmed hub exports). Do not edit by hand.\n'
           '   Raw contract: data/task-raw/README.md. question, tags, request and whereHidden are draft copy. */\n'
           f'window.PY9_TASKRUNS = {body};\n')
-    check(data, js)
+    check(data)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     open(OUT, 'w').write(js)
     print(f'wrote {os.path.relpath(OUT, ROOT)}: {len(js.encode()) / 1024:.1f} KB')

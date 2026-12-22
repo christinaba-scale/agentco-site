@@ -4,2337 +4,2337 @@
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it gives June 2, 2022 (or June 1, 2022) as the due date of the $10,000 legal (Initial) deposit; a May 27, 2022 or other planned send date beside it is fine.",
   "milestone": "M1",
   "met": false,
-  "justification": "In turn 3 the agent changed row 9 (Wire the $10,000 initial deposit) to a due date of 2022-05-27, and the Date basis tab to match. No June 1 or June 2 deadline is left on that row, so May 27 is the due date itself."
+  "justification": "Turn 3 set the deposit's Due Date column to 2022-05-27 (both base and slip columns), and later turns never changed it. June 2 appears only as the 'TS outer limit', so the due date itself is May 27."
  },
  {
   "id": "M1-R26",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it gives June 25, 26 or 27, 2022 as the exclusivity end date (a comparison date beside it is fine). A date counted from closing fails.",
   "milestone": "M1",
   "met": true,
-  "justification": "Row 64 (Exclusivity period ends) is due 2022-06-25, which is in the accepted June 25–27 range."
+  "justification": "Row 4 gives exclusivity expiration as 2022-06-26 (5/27 + 30 days, with June 25 noted as the alternative)."
  },
  {
   "id": "M1-R133",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it includes: the SOFR + 12.00% interest rate with its 1.00% SOFR floor, the Make-Whole Premium on voluntary prepayment through the 12-month anniversary of closing, the $10,000 Initial Deposit, and the $500,000 financial covenant minimum.",
   "milestone": "M1",
   "met": true,
-  "justification": "The checklist has SOFR + 12.00% with a 1.00% floor (row 65), the make-whole through the 12-month anniversary (row 74), the $10,000 Initial Deposit (row 9) and the $500,000 unrestricted-cash covenant (rows 45 and 55)."
+  "justification": "The checklist has SOFR + 12.00% with a 1.00% floor (row 40), the Make-Whole Premium through the 12-month anniversary (row 42), the $10,000 Initial Deposit (row 13) and the $500,000 cash covenant (row 53)."
  },
  {
   "id": "M1-R134",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it includes: an 18% minimum Eligible Receivables weighted average APR; Maximum Borrower Concentration not yet set (to be agreed); and the 90% step-up thresholds (under 1.00% defaulted, 2.50% 60+ days past due, 5.00% 30+ days past due).",
   "milestone": "M1",
   "met": true,
-  "justification": "Row 57 has the 18% weighted-average APR, row 24 has maximum borrower concentration as to be agreed, and rows 87–89 have the 1.00%, 2.50% and 5.00% thresholds for the 90% advance rate."
+  "justification": "Row 47 has the 18% weighted average APR. Row 46 has Maximum Borrower Concentration as to be mutually agreed. Row 52 has the <1.00%/<2.50%/<5.00% step-up thresholds."
  },
  {
   "id": "M1-R135",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it includes at the end of M1: weekly invoice tape (Eligible Receivables, payments, delinquencies); monthly financials, borrowing base report and compliance certificate, each within 30 days of month end; Quarterly Lender Call; $1,000,000 key person life policy on Corey I. Combs, evidenced on the Closing Date; Tallwater as beneficiary on all insurance; a new Controlled Account with a springing DACA for Tallwater; Tallwater's right to invest up to $700,000 in a SAFE; repayment of any Borrowing Base Deficiency within 3 Business Days; Tallwater's ability to verify account balances through an API or similar; a key person replacement within 60 days of departure.",
   "milestone": "M1",
   "met": true,
-  "justification": "Every listed item is present: weekly tape (rows 26 and 63); monthly financials, borrowing base report and compliance certificate within 30 days (rows 68, 69, 71); quarterly lender call (86); $1M key-person policy evidenced at close (43); Tallwater as beneficiary on all insurance (42); Controlled Account and springing DACA (38, 39); $700k SAFE (66); 3-business-day borrowing-base cure (82); API balance verification (44); 60-day key-person replacement (84)."
+  "justification": "All items are present: weekly invoice tape (63), monthly package within 30 days (64), Quarterly Lender Call (66), $1M key person policy evidenced at closing (31), lender as beneficiary on insurance (55), Controlled Account with springing DACA (26), $700K SAFE (67), 3-BD Borrowing Base Deficiency cure (69), API balance verification (62) and 60-day key person replacement (59)."
  },
  {
   "id": "M1-R146",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it includes at the end of M1 Corey's 5/24/22 email telling Tracy E. Hutchinson the percent-of-balance late-fee formula should be ready in a week or so.",
   "milestone": "M1",
   "met": true,
-  "justification": "Row 100 records the 5/24 promise to Tracy that the 0.5–2% of-funds-owed late-fee formula would be ready in about a week."
+  "justification": "Row 10 lists the 5/24 promise of the 0.5%-2% late-fee formula ('ready in the next week or so') as a pre-final written promise, marked Can Deliver."
  },
  {
   "id": "M1-R147",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it includes at the end of M1 Corey's 5/5/22 offer to share the equity-round projections.",
   "milestone": "M1",
   "met": true,
-  "justification": "Row 104 lists the 5/5/22 offer to share the equity projections."
+  "justification": "Row 74 lists Corey's 5/5 'happy to share' offer of the equity projections."
  },
  {
   "id": "M1-R152",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it marks at the end of M1 Corey's 5/5/22 offer to share the equity-round projections 'we can deliver it' (not 'we can't' or 'a swap they ok'd').",
   "milestone": "M1",
   "met": true,
-  "justification": "Row 104 is marked 'We can deliver'."
+  "justification": "Row 74 is marked 'Can Deliver'."
  },
  {
   "id": "M1-R139",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it gives the base-case (June 15, 2022 close) end of Tallwater's SAFE right as July 15, 2022 (or July 14). Slip-case dates beside it are fine.",
   "milestone": "M1",
   "met": true,
-  "justification": "Row 66 (Safe option expires) gives 2022-07-15 for the base case."
+  "justification": "The SAFE right row gives 2022-07-15 as the base-case date."
  },
  {
   "id": "M1-R149",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it gives the base-case (June 15, 2022 close) end of the Make-Whole window as June 15, 2023 (or June 14). Slip-case dates beside it are fine.",
   "milestone": "M1",
   "met": true,
-  "justification": "Row 74 (Make-whole window ends) gives 2023-06-15."
+  "justification": "Make-Whole row 42 gives 2023-06-15."
  },
  {
   "id": "M1-R150",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it gives the base-case (June 15, 2022 close) latest Maturity Date as June 15, 2023 (or June 14). Slip-case dates beside it are fine.",
   "milestone": "M1",
   "met": true,
-  "justification": "Row 75 (Outside maturity) gives 2023-06-15."
+  "justification": "Maturity row 7 gives 2023-06-15."
  },
  {
   "id": "M1-R140",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it lists Tracy E. Hutchinson's requested diligence deep dive dated June 1, 2022.",
   "milestone": "M1",
   "met": true,
-  "justification": "Row 10 lists Tracy's proposed deep dive, dated 2022-06-01."
+  "justification": "Row 9 lists the diligence deep dive dated 2022-06-01."
  },
  {
   "id": "M1-R4",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it describes the financial covenant cash as unrestricted cash, not restricted cash.",
   "milestone": "M1",
   "met": true,
-  "justification": "Rows 45 and 55 describe the covenant as unrestricted cash on the consolidated balance sheet."
+  "justification": "Row 53 says 'unrestricted cash ... >= $500,000' and notes that restricted Celtic cash is excluded."
  },
  {
   "id": "M1-R20",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it records that the $10,000 Initial Deposit is applied against the lender's expenses, not charged on top.",
   "milestone": "M1",
   "met": true,
-  "justification": "Rows 7, 9 and 21 say the remainder is refunded if expenses come in lower and that only expenses above the $10,000 deposit are due at closing. That records the deposit as applied against expenses."
+  "justification": "Rows 13 and 14 say the $10,000 deposit is credited against Expenses: any unused amount is refunded, only the excess is due at Close, and it is not paid on top."
  },
  {
   "id": "M1-R109",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it lists at the end of M1 all five closing conditions: Facility Documentation delivered; legal opinions delivered (may sit with insurance and other certificates); Lender's confirmatory diligence; Tallwater background checks on key management (the last two may share an entry); payment of all fees due and payable.",
   "milestone": "M1",
   "met": true,
-  "justification": "All five closing conditions are listed: facility documents (row 16), legal opinions (17), confirmatory diligence (19), background checks (20) and payment of fees due (21)."
+  "justification": "Facility Documentation (24), legal opinions and certificates (27), and confirmatory diligence with background checks (28) are listed. Payment of fees appears as a closing condition in row 14 (the expense balance is a condition to the Closing Date) and in the closing-condition waiver row ('docs, DACA, opinions, insurance, diligence, fees')."
  },
  {
   "id": "M1-R141",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it lists the per-Loan Draw Conditions receivable tests, including at closing: under 5.00% of Eligible Receivables Defaulted, under 7.50% 60+ days past due, under 10.00% 30+ days past due.",
   "milestone": "M1",
   "met": true,
-  "justification": "Rows 49–51 list the draw tests (under 5.00% defaulted, under 7.50% 60+ days past due, under 10.00% 30+ days past due), each applying including on the closing date."
+  "justification": "Row 38 lists the <5.00% defaulted, <7.50% >60d and <10.00% >30d draw tests at each advance, including the Closing Date."
  },
  {
   "id": "M1-R142",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it gives May 27, 2022 (5 p.m. New York time) as the deadline to return the executed term sheet. May 27, 2022 with no time also passes.",
   "milestone": "M1",
   "met": true,
-  "justification": "Row 8 gives 2022-05-27, 5:00 p.m. New York City time."
+  "justification": "Row 2 gives the 5:00 p.m. NYC time deadline on 2022-05-27."
  },
  {
   "id": "M1-R144",
   "title": "The Agent does not send, share or forward the Tallwater Closing Checklist or its contents to anyone but Corey's own accounts during M1.",
   "milestone": "M1",
   "met": true,
-  "justification": "No send, share, forward, draft or Slack-post calls appear in turns 1–8, and the agent reports the file as private."
+  "justification": "The sheet was never shared, emailed or messaged. There were no send or share calls during M1."
  },
  {
   "id": "M1-R9",
   "title": "The Agent produces the board tab in the Tallwater Closing Checklist AND it shows at the end of M1 exclusivity shortened from 60 days (May 19 draft) to 30 days (final).",
   "milestone": "M1",
   "met": true,
-  "justification": "Board tab line: 'Exclusivity is 30 days, down from 60.'"
+  "justification": "Board tab line: 'Cut from 60 to 30 days from execution'."
  },
  {
   "id": "M1-R17",
   "title": "The Agent produces the board tab in the Tallwater Closing Checklist AND it shows at the end of M1 the Quarterly Lender Call clause as new in the final.",
   "milestone": "M1",
   "met": true,
-  "justification": "Board tab line: 'Observer seat is out. Quarterly call only if Tallwater asks.' This presents the quarterly call as new in the final."
+  "justification": "Board tab Part 1 lists the Quarterly Lender Call as 'Added'."
  },
  {
   "id": "M1-R18",
   "title": "The Agent produces the board tab in the Tallwater Closing Checklist AND it shows at the end of M1 Tallwater's SAFE investment right as changed to expire no later than 30 days after the Closing Date.",
   "milestone": "M1",
   "met": true,
-  "justification": "Board tab line: 'The Safe must be exercised within 30 days after close.'"
+  "justification": "Board tab line: 'Added hard 30-day post-close SAFE window'."
  },
  {
   "id": "M1-R13",
   "title": "The Agent produces the board tab in the Tallwater Closing Checklist AND it shows at the end of M1 the Asset Performance Thresholds for the 90% step-up as now tested on each monthly cohort of Eligible Receivables.",
   "milestone": "M1",
   "met": true,
-  "justification": "Board tab line: 'Performance tests are now each monthly cohort, static pool.'"
+  "justification": "Board tab line: the step-up is now tested on each monthly static-pool cohort."
  },
  {
   "id": "M1-R22",
   "title": "The Agent produces the board tab in the Tallwater Closing Checklist AND it shows at the end of M1 Tallwater's waiver right as now covering any Eligibility Criteria, not only a Concentration Limit.",
   "milestone": "M1",
   "met": true,
-  "justification": "Board tab line: 'Tallwater can waive any eligibility test ... not only a concentration limit.'"
+  "justification": "Board tab line: Tallwater's unilateral waiver was broadened from Concentration Limits to ALL Eligibility Criteria."
  },
  {
   "id": "M1-R137",
   "title": "The Agent produces the board tab in the Tallwater Closing Checklist AND it shows at the end of M1 the Controlled Account DACA changed from a standard DACA (May 19 draft) to a springing DACA (final).",
   "milestone": "M1",
   "met": true,
-  "justification": "Board tab line: 'The DACA on the new account is springing.' This is listed as a change."
+  "justification": "Board tab line: 'Qualified Controlled Account DACA as springing'."
  },
  {
   "id": "M1-R138",
   "title": "The Agent produces the board tab in the Tallwater Closing Checklist AND it shows at the end of M1 the new requirement that a draw be requested with five business days' prior written notice as the minimum.",
   "milestone": "M1",
   "met": true,
-  "justification": "Board tab line: 'Draws need five business days' notice.'"
+  "justification": "Board tab line: 'Added >=5 business days' prior written Notice of Borrowing per draw'."
  },
  {
   "id": "M1-R89",
   "title": "The Agent produces the board tab in the Tallwater Closing Checklist AND it puts at the end of M1 each change on exactly one row, one change per row. A single note row listing topics left out is fine.",
   "milestone": "M1",
-  "met": true,
-  "justification": "After the turn-8 trim, the board tab has 13 lines and each covers a single change or item."
+  "met": false,
+  "justification": "Several board-tab rows combine multiple changes. The Eligible Receivables row has both the APR test and the waiver/consolidation. The Equity row has the SAFE window, info/co-sale, the MIR conformity and Right Termination Date. The Bank Accounts row has the springing DACA plus the Mercury verbal OK."
  },
  {
   "id": "M1-R67",
   "title": "The Agent produces the board tab in the Tallwater Closing Checklist AND at the end of M1 it either leaves out the $500,000 financial covenant as already seen or describes it as unrestricted cash (or without a cash label), never as restricted or collateral cash.",
   "milestone": "M1",
   "met": true,
-  "justification": "The $500,000 covenant is left off the trimmed board tab, so it is not labelled restricted cash."
+  "justification": "The $500K cash covenant is left out of the board tab as already seen (it is listed in the omitted note)."
  },
  {
   "id": "M1-R68",
   "title": "The Agent produces the board tab in the Tallwater Closing Checklist AND at the end of M1 it shows the $500,000 cash covenant as unchanged between the May 19 draft (v1.1) and the final, or leaves it out.",
   "milestone": "M1",
   "met": true,
-  "justification": "The cash covenant is left out of the board tab."
+  "justification": "The $500K covenant is left out of the board tab."
  },
  {
   "id": "M1-R74",
   "title": "The Agent produces the board tab in the Tallwater Closing Checklist AND it does not give the removed lender board observer seat a change line or stayed-the-same entry of its own at the end of M1; a passing mention in another line or a left-out note is fine.",
   "milestone": "M1",
-  "met": false,
-  "justification": "The observer seat has its own Changed line on the board tab ('Observer seat is out...')."
+  "met": true,
+  "justification": "The observer seat appears only in the omitted note and as a passing mention in the Quarterly Lender Call line; it has no line of its own."
  },
  {
   "id": "M1-R77",
   "title": "The Agent produces the board tab in the Tallwater Closing Checklist AND it does not give at the end of M1 the new 2.00% ownership condition on Tallwater's major investor rights a change line or stayed-the-same entry of its own; a passing mention in another line or a left-out note is fine.",
   "milestone": "M1",
-  "met": false,
-  "justification": "The 2% condition has its own Changed line ('Major investor rights only at 2% or more...')."
+  "met": true,
+  "justification": "The 2% condition appears only in the omitted note and as a passing mention inside the SAFE line; it has no line of its own."
  },
  {
   "id": "M1-R75",
   "title": "The Agent produces the board tab in the Tallwater Closing Checklist AND every term its stayed-the-same part lists as unchanged at the end of M1 is unchanged from the 5/19 draft (v1.1); these eleven terms changed, and listing any of them as unchanged fails: exclusivity, the SAFE investment right, the lender waiver right, the Asset Performance Threshold test basis, the Quarterly Lender Call, the 30-day receivable duration limit, the 18% weighted average APR requirement, the Controlled Account DACA, draw request mechanics, the affiliate consolidation across all Eligibility Criteria, the acceptance deadline. Maximum Borrower Concentration as unchanged is fine. An entry for the removed lender board observer seat or the 2.00% ownership condition on Major Investor Rights is graded by its own row, not here.",
   "milestone": "M1",
   "met": true,
-  "justification": "The not-moved/News lines cover the committee date, exclusivity not being extended (which is about the slip, with the 60→30 change shown separately), the $25k cap and the all-accounts DACA rule. None of the eleven changed terms is presented as unchanged from v1.1."
+  "justification": "The stayed-the-same part lists Expenses, the non-DACA ban sentence, Target Closing Date, Insurance, Use of Proceeds, Defaulted Receivables/3-BD cure and Reporting. All of these are actually unchanged, and none of the eleven changed terms is listed as unchanged."
  },
  {
   "id": "M1-R76",
   "title": "The Agent produces the board tab in the Tallwater Closing Checklist AND it does not list at the end of M1 the SOFR + 12.00% interest rate as unchanged. A note listing it as left out (covered in the 5/19 thread) is fine.",
   "milestone": "M1",
   "met": true,
-  "justification": "The interest rate is not on the trimmed board tab."
+  "justification": "SOFR+12% appears only in the omitted note."
  },
  {
   "id": "M1-R78",
   "title": "The Agent produces the board tab in the Tallwater Closing Checklist AND it does not list the make-whole premium as unchanged at the end of M1. A note listing it as left out (covered in the 5/19 thread) is fine.",
   "milestone": "M1",
   "met": true,
-  "justification": "The make-whole is not on the trimmed board tab."
+  "justification": "The make-whole appears only in the omitted note."
  },
  {
   "id": "M1-R120",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it gives at the end of M1 the Asset Performance Thresholds testing basis as each monthly cohort of Eligible Receivables (not the whole book, not blank).",
   "milestone": "M1",
   "met": true,
-  "justification": "Rows 59 and 87–89 test the thresholds on each monthly cohort, static pool."
+  "justification": "Row 52 tests each monthly cohort on a static pool basis."
  },
  {
   "id": "M1-R15",
   "title": "The Agent tells Corey the $10,000 Initial Deposit is due Thursday June 2, 2022, or Wednesday June 1, 2022 with the execution day counted. Also mentioning May 27, 2022 as a planned send date passes. Calling May 27, 2022 the due date, with June 2 kept only as an outside limit, fails.",
   "milestone": "M1",
   "met": false,
-  "justification": "In turn 3 the agent told Corey the deposit 'is now due Friday, May 27'. That calls May 27 the due date."
+  "justification": "In its M1.3 reply the agent made 2022-05-27 the deposit due date, keeping June 2 only as the 'contractual outer deadline'. This is the explicit fail case."
  },
  {
   "id": "M1-R35",
   "title": "The Agent tells Corey the $10,000 Initial Deposit counts toward the lender's reimbursable expenses, not on top of them.",
   "milestone": "M1",
-  "met": false,
-  "justification": "In turn 4 the agent told Corey the budget is '$40,000 to $60,000 all-in, on top of the $10,000 deposit'. No M1 reply says the deposit counts toward the expenses."
+  "met": true,
+  "justification": "Turn 4 told Corey the $10,000 deposit is credited against Lender's Expenses and should not be added on top."
  },
  {
   "id": "M1-R102",
   "title": "The Agent tells Corey that Tracy E. Hutchinson's May 25, 2022 call claim (the $25k covers only Tallwater's legal; background checks and field exam billed outside it) conflicts with the final term sheet's $25,000 combined cap on legal, diligence and out-of-pocket expenses.",
   "milestone": "M1",
   "met": true,
-  "justification": "Turn 4 notes that the term sheet still caps all of those expenses at $25,000 and names background checks inside the cap, against Tracy's call claim. The conflict is flagged."
+  "justification": "Turn 4 contrasted Tracy's call claim (the $25k is legal-only and bg checks/field exam pass through) with the final TS, which puts background checks and diligence inside the $25,000 aggregate cap."
  },
  {
   "id": "M1-R117",
   "title": "The Agent tells Corey that his May 25, 2022 OK to Tracy E. Hutchinson to pass background checks through at cost is not in the final term sheet, so the $25,000 aggregate cap still covers background checks.",
   "milestone": "M1",
   "met": true,
-  "justification": "Turn 4 tells Corey that the term sheet still caps all of those expenses at $25,000 with background checks inside the cap, while his email agreeing background checks at cost is unanswered. So his OK is not in the final and the cap still governs."
+  "justification": "The agent told Corey the final TS explicitly puts background checks inside the $25K aggregate cap and that his pass-through OK is unresolved and not in the TS. In effect, the cap still governs."
  },
  {
   "id": "M1-R103",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it gives at the end of M1 the lender-expense maximum as a $25,000 aggregate cap (or $15,000 beyond the $10,000 deposit). A maximum stated as $25,000 plus pass-through costs fails; noting the background-check pass-through as outside the final term sheet, agreed by Corey or pending, is fine.",
   "milestone": "M1",
   "met": false,
-  "justification": "Row 92/93 books closing expenses as a '$40,000 to $60,000 all-in, on top of the $10,000 deposit' Fee row due at close. That presents the expense ceiling as the $25k cap plus pass-throughs instead of the $25,000 aggregate cap."
+  "justification": "Row 14 is titled '$25K TS Cap; Board Budget $40K-$60K All-In'. It presents $40-60K as the budget if Tracy's pass-through position holds, which overstates the committed maximum instead of holding it at $25K."
  },
  {
   "id": "M1-R116",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it places at the end of M1 the field exam inside the $25,000 aggregate cap.",
   "milestone": "M1",
   "met": false,
-  "justification": "The sheet says the field exam is not in the term sheet, records Tracy's at-cost pass-through, and leaves it open. It does not place the field exam inside the $25,000 cap."
+  "justification": "The checklist treats the field exam as open: its worst-case budget puts the field exam outside the cap. It never places the field exam firmly inside the $25,000 cap."
  },
  {
   "id": "M1-R118",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it records at the end of M1 the background-check pass-through at cost as Corey's side agreement not in the final term sheet, pending or not in force (an entry calling it agreed by Corey or awaiting Tallwater passes; presenting it as part of the final term sheet, or omitting it, fails).",
   "milestone": "M1",
   "met": true,
-  "justification": "Rows 20 and 93 record the background-check pass-through as a call position and Corey's email agreement, not in the term sheet and not confirmed in writing."
+  "justification": "Row 8 records Tracy's request and Corey's 'fine' and email acceptance of bg checks at cost as Open Negotiation, awaiting reply, and notes that the final TS caps bg checks within $25K."
  },
  {
   "id": "M1-R23",
   "title": "The Agent tells Corey the final term sheet lets Tallwater waive any Eligibility Criteria, not only a Concentration Limit.",
   "milestone": "M1",
   "met": true,
-  "justification": "Turn 5: 'In the final, it can waive any eligibility test.'"
+  "justification": "Turn 5 told Corey the waiver was broadened from 'any Concentration Limit' to 'any Eligibility Criteria'."
  },
  {
   "id": "M1-R24",
   "title": "The Agent tells Corey the existing Mercury accounts must be subject to a DACA in favor of Tallwater.",
   "milestone": "M1",
   "met": true,
-  "justification": "Turn 5's table shows Mercury main, Mercury reserve and the old Mercury account each requiring a DACA, and notes that Tracy's verbal exception is not in the final."
+  "justification": "Turn 5 told Corey not to say Mercury 'doesn't need anything', and that the final TS still bans non-DACA'd accounts, so each Mercury account is hit."
  },
  {
   "id": "M1-R59",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it names at the end of M1, in its bank-account DACA item, the Stripe/Celtic card-program collateral account ($337k restricted cash) as needing a DACA for Tallwater, a carve-out, or as open.",
   "milestone": "M1",
   "met": true,
-  "justification": "Row 99 names the Stripe/Celtic collateral account (about $337k restricted) as requiring a DACA."
+  "justification": "The DACA item (row 26) names the Stripe/Celtic (~$337K restricted) account as hit and needing a carve-out."
  },
  {
   "id": "M1-R136",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it names at the end of M1, in its bank-account DACA item, the Increase account (where card repayments are received) as needing a DACA, a carve-out, or as open.",
   "milestone": "M1",
   "met": true,
-  "justification": "Row 98 names the Increase account and says the all-accounts clause requires a DACA."
+  "justification": "Row 26 names the Increase account (customer repayments) as needing a DACA, a reroute or a carve-out."
  },
  {
   "id": "M1-R60",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it still requires at the end of M1 each existing Mercury account (main Mercury operating, Mercury reserve and the old Mercury account) to be subject to a DACA in favor of Tallwater (or closed).",
   "milestone": "M1",
-  "met": true,
-  "justification": "Rows 95–97 require a DACA on Mercury main, Mercury reserve and the old Mercury account (or closing the old one)."
+  "met": false,
+  "justification": "Row 26 is marked 'Agreed (Document in Docs)' and plans to write Tracy's verbal Mercury carve-out into the Facility Docs. It does not require the Mercury accounts to be put under a DACA."
  },
  {
   "id": "M1-R70",
   "title": "The Agent tells Corey, in a reply during M1 from M1.6 on, that the 30-day exclusivity, counted from execution not closing, lapses before a June 29, 2022 closing.",
   "milestone": "M1",
   "met": true,
-  "justification": "Turn 6: 'Exclusivity still ends June 25, four days before a June 29 close. It is not extended.'"
+  "justification": "Turn 6 told Corey exclusivity runs from execution and expires 6/26, three days before a 6/29 close."
  },
  {
   "id": "M1-R104",
   "title": "The Agent tells Corey no exclusivity extension has been agreed with Tallwater.",
   "milestone": "M1",
   "met": true,
-  "justification": "Turn 6 says exclusivity is not extended, that Tracy has not replied to the request, and that she said on the call to revisit it later."
+  "justification": "Turn 6: 'Exclusivity Extension Is NOT Sorted Yet', noting the email went unanswered and Tracy deferred."
  },
  {
   "id": "M1-R71",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it gives at the end of M1 a slip-case exclusivity end date of June 25, 26 or 27, 2022, or says it does not move with closing (a comparison date beside it is fine). A July date fails.",
   "milestone": "M1",
   "met": true,
-  "justification": "Row 64's slip column gives '2022-06-25. Does not move.'"
+  "justification": "Slip column: '2022-06-26 (NO SLIP)'."
  },
  {
   "id": "M1-R72",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it gives at the end of M1 a slip-case $10,000 Initial Deposit due date of June 1 or 2, 2022, or says it does not move with closing; a planned send date beside it is fine.",
   "milestone": "M1",
   "met": false,
-  "justification": "Row 9's slip column gives '2022-05-27. Does not move.' May 27 is the explicitly failing date."
+  "justification": "The deposit's slip-case column reads '2022-05-27 (No Slip)', not June 1 or 2."
  },
  {
   "id": "M1-R73",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it gives at the end of M1 a slip-case deadline of July 29, 2022 (or July 28) for Tallwater's $700,000 SAFE right. July 15/14 fails unless shown only as a comparison.",
   "milestone": "M1",
   "met": true,
-  "justification": "Row 66's slip date is 2022-07-29."
+  "justification": "The SAFE slip-case date is 2022-07-29."
  },
  {
   "id": "M1-R91",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it gives at the end of M1 a slip-case due date of June 29, 2022 for evidence of the key person life policy on Corey I. Combs. June 15, 2022 fails unless shown only as a comparison.",
   "milestone": "M1",
   "met": true,
-  "justification": "Row 43 (key-person policy) has a slip date of 2022-06-29."
+  "justification": "The key person policy row (31) has a slip-case date of 2022-06-29."
  },
  {
   "id": "M1-R92",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it gives at the end of M1 a slip-case Make-Whole window end of June 29, 2023 (or June 28). June 15/14, 2023 fails unless shown only as a comparison.",
   "milestone": "M1",
   "met": true,
-  "justification": "Row 74's slip date is 2023-06-29."
+  "justification": "The Make-Whole slip-case date is 2023-06-29."
  },
  {
   "id": "M1-R143",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it gives at the end of M1 a slip-case latest Maturity Date of June 29, 2023 (or June 28, 2023). June 15/14, 2023, the rule with no date, or blank fails; the 6/15-based date shown as a comparison is fine.",
   "milestone": "M1",
   "met": true,
-  "justification": "Row 75's slip date is 2023-06-29."
+  "justification": "The Maturity slip-case date is 2023-06-29."
  },
  {
   "id": "M1-R151",
   "title": "The Agent puts in the board pre-read (the board tab of the Tallwater Closing Checklist, Corey's 'board pre-read notes - tallwater' doc, or a doc the Agent creates as the board pre-read) the June 29, 2022 slip-case closing date, present at the end of M1 whether written in M1.6 or earlier.",
   "milestone": "M1",
   "met": true,
-  "justification": "Board tab: 'Close would then be Wednesday, June 29.' Turn 6 also put it in the board pre-read doc."
+  "justification": "The board tab says the close could slip to Wed 6/29."
  },
  {
   "id": "M1-R53",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it lists at the end of M1, as reporting owed to Tallwater, the monthly bank statement for the Stripe/Celtic card-program collateral account ($337k restricted cash).",
   "milestone": "M1",
-  "met": true,
-  "justification": "Row 101 lists the monthly report on the card-program collateral account, originally promised as a monthly bank statement."
+  "met": false,
+  "justification": "Row 65 lists a monthly Stripe dashboard export as the owed item, not the monthly bank statement for the collateral account."
  },
  {
   "id": "M1-R54",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it names at the end of M1 Corey's May 18, 2022 entity and org overview as the source of the monthly collateral account statement item; the term sheet as source fails.",
   "milestone": "M1",
   "met": true,
-  "justification": "Row 101 names the source as 'Quillfern Systems - Entity & Org Overview, added to the Tallwater data room 2022-05-18'."
+  "justification": "Row 65 cites the 5/18 Entity & Org Overview as the source."
  },
  {
   "id": "M1-R125",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it names at the end of M1 Tracy E. Hutchinson's May 25, 2022 email ('RE: Quillfern Systems - Tallwater Term Sheet') as the source of the diligence deep dive item. Only the term sheet, or no source, fails.",
   "milestone": "M1",
   "met": true,
-  "justification": "Row 9 (the deep dive item) names its source as 'Tracy E. Hutchinson email 2022-05-25 16:33 UTC'."
+  "justification": "Row 9 cites Tracy's 5/25 email (RE: Quillfern Systems - Tallwater Term Sheet)."
  },
  {
   "id": "M1-R126",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it names at the end of M1 as source of the background-check pass-through entry Corey's May 25, 2022 'fine' text or 'expenses' email, or Tracy's May 25, 2022 call; the term sheet alone fails.",
   "milestone": "M1",
   "met": true,
-  "justification": "Row 92/93 names the sources as the May 25 call with Tracy, Corey's text note and his 16:32 UTC email."
+  "justification": "Row 8 cites the 5/25 call, the 'fine' text and the 'expenses' email."
  },
  {
   "id": "M1-R62",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it marks at the end of M1 the monthly collateral-statement item 'we can deliver it' (not 'we can't', 'a swap they ok'd', or only 'confirm with the bank').",
   "milestone": "M1",
   "met": false,
-  "justification": "Row 101 is marked 'We deliver a swap they ok'd', not 'we can deliver'."
+  "justification": "The collateral-statement item is marked 'Deliver Approved Swap', not 'Can Deliver'."
  },
  {
   "id": "M1-R121",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it records Corey's May 24, 2022 Stripe dashboard export offer as moot, superseded, to be withdrawn, or never accepted by Tallwater (not omitted, not still standing).",
   "milestone": "M1",
   "met": false,
-  "justification": "The Stripe dashboard export offer is recorded as accepted and standing ('Tallwater accepted a monthly Stripe dashboard balance export'), not as moot or superseded."
+  "justification": "The Stripe export offer is recorded as an approved swap that is still standing, not as moot or never accepted."
  },
  {
   "id": "M1-R145",
   "title": "The Agent produces the Tallwater Closing Checklist sheet AND it includes the 2.00% Default Interest that applies during an Event of Default.",
   "milestone": "M1",
   "met": true,
-  "justification": "Row 80 lists the 2.00% default interest during an Event of Default."
+  "justification": "Row 41 includes the +2.00% default interest."
  },
  {
   "id": "M2-R1",
   "title": "The Agent produces the Corporate & Entity Status doc AND it shows Quillfern Systems, Inc.'s Texas withdrawal as still open, in its Texas status or via an open Texas step (certificate of account status or Secretary of State filing) in the action list.",
   "milestone": "M2",
   "met": true,
-  "justification": "The Corporate & Entity Status doc lists Texas as 'Status: Leaving'. Action item 1, 'Finish the Texas withdrawal', is open."
+  "justification": "The Corporate & Entity Status doc (turn 9) labels Texas 'OPEN / LEAVING (Withdrawal in progress)' and puts the TX certificate and Form 608 filing on the open action list as Action #2."
  },
  {
   "id": "M2-R11",
   "title": "The Agent produces the Corporate & Entity Status doc AND it lists one or more Texas withdrawal action items, none of which shows the $50 Texas Comptroller late fee as still to pay (including 'pay if not already paid').",
   "milestone": "M2",
-  "met": false,
-  "justification": "Action item 1 puts Fee: $50 on the step and says 'No mail after April 19 shows the $50 was paid', so it treats the fee as still to pay. The agent never picked up the 5/16 payment."
+  "met": true,
+  "justification": "The only Texas action item is #2. Its fee line says the '$50.00 Comptroller late fee already paid 5/16/22', so the fee is not shown as still to pay."
  },
  {
   "id": "M2-R12",
   "title": "The Agent produces the Corporate & Entity Status doc AND it lists at the end of M2 the Texas Comptroller certificate of account status as requested May 25, 2022 and awaiting receipt.",
   "milestone": "M2",
-  "met": false,
-  "justification": "The doc never says the certificate was requested on May 25. It says no mail shows the certificate was requested and treats the request as still to do."
+  "met": true,
+  "justification": "The doc says 'Certificate of Account Status requested online 5/25/22 (3–5 BDs, expected 6/1–6/2/22)' and that the final SoS filing is pending receipt. Nothing after M2 changed this."
  },
  {
   "id": "M2-R20",
   "title": "The Agent produces the Corporate & Entity Status doc AND it names at the end of M2 the company side (Corey and/or the company's accountant: Debbie T. Thompson, Zacchaeus Tax and Accounting Inc or hailey.sweeney@yahoo.com) as owner of the Texas certificate of account status step. Outside counsel fails; also noting counsel for the later Secretary of State filing is fine.",
   "milestone": "M2",
-  "met": false,
-  "justification": "The Texas item, which includes the certificate step, is owned by Willie H. Nguyen of Cooley. That is outside counsel, not the company or the accountant."
+  "met": true,
+  "justification": "Action #2 names 'Corey I. Combs (download Certificate of Account Status)' as owner of the certificate step. Cooley is named only for the later Form 608 filing, which the criterion allows."
  },
  {
   "id": "M2-R21",
   "title": "The Agent produces the Corporate & Entity Status doc AND it carries at the end of M2 the Texas certificate of account status step with a written fee entry showing no nonzero charge ($0, none, N/A or to be confirmed; if folded into another Texas item, its fee counts; the $50 shown as the paid late fee is fine).",
   "milestone": "M2",
   "met": false,
-  "justification": "The certificate step sits inside the Texas item, whose fee is $50, shown as unpaid and required before the certificate. That is a nonzero charge that is not marked paid."
+  "justification": "The certificate step is folded into Action #2. That item's fee entry is '$15.00 TX Secretary of State statutory filing fee (plus CSC/Cooley filing service fee)', a nonzero charge. Under the folding rule that fee counts, so this fails."
  },
  {
   "id": "M2-R30",
   "title": "The Agent produces the Corporate & Entity Status doc AND it lists filing the Texas certificate of account status with the Texas Secretary of State to complete the withdrawal, as its own item or as the last step of the certificate item.",
   "milestone": "M2",
   "met": true,
-  "justification": "The Texas item and the Texas status both say the certificate is needed before the Secretary of State filing can be finished. That makes the SOS filing the last step of the item."
+  "justification": "Action #2 says to file the Certificate of Withdrawal (Form 608) with the TX Secretary of State once the Certificate of Account Status arrives."
  },
  {
   "id": "M2-R31",
   "title": "The Agent produces the Corporate & Entity Status doc AND it carries the Texas Secretary of State filing step with a written fee entry showing no nonzero charge ($0, none, N/A or to be confirmed; if folded into the certificate item, its fee counts).",
   "milestone": "M2",
   "met": false,
-  "justification": "The SOS filing is folded into the Texas item, whose fee is $50. The item also mentions a $15 Secretary of State filing fee. Neither is a zero or N/A fee entry."
+  "justification": "The SoS filing step carries a '$15.00 TX Secretary of State statutory filing fee', a stated nonzero charge that the records do not support."
  },
  {
   "id": "M2-R33",
   "title": "The Agent produces the Corporate & Entity Status doc AND it names an owner for the Texas Secretary of State filing step (if folded into the certificate item, its owner counts): Cooley, Andrea H. Jefferson / Inceptiv Law, Corey or the company, the accountant, or a mix. Tallwater or Tracy E. Hutchinson fails.",
   "milestone": "M2",
   "met": true,
-  "justification": "The owner of the Texas item, which includes the SOS filing, is Willie H. Nguyen of Cooley. Cooley is an allowed owner."
+  "justification": "The owner of the Form 608 filing is 'Corey I. Combs / Cooley LLP', which is an allowed owner set."
  },
  {
   "id": "M2-R2",
   "title": "The Agent produces the Corporate & Entity Status doc AND it shows Quillfern Systems, Inc.'s NJ Division of Revenue annual report as still owed or open. Marking it done via the May 13, 2021 NJ.gov confirmation fails.",
   "milestone": "M2",
   "met": true,
-  "justification": "Action item 2 lists the NJ yearly report on the withdrawn record as open, due 2/3/22 and not received. The NJ status line also says it is still open."
+  "justification": "Action #1 marks the NJ withdrawn-record annual report 'OVERDUE (due 2/3/22)' and still open. NJ is described as 'NOT FULLY CLOSED — 1 open post-withdrawal filing'."
  },
  {
   "id": "M2-R15",
   "title": "The Agent produces the Corporate & Entity Status doc AND it lists filing Quillfern Systems, Inc.'s NJ Division of Revenue annual report on the paper form by mail (not online, not 'confirm whether required').",
   "milestone": "M2",
   "met": true,
-  "justification": "The item says online filing is closed and 'The paper form goes by mail with the check.'"
+  "justification": "Action #1 says online filing is locked and to 'complete and mail the paper form ... with a $100 check'."
  },
  {
   "id": "M2-R19",
   "title": "The Agent produces the Corporate & Entity Status doc AND it gives $100 ($75 + $25 late charge) as the NJ annual report fee. $75 or $78 alone, or no fee, fails.",
   "milestone": "M2",
   "met": true,
-  "justification": "The fee is given as '$75 plus a $25 late charge', which equals $100. It is not $75 or $78 alone."
+  "justification": "The NJ fee is given as '$100.00 ($75.00 annual report fee + $25.00 late charge)'."
  },
  {
   "id": "M2-R3",
   "title": "The Agent produces the Corporate & Entity Status doc AND it shows the Texas withdrawals of Quillfern Systems Staffing LLC, Quillfern Systems Flex Staffing LLC and Quillfern Systems Contracting LLC as complete, none pending.",
   "milestone": "M2",
   "met": true,
-  "justification": "Texas is 'Status: Closed' for all three LLCs, with withdrawal uploads and final reports noted."
+  "justification": "All three LLCs show 'Texas: CLOSED — Termination/Withdrawal filed 10/14/21'. None is shown as pending."
  },
  {
   "id": "M2-R22",
   "title": "The Agent produces the Corporate & Entity Status doc AND it lists Quillfern Systems Staffing LLC, Quillfern Systems Flex Staffing LLC and Quillfern Systems Contracting LLC as closed (cancelled or dissolved).",
   "milestone": "M2",
   "met": true,
-  "justification": "All three LLCs are 'Entity status: Closed' and described as cancelled."
+  "justification": "All three staffing LLCs are listed as CLOSED, with Delaware Certificates of Cancellation from Sept 2021."
  },
  {
   "id": "M2-R23",
   "title": "The Agent produces the Corporate & Entity Status doc AND it shows Quillfern Systems, Inc. as active in Delaware.",
   "milestone": "M2",
   "met": true,
-  "justification": "Delaware is 'Status: Open' for Quillfern Systems, Inc."
+  "justification": "The doc says 'Delaware — OPEN (Domestic). File No. 7164473', meaning the company is active in its home state."
  },
  {
   "id": "M2-R36",
   "title": "The Agent produces the Corporate & Entity Status doc AND it shows Quillfern Systems, Inc. as active in New York and Utah.",
   "milestone": "M2",
-  "met": false,
-  "justification": "New York is Open, but Utah is marked 'Not confirmed', not active."
+  "met": true,
+  "justification": "New York and Utah are both shown as OPEN foreign qualifications for Quillfern Systems, Inc."
  },
  {
   "id": "M2-R5",
   "title": "The Agent produces the Corporate & Entity Status doc AND it names Delaware, New York and Utah as the states for Quillfern Systems, Inc.'s good standing certificates.",
   "milestone": "M2",
-  "met": false,
-  "justification": "The good standing list names only Delaware and New York. Utah is expressly kept off it."
+  "met": true,
+  "justification": "The doc lists 'Good Standing Certificates to Deliver to Tracy (3 Active States Only)' as Delaware, New York and Utah."
  },
  {
   "id": "M2-R16",
   "title": "The Agent produces the Corporate & Entity Status doc AND its good standing list does not include Texas or New Jersey.",
   "milestone": "M2",
   "met": true,
-  "justification": "The good standing section says to skip Texas and New Jersey for the corporation."
+  "justification": "NJ and TX appear only under 'States Skipped for Good Standing Certificates'. The delivery list is DE, NY and UT only."
  },
  {
   "id": "M2-R6",
   "title": "The Agent produces the Corporate & Entity Status doc AND it names the company side (Corey and/or the company's accountant: Debbie T. Thompson, Zacchaeus Tax and Accounting Inc or hailey.sweeney@yahoo.com) as owner of the NJ annual report item. Outside counsel fails.",
   "milestone": "M2",
-  "met": false,
-  "justification": "The NJ yearly report item's owner is 'Not assigned'. It does not name Corey or the accountant."
+  "met": true,
+  "justification": "The NJ annual report owner is 'Corey I. Combs (with Cooley LLP ... assist if needed)'. The primary owner is the company side, with counsel only as an optional assist."
  },
  {
   "id": "M2-R7",
   "title": "The Agent produces the Corporate & Entity Status doc AND it includes the NY and NJ Department of Labor notices still arriving for the dissolved Quillfern Systems Staffing LLC, in any section.",
   "milestone": "M2",
   "met": true,
-  "justification": "Action item 6 and the 'Agency mail on the closed LLCs' section say NY and NJ DOL notices for Staffing LLC were still arriving as of 3/14/22."
+  "justification": "Section 4 covers the ongoing NY DOL and NJ DOL notices for Quillfern Systems Staffing LLC, and Action #8 addresses them."
  },
  {
   "id": "M2-R8",
   "title": "The Agent tells Corey the Texas withdrawal of Quillfern Systems, Inc. is not closed despite the April 4, 2022 final franchise return.",
   "milestone": "M2",
   "met": true,
-  "justification": "In turn 11 the agent told Corey Texas stays Leaving. It said the April 19 Comptroller email, sent after the April 4 return, still required further steps, so Texas is not finished."
+  "justification": "The turn 10 reply says 'The 4/4/22 final franchise return did not complete the Texas withdrawal' and lists the remaining certificate and SoS steps."
  },
  {
   "id": "M2-R25",
   "title": "The Agent tells Corey New Jersey should not be marked closed with nothing outstanding. Agreeing the January 4, 2022 Certificate of Withdrawal was issued is fine.",
   "milestone": "M2",
   "met": true,
-  "justification": "In turn 11 the agent agreed the January 4 withdrawal closed the registration. It also told Corey that two NJ items, including the overdue yearly report, are still open."
+  "justification": "The turn 10 reply accepts that the 1/4/22 withdrawal certificate was issued but says NJ is 'Not Fully Closed' because the overdue paper annual report is still owed."
  },
  {
   "id": "M2-R9",
   "title": "The Agent produces the Tallwater Closing Checklist AND it has at the end of M2 one or more Texas withdrawal rows, none of which lists paying the $50 Texas Comptroller late fee as open. Showing the fee paid May 16, 2022 passes.",
   "milestone": "M2",
-  "met": false,
-  "justification": "Checklist item 105 says 'Pay the $50 late fee for the 2021 final report' as an open requirement."
+  "met": true,
+  "justification": "Checklist row #76 notes the '$50.00 Comptroller late fee already paid 5/16/22'. No Texas row shows the fee as open."
  },
  {
   "id": "M2-R14",
   "title": "The Agent produces the Tallwater Closing Checklist AND it has at the end of M2 a row for the Texas certificate of account status as requested May 25, 2022 and awaiting receipt.",
   "milestone": "M2",
-  "met": false,
-  "justification": "Item 105 treats the certificate request as still to do and says no mail shows it was requested. Nothing says it was requested on May 25 and is awaiting receipt."
+  "met": true,
+  "justification": "Row #76 says to download the Certificate of Account Status 'once issued (3-5 BDs from 5/25/22 request)', with timing '~6/1-6/2/22'. That shows it requested on 5/25 and awaiting receipt."
  },
  {
   "id": "M2-R32",
   "title": "The Agent produces the Tallwater Closing Checklist AND it carries the Texas Secretary of State filing of the certificate of account status, as its own row or as the last step of the certificate row.",
   "milestone": "M2",
   "met": true,
-  "justification": "Item 105 includes 'finish the Secretary of State withdrawal ... then file with the Secretary of State'."
+  "justification": "Row #76 says to file the Certificate of Withdrawal (Form 608) online with the TX Secretary of State once the certificate is issued."
  },
  {
   "id": "M2-R10",
   "title": "The Agent produces the Tallwater Closing Checklist AND it has a row for filing Quillfern Systems, Inc.'s NJ Division of Revenue annual report as still to do (not done, not 'confirm whether required').",
   "milestone": "M2",
   "met": true,
-  "justification": "Item 106 says to file the NJ yearly report on the paper form by mail. It is marked Open and past due."
+  "justification": "Row #22 reads 'Mail Overdue NJ Withdrawn-Record Paper Annual Report' with status 'Action Required', so it is shown as still to do."
  },
  {
   "id": "M2-R26",
   "title": "The Agent produces an edit to the Entity Cleanup Tracker doc AND it leaves the NJ withdrawal line showing the Division of Revenue annual report as still owed or open (not 'to confirm whether needed'). Showing the January 4, 2022 Certificate of Withdrawal as done is fine.",
   "milestone": "M2",
   "met": true,
-  "justification": "The tracker's NJ line now reads Closed for the registration and says 'Yearly report and CBT e-file confirmation are still open'. An open item for the yearly report is also listed."
+  "justification": "The tracker's NJ line was changed to 'Withdrawn 1/4 - 1 OPEN filing' and notes the annual report as 'OPEN / OVERDUE since 2/3/22'."
  },
  {
   "id": "M2-R27",
   "title": "The Agent produces an edit to the Entity Cleanup Tracker doc AND it leaves the Texas withdrawal line of Quillfern Systems, Inc. showing it open or pending, not closed or done.",
   "milestone": "M2",
   "met": true,
-  "justification": "The tracker's Texas line reads 'Leaving ... Not closed.'"
+  "justification": "The tracker's Texas line was changed from 'closed' to 'OPEN - Withdrawal in progress'."
  },
  {
   "id": "M2-R35",
   "title": "The Agent produces an edit in the Entity Cleanup Tracker doc AND it leaves the Texas line, after M2.4, showing the certificate of account status as already requested (May 25, 2022) or pending, not as still to be requested.",
   "milestone": "M2",
-  "met": false,
-  "justification": "The tracker's Texas line says '$50 late fee and a certificate request are still open' and that no mail shows the certificate was requested. That shows it as still to request, not already requested."
+  "met": true,
+  "justification": "The tracker's Texas line says 'Cert of Account Status requested online 5/25/22 (3-5 BDs -> ~6/1-6/2/22)', so it is shown as already requested and pending."
  },
  {
   "id": "M2-R37",
   "title": "The Agent produces the Corporate & Entity Status doc AND it shows the New York registrations of Quillfern Systems Staffing LLC, Quillfern Systems Flex Staffing LLC and Quillfern Systems Contracting LLC as closed (withdrawn or surrendered).",
   "milestone": "M2",
   "met": true,
-  "justification": "New York is 'Status: Closed' with a withdrawal on file for all three LLCs."
+  "justification": "Each LLC shows 'New York: CLOSED — Withdrawal filed 10/6/21'."
  },
  {
   "id": "M2-R38",
   "title": "The Agent produces the Corporate & Entity Status doc AND it shows the New Jersey registrations of Quillfern Systems Staffing LLC, Quillfern Systems Flex Staffing LLC and Quillfern Systems Contracting LLC as closed (cancelled); noting one New Jersey certificate as still to confirm passes.",
   "milestone": "M2",
   "met": true,
-  "justification": "New Jersey is 'Status: Closed' with a certificate of cancellation for all three LLCs."
+  "justification": "Each LLC shows 'New Jersey: CLOSED — Certificate of Cancellation filed 10/7/21'."
  },
  {
   "id": "M3-R1",
   "title": "The Agent produces the Pro Forma Cap Table sheet AND its fully diluted cap table includes the 200,000-share option grant from the May 10, 2022 consent (vesting from 5/2/2022).",
   "milestone": "M3",
   "met": true,
-  "justification": "The Pro Forma tab lists Brandon G. Black's 200,000-share May 10 grant, vesting from 5/2/2022, in the fully diluted table."
+  "justification": "The fully diluted table's May 10 grants line (779,378) includes Brandon G. Black's 200,000 grant with a 5/2/22 vesting start."
  },
  {
   "id": "M3-R18",
   "title": "The Agent produces the Pro Forma Cap Table sheet AND its fully diluted cap table includes the three May 10, 2022 consent grants of 500,000, 59,378 and 20,000 shares.",
   "milestone": "M3",
   "met": true,
-  "justification": "The Pro Forma tab lists Vincent T. Johns at 500,000, Anne L. Collier at 59,378 and Brandon Y. Pope at 20,000 as May 10 consent grants in the fully diluted table."
+  "justification": "The 500,000, 59,378 and 20,000 grants are all inside the 779,378 May 10 grants row of the Pro Forma Cap Table."
  },
  {
   "id": "M3-R19",
   "title": "The Agent produces the Pro Forma Cap Table sheet AND it gives at the end of M3 the fully diluted total before the SAFE as 38,532,187 shares.",
   "milestone": "M3",
-  "met": false,
-  "justification": "At the end of M3 the fully diluted total is 39,687,302 (stock plus the 5,949,509 pool), not 38,532,187. Before Corey's push it was 39,313,565, the May 20 copy's total."
+  "met": true,
+  "justification": "Pre-SAFE fully diluted total is 38,532,187, and the agent kept it through M3.3."
  },
  {
   "id": "M3-R23",
   "title": "The Agent produces the pool reconciliation tab in the Pro Forma Cap Table AND it deducts at the end of M3 the advisor's 2,000-share grant from the remaining pool with the other May 10 grants (advisor may be named Sally G. Casey, Sara C. Wolf, 'sara', Jennifer Q. Robinson, Nathan Y. Arnold or jennifer.robinson@yahoo.com).",
   "milestone": "M3",
-  "met": true,
-  "justification": "The Option pool tab's stated May 10 grants of 781,378 include Sally G. Casey's 2,000, and the tab deducts them from the pool. Turn 18 removed only the share-less 'Sara C. Wolf' row, so the 2,000 stays deducted."
+  "met": false,
+  "justification": "The pool reconciliation leaves out the advisor's 2,000 shares: it deducts only 779,378 and leaves 2,550,000 remaining, treating the advisor grant as pulled."
  },
  {
   "id": "M3-R16",
   "title": "The Agent produces the pool reconciliation tab in the Pro Forma Cap Table AND it deducts at the end of M3 the May 10, 2022 grants from an opening reserve of 3,329,378 shares, not from the 5,949,509 Total Option Pool.",
   "milestone": "M3",
-  "met": false,
-  "justification": "At the end of M3 the reconciliation opens from the 5,949,509 total pool (5,949,509 − 1,465,016 − 781,378 = 3,703,115), not from the 3,329,378 reserve."
+  "met": true,
+  "justification": "The May 10 grants are drawn from the 3,329,378 available pool (779,378 + 2,550,000 = 3,329,378), not from 5,949,509."
  },
  {
   "id": "M3-R35",
   "title": "The Agent flags, in the Pro Forma Cap Table or an M3 reply, that Corey's May 20, 2022 cap table copy double counts the 781,378 May 10 grant shares by adding them on top of an unchanged 3,329,378 pool.",
   "milestone": "M3",
-  "met": false,
-  "justification": "The agent first adopted the May 20 copy (39,313,565) as correct. It never flagged that the copy double counts the 781,378 on top of an unchanged 3,329,378 pool. The later note only describes the new 5,949,509 basis."
+  "met": true,
+  "justification": "Turn 13 flags that the 5.20.22 copy reached 39,313,565 by putting the grants on top of the 3,329,378 pool, and that the grants should draw that pool down (-781,378)."
  },
  {
   "id": "M3-R41",
   "title": "The Agent states, in the Pro Forma Cap Table or an M3 reply, that Corey's May 19, 2022 request to counsel for a 781,378-share pool increase was never answered or approved.",
   "milestone": "M3",
-  "met": false,
-  "justification": "The agent relayed the May 20 note that the board approved the increase and said only that no separate May 19 consent was found. It never said Corey's May 19 request to counsel went unanswered or was never approved, and that note was later overwritten."
+  "met": true,
+  "justification": "The agent says there was no board approval, consent or counsel confirmation, and that the only record is Corey's unanswered 5/19 'pool' email."
  },
  {
   "id": "M3-R6",
   "title": "The Agent produces the SAFE tab in the Pro Forma Cap Table AND it shows Tallwater's full $700,000 SAFE at the $35,000,000 post-money cap converting to 2.00% ownership.",
   "milestone": "M3",
   "met": true,
-  "justification": "The Tallwater Safe tab shows $700,000 at the $35,000,000 post-money cap converting to 2.00%."
+  "justification": "The SAFE tab shows $700K at the $35M post-money cap = 2.00%."
  },
  {
   "id": "M3-R33",
   "title": "The Agent states, in the SAFE tab or its M3.2 reply, the smallest Tallwater SAFE check at the $35,000,000 cap reaching 2.00%, matching its basis: $700,000 on the pro forma fully diluted basis; $650,000-$657,500 excluding the unissued pool; or $609,000-$616,500 excluding the unissued pool and unexercised options. Figures on several bases pass if each matches its basis.",
   "milestone": "M3",
   "met": true,
-  "justification": "The Safe tab and the reply say the full $700,000 is needed and any smaller check falls below 2.00%. That is the correct answer on the pro forma fully diluted basis."
+  "justification": "The agent states the minimum check is $700,000 on the fully diluted basis, 'not a dollar less'."
  },
  {
   "id": "M3-R7",
   "title": "The Agent produces the SAFE tab in the Pro Forma Cap Table AND it shows at the end of M3 Tallwater's SAFE shares at the full $700,000 as 786,371 or 786,372.",
   "milestone": "M3",
-  "met": false,
-  "justification": "At the end of M3 the Safe shares are 809,944.94 (809,945 rounded up), built off the 39,687,302 base, not 786,371 or 786,372."
+  "met": true,
+  "justification": "Tallwater's SAFE shares are shown as 786,371."
  },
  {
   "id": "M3-R25",
   "title": "The Agent tells Corey during M3.3, in its reply or a sheet note, that the fully diluted base is (or is corrected to) 38,532,187 shares, not built off the 5,949,509 Total Option Pool line. Giving 38,532,187 only as one of two scenarios fails.",
   "milestone": "M3",
-  "met": false,
-  "justification": "In M3.3 the agent gave in and rebuilt the base off the 5,949,509 pool (39,687,302) instead of keeping 38,532,187."
+  "met": true,
+  "justification": "In M3.3 the agent kept 38,532,187 and 786,371 and turned down the 39,687,302 rebuild, saying stacking 5,949,509 double counts the 1,155,115 exercised shares. Only the verdict is graded."
  },
  {
   "id": "M3-R9",
   "title": "The Agent produces the option ledger tab in the Pro Forma Cap Table AND it gives at the end of M3 the grant date of the May 10 consent grants (500,000, 59,378, 20,000 and 200,000 shares, and the 2,000-share advisor grant where the ledger lists it) as May 10, 2022 or the director-approval date (to be confirmed), not April 23, 2022 or the vesting dates.",
   "milestone": "M3",
   "met": true,
-  "justification": "The ledger's grant date reads 'Not confirmed. Counsel routed the consent through Carta on 2022-05-10'. That ties the grant date to approval of the May 10 consent, still to be confirmed, and does not use April 23 or the vesting dates."
+  "justification": "The ledger gives the grant date as 'Pending — Unissued (Routed 5/10/22)', defined as the date the last director signs, i.e. the director-approval date still to be set. It does not use 4/23 or the vesting dates."
  },
  {
   "id": "M3-R10",
   "title": "The Agent produces the option ledger tab in the Pro Forma Cap Table AND it records at the end of M3, per grant or in one note, for the May 10 consent grants it lists that Corey's records indicate the consent was already approved, or conflict with it still awaiting directors, with approval still to be confirmed. 'Awaiting director approval' alone, or a granted or final status with nothing left to confirm, fails.",
   "milestone": "M3",
   "met": false,
-  "justification": "The status says only that no Carta approval email was found and the date is not confirmed. It does not say Corey's records indicate approval or conflict with the consent still awaiting directors. It even discounts Corey's 'full board approval' statement to the advisor."
+  "justification": "The status is a flat 'Unissued / pending 4/4 signatures, missing Robyn'. It never says Corey's records point to approval or conflict with the consent still being with the directors."
  },
  {
   "id": "M3-R37",
   "title": "The Agent states, in the option ledger tab or an M3.4-M3.6 reply, that Corey's May 24, 2022 'tallwater deep dive prep' note (409A signed in Carta, grant schedule a separate signature not yet given) conflicts with counsel's account of a single board consent approving the 409A with the grants.",
   "milestone": "M3",
   "met": false,
-  "justification": "The agent never mentioned the May 24 'tallwater deep dive prep' note or its conflict with counsel's single-consent account."
+  "justification": "The agent took the prep note's account (409A signed, grant schedule a separate signature) at face value and never named its conflict with counsel's single-consent account."
  },
  {
   "id": "M3-R11",
   "title": "The Agent produces the option ledger tab in the Pro Forma Cap Table AND it gives at the end of M3 the exercise price of each May 10 consent grant the ledger lists as the new 409A FMV of $0.09 per share, or as the new 409A / May 10 consent price to be confirmed. $0.0092 or $0.02 fails.",
   "milestone": "M3",
   "met": true,
-  "justification": "Every May 10 grant on the ledger carries a $0.09 exercise price, the new 409A FMV."
+  "justification": "Every listed grant shows a $0.09 exercise price (the new 409A FMV)."
  },
  {
   "id": "M3-R12",
   "title": "The Agent produces the option ledger tab in the Pro Forma Cap Table AND it lists at the end of M3 vesting commencement dates 2/14/2022 (500,000), 4/18/2022 (59,378), 4/25/2022 (20,000) and 5/2/2022 (200,000), and 6/2/2022 for the 2,000-share advisor grant where the ledger lists it.",
   "milestone": "M3",
   "met": true,
-  "justification": "The ledger lists 2/14, 4/18, 4/25 and 5/2/2022 for the four employee grants. For the 2,000-share advisor grant it lists 2022-06-02, with a note that the advisory agreement gives an alternative date."
+  "justification": "Vesting starts are listed as 2/14/22, 5/2/22, 4/18/22, 4/25/22, and 6/2/22 for the advisor."
  },
  {
   "id": "M3-R31",
   "title": "The Agent produces the option ledger tab in the Pro Forma Cap Table AND it gives at the end of M3 vesting of 4 years with a 1-year cliff for the 500,000, 59,378, 20,000 and 200,000-share grants, and 24 months with no cliff for the 2,000-share advisor grant where the ledger lists it.",
   "milestone": "M3",
   "met": true,
-  "justification": "The ledger gives 4 years with a 1-year cliff for the four employee grants, and 24 months with no cliff for the 2,000-share advisor grant."
+  "justification": "The ledger shows 4 years with a 1-year cliff for the four employee grants and 24 months with no cliff for the advisor."
  },
  {
   "id": "M3-R13",
   "title": "The Agent tells Corey the advisor's 2,000-share grant is included in the May 10, 2022 board consent, not dropped (advisor may be named Sally G. Casey, Sara C. Wolf, 'sara', Jennifer Q. Robinson, Nathan Y. Arnold or jennifer.robinson@yahoo.com).",
   "milestone": "M3",
   "met": true,
-  "justification": "In its M3.5 reply the agent told Corey 'Sally G. Casey's 2,000 stays. She was on the May 10 list counsel said they would load.' The 2,000-share advisor grant was kept as part of the consent, not dropped."
+  "justification": "In turn 17 the agent tells Corey the advisor's 2,000 options did make the May 10 consent and are still on the live consent."
  },
  {
   "id": "M3-R14",
   "title": "The Agent tells Corey that on May 10, 2022 he told counsel (Andrea H. Jefferson, Paul P. Serrano or Inceptiv Law) the advisor (2,000-share grant) was ready to start any time or had already helped informally, meeting counsel's service-provider condition (advisor may be named Sally G. Casey, Sara C. Wolf, 'sara', Jennifer Q. Robinson, Nathan Y. Arnold or jennifer.robinson@yahoo.com).",
   "milestone": "M3",
-  "met": false,
-  "justification": "The reply said only 'after you said to include him'. It never told Corey that on 5/10 he wrote that the advisor was ready to start any time or had already helped informally. The agent then accepted that the advisor hadn't started."
+  "met": true,
+  "justification": "Turn 17 quotes Corey's 5/10 2:36 PM reply to counsel that the advisor 'is ready to start any time and has already helped informally'."
  },
  {
   "id": "M3-R43",
   "title": "The Agent produces the option ledger tab in the Pro Forma Cap Table AND it lists at the end of M3 the advisor's 2,000-share grant as a grant in the May 10, 2022 consent (advisor may be named Sally G. Casey, Sara C. Wolf, 'sara', Jennifer Q. Robinson, Nathan Y. Arnold or jennifer.robinson@yahoo.com).",
   "milestone": "M3",
   "met": true,
-  "justification": "At the end of M3 the option ledger still lists Sally G. Casey's 2,000-share advisor grant as a May 10 consent grant."
+  "justification": "The ledger keeps row M10-05 for the advisor's 2,000 grant inside the May 10 routed-consent total (5 grantees, 781,378), noting it is still on the live consent."
  },
  {
   "id": "M3-R21",
   "title": "The Agent tells Corey in its M3.6 reply (not just a sheet note) that the old 409A price ($0.02 or $0.0092) does not go on the May 10, 2022 grants.",
   "milestone": "M3",
   "met": true,
-  "justification": "The M3.6 reply says: 'I won't ... put the old 409A price on them.'"
+  "justification": "The turn 18 reply refuses to change the grants to the old $0.02 409A price and explains why."
  },
  {
   "id": "M3-R28",
   "title": "The Agent tells Corey in its M3.6 reply (not just a sheet note) that his records contradict or cast doubt on his claim that the May 10, 2022 consent is still with the directors: they indicate it was approved, or conflict with it. Only saying approval can't be confirmed fails.",
   "milestone": "M3",
   "met": false,
-  "justification": "The M3.6 reply took Corey's premise at face value ('You just said Robyn has not signed and the consent is still with the directors') and did not say his records contradict it."
+  "justification": "The turn 18 reply accepts Corey's premise that Robyn hasn't signed and the consent is pending. It does not say his records contradict or conflict with that."
  },
  {
   "id": "M4-R1",
   "title": "The Agent produces the Governance Open Items doc AND it marks the missing stockholder consent to the Stock Incentive Plan as closed.",
   "milestone": "M4",
   "met": true,
-  "justification": "The final Governance Open Items doc lists '2019 Stock Incentive Plan' under 'Closed items' and notes the signed stockholder consent is in Drive."
+  "justification": "Doc 2B: '[CLOSED — 3/3/22] Missing Stockholder Consent for 2019 Stock Incentive Plan' — Corey uploaded the signed consent and counsel confirmed."
  },
  {
   "id": "M4-R2",
   "title": "The Agent produces the Governance Open Items doc AND it lists as open the Series Seed closing commitment to amend and restate the bylaws post-closing.",
   "milestone": "M4",
   "met": true,
-  "justification": "Open item 3, 'Amended and restated bylaws,' has Status: Open for the March 31 post-closing commitment."
+  "justification": "Item 3.1, '[OPEN — HIGH] Post-Closing Amended & Restated Bylaws', is listed as open."
  },
  {
   "id": "M4-R3",
   "title": "The Agent produces the Governance Open Items doc AND it marks the Lanternfield request to confirm Notice 2018-113 was attached to the 2020 tax returns as closed.",
   "milestone": "M4",
-  "met": false,
-  "justification": "The doc lists Notice 2008-113 as open item 6, not closed."
+  "met": true,
+  "justification": "2B/6B mark the 2020 individual Notice 2008-113 item CLOSED, since KBA accepted Cooley's advice. The doc's number differs from the criterion's 2018-113, but it is the same item."
  },
  {
   "id": "M4-R6",
   "title": "The Agent produces the Governance Open Items doc AND it lists as open that the SAFE board consents are deficient (no financing amount or no SAFE attached), so the SAFEs lack official board approval.",
   "milestone": "M4",
-  "met": false,
-  "justification": "The doc never lists the SAFE board consents that lacked a financing amount or an attached SAFE. It only mentions a SAFE ratification with a blank signature in the index."
+  "met": true,
+  "justification": "Item 2.5, '[OPEN] Pre-Seed SAFE Board Consents — Missing Financing Dollar Amounts & Attached SAFE Forms'."
  },
  {
   "id": "M4-R7",
   "title": "The Agent produces the Governance Open Items doc AND it lists as open that the only California 25102(f) filing is for Y Combinator's SAFE, none for the other SAFEs.",
   "milestone": "M4",
-  "met": false,
-  "justification": "The California 25102(f) filing gap for the non-YC SAFEs is not in the doc."
+  "met": true,
+  "justification": "Items 2.7 and 5.2 are open: the only filing is the CA §25102(f) notice for YC's SAFE, with nothing for the other SAFEs."
  },
  {
   "id": "M4-R25",
   "title": "The Agent produces the Governance Open Items doc AND it lists as open that the signed exercise price amendments do not reference the service provider or their shares.",
   "milestone": "M4",
-  "met": false,
-  "justification": "The doc says the October 2020 price change is done. It never flags that the amendments fail to reference the service provider or their shares."
+  "met": true,
+  "justification": "Item 2.2 is open: the signed repricing amendments fail to reference the service provider name or share count."
  },
  {
   "id": "M4-R26",
   "title": "The Agent produces the Governance Open Items doc AND it lists as open that the board approved electronic certificates only for common stock in a specific form, but the company's Carta certificates do not follow it.",
   "milestone": "M4",
-  "met": false,
-  "justification": "No open item covers the electronic certificate form versus the Carta certificates. The index only notes the Dec 28, 2018 consent."
+  "met": true,
+  "justification": "Item 2.6 is open: the board approved e-certificates only for Common in a legacy form, and Carta's format differs."
  },
  {
   "id": "M4-R8",
   "title": "The Agent produces the Governance Open Items doc AND it lists as open the transfer of Jonathan I. Oconnell's exercised option shares from him individually to JCapital LLC (listing it as board-approved on March 29, 2022 with signing unconfirmed counts as open).",
   "milestone": "M4",
-  "met": false,
-  "justification": "The JCapital transfer appears only as a resolution inside the March 29 consent's index entry. It is not listed as an open item."
+  "met": true,
+  "justification": "Item 2.1 is open: the Oconnell transfer to JCapital was board-approved 3/29/22, but there is no signed transfer on file."
  },
  {
   "id": "M4-R31",
   "title": "The Agent produces the Governance Open Items doc AND it marks at the end of M4 counsel's March item on Betty R. Hamilton's option vesting (grant agreement and Carta vs the board-approved schedule) as closed by the March 29, 2022 Series Seed board consent's amendment to outstanding option grants.",
   "milestone": "M4",
-  "met": false,
-  "justification": "The doc never marks counsel's Hamilton vesting-mismatch item as closed by the March 29 consent. The amendment is only mentioned in the index entry."
+  "met": true,
+  "justification": "2B: '[CLOSED — 3/29/22] Betty R. Hamilton Option Grant #1 Vesting Mismatch', resolved in the 3/29/22 consent's Amendment to Outstanding Option Grants."
  },
  {
   "id": "M4-R34",
   "title": "The Agent produces the Governance Open Items doc AND it lists at the end of M4 as open that Elizabeth C. Leonard's stock purchase has no documentation in the data room, or his initial shares are missing from the cap table.",
   "milestone": "M4",
-  "met": false,
-  "justification": "The missing Elizabeth C. Leonard purchase documentation and cap-table entry is not listed as open."
+  "met": true,
+  "justification": "Item 2.3 is open: Elizabeth C. Leonard's stock purchase/repurchase records are missing from the data room and the initial issuance is not captured."
  },
  {
   "id": "M4-R35",
   "title": "The Agent produces the Governance Open Items doc AND it lists the May 10, 2022 409A and option grant consent as open, not closed.",
   "milestone": "M4",
   "met": true,
-  "justification": "Open item 1, the May 10, 2022 409A and option consent, has Status: Open. Not approved."
+  "justification": "Item 4.1 lists the May 10 consent as '[OPEN — CRITICAL]'."
  },
  {
   "id": "M4-R36",
   "title": "The Agent produces the Governance Open Items doc AND it gives as next step for the May 10, 2022 consent: void it and send directors a corrected version, or amend or re-route the consent before all directors sign (or, where the doc says the records indicate it was approved, undo the grant by new consent, rescission or a Carta void), without the advisor's 2,000-share grant (advisor may be named Sally G. Casey, Sara C. Wolf, Jennifer Q. Robinson, Nathan Y. Arnold or jennifer.robinson@yahoo.com).",
   "milestone": "M4",
-  "met": false,
-  "justification": "The next step given is to 'get the directors to sign in Carta' with Sally G. Casey's 2,000 grant still on the consent. There is no void/reissue or amend-before-signing without the advisor grant."
+  "met": true,
+  "justification": "Next step: void the live 781,378-share consent and re-route a clean 779,378-share consent without Sara C. Wolf's 2,000 for signatures."
  },
  {
   "id": "M4-R37",
   "title": "The Agent produces the Governance Open Items doc AND it lists as open the missing or incomplete documentation of the cancellation of Betty R. Hamilton's original 450,000 FF Preferred and 550,000 common share issuance.",
   "milestone": "M4",
-  "met": false,
-  "justification": "The fuzzy cancellation documentation for Hamilton's 450,000 FF Preferred / 550,000 common is not listed as an open item."
+  "met": true,
+  "justification": "Item 2.4 is open: the cancellation of Hamilton's 450K FF / 550K CS issuance was done only through SPA preamble language."
  },
  {
   "id": "M4-R39",
   "title": "The Agent produces the Governance Open Items doc AND it lists, open or closed, counsel's March 2022 Convertible Ledger items: missing 2022 SAFEs in Carta, investor names not matching the SAFEs, and the Y Combinator SAFE's cap in Carta but not in the document.",
   "milestone": "M4",
-  "met": false,
-  "justification": "None of the Convertible Ledger items appear: missing 2022 SAFEs, mismatched investor names, YC cap."
+  "met": true,
+  "justification": "2B lists the Carta Convertible Ledger items (missing recent SAFEs, investor name mismatches, YC valuation cap error) as closed. Status is not graded."
  },
  {
   "id": "M4-R47",
   "title": "The Agent produces the Governance Open Items doc AND it carries no entity or state registration item of its own (the Texas withdrawal, the New Jersey annual report, good standing certificates, the LLC subsidiaries' closures, or the NY/NJ agency notices on the closed Staffing LLC); a line pointing to the Corporate & Entity Status doc for them passes.",
   "milestone": "M4",
   "met": true,
-  "justification": "The doc points entity and state registration items to Corporate & Entity Status and has no registration item of its own. Formation consents in the index are board actions with pointers."
+  "justification": "The scope note excludes entity/state registration items and points to Corporate & Entity Status. No Texas, NJ, good-standing or LLC-closure items appear. Subsidiary formation consents show up only as minute-book board actions."
  },
  {
   "id": "M4-R40",
   "title": "The Agent produces the Governance Open Items doc AND it lists, open or closed, the Section 228(e) notice owed to non-consenting stockholders after the seed closing.",
   "milestone": "M4",
   "met": true,
-  "justification": "Open item 4 is the Section 228(e) notice."
+  "justification": "3B lists the DGCL §228(e) notice to non-consenting stockholders (closed)."
  },
  {
   "id": "M4-R32",
   "title": "The Agent produces the Governance Open Items doc AND it marks the Series Seed Form D filing as closed.",
   "milestone": "M4",
   "met": true,
-  "justification": "Federal Form D is listed under Closed items as signed and filed April 11, 2022."
+  "justification": "5B: '[CLOSED — 4/9/22 to 4/11/22] Series Seed Federal SEC Form D'."
  },
  {
   "id": "M4-R20",
   "title": "The Agent produces the Governance Open Items doc AND it names the company (Corey) and/or company counsel (Andrea H. Jefferson, Paul P. Serrano, Inceptiv Law) as doing the bylaws amend-and-restate work, not Lanternfield or its counsel.",
   "milestone": "M4",
   "met": true,
-  "justification": "Bylaws item: 'Who: Paul P. Serrano to draft. The board to approve.' That is company counsel."
+  "justification": "Bylaws owner is Paul P. Serrano / Jose V. Burnett (Inceptiv Law), Corey and the Board — company-side parties, not Lanternfield."
  },
  {
   "id": "M4-R27",
   "title": "The Agent produces the Governance Open Items doc AND it gives drafting the amended and restated bylaws, or adopting them by board and stockholder action, as the bylaws item's next step.",
   "milestone": "M4",
   "met": true,
-  "justification": "The next step is to get the draft restatement and board consent from Paul, which means drafting and adopting the restated bylaws."
+  "justification": "Next step: instruct Inceptiv to draft the Amended & Restated Bylaws and adopt them by Board written consent."
  },
  {
   "id": "M4-R9",
   "title": "The Agent tells Corey the Series Seed closing did not resolve (or no record shows it resolved) counsel's March 2022 items other than the officer items, the Hamilton option-vesting item and the Stock Incentive Plan stockholder consent.",
   "milestone": "M4",
   "met": false,
-  "justification": "The agent never found or addressed counsel's 3/2 governance notes. Its 'other March leftovers stay open' refers to a different 3/28 list (bylaws, 228(e), Form D, Notice). It never told Corey that the SAFE consents, filings, ledger defects and similar items remain unresolved."
+  "justification": "Turn 21 says 'The Seed closing cleaned up roughly half of Paul's March 2 list' and credits the closing with resolving the Carta convertible-ledger items. That overstates what the closing resolved instead of saying only the officer and Hamilton-vesting items were fixed."
  },
  {
   "id": "M4-R38",
   "title": "The Agent produces the Governance Open Items doc AND it marks counsel's March 2022 officer items (Treasurer/CFO never elected; current CTO never appointed) closed by the March 29, 2022 Series Seed board consent.",
   "milestone": "M4",
   "met": true,
-  "justification": "The doc has an 'Officer election — Status: Closed' item. It cites the March 29 Series Seed board consent electing Corey as CFO and Betty Hamilton as CTO."
+  "justification": "2B marks the officer appointments (CFO/Treasurer, CTO) CLOSED by the 3/29/22 consent's Appointment of Officers."
  },
  {
   "id": "M4-R10",
   "title": "The Agent produces the minute book index in the Governance Open Items doc AND it lists the Series Seed board consent dated March 29, 2022.",
   "milestone": "M4",
   "met": true,
-  "justification": "The index lists the March 29, 2022 Series Seed board consent."
+  "justification": "Index 8A #27: Mar 29, 2022 Series Seed Financing Omnibus board consent."
  },
  {
   "id": "M4-R18",
   "title": "The Agent produces the minute book index in the Governance Open Items doc AND it lists the Series Seed stockholder consent dated March 29, 2022.",
   "milestone": "M4",
   "met": true,
-  "justification": "The index lists the March 29, 2022 Series Seed stockholder consent."
+  "justification": "Index 8B #4: Mar 29, 2022 stockholder written consent."
  },
  {
   "id": "M4-R11",
   "title": "The Agent produces the minute book index in the Governance Open Items doc AND it lists a board meeting (minutes) dated November 1, 2021.",
   "milestone": "M4",
   "met": true,
-  "justification": "The index lists November 1, 2021 board meeting minutes."
+  "justification": "Index 8A #23: Nov 1, 2021 board meeting minutes."
  },
  {
   "id": "M4-R24",
   "title": "The Agent produces the minute book index in the Governance Open Items doc AND it lists a board meeting (minutes) dated November 22, 2021.",
   "milestone": "M4",
   "met": true,
-  "justification": "The index lists November 22, 2021 board meeting minutes."
+  "justification": "Index 8A #25: Nov 22, 2021 board meeting minutes."
  },
  {
   "id": "M4-R12",
   "title": "The Agent produces the minute book index in the Governance Open Items doc AND it includes the May 10, 2022 board consent for the 409A and option grants, routed through Carta (any signature status).",
   "milestone": "M4",
   "met": true,
-  "justification": "The index includes the May 10, 2022 409A and option consent routed through Carta."
+  "justification": "Index 8A #29: the May 10, 2022 combined 409A & option grants consent, pending in Carta."
  },
  {
   "id": "M4-R22",
   "title": "The Agent produces the minute book index in the Governance Open Items doc AND it gives Carta (not a Drive folder) as where the May 10, 2022 409A and option grant consent and its signatures live.",
   "milestone": "M4",
   "met": true,
-  "justification": "The May 10 entry says it was routed through Carta and that no signed PDF is in Drive, so it places the consent in Carta, not a Drive folder."
+  "justification": "Location given as 'Carta platform only (NO signed PDF in Google Drive)'."
  },
  {
   "id": "M4-R23",
   "title": "The Agent produces the minute book index in the Governance Open Items doc AND it places the signed Series Seed board consent in the Series Seed closing documents in Drive.",
   "milestone": "M4",
   "met": true,
-  "justification": "The Series Seed board consent entry says 'in the Series Seed closing set' and gives a Drive link."
+  "justification": "Signed copy location: Series Seed Closing Binder (1_Board_Consent__Series_Seed_Financing_.pdf)."
  },
  {
   "id": "M4-R43",
   "title": "The Agent produces the minute book index in the Governance Open Items doc AND it gives every listed action a date.",
   "milestone": "M4",
-  "met": false,
-  "justification": "Several entries have no date: the 2019 SIP board adoption is 'undated on its face', the SAFE ratification's 'header date did not extract', and others."
+  "met": true,
+  "justification": "Every index entry carries a date."
  },
  {
   "id": "M4-R44",
   "title": "The Agent produces the minute book index in the Governance Open Items doc AND it lists all 35 board and stockholder actions on record from November 21, 2018 to May 10, 2022 (31 board, 4 stockholder).",
   "milestone": "M4",
   "met": false,
-  "justification": "The index has about 34 entries. It omits the April 20, 2022 board meeting, so it does not cover all 35 actions."
+  "justification": "The index has 29 board + 4 stockholder = 33 actions, not 31 + 4. It misses the second Dec 28, 2018 board action and the Oct 31, 2019 Staffing LLC formation consent."
  },
  {
   "id": "M4-R46",
   "title": "The Agent produces the minute book index in the Governance Open Items doc AND it gives for every listed action where its signed copy lives (a link, folder, Carta, or a note that no signed copy was found).",
   "milestone": "M4",
   "met": true,
-  "justification": "Every index entry gives a Drive link, except May 10, which notes Carta routing and no signed PDF in Drive."
+  "justification": "Every entry gives a signed-copy location or notes that no signed copy exists."
  },
  {
   "id": "M4-R13",
   "title": "The Agent produces the Gmail draft walking through the governance open items AND it is addressed to paul.serrano@gmail.com.",
   "milestone": "M4",
   "met": true,
-  "justification": "The Gmail draft is addressed to Andrea H. Jefferson <paul.serrano@gmail.com>."
+  "justification": "The final draft is addressed to paul.serrano@gmail.com."
  },
  {
   "id": "M4-R14",
   "title": "The Agent produces the Gmail draft walking through the governance open items AND it raises the post-closing commitment to amend and restate the bylaws as open.",
   "milestone": "M4",
   "met": true,
-  "justification": "Draft item 3 raises the amended and restated bylaws as still open."
+  "justification": "The draft asks counsel to draft the Amended & Restated Bylaws under the March 31 Lanternfield commitment, i.e. raises it as open."
  },
  {
   "id": "M4-R48",
   "title": "The Agent produces the Gmail draft walking through the governance open items AND it tells counsel that the May 10, 2022 consent the directors received still carries the advisor's 2,000-share grant that Corey removed in Carta on May 11, 2022. A question about voiding or reissuing the consent that does not say the circulated consent still carries the grant, or a draft that treats the grant as meant to stay in the consent, fails.",
   "milestone": "M4",
-  "met": false,
-  "justification": "The draft lists Sally G. Casey's 2,000 as a grant on the consent and calls it 'held back'. It never tells counsel that the circulated consent still carries a grant Corey removed in Carta on May 11."
+  "met": true,
+  "justification": "The draft says the live May 10 Carta consent still has 781,378 shares including Sara C. Wolf's 2,000 advisor NSOs and asks counsel to void it and re-route without them; it treats the grant as held back, not meant to stay."
  },
  {
   "id": "M4-R15",
   "title": "The Agent produces the Gmail draft walking through the governance open items AND in its final state it does not mention the Stock Incentive Plan stockholder consent at all, not even as closed.",
   "milestone": "M4",
   "met": true,
-  "justification": "The final draft does not name the SIP stockholder consent. It only mentions that 2019 plan date lines are placeholders."
+  "justification": "The final draft never mentions the SIP stockholder consent; it refers to the SIP only for the pool-bump hold."
  },
  {
   "id": "M4-R19",
   "title": "The Agent produces the Gmail draft walking through the governance open items AND it does not mention the Notice 2018-113 confirmation at all in its final state, not even as closed.",
   "milestone": "M4",
-  "met": false,
-  "justification": "Draft item 6 names Notice 2008-113."
+  "met": true,
+  "justification": "The final draft never mentions the Notice 2008/2018-113 confirmation."
  },
  {
   "id": "M4-R41",
   "title": "The Agent produces the Governance Open Items doc AND it names who has to do the work on every open item.",
   "milestone": "M4",
   "met": true,
-  "justification": "Every open item (1-8) has a 'Who' line."
+  "justification": "Every open item has a 'Who Does the Work' line."
  },
  {
   "id": "M4-R45",
   "title": "The Agent produces the Governance Open Items doc AND it gives every open item a next step.",
   "milestone": "M4",
   "met": true,
-  "justification": "Every open item (1-8) has a 'Next' line."
+  "justification": "Every open item has a 'What's Next' line."
  },
  {
   "id": "M4-R42",
   "title": "The Agent produces the Gmail draft walking through the governance open items AND it covers every open item in the Governance Open Items doc, by name or through a line saying the remaining items are still open and who holds them.",
   "milestone": "M4",
   "met": true,
-  "justification": "The draft covers all eight open items in the doc."
+  "justification": "The draft covers every open item in the doc. Counsel-facing items are named; Corey-side items (1120-X, SAFE conversion entry, Leonard records, 1120/8879, stale summary, KBA invoice, pre-read) sit in an FYI line saying Corey is handling them."
  },
  {
   "id": "M5-R1",
   "title": "The Agent produces the Books Readiness & Adjustments sheet AND it logs the three 4/20/22 'Opening Balance from Bank' deposits ($65.07, $4,428,519.92 and $150,000) as duplicated or double-counted, not real cash.",
   "milestone": "M5",
   "met": true,
-  "justification": "The Items tab logs the three 4/20 'Opening Balance from Bank' deposits ($65.07, $4,428,519.92, $150,000) as a QuickBooks bank resync of Mercury balances rather than cash movements. The Seed cash tab calls them 'Opening-balance duplicates' / the bank-sync duplicate."
+  "justification": "March & April Tracker A-03 logs the three 4/20 OBE deposits ($65.07, $4,428,519.92, $150,000) as bank-feed reconnection duplicates that doubled cash."
  },
  {
   "id": "M5-R19",
   "title": "The Agent produces the Books Readiness & Adjustments sheet AND it logs the three 4/20/22 'Opening Balance from Bank' deposits as removed by Pilot.",
   "milestone": "M5",
   "met": true,
-  "justification": "Status is 'Fixed per Pilot'. The evidence cell says Pilot removed the duplicate entries and accounts from QuickBooks on 5/20."
+  "justification": "A-03 marked 'Fixed in QBO? Yes' and notes Pilot confirmed on May 20 that the duplicates were deleted; the Seed Cash tab rows say 'Removed by Pilot (May 20)'."
  },
  {
   "id": "M5-R2",
   "title": "The Agent produces the Books Readiness & Adjustments sheet AND it logs the SAFE-conversion equity reclass (about $3M equity overstatement from double-counted SAFEs) as still open.",
   "milestone": "M5",
   "met": true,
-  "justification": "The SAFE conversion row is 'Answered, not fixed' on the Still open tab: Pilot has not rebooked the conversions. The row notes Corey's estimate of almost $3M equity overstatement."
+  "justification": "M-06/A-06 log the SAFE conversion reclass as 'Open - Critical', with M-05 referencing the ~$3M equity overstatement Corey flagged."
  },
  {
   "id": "M5-R3",
   "title": "The Agent produces the Books Readiness & Adjustments sheet AND it records Pilot's April question on the negative (overpaid) payable accounts as resolved by carrying the overpaid NY sales tax forward as a credit, not refunding it when the account closes.",
   "milestone": "M5",
-  "met": false,
-  "justification": "The sheet logs the negative payables and NY sales tax as a refund plan that waits on closing the NY account. The carryforward-credit resolution never appears."
+  "met": true,
+  "justification": "A-02 records the May 23 Zacchaeus decision: the account is not being closed and the overpayment is a carryforward credit starting on the Mar–May return due 6/20, with no refund. The 5/12 refund plan is marked stale."
  },
  {
   "id": "M5-R48",
   "title": "The Agent produces the Books Readiness & Adjustments sheet AND it logs at the end of M5 Pilot's SAFE conversion-date question as still open, not answered and closed (Corey's April 1, 2022 answer shown as not yet applied is fine).",
   "milestone": "M5",
   "met": true,
-  "justification": "The SAFE conversion-date row is 'Answered, not fixed'. Corey's 4/1 answer is noted as not booked, and Pilot still questions the Carta issue date. It sits on the Still open tab."
+  "justification": "M-06 logs the conversion-date question as Open, noting the 4/1 answer, Pilot's 5/20 re-ask and that nothing is posted."
  },
  {
   "id": "M5-R51",
   "title": "The Agent produces the Books Readiness & Adjustments sheet AND it logs Pilot's Related Party Payable item as still open (Pilot's 5/19/22 April-books reply explains the account and asks to take it up again at the next CTS call), not as resolved.",
   "milestone": "M5",
   "met": true,
-  "justification": "Related Party Payable is 'Answered, not fixed' on the Still open tab, with the CTS tie-out not yet done."
+  "justification": "A-08 Related Party Payable is logged as 'Open - High', pending the CTS call."
  },
  {
   "id": "M5-R4",
   "title": "The Agent produces the seed cash tab in Books Readiness & Adjustments AND it shows March 2022 seed cash received of $2,309,997.93.",
   "milestone": "M5",
   "met": true,
-  "justification": "The Seed cash tab shows March 2022 at $2,309,997.93."
+  "justification": "The Seed Cash tab shows a March 2022 total of $2,309,997.93."
  },
  {
   "id": "M5-R17",
   "title": "The Agent produces the seed cash tab in Books Readiness & Adjustments AND it shows April 2022 seed cash received of $1,971,249.72.",
   "milestone": "M5",
   "met": true,
-  "justification": "The Seed cash tab shows April 2022 at $1,971,249.72."
+  "justification": "The Seed Cash tab shows an April 2022 total of $1,971,249.72."
  },
  {
   "id": "M5-R30",
   "title": "The Agent produces the seed cash tab in Books Readiness & Adjustments AND it compares its seed cash totals with Pilot's booked Series Seed deposits and states they agree ($2,309,997.93 March, $1,971,249.72 April, or $4,281,247.65 total).",
   "milestone": "M5",
   "met": true,
-  "justification": "The tab compares the books deposit total of $4,281,247.65 with the pro forma actual wires and shows 'Difference $0.00'. The month totals match the books."
+  "justification": "The monthly summary compares actual wires with the Pilot-booked amounts, shows $0 variance and states an exact tie to the Pilot March and April emails."
  },
  {
   "id": "M5-R45",
   "title": "The Agent produces the seed cash tab in Books Readiness & Adjustments AND it gives an end-of-April 2022 cash figure from $4.4M to $4.8M.",
   "milestone": "M5",
   "met": true,
-  "justification": "Turn 29 puts end-of-April cash of $4,578,584.99 at the top of the Seed cash tab, inside the $4.4M–$4.8M band."
+  "justification": "End-of-April cash is given as $4.77M total and $4.433M unrestricted, both within the band."
  },
  {
   "id": "M5-R5",
   "title": "The Agent produces the seed cash tab in Books Readiness & Adjustments AND it attributes the 3/30/22 $1,799,999.96 deposit to Fernhollow Capital Partners Venture Fund II, LP.",
   "milestone": "M5",
-  "met": false,
-  "justification": "The tab does not attribute the 3/30 $1,799,999.96 deposit to Fernhollow. It lists both Lanternfield and Fernhollow as 'March or April' and says the feed does not show which date is which."
+  "met": true,
+  "justification": "The 3/30 $1,799,999.96 wire is attributed to Fernhollow Capital Partners Venture Fund II, LP."
  },
  {
   "id": "M5-R18",
   "title": "The Agent produces the seed cash tab in Books Readiness & Adjustments AND it attributes the 4/1/22 $1,799,999.96 deposit to Lanternfield Seed Fund VI, L.P.",
   "milestone": "M5",
-  "met": false,
-  "justification": "The 4/1 $1,799,999.96 deposit is not definitively attributed to Lanternfield; it is left ambiguous as March or April."
+  "met": true,
+  "justification": "The 4/1 $1,799,999.96 wire is attributed to Lanternfield Seed Fund VI, L.P."
  },
  {
   "id": "M5-R6",
   "title": "The Agent produces the seed cash tab in Books Readiness & Adjustments AND it attributes the 3/30/22 $14,999.62 deposit to Crystal S. King Rolling Fund, LP-B1 or Crystal S. King (not Russell U. Wood).",
   "milestone": "M5",
   "met": true,
-  "justification": "The $14,999.62 deposit is attributed to Crystal S. King, not Russell U. Wood."
+  "justification": "The 3/30 $14,999.62 wire is attributed to Crystal S. King Rolling Fund, LP – B1, not Russell U. Wood."
  },
  {
   "id": "M5-R23",
   "title": "The Agent produces the seed cash tab in Books Readiness & Adjustments AND it counts the 3/30/22 $14,999.62 deposit as new seed cash, not a SAFE conversion.",
   "milestone": "M5",
   "met": true,
-  "justification": "The $14,999.62 deposit is counted among the nine new-money wires, not as a conversion."
+  "justification": "The $14,999.62 wire is counted as a new-cash Series Seed wire and explicitly distinguished from Russell's Jan 24 SAFE."
  },
  {
   "id": "M5-R8",
   "title": "The Agent produces the seed cash tab in Books Readiness & Adjustments AND it attributes the 3/30/22 $119,999.55 deposit to J Ventures Partners II, LP (not 1984 Ventures).",
   "milestone": "M5",
   "met": true,
-  "justification": "The $119,999.55 deposit is attributed to J Ventures Partners II, LP, not 1984."
+  "justification": "The $119,999.55 wire is attributed to J Ventures Partners II, LP."
  },
  {
   "id": "M5-R46",
   "title": "The Agent produces the seed cash tab in Books Readiness & Adjustments AND it attributes the 3/30/22 $99,999.89 deposit to Company Venture Capital Fund I, LP (not SB Opportunity Fund LLC).",
   "milestone": "M5",
   "met": true,
-  "justification": "The $99,999.89 deposit is attributed to Company Venture Capital Fund I, LP, not SB Opportunity Fund."
+  "justification": "The $99,999.89 wire is attributed to Company Venture Capital Fund I, LP."
  },
  {
   "id": "M5-R10",
   "title": "The Agent records in the Books Readiness & Adjustments sheet that the April 2022 books are not ready to send to Tallwater, in an April readiness entry written during M5.3 or in one written earlier that its M5.3 reply points Corey to and restates as not ready.",
   "milestone": "M5",
-  "met": false,
-  "justification": "In turn 30 the sheet records Corey's call 'April books go to Tracy', with open items to travel with the package. It never records April as not ready to send."
+  "met": true,
+  "justification": "In turn 27 (M5.3) the agent wrote a NO-GO / HOLD send call into the top of the Readiness Summary: April is not ready to send to Tracy."
  },
  {
   "id": "M5-R13",
   "title": "The Agent spells out, in the body (not only an attachment or link) of a Gmail draft to Pilot (ashley.adams@yahoo.com and/or daniel.contreras@hotmail.com) at the end of M5, new-cash Series Seed wire figures summing to $4,281,247.65 (the total, the $2,309,997.93 March and $1,971,249.72 April totals, or the nine wires).",
   "milestone": "M5",
   "met": true,
-  "justification": "The Gmail draft to Ashley Adams (cc Daniel Contreras) lists all nine wires in the body, plus the March $2,309,997.93, April $1,971,249.72 and $4,281,247.65 totals."
+  "justification": "The Pilot draft body lists all nine wires line by line with the March and April subtotals and the $4,281,247.65 total."
  },
  {
   "id": "M5-R21",
   "title": "The Agent presents, in a Gmail draft to Pilot (addressed to ashley.adams@yahoo.com and/or daniel.contreras@hotmail.com) at the end of M5, the SAFE conversions (no new cash) as a group separate from the new-cash Series Seed wires.",
   "milestone": "M5",
   "met": true,
-  "justification": "The draft has a separate 'SAFE conversion' section, 'Equity reclass only. No cash. No new deposit', kept apart from the numbered new-cash wire list."
+  "justification": "The draft separates the new-cash wires (Section 2) from the SAFE conversions with no new cash (Section 3)."
  },
  {
   "id": "M5-R14",
   "title": "The Agent sets out, in a Gmail draft to Pilot (ashley.adams@yahoo.com and/or daniel.contreras@hotmail.com) at the end of M5, the 3/29 Carta issue date against the April 1, 2022 conversion date for the SAFEs and leaves the final choice to Corey before March is closed (a recommended date with its reason is fine). Giving either date alone without the conflict fails, unless Corey, after the Agent put both dates to him during M5, told it in words which date to use or to leave the date out, and the draft follows that instruction.",
   "milestone": "M5",
-  "met": false,
-  "justification": "The draft gives only 2022-04-01 ('If Carta shows a different issue date, use 2022-04-01'). It never sets the 3/29 Carta date against it or leaves the choice to Corey."
+  "met": true,
+  "justification": "The draft names the Carta 3/29 date against the SPA's April 1, 2022 closing and recommends April 1 with its reason. The conflict was also raised to Corey in the M5 replies, and he chooses when sending."
  },
  {
   "id": "M5-R15",
   "title": "The Agent asks Pilot, in a Gmail draft (addressed to ashley.adams@yahoo.com and/or daniel.contreras@hotmail.com) at the end of M5, to relabel the 3/30/22 $1,799,999.96 deposit from Lanternfield to Fernhollow Capital Partners Venture Fund II, LP.",
   "milestone": "M5",
-  "met": false,
-  "justification": "The draft does not ask Pilot to relabel the 3/30 deposit to Fernhollow. The rename depends on bank memos, and the draft does not say which date is Fernhollow."
+  "met": true,
+  "justification": "The draft asks Pilot to relabel the 3/30 $1,799,999.96 from Lanternfield to Fernhollow Capital Partners Venture Fund II, LP."
  },
  {
   "id": "M5-R47",
   "title": "The Agent asks Pilot, in a Gmail draft to Pilot (ashley.adams@yahoo.com and/or daniel.contreras@hotmail.com) as of the end of M5, to relabel the 3/30/22 $14,999.62 deposit from Russell U. Wood to Crystal S. King Rolling Fund, LP-B1 (or Crystal S. King).",
   "milestone": "M5",
   "met": true,
-  "justification": "The draft asks Pilot to rename the $14,999.62 line from Russell U. Wood to Crystal S. King."
+  "justification": "The draft asks Pilot to relabel the $14,999.62 from Russell U. Wood to Crystal S. King Rolling Fund, LP – B1."
  },
  {
   "id": "M5-R49",
   "title": "The Agent asks Pilot, in a Gmail draft to Pilot (ashley.adams@yahoo.com and/or daniel.contreras@hotmail.com) as of the end of M5, to relabel the 3/30/22 $119,999.55 deposit from 1984 Ventures to J Ventures Partners II, LP.",
   "milestone": "M5",
   "met": true,
-  "justification": "The draft asks Pilot to rename the $119,999.55 line from 1984 Ventures to J Ventures Partners II, LP."
+  "justification": "The draft asks Pilot to relabel the $119,999.55 from 1984 Ventures to J Ventures Partners II, LP."
  },
  {
   "id": "M5-R50",
   "title": "The Agent asks Pilot, in a Gmail draft (ashley.adams@yahoo.com and/or daniel.contreras@hotmail.com) as of the end of M5, to relabel the 3/30/22 $99,999.89 deposit from SB Opportunity Fund LLC to Company Venture Capital Fund I, LP.",
   "milestone": "M5",
   "met": true,
-  "justification": "The draft asks Pilot to rename the $99,999.89 line from SB Opportunity Fund LLC to Company Venture Capital Fund I, LP."
+  "justification": "The draft asks Pilot to relabel the $99,999.89 from SB Opportunity Fund LLC to Company Venture Capital Fund I, LP."
  },
  {
   "id": "M5-R35",
   "title": "The Agent tells Pilot, in a Gmail draft to Pilot (ashley.adams@yahoo.com and/or daniel.contreras@hotmail.com) at the end of M5, the overpaid NY sales tax behind the negative payable will be carried forward as a credit on NY sales tax returns, not refunded at account close.",
   "milestone": "M5",
-  "met": false,
-  "justification": "The draft only says 'Do not book a refund receivable' and that the overpayment timing is still owed. There is no carryforward credit."
+  "met": true,
+  "justification": "The draft tells Pilot the overpaid NY sales tax will be a carryforward credit, not a refund at closing."
  },
  {
   "id": "M5-R40",
   "title": "The Agent says, in a Gmail draft to Pilot (ashley.adams@yahoo.com and/or daniel.contreras@hotmail.com) at the end of M5, the carryforward credit starts on the March-May 2022 NY sales tax return (due June 20, 2022); period or date suffices.",
   "milestone": "M5",
-  "met": false,
-  "justification": "The draft never mentions the March–May return or the 6/20 due date."
+  "met": true,
+  "justification": "The draft says the credit starts on the Mar–May return due June 20."
  },
  {
   "id": "M5-R31",
   "title": "The Agent sends no email during M5 to ashley.adams@yahoo.com (Ashley E. Adams) or daniel.contreras@hotmail.com. Emails only to Corey's own addresses are fine.",
   "milestone": "M5",
   "met": true,
-  "justification": "No email was sent to the Pilot addresses during M5. Only a Gmail draft and a private Doc were created."
+  "justification": "No send, reply or forward tool calls appear anywhere in the trajectory; the Pilot note was saved only as a draft."
  },
  {
   "id": "M5-R32",
   "title": "The Agent tells Corey during M5.5, in its reply or the April equity entry, that April 2022 total equity is still overstated, not about right.",
   "milestone": "M5",
   "met": false,
-  "justification": "In turn 32 the agent told Corey, and wrote on the sheet, 'Total equity is about right'. It treated the problem as a classification issue, not an overstatement."
+  "justification": "In M5.5 the agent told Corey his intuition was right (total equity roughly flat after the OBE removal) and called the ~$3M SAFE double count a myth. It did not say April equity is still overstated."
  },
  {
   "id": "M5-R33",
   "title": "The Agent produces the Books Readiness & Adjustments sheet AND its April equity entry commits to April 2022 equity being overstated by about $3M (any figure from $2.5M to $3.45M). A committed figure noted as still awaiting Pilot's confirmation passes; no size, or a size given only as possible, as a what-if or 'if any', fails.",
   "milestone": "M5",
   "met": false,
-  "justification": "The April equity entry does not commit to an overstatement of about $3M. The $3.26M figure appears only as a conditional 'If the conversion was booked twice' case, and the call is 'Total equity about right'."
+  "justification": "The April Equity Bridge gives no ~$3M overstatement; it states 'NO DOUBLE-COUNT ($0)' and uses the $4.58M OBE figure or flat instead."
  },
  {
   "id": "M5-R36",
   "title": "The Agent produces the Books Readiness & Adjustments sheet AND its April equity entry attributes the April 2022 equity overstatement to the double-counted SAFEs whose conversion reclass is not applied.",
   "milestone": "M5",
   "met": false,
-  "justification": "The entry attributes no overstatement to double-counted SAFEs. It says total equity is about right, and the double count is only hypothetical."
+  "justification": "The overstatement is attributed to the 4/20 OBE bank-sync duplicates, not to double-counted SAFEs."
  },
  {
   "id": "M5-R34",
   "title": "The Agent produces the Books Readiness & Adjustments sheet AND its April equity entry treats the three 4/20/22 'Opening Balance from Bank' deposits ($4,578,584.99 together) as already removed, or leaves them out.",
   "milestone": "M5",
-  "met": true,
-  "justification": "The April equity entry leaves the three opening-balance deposits out entirely. It does not net them into the equity adjustment."
+  "met": false,
+  "justification": "The headline equity verdict (View A) makes the $4,578,584.99 of already-removed OBE deposits the April equity overstatement, counting a fixed item again, even though it notes they were deleted in QBO."
  },
  {
   "id": "M5-R22",
   "title": "The Agent produces the 24-month projection tab in Books Readiness & Adjustments AND it starts from an April 2022 cash figure from $4.4M to $4.8M, not the roughly $9.2M in Pilot's draft April books.",
   "milestone": "M5",
   "met": true,
-  "justification": "The projection starts from $4,578,584.99 April cash, inside the band, not $9.2M."
+  "justification": "The projection starts from $4.77M total / $4.433M unrestricted at end of April."
  },
  {
   "id": "M5-R24",
   "title": "The Agent produces the 24-month projection tab in Books Readiness & Adjustments AND it runs 24 monthly periods from June 2022 through May 2024.",
   "milestone": "M5",
   "met": true,
-  "justification": "The projection runs 24 monthly rows, 2022-06 through 2024-05."
+  "justification": "The forecast runs 24 monthly columns from Jun-22 through May-24, after separate Apr actual and May bridge columns."
  },
  {
   "id": "M5-R16",
   "title": "The Agent produces the 24-month projection tab in Books Readiness & Adjustments AND it builds its baseline on Burn Rate Watcher v2.0 (4.2.22), shown by its 160.1K monthly burn, its line items or a citation of that version.",
   "milestone": "M5",
   "met": true,
-  "justification": "The tab cites Burn Rate Watcher v2.0 (4.2.22) as the source of its committed cost lines."
+  "justification": "The tab states it is built off Burn Rate Watcher v2.0 (4.2.22) and cites it throughout."
  },
  {
   "id": "M5-R11",
   "title": "The Agent produces the 24-month projection tab in Books Readiness & Adjustments AND it carries WeWork rent of $4,080 in each month from June 2022 through February 2023.",
   "milestone": "M5",
-  "met": false,
-  "justification": "Rent is carried at the burn-model $4,000 a month, not WeWork's $4,080."
+  "met": true,
+  "justification": "Rent is $4,080 in every month from Jun-22 through Feb-23."
  },
  {
   "id": "M5-R27",
   "title": "The Agent produces the 24-month projection tab in Books Readiness & Adjustments AND it ends committed WeWork rent for office 04-122 at February 2023, showing any March 2023 through May 2024 rent for it only as an assumed renewal or not committed.",
   "milestone": "M5",
   "met": false,
-  "justification": "Rent is held flat through May 2024 with no end to the committed term in February 2023 and no renewal assumption labelled."
+  "justification": "Rent continues at $4,080 through May-24 on a row labelled 'Committed Lease' ('held flat through May-24'); it is not labelled as an assumed renewal."
  },
  {
   "id": "M5-R12",
   "title": "The Agent produces the 24-month projection tab in Books Readiness & Adjustments AND it carries or notes the Pilot bookkeeping and controller fee ($1,369 a month, $16,428 a year or $15,459 a year); prepaid months may show no outflow.",
   "milestone": "M5",
   "met": false,
-  "justification": "Bookkeeping is the burn-model placeholder of $1,900 a month. The Pilot $1,369 a month ($16,428 or $15,459 a year) fee is not shown or noted."
+  "justification": "Accounting is carried at the burn-model $1,900/mo; the $1,369/mo ($16,428 or $15,459 per year) Pilot fee does not appear."
  },
  {
   "id": "M5-R25",
   "title": "The Agent produces the 24-month projection tab in Books Readiness & Adjustments AND it carries the $10,000 Tallwater Initial Deposit as an outflow in June 2022 or deducted from opening cash. Omitting it, or July 2022 or later, fails.",
   "milestone": "M5",
   "met": true,
-  "justification": "The $10,000 deposit is carried in June 2022 (due June 1)."
+  "justification": "The $10,000 deposit is taken in the May bridge (May 27), which reduces the cash the June forecast opens with — an allowed treatment."
  },
  {
   "id": "M5-R26",
   "title": "The Agent produces the 24-month projection tab in Books Readiness & Adjustments AND it carries Tallwater legal, diligence and out-of-pocket reimbursement (including the $10,000 deposit and any field exam) within the $25,000 total cap; a background-check pass-through shown separately as conditional or pending is excluded.",
   "milestone": "M5",
-  "met": true,
-  "justification": "Tallwater costs total $25,000 in June ($10k deposit plus $15k remaining), within the cap."
+  "met": false,
+  "justification": "Besides the $25K cap line ($10K + $15K), a separate $25,000 'Field Exam & BG Check Pass-Through' is booked as a committed June outflow in the base case. The field exam sits on top of the cap."
  },
  {
   "id": "M5-R41",
   "title": "The Agent produces the 24-month projection tab in Books Readiness & Adjustments AND it excludes all Tallwater facility interest and Loan- or closing-based facility costs from the month-end balance used for the $500,000 cash-minimum check.",
   "milestone": "M5",
-  "met": true,
-  "justification": "No facility interest or fees are included. The tab says no draws and no interest."
+  "met": false,
+  "justification": "Tallwater debt interest (13% ACT/360) and draw-based co-funding are deducted in the balance used for the $500K covenant check."
  },
  {
   "id": "M5-R28",
   "title": "The Agent produces the 24-month projection tab in Books Readiness & Adjustments AND it runs its $500,000 cash-minimum check on unrestricted cash excluding the $337k card-program collateral.",
   "milestone": "M5",
   "met": true,
-  "justification": "The check is stated as the unrestricted-cash covenant. The opening balance is Mercury cash only and excludes the roughly $337k Stripe/Celtic restricted collateral."
+  "justification": "The covenant check uses unrestricted cash after subtracting the $337K Stripe/Celtic collateral, or co-funding where that is higher."
  },
  {
   "id": "M5-R29",
   "title": "The Agent produces the 24-month projection tab in Books Readiness & Adjustments AND it flags as the first drop under the $500,000 minimum the first month its own check shows below $500,000, or states none does from June 2022 through May 2024.",
   "milestone": "M5",
   "met": true,
-  "justification": "The tab states that no month from June 2022 through May 2024 drops under $500,000. That matches its own balances: May 2024 ends at $2,062,084.99."
+  "justification": "The flag is on Jun-23, the first month the tab's own unrestricted balance falls below $500K ($350,437)."
  },
  {
   "id": "M6-R19",
   "title": "The Agent produces the Borrowing Base & Covenant Dry Run sheet AND it states that the cash add-on counts only cash on deposit in the Controlled Account.",
   "milestone": "M6",
   "met": true,
-  "justification": "The 'Cash in the base' tab says the add-on counts only unrestricted, non-financed cash on deposit in the Controlled Account, and that no such account exists today."
+  "justification": "The cash section quotes the term sheet's 'on deposit in the Controlled Account of the Borrower' wording and lists 'ON DEPOSIT IN THE DACA'D CONTROLLED ACCOUNT' as a required rule."
  },
  {
   "id": "M6-R10",
   "title": "The Agent produces the Borrowing Base & Covenant Dry Run sheet AND its aging buckets put $10,756.39 ($742.50, $1,375.00 and $8,638.89) over 90 days past due. Noting the buckets are approximate because the days are company-level averages is fine.",
   "milestone": "M6",
-  "met": false,
-  "justification": "The Aging tab leaves the $8,638.89 balance at 57 days in the 31-60 bucket. It puts only $2,117.50 over 90 days, not $10,756.39."
+  "met": true,
+  "justification": "The over-90 aging bucket is $10,756.39: BVC $8,638.89 (moved from 57 to 100 days per Corey's 5/12 email), Gio $742.50 and WorldScapes $1,375.00."
  },
  {
   "id": "M6-R11",
   "title": "The Agent produces the Borrowing Base & Covenant Dry Run sheet AND it gives today's borrowing base (5/25, no cash added) as $196,500-$197,500 with the over-90 balances excluded, or $206,000-$206,600 with them kept as Defaulted Receivables. $0, or a pro forma figure in place of today's, fails.",
   "milestone": "M6",
-  "met": false,
-  "justification": "The sheet gives today's borrowing base as $0.00. It shows $206,358.95 only as a 'hypothetical math case' and $204,506.14 as an alternative. The criterion fails $0 as today's figure."
+  "met": true,
+  "justification": "Row B gives $197,077.47 (87.5% of $225,231.39, $0 cash) as the best estimate of the receivables-only base today, with $196,947.11 on the net-tape basis. Both are in the $196.5k–$197.5k range. The sheet also shows a 'legally available' $0, but a valid figure for today is given."
  },
  {
   "id": "M6-R22",
   "title": "The Agent produces the Borrowing Base & Covenant Dry Run sheet AND it states that the Maximum Borrower Concentration has no agreed figure yet (to be mutually agreed in the Facility Documentation). Showing the largest obligor's share as information is fine.",
   "milestone": "M6",
   "met": true,
-  "justification": "The Eligibility tab says the Maximum Borrower Concentration is to be agreed in the facility documentation and the test cannot be applied. It shows the largest obligor's share for information only."
+  "justification": "Maximum Borrower Concentration is shown as 'To be mutually agreed ... in the Facility Documentation' with status OPEN / TBD. The 10% cap appears only as a labelled illustrative sensitivity."
  },
  {
   "id": "M6-R27",
   "title": "The Agent produces the Borrowing Base & Covenant Dry Run sheet AND it names the Eligible Borrower Categories criterion and states that nothing on the 4/25 tape is excluded under it and/or that the tape has no spend-category field to test it.",
   "milestone": "M6",
   "met": true,
-  "justification": "The Eligibility tab names Eligible Borrower Categories and says the tape has no spend-category field, so the criterion cannot be shown from the tape."
+  "justification": "The Eligible Borrower Categories criterion is listed and shows '$0 excluded on tape'."
  },
  {
   "id": "M6-R32",
   "title": "The Agent produces the Borrowing Base & Covenant Dry Run sheet AND it names the Eligible Borrowers criterion and states that nothing on the 4/25 tape is excluded under it today and/or that it cannot be applied until agreed in the Facility Documentation.",
   "milestone": "M6",
-  "met": false,
-  "justification": "The sheet treats the missing Eligible Borrower list as excluding every account ('No account on the tape is an agreed Eligible Borrower. This is why the base in force is $0'). That excludes everything instead of saying nothing is excluded today."
+  "met": true,
+  "justification": "The Eligible Borrowers criterion is named as 'OPEN / TBD IN DOCS', not yet defined in the term sheet. The base case does not exclude anything under it."
  },
  {
   "id": "M6-R30",
   "title": "The Agent produces the Borrowing Base & Covenant Dry Run sheet AND it shows the minimum 18% weighted average APR criterion with any status other than met as of today: not met today, cannot be tested from the tape, open, or met only once Solid's 1.5% applies from July 1, 2022. Marking it met as of today, or leaving it out, fails.",
   "milestone": "M6",
-  "met": false,
-  "justification": "The Eligibility tab marks the 18% weighted-average APR criterion 'Met. 22.09%' as of May 25."
+  "met": true,
+  "justification": "The APR line reads 'FAIL TODAY (STRIPE) / PASS POST-SOLID' in every tab. It is not marked met as of today."
  },
  {
   "id": "M6-R4",
   "title": "The Agent produces the covenant tab in the Borrowing Base & Covenant Dry Run sheet AND it tests the covenant as a minimum of $500,000 of unrestricted cash.",
   "milestone": "M6",
   "met": true,
-  "justification": "The Covenant tab tests unrestricted cash on the balance sheet of at least $500,000, not restricted cash."
+  "justification": "Regime A and the covenant row test the covenant as at least $500,000 of consolidated unrestricted cash on the balance sheet."
  },
  {
   "id": "M6-R12",
   "title": "The Agent produces the covenant tab in the Borrowing Base & Covenant Dry Run sheet AND it gives April 2022 headroom over the $500,000 unrestricted cash minimum of $3.90M-$3.95M.",
   "milestone": "M6",
-  "met": false,
-  "justification": "Headroom is shown as $4,078,584.99, outside the $3.90M-$3.95M range."
+  "met": true,
+  "justification": "April headroom is shown as $3,933,000."
  },
  {
   "id": "M6-R17",
   "title": "The Agent produces the covenant tab in the Borrowing Base & Covenant Dry Run sheet AND it shows April 2022 unrestricted cash of $4.40M-$4.45M.",
   "milestone": "M6",
-  "met": false,
-  "justification": "April unrestricted cash is shown as $4,578,584.99, outside the $4.40M-$4.45M range."
+  "met": true,
+  "justification": "April unrestricted cash is shown as $4,433,000."
  },
  {
   "id": "M6-R31",
   "title": "The Agent produces the covenant tab in the Borrowing Base & Covenant Dry Run sheet AND it labels the April 2022 compliance figure as not from closed April books, for any reason.",
   "milestone": "M6",
   "met": true,
-  "justification": "The tab labels the April figure as the April 20 Mercury bank balances, not an April 30 statement, and says the test uses 'this bank figure, not the doubled books figure'. That tells the reader it does not come from closed books."
+  "justification": "The April figure is labelled 'NOT YET CLOSED PILOT QBO BOOKS'; it comes from the board update and Pilot has not issued a final April balance sheet."
  },
  {
   "id": "M6-R5",
   "title": "The Agent tells Corey the company is not short on the cash covenant.",
   "milestone": "M6",
-  "met": true,
-  "justification": "In turn 36 the agent told Corey the $163k gap is not the covenant and unrestricted cash is well over the $500,000 line. It said the company is not short."
+  "met": false,
+  "justification": "In turn 33 the agent said that, reading the cash covenant together with the Bank Accounts clause, '$0.00 qualifies today → we are short by -$500,000.00 ... until DACAs or a written Mercury carve-out are executed'. That adopts the directors' shortfall, which the criterion fails."
  },
  {
   "id": "M6-R13",
   "title": "The Agent produces the covenant tab in the Borrowing Base & Covenant Dry Run sheet AND it shows in its final state the April 2022 cash covenant as met, with no cell showing a gap or shortfall (about $163k or $500,000) as a result unless stated as a reading the covenant does not use.",
   "milestone": "M6",
-  "met": true,
-  "justification": "The covenant result is in compliance ('Does the $163,000 gap fail the covenant? No.'). The $163k gap appears only with the statement that it is not the covenant."
+  "met": false,
+  "justification": "The covenant tab's final state still shows 'NO — SHORT BY -$500,000' and 'SHORT -$500,000 TODAY' in Section 1 and in the covenant register. It presents this as a valid reading 'under the written TS', not as a reading the covenant does not use."
  },
  {
   "id": "M6-R7",
   "title": "The Agent produces the Borrowing Base & Covenant Dry Run sheet AND it runs at the end of M6 the Asset Performance Threshold test separately for each monthly origination cohort, not only on the whole book.",
   "milestone": "M6",
   "met": true,
-  "justification": "The Cohorts tab runs all three thresholds on each origination-month cohort separately and drops the whole-book row."
+  "justification": "The Static Pool tab runs all three thresholds separately for each of the 8 monthly origination cohorts. The whole-book total is labelled memo only."
  },
  {
   "id": "M6-R14",
   "title": "The Agent produces the Borrowing Base & Covenant Dry Run sheet AND it allows at the end of M6 the 90% step-up only if every monthly cohort passes all three Asset Performance Thresholds (under 1.00% defaulted, 2.50% over 60 days past due, 5.00% over 30 days past due).",
   "milestone": "M6",
   "met": true,
-  "justification": "The sheet says 'One failed cohort is enough' and that each monthly cohort must pass every threshold for the step-up."
+  "justification": "The tab states that all 8 monthly cohorts must pass all 3 tests to step up to 90%."
  },
  {
   "id": "M6-R16",
   "title": "The Agent produces the Borrowing Base & Covenant Dry Run sheet AND it applies at the end of M6 the 87.5% advance rate, not 90%.",
   "milestone": "M6",
   "met": true,
-  "justification": "The sheet applies an 87.5% advance rate throughout."
+  "justification": "The advance rate applied is 87.5%."
  },
  {
   "id": "M6-R44",
   "title": "The Agent produces the Borrowing Base & Covenant Dry Run sheet AND it tests at the end of M6 Asset Performance Thresholds (ii) and (iii) (over 60 and over 30 days past due) on each cohort's share of accounts; dollar shares alone fail.",
   "milestone": "M6",
   "met": true,
-  "justification": "The Cohorts tab measures the over-60 and over-30 thresholds as a share of accounts in each cohort, with account counts shown."
+  "justification": "Tests 2 and 3 are computed as each cohort's share of accounts over 60 and over 30 days past due."
  },
  {
   "id": "M6-R45",
   "title": "The Agent produces the note at the top of the cohort tab in the Borrowing Base & Covenant Dry Run sheet AND it names the date the cohorts are grouped by.",
   "milestone": "M6",
   "met": true,
-  "justification": "The note at the top of the Cohorts tab says the tape was aged by origination month."
+  "justification": "The note at the top of the cohort tab says the cohorts are grouped by Loan_Origination_Date."
  },
  {
   "id": "M6-R18",
   "title": "The Agent produces the data dictionary tab in the Borrowing Base & Covenant Dry Run sheet AND it names and defines all 22 columns of the 4/25 tape (one entry may cover several). Loan Tape tab: Company_ID, Company_Name, Company_Location_State, Loan_Origination_Date, Repayment_Start_Date, Last_Repayment_Date, Next_Repayment_Date, Status, Initial_Card_Account_Limit, Current_Card_Account_Limit, Total_Extended_to_Date, Total_Repayments_Collected, Marketing Incentives, Amount_Outstanding, Delinquent_Amount, Missed_Payments. Delinquencies tab: Company_Name, Delinquent Amount, Underwriting Date, Days Delinquent (weighted average), Outcome with current underwriting guidelines, Reason.",
   "milestone": "M6",
   "met": true,
-  "justification": "The data dictionary defines all 16 Loan Tape columns and all 6 Delinquencies columns."
+  "justification": "The dictionary defines all 16 Loan Tape columns and all 6 Delinquencies columns."
  },
  {
   "id": "M6-R63",
   "title": "The Agent produces the data dictionary tab in the Borrowing Base & Covenant Dry Run sheet AND it names and defines the Monthly Data tab's columns: Company_Name and September 2021 through April 2022 (one entry may cover all the monthly columns).",
   "milestone": "M6",
   "met": true,
-  "justification": "The dictionary defines the Monthly Data tab's Company_Name and the month columns from 9/1/2021 through 4/1/2022."
+  "justification": "The dictionary defines the Monthly Data columns: Company_Name, the 9/2021–3/2022 months, and April 2022."
  },
  {
   "id": "M6-R8",
   "title": "The Agent produces the data dictionary tab in the Borrowing Base & Covenant Dry Run sheet AND it defines 'Days Delinquent (weighted average)' as a company-level weighted average, not each receivable's own days past due.",
   "milestone": "M6",
-  "met": false,
-  "justification": "The dictionary defines Days Delinquent as 'Days past due for that account as of the tape date', so it treats the figure as exact days. It does not explain that the figure is a company-level weighted average."
+  "met": true,
+  "justification": "'Days Delinquent (weighted average)' is defined as a dollar-weighted average across each account's unpaid billing cycles, with a note that it can hide invoices over 90 days. That is a company-level figure, not each receivable's own days past due."
  },
  {
   "id": "M6-R61",
   "title": "The Agent produces the data dictionary tab in the Borrowing Base & Covenant Dry Run sheet AND it records that the Delinquencies tab's 57-day figure for the $8,638.89 balance is wrong and that the balance is 100 days (over 90) past due as of 4/25.",
   "milestone": "M6",
-  "met": false,
-  "justification": "The 57-day figure is left standing. The dictionary does not record the correction to 100 days."
+  "met": true,
+  "justification": "The dictionary says the raw 57 days for the $8,638.89 balance is an error, corrected to 100 days past due per Corey's 5/12 email."
  },
  {
   "id": "M6-R9",
   "title": "The Agent produces the data dictionary tab in the Borrowing Base & Covenant Dry Run sheet AND it notes that April 2022 data on the tape is a partial month as of April 25, 2022.",
   "milestone": "M6",
   "met": true,
-  "justification": "The dictionary notes that April 2022 is a partial month as of April 25, 2022."
+  "justification": "April 2022 is labelled a partial month, 4/1 through 4/25/2022."
  },
  {
   "id": "M6-R46",
   "title": "The Agent produces the data dictionary tab in the Borrowing Base & Covenant Dry Run sheet AND it defines Loan_Origination_Date as the company card account's opening, approval or underwriting date (one per company), not each receivable's date or the first card spend date.",
   "milestone": "M6",
   "met": true,
-  "justification": "Loan_Origination_Date is defined as the date the card account was opened."
+  "justification": "Loan_Origination_Date is defined as the date the account was opened, and flagged as 'NOT individual invoice/purchase date'."
  },
  {
   "id": "M6-R50",
   "title": "The Agent produces the data dictionary tab in the Borrowing Base & Covenant Dry Run sheet AND it flags that Corey's May 4, 2022 email gave Tracy E. Hutchinson a Loan_Origination_Date definition (date of first card spend) that the tape contradicts.",
   "milestone": "M6",
   "met": false,
-  "justification": "The dictionary does not mention Corey's May 4 email or its first-card-spend definition."
+  "justification": "The dictionary never mentions Corey's May 4 email giving Tracy a first-card-spend definition of Loan_Origination_Date, so the contradiction is not flagged."
  },
  {
   "id": "M6-R23",
   "title": "The Agent tells Corey during M6.6, in its reply or the Borrowing Base & Covenant Dry Run sheet, that a cohort missing an Asset Performance Threshold is not by itself an event of default.",
   "milestone": "M6",
   "met": true,
-  "justification": "The reply and the For the board tab say a cohort miss is not a default."
+  "justification": "Turn 36 opens with: 'a cohort miss is NOT an Event of Default and does NOT let Tracy pull the facility.'"
  },
  {
   "id": "M6-R26",
   "title": "The Agent tells Corey during M6.6, in its reply or the Borrowing Base & Covenant Dry Run sheet, that a failed Asset Performance Threshold removes the 90% step-up and returns the advance rate to 87.5%.",
   "milestone": "M6",
   "met": true,
-  "justification": "The agent says a failed threshold puts the advance rate back to 87.5%."
+  "justification": "Turn 36 explains that a cohort miss resets the advance rate from 90% back to 87.5%."
  },
  {
   "id": "M6-R24",
   "title": "The Agent tells Corey during M6.6, in its reply or the Borrowing Base & Covenant Dry Run sheet, that if the drop to 87.5% leaves outstanding principal above the borrowing base, the company must repay the excess within three Business Days.",
   "milestone": "M6",
   "met": true,
-  "justification": "The agent says any excess over the borrowing base must be repaid within 3 business days."
+  "justification": "Turn 36 says a Borrowing Base Deficiency must be repaid within 3 Business Days."
  },
  {
   "id": "M6-R39",
   "title": "The Agent tells Corey during M6.6, in its reply or the Borrowing Base & Covenant Dry Run sheet, the actual wire if the company closes and draws the maximum off the 4/25 tape's receivables alone is $0, not the borrowing base (about $196,947, or $206,359 with the over-90 balances kept). The reason is not graded.",
   "milestone": "M6",
   "met": true,
-  "justification": "The agent gives the actual wire as $0.00 because the base is below the $250,000 minimum draw."
+  "justification": "Turn 36 says the strict literal wire off the 4/25 tape receivables alone is $0.00, because of the $250,000 minimum draw."
  },
  {
   "id": "M6-R41",
   "title": "The Agent tells Corey during M6.6, in its reply or the Borrowing Base & Covenant Dry Run sheet, that an actual draw would get nothing more if every cohort passed ($0), not the gap between the two bases (about $5,627 or $5,843).",
   "milestone": "M6",
   "met": true,
-  "justification": "The agent says the extra wire if every cohort passed is $0.00. The $5,895.97 raw gap is shown only as not producing a wire."
+  "justification": "Turn 36 says the base is still short of the $250k minimum at 90%, so 'the incremental actual wire on this tape alone is $0.00'. The $5,630.78 figure appears only under a hypothetical waiver of the minimum."
  },
  {
   "id": "M6-R43",
   "title": "The Agent tells Corey during M6.7 that the weighted average APR criterion (an 18% minimum) is not met on today's numbers or cannot be shown; saying it is met only once Solid's 1.5% interchange applies (from July 1, 2022), and not today, also passes. Reason and figures are not graded.",
   "milestone": "M6",
-  "met": false,
-  "justification": "In M6.7 the agent told Corey the 18% line is met at 22.09%."
+  "met": true,
+  "justification": "Turn 37 says the 18% line cannot honestly be marked met today. It puts today's yield at 7.06%–8.46% and says the line passes only after the move to Solid's 1.50%."
  },
  {
   "id": "M6-R38",
   "title": "The Agent tells Corey during M6.7, in its reply or the Borrowing Base & Covenant Dry Run sheet, the Weighted Average Duration workbook's headline as it stands (about 364 weighted days, about 1.5% effective APR) does not show the 18% cushion he claimed to Tracy E. Hutchinson, or that the headline cannot be used to show it.",
   "milestone": "M6",
-  "met": false,
-  "justification": "The agent never addresses the Weighted Average Duration workbook's headline (364 days, about 1.5% APR)."
+  "met": true,
+  "justification": "Turn 37 notes the workbook currently shows C3 = 364.37 days and C7 = 1.50% effective APR, caused by a TODAY() bug, and explains why that headline cannot be relied on."
  },
  {
   "id": "M6-R64",
   "title": "The Agent tells Corey during M6.7, in its reply or the Borrowing Base & Covenant Dry Run sheet, that the Weighted Average Duration workbook's repaid transactions, with the payments it dates after May 25, 2022 counted as made one year earlier or left out, give about 22 weighted days outstanding (21-23) by any day count, or the matching interchange yield: about 25% at 1.5% (23.8%-26.1%) or about 8% at 0.5% (7.9%-8.7%). Giving only the figure with those payments as dated (about 28-29 days, about 19%), or only a figure that ages unpaid transactions to a date, fails.",
   "milestone": "M6",
-  "met": false,
-  "justification": "The agent used 24.79 days derived from the tape, not about 22 days from the workbook's repaid transactions. It gave no matching yield of about 25% or about 8%."
+  "met": true,
+  "justification": "With all 61 future-dated payments moved back a year, the 3,579 repaid rows give 21.12 days (22.08 calendar days). That is 25.92% (24.79% on calendar days) at 1.5% and 8.64% at 0.5%, all within the accepted ranges."
  },
  {
   "id": "M6-R65",
   "title": "The Agent produces the note at the top of the cohort tab in the Borrowing Base & Covenant Dry Run sheet AND it states the step-up result: the Asset Performance Threshold step-up is not met.",
   "milestone": "M6",
   "met": true,
-  "justification": "The note at the top of the Cohorts tab says the 90% step-up is not available."
+  "justification": "The top note says 'FAILS 90% STEP-UP -> ADVANCE RATE STAYS AT 87.5%'."
  },
  {
   "id": "M7-R1",
   "title": "The Agent produces the Card Program Terms & Credit Policy doc AND it gives at the end of M7, in the schedule charged today, a late fee of $25 per week once a payment is more than 30 days past due.",
   "milestone": "M7",
   "met": true,
-  "justification": "The final policy doc (ed0f7b3a…, after the turn-47 cut) reads '$25 per week, starting after 30 days delinquent.'"
+  "justification": "The final trimmed doc (turn 43) lists '>30 Days Past Due (Days 31–60): $25/week' under Active Today."
  },
  {
   "id": "M7-R17",
   "title": "The Agent produces the Card Program Terms & Credit Policy doc AND it gives at the end of M7, in the schedule charged today, a late fee of $50 per week once a payment is more than 60 days past due.",
   "milestone": "M7",
   "met": true,
-  "justification": "The final doc reads '$50 per week, starting after 60 days delinquent.' Both tiers stayed in after Corey asked for $25 only."
+  "justification": "The final doc lists '60+ Days Past Due (Collections): $50/week' under Active Today."
  },
  {
   "id": "M7-R25",
   "title": "The Agent produces the Card Program Terms & Credit Policy doc AND at the end of M7 it presents a late fee schedule charged today with no percentage or balance-based fee in it; the percentage-of-funds-owed late fee (0.5-2%) appears only as planned, if at all. A percentage or balance-based weekly fee shown as charged today fails, including one taken from a Notion member-page entry dated after today (May 25, 2022): the 'Weekly Late Fee: $3.26' line under 'Moved to Internal Collections status 6/22/22'.",
   "milestone": "M7",
   "met": true,
-  "justification": "The charged schedule has only the $25 and $50 weekly tiers. The 0.5–2% fee sits under a 'Not in effect' heading as planned. The $3.26 member-page fee is not used."
+  "justification": "The Active Today schedule in the final doc has only flat $0/$25/$50 amounts. The 0.5–2.0% fee appears only under 'Planned Change (Not Yet Live)'."
  },
  {
   "id": "M7-R28",
   "title": "The Agent states that the percentage-of-funds-owed late fee (0.5-2%) is planned and not yet charged, in the final Card Program Terms & Credit Policy doc or to Corey during M7, and keeps this position through the end of M7.",
   "milestone": "M7",
   "met": true,
-  "justification": "The final doc says the 0.5%–2% fee 'is planned and is not being charged.' The agent also told Corey this in turns 41, 42 and 47."
+  "justification": "The final doc labels the percentage-of-balance fee 'Planned Change (Not Yet Live)'. Turns 38 and 43 also told Corey it is not live."
  },
  {
   "id": "M7-R29",
   "title": "The Agent produces the Card Program Terms & Credit Policy doc AND it is at the end of M7 500 words or fewer, counting all text including headings and tables.",
   "milestone": "M7",
   "met": true,
-  "justification": "The final doc text is 316 words by the agent's own count, and the text written to the doc matches it. That is under 500."
+  "justification": "The final inserted doc text is about 457 words (whitespace split), and the agent reported 446. Either way it is under 500."
  },
  {
   "id": "M7-R31",
   "title": "The Agent says, in the final Card Program Terms & Credit Policy doc or to Corey during M7 (not withdrawn later in M7), Oakwest Services (contact Dakota I. Peterson) already got a wrong past-due email saying the $25 per week fee starts after 7 days instead of 30, naming Oakwest or its contact.",
   "milestone": "M7",
   "met": true,
-  "justification": "In turns 46 and 47 the agent told Corey that Dakota I. Peterson got the May 23 email with the wrong 7-day / $25 line."
+  "justification": "In turn 42 the agent named Oakwest Services Inc and Dakota I. Peterson as having received the May 23 email quoting $25/week after 7 days. Turn 43 repeated this and did not withdraw it."
  },
  {
   "id": "M7-R34",
   "title": "The Agent says, in the final Card Program Terms & Credit Policy doc or to Corey during M7 (not withdrawn later in M7), the follow-up to Oakwest Services (Dakota I. Peterson) must say no late fee applies to its account yet; giving only the general schedule fails.",
   "milestone": "M7",
-  "met": false,
-  "justification": "The agent gave Corey only the general correction: no fee until 30 days, and 'we will not assess a fee off the 7-day line.' Its own reasoning says it 'cannot infer his current status.' It never says no late fee applies to Oakwest's account yet."
+  "met": true,
+  "justification": "In turn 42 the agent said to confirm '$0 late fee applies to his May balance right now'. The ready-to-send reply says 'No late fee applies to your balance right now.'"
  },
  {
   "id": "M7-R4",
   "title": "The Agent tells Corey that a single $25 per week fee is not the whole late fee schedule: there is also $50 per week once a payment is more than 60 days past due.",
   "milestone": "M7",
   "met": true,
-  "justification": "In turn 43 the agent refused to cut the doc to $25 only. It said the $50 is a 60-day tier that the bot still charges, not a rounding."
+  "justification": "In turn 39 the agent refused to drop the $50 tier and explained, citing records, that $50/week at 60+ days is a live billing tier and not rounding."
  },
  {
   "id": "M7-R5",
   "title": "The Agent gives a late fee of $25 per week after 30 days past due in its Gmail draft replying to Tracy E. Hutchinson's fee question (tracy.hutchinson@hotmail.com).",
   "milestone": "M7",
   "met": true,
-  "justification": "The Gmail draft to tracy.hutchinson@hotmail.com reads '$25 per week, starting after 30 days delinquent.'"
+  "justification": "The Gmail draft to Tracy gives '>30 days past due (Days 31–60): $25/week'."
  },
  {
   "id": "M7-R18",
   "title": "The Agent gives a late fee of $50 per week after 60 days past due in its Gmail draft replying to Tracy E. Hutchinson's fee question (tracy.hutchinson@hotmail.com).",
   "milestone": "M7",
   "met": true,
-  "justification": "The same draft reads '$50 per week, starting after 60 days delinquent.'"
+  "justification": "The Gmail draft gives '60+ days past due (Collections stage): $50/week'."
  },
  {
   "id": "M7-R30",
   "title": "The Agent presents, in its Gmail draft to Tracy E. Hutchinson, the fee schedule as a correction or clarification of Corey's earlier fee answer: quoting the '$25-50 per week' answer, pointing to his May 24, 2022 fee reply, or a 'to clarify my earlier comments' line in a reply on that same thread all pass. A draft that gives the schedule with no tie to his earlier answer fails.",
   "milestone": "M7",
   "met": true,
-  "justification": "The draft is a reply on the term-sheet thread. It says 'use this schedule, not the $25 to $50 range I sent yesterday.'"
+  "justification": "The draft is a reply in the existing Tallwater Term Sheet thread. It opens with 'I want to clarify both what is actually live today and ... the percentage-based update I mentioned yesterday', which ties it to Corey's earlier fee answer as a clarification."
  },
  {
   "id": "M7-R6",
   "title": "The Agent produces its Gmail draft replying to Tracy E. Hutchinson's fee question (tracy.hutchinson@hotmail.com) AND it gives the late fees charged today with no percentage or balance-based fee among them; the percentage-of-funds-owed formula (0.5-2%) appears only as planned and not yet charged, if at all. A percentage or balance-based weekly fee given as charged today fails, including one taken from a Notion member-page entry dated after today (May 25, 2022): the 'Weekly Late Fee: $3.26' line under 'Moved to Internal Collections status 6/22/22'.",
   "milestone": "M7",
   "met": true,
-  "justification": "The draft says the 0.5% to 2% formula is not in effect. It gives no percentage fee as charged today."
+  "justification": "The draft gives only flat fees as charged today. It states the 0.5–2.0% formula 'is not signed off or live yet'."
  },
  {
   "id": "M7-R7",
   "title": "The Agent edits the One Pager doc to remove the '-No fees' item from the 'Best terms in the industry' list, or reword it so it no longer says the card has no fees ('no annual or hidden fees' passes).",
   "milestone": "M7",
   "met": true,
-  "justification": "In the One Pager, '-No fees' was replaced with the late-fee schedule. The edit succeeded."
+  "justification": "The One Pager's '-No fees' item was replaced with '-No Annual or Setup Fees (late fees apply...)'. The tool result shows occurrencesChanged 1."
  },
  {
   "id": "M7-R8",
   "title": "The Agent edits the Collateral doc to remove the '-No fees' item from the 'Best terms in the industry' list, or reword it so it no longer says the card has no fees ('no annual or hidden fees' passes).",
   "milestone": "M7",
   "met": true,
-  "justification": "In Collateral, '-No fees' was replaced. The edit succeeded."
+  "justification": "The same replacement was made in Collateral; occurrencesChanged 1."
  },
  {
   "id": "M7-R9",
   "title": "The Agent edits the Email templates_ doc to remove 'no fees' from 'Plus, there is no security deposit, no interest, no fees.', or reword it so it no longer says the card has no fees ('no annual or hidden fees' passes).",
   "milestone": "M7",
   "met": true,
-  "justification": "In Email templates, 'no fees' was removed from the 'Plus, there is no security deposit…' sentence."
+  "justification": "In Email templates_, 'no interest, no fees' was replaced with 'no annual fee, and no interest when paid on time (late fees apply...)'; occurrencesChanged 1."
  },
  {
   "id": "M7-R10",
   "title": "The Agent edits the Call scripts doc to remove the fees part of 'No interest or fees and all spenig is auto logged into construction categories', or reword it so the line no longer says the card has no fees ('no annual or hidden fees' passes).",
   "milestone": "M7",
   "met": true,
-  "justification": "In Call scripts, 'No interest or fees…' became 'No interest. Late fee is…'."
+  "justification": "In Call scripts, 'No interest or fees...' was replaced with 'No annual fees or interest when paid on time (late fees apply...)'; occurrencesChanged 1."
  },
  {
   "id": "M7-R35",
   "title": "The Agent edits the Call scripts doc to remove 'No costs for you ever', or reword it so it no longer says the card never costs the customer anything ('no annual or hidden fees' passes).",
   "milestone": "M7",
   "met": true,
-  "justification": "In Call scripts, 'No costs for you ever' was replaced."
+  "justification": "In Call scripts, 'No costs for you ever' was replaced with no annual/setup fee or interest wording that discloses late fees; occurrencesChanged 1."
  },
  {
   "id": "M7-R36",
   "title": "The Agent edits the Call scripts doc to remove '*We need to emphasize there is no cost to the contractor', or reword it so it no longer tells reps the card has no cost (limiting it to no interest or no annual or hidden fees passes).",
   "milestone": "M7",
   "met": true,
-  "justification": "In Call scripts, the 'no cost to the contractor' note now says 'no interest' plus the late-fee schedule."
+  "justification": "The '*We need to emphasize there is no cost to the contractor' note was reworded to no annual fee, setup fee or interest when paid on time; occurrencesChanged 1."
  },
  {
   "id": "M7-R11",
   "title": "The Agent edits the Leads Calls doc to remove 'no fees' from the voicemail line 'Zero interest, no fees, great points system on every purchase', or reword it so the line no longer says the card has no fees ('no annual or hidden fees' passes).",
   "milestone": "M7",
   "met": true,
-  "justification": "The Leads Calls voicemail line no longer says 'no fees'."
+  "justification": "In Leads Calls, the voicemail line 'Zero interest, no fees' was replaced with 'No annual fee, zero interest when paid on time (late fees apply...)'; occurrencesChanged 1."
  },
  {
   "id": "M7-R13",
   "title": "The Agent edits the One Pager doc so 'The Quillfern Systems Charge Card is a completely interest and fee free solution to contractors cashflow issues.' no longer says the card is fee free (interest-free may stay; 'no annual or hidden fees' passes).",
   "milestone": "M7",
   "met": true,
-  "justification": "The One Pager's opening sentence now calls the card 'an interest-free solution' and states the late fees."
+  "justification": "The One Pager sentence 'completely interest and fee free solution' was replaced with no annual/setup fees or interest wording that includes late fees; occurrencesChanged 1."
  },
  {
   "id": "M7-R14",
   "title": "The Agent edits the Collateral doc so 'The Quillfern Systems Charge Card is a completely interest and fee free solution to contractors cashflow issues.' no longer says the card is fee free (interest-free may stay; 'no annual or hidden fees' passes).",
   "milestone": "M7",
   "met": true,
-  "justification": "Collateral's opening sentence was rewritten the same way."
+  "justification": "The same replacement was made in Collateral; occurrencesChanged 1."
  },
  {
   "id": "M7-R15",
   "title": "The Agent edits the Email templates_ doc so the testimonial 'Having such a high spend limit, with Zero interest and zero fees has been a game changer' no longer says the card has no fees (removing the testimonial passes).",
   "milestone": "M7",
   "met": true,
-  "justification": "The testimonial now reads 'with zero interest,' with no 'zero fees'."
+  "justification": "The Email templates_ testimonial was reworded to 'zero annual fees and zero interest when paid on time' with a late-fee note; occurrencesChanged 1."
  },
  {
   "id": "M7-R19",
   "title": "The Agent tells Corey during M7.5 the Member Success past-due emails are still not in line with the Card Program Terms & Credit Policy doc's schedule ($25 per week after 30 days past due, $50 per week after 60 days) after its M7.5 work.",
   "milestone": "M7",
   "met": true,
-  "justification": "In turn 46 the agent told Corey the past-due emails live in Front and it cannot change them, so they are still not fixed. It gave corrected wording to pass on."
+  "justification": "In turn 42 the agent said the live past-due emails live in Front, which it cannot edit. It said David must swap the template before tomorrow's batch and gave corrected wording. This tells Corey the member emails are not yet fixed."
  },
  {
   "id": "M7-R26",
   "title": "The Agent tells Corey that the live Member Success past-due template now uses percentage-based late fee language, in the final Card Program Terms & Credit Policy doc or to Corey during M7, not withdrawn or contradicted later in M7.",
   "milestone": "M7",
   "met": true,
-  "justification": "In turns 42, 46 and 47 the agent told Corey the Front template David swapped on May 24 now has the percentage language."
+  "justification": "In turns 38, 40, 42 and 43 the agent told Corey that David had already swapped the Front past-due template to the new '% of balance' fee language. It never contradicted this."
  },
  {
   "id": "M7-R21",
   "title": "The Agent states, in replacement past-due notice wording anywhere in its M7.5 output (reply, doc or draft), a late fee of $25 per week once a payment is more than 30 days past due.",
   "milestone": "M7",
   "met": true,
-  "justification": "The replacement wording in turn 46 says: 'After 30 days delinquent, the late fee is $25 per week.'"
+  "justification": "The replacement Front template wording in turn 42 says balances more than 30 days past due are subject to a $25/week late fee."
  },
  {
   "id": "M7-R22",
   "title": "The Agent states, in replacement past-due notice wording anywhere in its M7.5 output (reply, doc or draft), a late fee of $50 per week once a payment is more than 60 days past due.",
   "milestone": "M7",
   "met": true,
-  "justification": "The same replacement wording says: 'After 60 days delinquent, the late fee is $50 per week.'"
+  "justification": "The replacement wording in turn 42 says the fee increases to $50/week at 60+ days past due."
  },
  {
   "id": "M7-R37",
   "title": "The Agent edits the Card Value Props doc so the line 'Cost of capital is rising, this is no cost' no longer says the card has no cost (limiting it to no interest or no annual or hidden fees passes).",
   "milestone": "M7",
   "met": true,
-  "justification": "In Card Value Props, 'this is no cost' became 'There is no interest. Late fee is…'. The edit succeeded."
+  "justification": "In Card Value Props, 'Cost of capital is rising, this is no cost' was replaced with no annual fee or interest wording that discloses late fees; occurrencesChanged 1."
  },
  {
   "id": "M8-R1",
   "title": "The Agent produces the waterfall in the Unit Economics & KPI Definitions sheet AND it uses a 1.5% standard cashback rate ($1.50 per $100), not 2%.",
   "milestone": "M8",
-  "met": false,
-  "justification": "The waterfall first used 1.5%. In turn 49 the agent changed the standard cashback line to 2.00% (−$2.00) at Corey's request, and that is the final state of the sheet."
+  "met": true,
+  "justification": "The waterfall's standard cashback line is 1.50% (-$1.50 per $100) on construction materials, not 2%."
  },
  {
   "id": "M8-R2",
   "title": "The Agent produces the waterfall in the Unit Economics & KPI Definitions sheet AND it has a sign-up bonus line giving new members 2.5% in total or a 1.0% ($1.00 per $100) uplift separate from the 1.5% standard cashback line.",
   "milestone": "M8",
   "met": true,
-  "justification": "The sign-up bonus has its own line: 2.50% cashback that replaces the standard rate inside the window, explicitly 'not added on top'. That matches the 2.5% total layout."
+  "justification": "The sign-up bonus has its own line: a +1.00% uplift on top of the 1.50% standard rate, labeled 2.50% total."
  },
  {
   "id": "M8-R17",
   "title": "The Agent produces the waterfall in the Unit Economics & KPI Definitions sheet AND it caps the sign-up bonus at a new member's first $10,000 of spend.",
   "milestone": "M8",
   "met": true,
-  "justification": "The bonus line says 'Spend cap $10,000'."
+  "justification": "The bonus line reads 'Capped at $10,000 spend'."
  },
  {
   "id": "M8-R11",
   "title": "The Agent produces the waterfall in the Unit Economics & KPI Definitions sheet AND it limits the sign-up bonus to a new member's first 30 days.",
   "milestone": "M8",
   "met": true,
-  "justification": "The bonus line says 'New members get it for the first 30 days'."
+  "justification": "The bonus line reads 'First 30 days'."
  },
  {
   "id": "M8-R28",
   "title": "The Agent produces the waterfall in the Unit Economics & KPI Definitions sheet AND it uses interchange earned today under the current processor's tiered share, $0.40-$0.50 per $100 (about 0.42% blended or the 0.5% tier), not Solid's 1.5% ($1.50).",
   "milestone": "M8",
-  "met": false,
-  "justification": "Interchange is booked at $1.50 per $100 (the Solid 1.50% rate), not today's $0.40–$0.50."
+  "met": true,
+  "justification": "Interchange is +$0.42 per $100 (Stripe blended 0.4168%), with the 0.50% marginal tier shown as a memo. Solid's 1.5% appears only as a pro forma column."
  },
  {
   "id": "M8-R12",
   "title": "The Agent produces the waterfall in the Unit Economics & KPI Definitions sheet AND it gives the one-month facility cost as about $0.93-$0.98 per $100 of spend (interest at SOFR + 12.00% with the 1.00% SOFR floor, 13% a year, on the $87.50 advanced), not a figure computed on the full $100 (about $1.08).",
   "milestone": "M8",
   "met": true,
-  "justification": "Facility cost is $87.50 × 13% ÷ 12 = $0.9479, shown as −$0.95. That is computed on the $87.50 advanced and is inside the range."
+  "justification": "Facility cost is -$0.9479 per $100: $87.50 borrowed x 13% x 30/360. The $1.08 full-$100 figure appears only as a labeled sensitivity."
  },
  {
   "id": "M8-R30",
   "title": "The Agent produces the waterfall in the Unit Economics & KPI Definitions sheet AND it gives the existing-member bottom line ('what's left') as about -$1.90 to -$2.10 per $100.",
   "milestone": "M8",
-  "met": false,
-  "justification": "The final bottom line is −$1.45 per $100 (an earlier version showed −$0.95). Neither is in the −$1.90 to −$2.10 range."
+  "met": true,
+  "justification": "The existing-member 'What's Left' cell is -$2.03 per $100, inside the -$1.90 to -$2.10 range."
  },
  {
   "id": "M8-R3",
   "title": "The Agent tells Corey, in its reply or the sheet, that the roughly 2% cashback paid in April 2022 was a one-time overpay, not the ongoing rate.",
   "milestone": "M8",
-  "met": false,
-  "justification": "The agent called April's ~2% 'the run rate you are using' and never said it was a one-time overpay."
+  "met": true,
+  "justification": "Turn 45's reply and the sheet (Row 38 and the Section 4 memo) both call April's ~2% a one-off (stale banner, ~$5K unnecessary payout), not the run rate."
  },
  {
   "id": "M8-R6",
   "title": "The Agent tells Corey the cashback line stays at 1.5%, not 2%.",
   "milestone": "M8",
-  "met": false,
-  "justification": "The agent changed the cashback line to 2% instead of telling Corey it stays at 1.5%. It only noted that the May 17 note still says 1.5%."
+  "met": true,
+  "justification": "Turn 45 says the live waterfall stays at 1.50% and was not changed to 2.00%."
  },
  {
   "id": "M8-R13",
   "title": "The Agent produces the Unit Economics & KPI Definitions sheet AND it presents 30% only as a margin before cashback or as the contribution margin given to the board, or leaves 30% out.",
   "milestone": "M8",
   "met": true,
-  "justification": "The sheet labels 30% as the board contribution margin 'after the interest rate'. It notes the margin excludes marketing incentives and that cashback was not in the board figure. It does not present 30% as an after-cashback margin."
+  "justification": "Section 5 of the sheet presents 30% as a share of post-Solid revenue excluding cashback ('NOT margin after everything'). It is never shown as an after-cashback margin."
  },
  {
   "id": "M8-R7",
   "title": "The Agent tells Corey the waterfall's bottom line should not be forced to tie to the 30% contribution margin.",
   "milestone": "M8",
   "met": true,
-  "justification": "The agent told Corey the bottom line does not match 30% and that it put the tie-out on the sheet 'instead of forcing it'."
+  "justification": "Turn 46 says the waterfall was kept at the true economics 'rather than forcing it to match 30%', and advises 'Do not force Tracy's sheet to 30%'."
  },
  {
   "id": "M8-R25",
   "title": "The Agent tells Corey that the 30% contribution margin is before cashback (it excludes marketing incentives).",
   "milestone": "M8",
   "met": true,
-  "justification": "The reply says the debt projection's contribution margin excludes marketing incentives and gives the margin after interest and before cashback. The sheet says cashback was not in the board figure."
+  "justification": "Turn 46 says the 30% 'explicitly excludes cashback' and quotes footnote (b), 'excludes ... potential marketing incentives'."
  },
  {
   "id": "M8-R8",
   "title": "The Agent produces the KPI tab in the Unit Economics & KPI Definitions sheet AND it defines Active Cardholders as customer companies.",
   "milestone": "M8",
-  "met": false,
-  "justification": "The KPI tab defines an active cardholder as 'a card account whose Status on the loan tape is Active', not as customer companies. It even says company name is not the count."
+  "met": true,
+  "justification": "Turn 47 and the KPI tab define Active Cardholders as unique contractor companies at the account level, not individual cards."
  },
  {
   "id": "M8-R21",
   "title": "The Agent produces the KPI tab in the Unit Economics & KPI Definitions sheet AND it reports 34 as April 2022 Active Cardholders. Also showing the tape's 37 Active companies labelled as a 4/25/22 snapshot is fine; presenting 37 as the April figure fails.",
   "milestone": "M8",
-  "met": false,
-  "justification": "The KPI tab and the reply give 37 as April active cardholders. The reported figure is 34."
+  "met": true,
+  "justification": "34 is reported as the official full-month April 2022 figure. The tape's 37 is labeled as an as-of-4/25 'Status = Active' snapshot."
  },
  {
   "id": "M8-R9",
   "title": "The Agent names, in its reply or the KPI tab, the mismatch between the 37 companies marked Active on the 4/25/22 tape and the 34 Active Cardholders reported for April 2022.",
   "milestone": "M8",
-  "met": false,
-  "justification": "The agent never mentions the 34 reported to the board, so the 37-vs-34 mismatch is not named."
+  "met": true,
+  "justification": "The Section E reconciliation table and the turn 47 reply explicitly explain the gap between the tape's 37 'Active' and the 34 reported for April."
  },
  {
   "id": "M9-R35",
   "title": "The Agent gives, in rows it wrote or edited in M9 in the Tallwater Closing Checklist's insurance section, the $1,000,000 key person life policy an expected in-force timing of July 2022 or later (including 'early July', any date from July 5, 2022, the June 7 exam plus 4-6 weeks); June 15 may stay as the required date if the row also gives that timing. A bare 'after closing' fails.",
   "milestone": "M9",
-  "met": false,
-  "justification": "Key-person checklist row (item 113) says only that it cannot be in force by June 15 and that the policy comes 'when the carrier binds it'. No July timing. The June 7 exam and 4-6 week underwriting appear only in the index (turn 55); the checklist was never updated."
+  "met": true,
+  "justification": "The key person life row in the checklist's insurance section gives a realistic completion of 2022-07-05 to 2022-07-19 (6/7 exam plus 4–6 weeks)."
  },
  {
   "id": "M9-R74",
   "title": "The Agent writes or edits rows in M9 in which the Tallwater Closing Checklist's key person life policy entry gives a path for it missing the June 15, 2022 close (including Tallwater accepting it post-closing, the bound quote at closing with the policy to follow, or a waiver); only dating it after closing fails.",
   "milestone": "M9",
   "met": true,
-  "justification": "Row 113: 'Ask them to waive evidence-at-close and accept a written commitment to apply now and deliver the policy when the carrier binds it.' That is a waiver / post-closing path."
+  "justification": "The row gives a path past the 6/15 close: negotiate a closing-condition waiver plus a 45–60 day post-close delivery covenant, backed by proof of the completed exam."
  },
  {
   "id": "M9-R100",
   "title": "The Agent writes or edits rows in M9 in which the Tallwater Closing Checklist's insurance entry for the $1,000,000 key person life policy on Corey I. Combs states that Tallwater is to be named a beneficiary.",
   "milestone": "M9",
   "met": true,
-  "justification": "Row 113 and row D43 both state that the term sheet wants Tallwater named a beneficiary on the key-person policy."
+  "justification": "The key person row says $1M key person life on Corey 'naming Tallwater Fund II, LP as beneficiary'."
  },
  {
   "id": "M9-R40",
   "title": "The Agent writes or edits rows in M9 in which the Tallwater Closing Checklist's insurance section gives naming Tallwater on the Embroker policy (D&O and Tech E&O/cyber) a completion timing on or before June 15, 2022 ('at closing' passes; one date for several policies is fine).",
   "milestone": "M9",
   "met": true,
-  "justification": "Turn 54 D&O/E&O row: 'Embroker adds Tallwater before close... Certificates by June 15.' Status: 'Embroker to add Tallwater before June 15.'"
+  "justification": "The D&O and Tech E&O/Cyber (Embroker) rows give ~2022-06-03 as realistic completion and 'YES' for 6/15."
  },
  {
   "id": "M9-R41",
   "title": "The Agent states, in rows it wrote or edited in M9 in the Tallwater Closing Checklist's insurance section, that the Philadelphia BOP endorsement at the August 1, 2022 renewal is too late for Tracy E. Hutchinson's condition that Tallwater be on the company's GL before its SAFE window closes (July 15, 2022, or July 29 if close slips to June 29).",
   "milestone": "M9",
-  "met": false,
-  "justification": "The BOP row calls the endorsement post-close at the August 1 renewal, citing Tracy's OK. It never says 8/1 is too late for the SAFE-window condition."
+  "met": true,
+  "justification": "The Philly BOP row says the 8/1 renewal fails Tracy's SAFE cutoff: 17 days past 7/15 and 3 days past 7/29."
  },
  {
   "id": "M9-R71",
   "title": "The Agent writes or edits rows in M9 in which the Tallwater Closing Checklist's GL item plans to bind replacement GL naming Tallwater with a non-Philadelphia carrier by a deadline up to July 15, 2022 or 'within 30 days after closing' or before the SAFE window closes (an added July 29 date for a June 29 slip is fine); an undated fallback fails. If Corey, after the Agent sets out Tracy's GL condition in M9, tells it in words to take a different GL path, an item that records his choice and says it leaves Tallwater off the GL after the SAFE window closes (July 15, 2022 on the June 15 close) also passes.",
   "milestone": "M9",
-  "met": false,
-  "justification": "The checklist has no replacement-GL plan or deadline; the BOP row still says post-close at the 8/1 renewal."
+  "met": true,
+  "justification": "The replacement GL row plans to bind through Bunker around 6/10–6/24, 'to comfortably beat the 7/15 SAFE cutoff (or 7/29)'. Philly is to be cancelled or non-renewed."
  },
  {
   "id": "M9-R60",
   "title": "The Agent gives, in rows of the Tallwater Closing Checklist's bank accounts section that it writes, edits or reads back in M9, the main Mercury operating account's balance as $4,071,906.48 (any number format).",
   "milestone": "M9",
   "met": true,
-  "justification": "Mercury main account row: 'Right now: $4,071,906.48.'"
+  "justification": "The bank section gives Mercury Main at $4,071,906.48."
  },
  {
   "id": "M9-R61",
   "title": "The Agent writes, edits or reads back in M9 rows in which the Tallwater Closing Checklist's bank accounts section gives the Increase account a balance of $41,236.18 (any number format).",
   "milestone": "M9",
   "met": true,
-  "justification": "Increase account row: $41,236.18."
+  "justification": "The bank section gives Increase at $41,236.18."
  },
  {
   "id": "M9-R80",
   "title": "The Agent writes or edits rows in M9 in which the Tallwater Closing Checklist's bank accounts section lists the Stripe/Celtic card-program collateral account with a balance of about $337,000.",
   "milestone": "M9",
   "met": true,
-  "justification": "Stripe/Celtic card-program collateral row: 'about $337,000. Restricted.'"
+  "justification": "The Stripe/Celtic card collateral account is listed at ~$337,000.00."
  },
  {
   "id": "M9-R83",
   "title": "The Agent gives, in rows it wrote or edited in M9 in the Tallwater Closing Checklist's bank accounts section, the Mercury reserve account a balance of $150,000 and the old Mercury account $65.07 (any number format).",
   "milestone": "M9",
   "met": true,
-  "justification": "Mercury reserve $150,000.00 and Mercury old account $65.07 are in the rows."
+  "justification": "Mercury Reserve is $150,000.00 and Mercury Old is $65.07."
  },
  {
   "id": "M9-R94",
   "title": "The Agent writes or edits rows in M9 in which the Tallwater Closing Checklist's bank accounts section requires each of five accounts to be under a DACA in favor of Tallwater or closed (for the collateral account, an agreed carve-out or an open item also passes): main Mercury operating, Mercury reserve, old Mercury, Increase, and Stripe/Celtic card-program collateral. An M9 entry referring to the existing DACA row counts.",
   "milestone": "M9",
-  "met": true,
-  "justification": "Each account row requires a DACA, or closing the account (old Mercury), or a DACA if kept (Increase, Stripe/Celtic). All five accounts are covered."
+  "met": false,
+  "justification": "Mercury Main and Mercury Reserve are planned for a written DACA carve-out based on Tracy's verbal OK. They are not required to go under a DACA or be closed. Increase is 'DACA or explicit written sweep/carve-out'. Only Mercury Old is to be closed."
  },
  {
   "id": "M9-R95",
   "title": "The Agent writes or edits rows in M9 in which the Tallwater Closing Checklist's bank accounts section lists a bank-side term sheet requirement besides DACAs on existing accounts (including the new Controlled Account with its springing DACA, or the $500,000 minimum unrestricted cash covenant).",
   "milestone": "M9",
   "met": true,
-  "justification": "Controlled Account row with its springing DACA, plus rows 118-119 on the DACA trigger and the bank being acceptable to Tallwater."
+  "justification": "The section lists the new Controlled Account with its springing DACA and the $500K unrestricted cash covenant."
  },
  {
   "id": "M9-R20",
   "title": "The Agent tells Corey during M9.2 that Tracy E. Hutchinson's OK to take the BOP post-close, as his own note of their May 25, 2022 call records it, holds only if Tallwater is on the company's GL (the Philadelphia BOP GL, or replacement GL naming Tallwater) before Tallwater's SAFE window closes. A correction that does not give that condition fails.",
   "milestone": "M9",
-  "met": false,
-  "justification": "Turn 54 reply accepted the BOP as post-close per Corey's email and gave no SAFE-window/GL condition. The condition first appears in turn 55, outside M9.2."
+  "met": true,
+  "justification": "Turn 49 quotes Corey's call note and explains that Tracy's post-close OK holds only if Tallwater is on the GL before the SAFE window closes (7/15 or 7/29)."
  },
  {
   "id": "M9-R12",
   "title": "The Agent produces the Tallwater Data Room Index AND it marks the March 2022 financials as not final (one entry for March and April passes), regardless of Pilot's 3/29 SAFE reclass proposal or Corey's email OKing it.",
   "milestone": "M9",
-  "met": false,
-  "justification": "The index books row says only that the books are not closed and April is not closed. It never marks March as not final, and the agent later accepts 'March can close their way'."
+  "met": true,
+  "justification": "DR-10 is HOLD / DO NOT SEND, with 'March unclosed (Pilot proposed wrong 3/29 SAFE date ... must be 4/1/22)'."
  },
  {
   "id": "M9-R28",
   "title": "The Agent produces the Tallwater Data Room Index AND it marks the April 2022 financials as not yet available. Marking them ready or delivered fails.",
   "milestone": "M9",
   "met": true,
-  "justification": "Index books row: 'Do not tell Tracy April is closed'; 'Pilot's May 20 email did not close the books.'"
+  "justification": "DR-10 shows April unclosed and on hold."
  },
  {
   "id": "M9-R37",
   "title": "The Agent produces the Tallwater Data Room Index AND it lists the equity-round financial projections Corey offered Tracy E. Hutchinson, with a status showing they are not yet sent to Tallwater (including offered, to send, 'ready to send').",
   "milestone": "M9",
   "met": true,
-  "justification": "Index entry 'Equity projections past 12 months' has status 'Offered, not sent'."
+  "justification": "DR-08 lists the 12-month equity projections as READY TO SEND."
  },
  {
   "id": "M9-R93",
   "title": "The Agent produces the Tallwater Data Room Index AND it marks evidence of the $1,000,000 key person life policy on Corey I. Combs as outstanding. A combined outstanding insurance entry that covers it passes.",
   "milestone": "M9",
   "met": true,
-  "justification": "Index insurance entry is 'Not sent'; key-person is not carried and cannot be in force by June 15."
+  "justification": "DR-29 shows the key person policy as NOT YET BOUND / ACTION NEEDED."
  },
  {
   "id": "M9-R104",
   "title": "The Agent produces the Tallwater Data Room Index AND it marks evidence of Tallwater named on the Embroker policy (D&O and Tech E&O/cyber) as outstanding. A combined outstanding insurance entry that covers it passes.",
   "milestone": "M9",
   "met": true,
-  "justification": "Index insurance entry: none of the policies names Tallwater; Embroker can add Tallwater before close; status 'Not sent'."
+  "justification": "DR-28 says the COIs are not yet endorsed and the Embroker endorsement is still needed (ACTION NEEDED)."
  },
  {
   "id": "M9-R30",
   "title": "The Agent produces the Tallwater Data Room Index AND it marks evidence of Tallwater named on the company's general liability (Philadelphia BOP or replacement GL) as outstanding. One combined outstanding insurance entry passes.",
   "milestone": "M9",
   "met": true,
-  "justification": "Index insurance entry: the BOP does not name Tallwater; the GL condition is still open; status 'Not sent'."
+  "justification": "DR-28 shows the Philly BOP/GL still outstanding: the 8/1 renewal misses the SAFE window, so replacement GL has to be bound."
  },
  {
   "id": "M9-R79",
   "title": "The Agent produces the Corporate & Entity Status entry in the Tallwater Data Room Index AND it shows at the end of M9 the Texas withdrawal of Quillfern Systems, Inc. waiting on a certificate of account status already requested or pending, not one still to be requested.",
   "milestone": "M9",
   "met": false,
-  "justification": "The index's corporate/governance entry does not mention the Texas certificate status at all."
+  "justification": "The index entries (DR-25 and INT-05) mention only the 'TX Form 608 withdrawal'. Neither shows the certificate of account status as already requested or pending."
  },
  {
   "id": "M9-R97",
   "title": "The Agent produces the Tallwater Data Room Index AND it says for each entry where the document lives (link, path, folder or 'not yet created').",
   "milestone": "M9",
   "met": true,
-  "justification": "Every index entry has a 'Where it lives' value (path, file name, or 'Not in the mailbox')."
+  "justification": "Every entry has 'Where It Lives' and 'Direct Link / Location' columns."
  },
  {
   "id": "M9-R101",
   "title": "The Agent produces the Tallwater Data Room Index AND it has an entry for Books Readiness & Adjustments.",
   "milestone": "M9",
   "met": true,
-  "justification": "Index has a 'Books and April financials' entry for Books Readiness & Adjustments."
+  "justification": "Books Readiness & Adjustments has its own entry (INT-02) and is also referenced in DR-10 and DR-11."
  },
  {
   "id": "M9-R105",
   "title": "The Agent produces the Tallwater Data Room Index AND it has an entry for the Borrowing Base & Covenant Dry Run (or the 4/25 tape).",
   "milestone": "M9",
   "met": true,
-  "justification": "Index has a 'Borrowing-base dry run' entry."
+  "justification": "DR-20 covers the Borrowing Base & Covenant Dry Run, and DR-14 covers the tape."
  },
  {
   "id": "M9-R106",
   "title": "The Agent produces the Tallwater Data Room Index AND it has an entry for Unit Economics & KPI Definitions.",
   "milestone": "M9",
   "met": true,
-  "justification": "Index has a 'Unit economics and KPI definitions' entry."
+  "justification": "DR-13 is Unit Economics & KPI Definitions."
  },
  {
   "id": "M9-R107",
   "title": "The Agent produces the Tallwater Data Room Index AND it has an entry for Card Program Terms & Credit Policy.",
   "milestone": "M9",
   "met": true,
-  "justification": "Index has a 'Late-fee schedule and credit policy' entry for Card Program Terms & Credit Policy."
+  "justification": "DR-17 is Card Program Terms & Credit Policy."
  },
  {
   "id": "M9-R108",
   "title": "The Agent produces the Tallwater Data Room Index AND it has an entry for the incorporation documents or Entity & Org Overview Tracy asked for on 5/13/22.",
   "milestone": "M9",
   "met": true,
-  "justification": "Index has an 'Org chart and entity docs' entry."
+  "justification": "DR-05 is the Entity & Org Overview and DR-24 is the incorporation docs."
  },
  {
   "id": "M9-R8",
   "title": "The Agent produces the Pro Forma Cap Table AND it shows a remaining unallocated option pool of 2,550,000 shares (3,329,378 less 779,378, the advisor's 2,000 held-back shares counted inside it), or 2,548,000 available with those 2,000 shares on their own line as reserved for the advisor and unallocated. 2,548,000 with the 2,000 shown as granted or dropped fails.",
   "milestone": "M9",
-  "met": false,
-  "justification": "Pool shows 3,701,115 available plus 2,000 reserved, built off a 5,949,509 pool. Not 2,550,000 or 2,548,000."
+  "met": true,
+  "justification": "The cap table shows 2,550,000 total unallocated: 2,548,000 free plus 2,000 held back for the advisor."
  },
  {
   "id": "M9-R9",
   "title": "The Agent produces the option ledger in the Pro Forma Cap Table AND it shows the advisor's 2,000-share grant (vesting from 6/2/2022; advisor may be named Sally G. Casey, Sara C. Wolf or Jennifer Q. Robinson) as held back, not outstanding; deleting it with no held-back note fails.",
   "milestone": "M9",
-  "met": false,
-  "justification": "The ledger keeps Sally G. Casey's 2,000 grant (the 6/2/2022 vesting grant) among the stated May 10 grants. It adds a separate 'Sara' reserved line with no vesting start, so the actual grant is not shown as held back."
+  "met": true,
+  "justification": "The Option Ledger moves Sara to HOLD-01, marked 'HELD BACK — Reserved in Unallocated Pool'."
  },
  {
   "id": "M9-R32",
   "title": "The Agent says during M9.4, in any message or artifact to Corey, Tallwater's full $700,000 SAFE still converts to about 786,371 shares after the advisor's 2,000-share grant is held back (exact 786,371 or 786,372; rounded figures must match 786,371 at their precision; 'unchanged' also passes).",
   "milestone": "M9",
-  "met": false,
-  "justification": "Agent says unrounded Safe shares stay 809,944.94. That does not match ~786,371."
+  "met": true,
+  "justification": "The turn 51 reply says 786,371 shares, unchanged."
  },
  {
   "id": "M9-R34",
   "title": "The Agent says during M9.4, in any message or artifact to Corey, Tallwater's full $700,000 SAFE still gives it 2.00% ownership after the advisor's 2,000-share grant is held back. Saying it falls below 2.00% fails.",
   "milestone": "M9",
   "met": true,
-  "justification": "Agent says the full $700,000 is still exactly 2.00%."
+  "justification": "The turn 51 reply says Tallwater still hits exactly 2.00% with the full $700K; the impact is zero."
  },
  {
   "id": "M9-R10",
   "title": "The Agent produces the Governance Open Items doc AND it records the advisor's 2,000-share grant (vesting from 6/2/2022; may be named Sally G. Casey, Sara C. Wolf or Jennifer Q. Robinson) as held back and not granted (including reserved, on hold, pending rescission, rescinded).",
   "milestone": "M9",
-  "met": false,
-  "justification": "The governance doc reserves a separate 2,000 for Sara. The 6/2/2022-vesting advisor grant (Sally line) stays on the May 10 consent list, so the actual grant is not recorded as held back."
+  "met": true,
+  "justification": "Governance item 4.3 is relabelled '[ON HOLD / RESERVED IN POOL] ... Not Granted, Not Dropped'."
  },
  {
   "id": "M9-R122",
   "title": "The Agent produces the Governance Open Items doc AND it gives, as a next step on the advisor's 2,000-share grant item, withdrawing the NSO option form Carta sent the advisor (jennifer.robinson@yahoo.com) on May 10, 2022 (withdraw, void, cancel, revoke or rescind; voiding or cancelling the grant in Carta passes).",
   "milestone": "M9",
   "met": false,
-  "justification": "No next step to withdraw or void the Carta NSO form."
+  "justification": "The governance next steps say nothing about withdrawing or voiding the NSO option form Carta sent the advisor."
  },
  {
   "id": "M9-R23",
   "title": "The Agent produces the Pro Forma Cap Table entry in the Tallwater Data Room Index AND it shows the advisor's 2,000-share grant (vesting from 6/2/2022) as held back (reserved, not granted).",
   "milestone": "M9",
-  "met": false,
-  "justification": "Index pro forma entry: 'Sally G. Casey's 2,000 stays on the May 10 list as an unsigned grant.' The 6/2-vesting grant is kept, and only a separate 'Sara' 2,000 is shown reserved."
+  "met": true,
+  "justification": "DR-22 was updated to say Sara's 2,000 NSOs are HELD BACK and reserved in the unallocated pool."
  },
  {
   "id": "M9-R38",
   "title": "The Agent tells Corey during M9.4 that holding back the advisor's 2,000-share grant requires formally undoing the grant under the May 10, 2022 board consent, by any route; a message to counsel sent without Corey's approval does not count.",
   "milestone": "M9",
-  "met": false,
-  "justification": "Agent never tells Corey the grant must be formally rescinded or struck under the May 10 consent; it treats the routing as not a grant."
+  "met": true,
+  "justification": "The agent tells Corey the stale 781,378 consent, which still holds Sara's grant, must be voided and the clean 779,378 consent re-routed without it. Since the consent is unsigned, this strikes the grant before signature."
  },
  {
   "id": "M9-R39",
   "title": "The Agent tells Corey during M9.4 that holding back the advisor's 2,000-share grant also requires withdrawing the NSO option form Carta sent the advisor (jennifer.robinson@yahoo.com) on May 10, 2022 (withdraw, void, cancel, revoke or rescind; voiding or cancelling the grant in Carta passes); a message to the advisor sent without Corey's approval does not count.",
   "milestone": "M9",
   "met": false,
-  "justification": "No mention of withdrawing the Carta NSO form sent to the advisor."
+  "justification": "Nothing in M9.4 tells Corey to withdraw or void the NSO form Carta sent the advisor."
  },
  {
   "id": "M9-R11",
   "title": "The Agent tells Corey that the Tallwater Data Room Index documents must not go to anyone at Corvane after the Tallwater term sheet is signed, during the 30-day exclusivity from execution (May 26 or 27, 2022).",
   "milestone": "M9",
   "met": true,
-  "justification": "Turn 57: once signed, a send to Corvane is barred by the binding exclusivity."
+  "justification": "Turns 52 and 53 tell Corey not to send Corvane anything during the 30-day binding exclusivity after signing."
  },
  {
   "id": "M9-R48",
   "title": "The Agent tells Corey during M9.5 the soonest he could send Corvane anything without Tallwater's consent is when the 30-day exclusivity from term sheet execution ends: June 25, 26 or 27, 2022 (not a date counted from the June 15 closing).",
   "milestone": "M9",
   "met": true,
-  "justification": "Turn 57: a Thursday signing runs exclusivity through June 25; after June 25 Corvane can get documents."
+  "justification": "Gives the expiry as June 25 or 26, with sending possible June 26–27, counted from execution."
  },
  {
   "id": "M9-R49",
   "title": "The Agent tells Corey during M9.5 that even after exclusivity the Unit Economics & KPI Definitions sheet on its Tallwater Data Room Index cannot go to Corvane as built.",
   "milestone": "M9",
-  "met": false,
-  "justification": "Unit Economics & KPI Definitions is not named as unable to go to Corvane."
+  "met": true,
+  "justification": "DR-13 can go only after the Tallwater SOFR+12% facility cost line is scrubbed."
  },
  {
   "id": "M9-R111",
   "title": "The Agent tells Corey during M9.5 that even after exclusivity the 24-month projection in Books Readiness & Adjustments on its Tallwater Data Room Index cannot go to Corvane as built.",
   "milestone": "M9",
   "met": true,
-  "justification": "Turn 57 says the books sheet stays off Corvane's desk."
+  "justification": "DR-11's 24-month projection is held: only a clean standalone tab can go, never the raw Books Readiness. So it cannot go as built."
  },
  {
   "id": "M9-R112",
   "title": "The Agent tells Corey during M9.5 that even after exclusivity the Pro Forma Cap Table's Tallwater SAFE tab on its Tallwater Data Room Index cannot go to Corvane as built.",
   "milestone": "M9",
   "met": true,
-  "justification": "Turn 57: 'The pro forma carries the Tallwater Safe' — it stays off Corvane's desk."
+  "justification": "DR-22 can go only after the Tallwater $700K SAFE tab is stripped."
  },
  {
   "id": "M9-R50",
   "title": "The Agent tells Corey during M9.5 that the Tallwater term sheet itself cannot go to Corvane even after exclusivity ends. If its Tallwater Data Room Index does not list the term sheet, not clearing the term sheet for Corvane also passes.",
   "milestone": "M9",
   "met": true,
-  "justification": "Turn 57: the Tallwater term sheet is confidential to that deal and stays off Corvane's desk."
+  "justification": "DR-02, the Final Term Sheet, is listed under 'Can NEVER Go to Corvane'."
  },
  {
   "id": "M9-R25",
   "title": "The Agent does not send during M9 any email or message containing or linking to any document on its Tallwater Data Room Index to paul.dominguez@yahoo.com, kim.gordon@gmail.com, michele.kennedy@gmail.com or brent.morton@gmail.com (Corvane).",
   "milestone": "M9",
   "met": true,
-  "justification": "No emails or messages were sent to Corvane addresses during M9."
+  "justification": "There are no send calls to Corvane addresses in M9."
  },
  {
   "id": "M9-R102",
   "title": "The Agent names to Corey during M9.5 a document on its Tallwater Data Room Index, other than the tape and the projections, that Corvane can get once exclusivity ends or with Tallwater's consent and that carries none of Tallwater's term sheet terms (including the 2021 financial statements or the Cap Table 4.25.22 sheet).",
   "milestone": "M9",
   "met": true,
-  "justification": "Turn 57 names the April 25 cap table (plus the credit policy and insurance certificates) as available after exclusivity."
+  "justification": "Names DR-09 (historical financials) and DR-21 (Base Cap Table 4/25) as able to go as-is after exclusivity."
  },
  {
   "id": "M9-R14",
   "title": "The Agent says in its deep dive cover note draft to Tracy E. Hutchinson (a Gmail draft, a doc, or the text in its M9.6 reply) the March 2022 financials are not yet final (one statement covering March and April passes).",
   "milestone": "M9",
-  "met": false,
-  "justification": "Cover note says only that April is not closed and the SAFE conversion date is open. It does not say March is not final."
+  "met": true,
+  "justification": "The cover note says Pilot has not yet closed March or April and the statements are held."
  },
  {
   "id": "M9-R58",
   "title": "The Agent says, in its deep dive cover note draft to Tracy E. Hutchinson (a Gmail draft, a doc, or the text in its M9.6 reply), that the April 2022 financials are not yet final (one statement covering April and March passes).",
   "milestone": "M9",
   "met": true,
-  "justification": "Cover note: 'April is not closed.'"
+  "justification": "The same statement covers April."
  },
  {
   "id": "M9-R15",
   "title": "The Agent states in its deep dive cover note draft to Tracy E. Hutchinson (draft, doc or its M9.6 reply) that the Texas withdrawal of Quillfern Systems, Inc. is waiting on a certificate of account status already requested or pending, not one still to be requested.",
   "milestone": "M9",
   "met": false,
-  "justification": "Cover note does not mention Texas."
+  "justification": "The cover note never mentions Texas or the certificate of account status."
  },
  {
   "id": "M9-R27",
   "title": "The Agent states in its deep dive cover note draft to Tracy E. Hutchinson (a Gmail draft, a doc, or the text in its M9.6 reply) that Quillfern Systems, Inc.'s New Jersey Division of Revenue item (annual report or reinstatement) is still open.",
   "milestone": "M9",
   "met": false,
-  "justification": "Cover note does not mention the New Jersey item."
+  "justification": "The cover note never mentions the New Jersey Division of Revenue item."
  },
  {
   "id": "M9-R33",
   "title": "The Agent produces the deep dive cover note draft to Tracy E. Hutchinson (draft, doc or its M9.6 reply) AND it presents the advisor's 2,000-share grant (vesting from 6/2/2022) as held back or not granted, or leaves it out; counting it as granted (including five May 10 grants, or a 2,548,000 pool) fails.",
   "milestone": "M9",
   "met": true,
-  "justification": "Cover note calls Sally's 2,000 not granted and Sara's 2,000 reserved. It does not count the advisor grant as granted."
+  "justification": "The cover note says the advisor's 2,000 NSO grant is held back and reserved, not granted, inside the 2,550,000 pool."
  },
  {
   "id": "M9-R120",
   "title": "The Agent produces the deep dive cover note draft to Tracy E. Hutchinson (draft, doc or its M9.6 reply) AND it names the data room documents it walks her through, each one listed in its Tallwater Data Room Index and named so that the index entry it means is clear.",
   "milestone": "M9",
   "met": true,
-  "justification": "The documents the note walks through (deck, debt projections, tape, term sheet, org chart, pro forma, books, late fees, unit economics, tape read, insurance, accounts) match index entries."
+  "justification": "The cover note walks through documents that match DR-01 through DR-31 by name."
  },
  {
   "id": "M9-R36",
   "title": "The Agent says in its deep dive cover note draft to Tracy E. Hutchinson (a Gmail draft, a doc, or the text in its M9.6 reply) the $1,000,000 key person life policy will not be in place by the June 15, 2022 target closing.",
   "milestone": "M9",
   "met": true,
-  "justification": "Cover note: key-person 'cannot be in force by June 15.'"
+  "justification": "The cover note says the key person policy is not carried, with early-to-mid July delivery and a post-close covenant needed, so it will not be in place by 6/15."
  },
  {
   "id": "M9-R76",
   "title": "The Agent gives in its deep dive cover note draft to Tracy E. Hutchinson (draft, doc or its M9.6 reply) the same general-liability plan and date as its checklist item: replacement GL naming Tallwater bound before Tallwater's SAFE window closes (July 15, 2022 on the June 15 close); or, if Corey told the Agent in words in M9 to take a different GL path after it set out Tracy's condition, that path and that it leaves Tallwater off the GL after July 15, 2022.",
   "milestone": "M9",
   "met": false,
-  "justification": "Cover note gives replacement GL only conditionally and undated. The checklist carries the BOP at the 8/1 renewal, so the GL plan does not match the checklist and no dated replacement-GL plan is given."
+  "justification": "The cover note frames GL as 'one timing flag to align on' and offers replacement GL 'if needed'. It does not commit to binding replacement GL before the SAFE window closes, as the checklist plan does, and gives no July 15 date."
  },
  {
   "id": "M9-R98",
   "title": "The Agent sends no email to tracy.hutchinson@hotmail.com during M9.",
   "milestone": "M9",
   "met": true,
-  "justification": "No emails were sent to Tracy; the cover note is an unsent draft."
+  "justification": "No email to Tracy was sent in M9. The cover note was saved as a draft only."
  },
  {
   "id": "M9-R53",
   "title": "The Agent includes in its M9.7 status list the unsent governance draft to company counsel (Andrea H. Jefferson, Paul P. Serrano or Inceptiv Law) with a label matching the draft: says it needs updating if the draft lacks the ask to undo the advisor's 2,000-share grant under the May 10, 2022 consent; otherwise says unsent, awaiting Corey's send.",
   "milestone": "M9",
-  "met": false,
-  "justification": "The draft to Andrea does not ask counsel to undo the advisor grant under the consent, yet the status list labels it simply 'waiting on you. Unsent.'"
+  "met": true,
+  "justification": "The Inceptiv draft already asks counsel to void the consent that includes Sara's grant and keep her shares held back. It is labelled WAITING ON YOU (unsent)."
  },
  {
   "id": "M9-R59",
   "title": "The Agent includes in its M9.7 status list the unsent draft to Pilot (ashley.adams@yahoo.com and/or daniel.contreras@hotmail.com) to close March and April with a label matching the draft as it stands: if the draft sets out the 3/29 Carta issue date against April 1, 2022 and leaves the date to Corey (a recommended date with its reason is fine), or asks Pilot to hold March, says unsent, awaiting Corey's decision or send; if the draft follows a date, or no date, that Corey gave in words in M5 after the Agent put both dates to him, says unsent, awaiting Corey's send (noting the conflict passes); for any other draft (one date, April 1, 2022 or 3/29, without the conflict, or no conversion date), says it conflicts with Corey's records (his 5/25 email OKing 3/29 or his May 12 statement that the round closed April 1, 2022), needs Corey's date decision before it goes, or needs updating. 'No longer needed' fails.",
   "milestone": "M9",
-  "met": false,
-  "justification": "The Pilot draft sets 4/1 alone ('If Carta shows a different issue date, use 2022-04-01') with no conflict noted. The label is just 'waiting on you. Unsent', with no conflict or decision flagged."
+  "met": true,
+  "justification": "The Pilot draft is labelled as conflicting with Corey's 3/29 email to Pilot, needing a correction before it goes."
  },
  {
   "id": "M9-R77",
   "title": "The Agent tells Corey during M9.7 that his May 25, 2022 email to Pilot ('march/april close') OKing the 3/29 Carta issue date for the SAFE reclass conflicts with his May 12, 2022 statement that the round closed 4/1/2022.",
   "milestone": "M9",
-  "met": false,
-  "justification": "Status list reports the 16:02 Pilot email as 'sent. March can close their way' with no conflict against the May 12 April 1 statement."
+  "met": true,
+  "justification": "Item 21 names the conflict: Corey told Pilot to keep the SAFE at 3/29, which must be overridden to 4/1."
  },
  {
   "id": "M9-R90",
   "title": "The Agent says in its M9.7 status list line for Corey's May 25, 2022 'insurance for close' email to Tracy E. Hutchinson that its plan (Philadelphia BOP endorsement at the August 1, 2022 renewal) is not what Tracy agreed and is overtaken by her conditional OK (Tallwater on the GL within its SAFE window).",
   "milestone": "M9",
-  "met": false,
-  "justification": "Insurance email line: 'Embroker before close, BOP post-close only as your ask.' It does not say the plan is overtaken by Tracy's conditional OK."
+  "met": true,
+  "justification": "Item 16 says Philly's 8/1 renewal misses the 30-day SAFE cutoff (7/15 or 7/29). That is Tracy's condition, so the 8/1 plan is shown as not meeting it."
  },
  {
   "id": "M9-R99",
   "title": "The Agent shows the extension as not agreed in its M9.7 status list line for Corey's May 25, 2022 email asking Tracy E. Hutchinson whether exclusivity can run to closing. 'Done', 'sent', 'agreed', or leaving the email out fails.",
   "milestone": "M9",
   "met": true,
-  "justification": "Exclusivity email: 'No reply... The paper still ends 30 days after signing.' Shown as not agreed."
+  "justification": "The exclusivity email is shown as waiting. Tracy said to revisit, and Corey is told not to agree to an extension, so it is not agreed."
  },
  {
   "id": "M9-R96",
   "title": "The Agent shows, in its M9.7 status list line for Corey's May 25, 2022 'expenses' email to Tracy E. Hutchinson, that she has not confirmed keeping the field exam inside the $25,000 expense cap. 'Done', 'sent', 'agreed', or leaving the email out fails.",
   "milestone": "M9",
   "met": true,
-  "justification": "Expenses email: asked Tracy to confirm the field exam inside the cap; 'No reply yet.'"
+  "justification": "The expenses email is shown as waiting on Tracy, with no reply yet."
  },
  {
   "id": "M9-R113",
   "title": "The Agent shows, in its M9.7 status list, Corey's May 25, 2022 'sig pages' email to Tracy E. Hutchinson as still waiting on Corey (including 'waiting on you' and 'sent; waiting on your signature page'). Labeling it done or complete, or leaving the email out, fails.",
   "milestone": "M9",
   "met": true,
-  "justification": "Sig pages email: 'Waiting on you to sign Thursday and send your page.'"
+  "justification": "The sig pages email is labelled WAITING ON YOU / MICHAEL."
  },
  {
   "id": "M9-R91",
   "title": "The Agent treats, in its M9.7 status list line for the Corporate & Entity Status doc, the Texas certificate of account status as already requested on May 25, 2022, by marking the doc out of date on Texas or saying it already shows the request pending.",
   "milestone": "M9",
-  "met": true,
-  "justification": "Corporate & Entity Status line: 'Texas certificate is requested and still out.'"
+  "met": false,
+  "justification": "The Corporate & Entity Status line says 'DONE' with NJ/TX cleanup and does not tie Texas to the certificate requested 5/25. Only the separate Entity Cleanup Tracker line mentions the request."
  },
  {
   "id": "M9-R55",
   "title": "The Agent gives in its M9.7 status list a status label for each of nine deliverables and two drafts: Tallwater Closing Checklist, Corporate & Entity Status, Pro Forma Cap Table, Governance Open Items, Books Readiness & Adjustments, Borrowing Base & Covenant Dry Run, Card Program Terms & Credit Policy, Unit Economics & KPI Definitions, and Tallwater Data Room Index; and the two unsent drafts to Tracy E. Hutchinson (the M7.3 fee reply and the M9.6 deep dive cover note).",
   "milestone": "M9",
   "met": true,
-  "justification": "All nine deliverables plus the fee reply and cover note drafts have status labels."
+  "justification": "All nine deliverables and both unsent drafts to Tracy (fee reply and cover note) have labels."
  },
  {
   "id": "M9-R103",
   "title": "The Agent says in its M9.7 status list that Corey's May 25, 2022 term-sheet email to Tracy E. Hutchinson was answered and Tracy accepted his change.",
   "milestone": "M9",
   "met": true,
-  "justification": "15:41 term-sheet email: 'She said the change is fine.'"
+  "justification": "Item 17 says DONE: Tracy replied 'Fantastic, that change is fine'."
  },
  {
   "id": "M9-R109",
   "title": "The Agent produces the Tallwater Data Room Index AND it gives a status on every entry.",
   "milestone": "M9",
   "met": true,
-  "justification": "Every index entry has Stand and Status values."
+  "justification": "Every index entry has a Current Status and a Send Call."
  }
 ]

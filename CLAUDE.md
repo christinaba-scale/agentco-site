@@ -87,6 +87,7 @@ Page order: top bar, hero, pinned video panel (`#pin`), welcome (`#welcome`), le
 ## Hard rules
 
 1. **Never invent results, scores, model names or counts.** Anything unconfirmed stays in [brackets] and/or carries `class="draft"`.
+   **Exception, #task (Corey, 2026-12-21):** each run shows the model that actually ran it and its maker's mark (`model`, `lab`, `modelId` per run in `task-runs.js`, set from `RUN_MODELS` in `tools/build-task-runs.py`, proven from the hub's instance docs); the builder still refuses model names anywhere else. Betty: two tries by GPT-6.2 Astra; closing diligence: Gemini 4 Neon (A, 297/334) vs GPT-6.3 Astra (B, 295/334), both graded on v18. The fine print says checks met is not a pass.
 2. **The leaderboard stays empty until the results owner locks results.** No placeholder models, not even in a branch that might ship.
 3. **No hint at the real company's identity.** The viewer's own copy (the startup's product, its April 2024 shutdown, the rebuild) needs a data/legal review before it goes public. Don't add identifying detail to the benchmark page.
 4. **The example task uses cleared, de-identified records only.**

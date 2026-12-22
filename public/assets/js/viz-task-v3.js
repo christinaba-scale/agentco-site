@@ -2,8 +2,10 @@
    (assets/data/task-runs.js; contract in knowledge-base/temp/12-15-26/task-section/schema.md) is told in five chapters on one
    stage: prompt, references (context records), trajectory (the run's steps), output (what it wrote) and rubric (the grader's verdicts).
    One chapter shows at a time, so the section stays one screen tall; long lists page inside their chapter.
-   Runs carry labels (A, B) only: no model names, scores or rubric weights may reach the page until results lock. */
+   Each run carries its label (A, B) and the model that ran it (model, lab), shown with its maker's mark from immersive/logos.js.
+   No benchmark scores or rubric weights reach the page: only unweighted checks met per run. */
 ;(function () {
+  const ME = (document.currentScript || {}).src || ''
   const D = window.PY9_TASKRUNS, root = document.getElementById('t3Mount')
   if (!root || !D || !(D.tasks || []).length) return
 
@@ -139,20 +141,25 @@
     return (t._p = { recs, rows, groups, runs })
   }
 
+  // The model that ran a run, with its maker's mark (immersive/logos.js; the mark waits until that file has loaded).
+  const mark0 = (run) => window.LOGOS && run.model ? window.LOGOS.svg(run.model, 't3-lg') : ''
+  const who = (run) => run.model ? `<span class="t3-who">${mark0(run)}<span class="t3-who-n">${esc(run.model)}</span></span>` : ''
+  const oneModel = (t) => { const r = t.runs || []; return r.length > 1 && r[0].model && r.every((x) => x.model === r[0].model) }
   const requester = (t) => (t.people || []).find((p) => /requester/i.test(p.role)) || (t.people || [])[0] || { name: 'The requester', role: '' }
   const face = (name, cls) => `<span class="t3-face ${cls || ''}" aria-hidden="true">${esc(initials(name))}</span>`
-  const runToggle = (t) => `<div class="t3-runs" role="group" aria-label="Which run">${(t.runs || []).map((r, i) => `<button type="button" class="t3-runb" data-act="run" data-i="${i}" aria-pressed="${i === S.run}">Run ${esc(r.label)}</button>`).join('')}</div>`
+  const runToggle = (t) => `<div class="t3-runs" role="group" aria-label="Which run">${(t.runs || []).map((r, i) => `<button type="button" class="t3-runb" data-act="run" data-i="${i}" aria-pressed="${i === S.run}"${r.model ? ` aria-label="Run ${esc(r.label)}, ${esc(r.model)}"` : ''}>Run ${esc(r.label)}${r.model ? ` <span class="t3-runb-m">${who(r)}</span>` : ''}</button>`).join('')}</div>`
   const stampText = (t, i) => { const P = prep(t), n = P.runs[i].missed.length; return !n ? 'Met every check' : long(t) ? `Met ${P.runs[i].met} of ${P.rows.length}` : `Missed ${count(n, 'check')}` }
   // Where a run's track rests: its first step, or its last with ?still (the finished run).
   const rest = () => STILL ? Math.max(0, (T().runs[S.run].steps || []).length - 1) : 0
 
   /* ---------------------------------------------------------------- the task cards */
-  // The one place a run is named on the cards: swap in model names here once results lock.
   const runName = (run) => `Run ${run.label}`
   const scores = (t) => {
-    const P = prep(t), m = P.rows.length
-    if (!m || !(t.runs || []).length) return ''
-    return `<span class="t3-task-s">${(t.runs || []).map((run, k) => `<span><span aria-hidden="true">${esc(runName(run))} <i>${P.runs[k].met} / ${m}</i></span><span class="t3-vh">${esc(runName(run))} met ${P.runs[k].met} of ${m} checks.</span></span>`).join('')}</span>`
+    const P = prep(t), m = P.rows.length, runs = t.runs || []
+    if (!m || !runs.length) return ''
+    // One model for every run (two tries): name it once, then the runs by letter.
+    const one = oneModel(t)
+    return `${one ? `<span class="t3-task-m">${who(runs[0])}<span class="t3-task-x">, ${NUM[runs.length] || runs.length} tries</span></span>` : ''}<span class="t3-task-s">${runs.map((run, k) => `<span><span aria-hidden="true">${esc(runName(run))}${one ? '' : ` · ${who(run)}`} <i>${P.runs[k].met} / ${m}</i></span><span class="t3-vh">${esc(runName(run))}${run.model ? `, ${esc(run.model)},` : ''} met ${P.runs[k].met} of ${m} checks.</span></span>`).join('')}</span>`
   }
   const card = (t, i) => `<button type="button" class="t3-task" role="tab" id="t3-task-${i}" aria-controls="t3-stage" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-act="task" data-i="${i}">
       <small>${kind(t)} · ${esc(t.slice)}${long(t) ? ` · ${t.milestones.length} milestones` : ''}</small><b>${esc(t.title)}</b>${scores(t)}${t.question ? `<span class="t3-task-q">${esc(t.question)}</span>` : ''}
@@ -487,7 +494,7 @@
       <div class="t3-col">
         <h3 class="t3-h a" style="--i:0">How it was graded.</h3>
         <p class="t3-lead a" style="--i:1">${long(t) ? `A grader read each run against ${P.rows.length} checks, grouped by milestone. Open a milestone to see its checks: a tick is met, a square is missed.` : `A grader read each run against ${count(P.rows.length, 'check')}. Every column is one check: a tick is met, a square is missed.`}</p>
-        <div class="t3-sum${long(t) ? ' t3-sum-long' : ''}" role="group" aria-label="Result by run">${runs.map((run, k) => `<p class="t3-sum-c a" style="--i:${2 + k}"><span class="t3-lbl">Run ${esc(run.label)}</span><b>${P.runs[k].missed.length ? SVG.miss : SVG.met}${stampText(t, k)}</b></p>`).join('')}</div>
+        <div class="t3-sum${long(t) ? ' t3-sum-long' : ''}" role="group" aria-label="Result by run">${runs.map((run, k) => `<p class="t3-sum-c a" style="--i:${2 + k}"><span class="t3-lbl">Run ${esc(run.label)}${run.model ? `<span class="t3-sum-dot"> · </span>${who(run)}` : ''}</span><b>${P.runs[k].missed.length ? SVG.miss : SVG.met}${stampText(t, k)}</b></p>`).join('')}</div>
         <div class="t3-doms${S.only ? ' only' : ''}${long(t) ? ' t3-mgrps' : ''}" role="group" aria-label="Rubric checks">
           ${long(t) ? P.groups.map((g) => mgrp(t, g, keyTile, dom)).join('') : P.groups.map((g) => `<div class="t3-dgrp"><h4 class="t3-lbl">${esc(g)}</h4><div class="t3-drow">${keyTile}${P.rows.map((r, i) => r.group === g ? dom(r, i) : '').join('')}</div></div>`).join('')}
         </div>
@@ -512,7 +519,7 @@
         <p class="t3-d-t">${esc(r.text)}</p>
         <ul class="t3-d-runs t3-scroll" tabindex="0" role="region" aria-label="What the grader said">${(t.runs || []).map((run, k) => {
           const v = (run.verdicts || {})[r.id], miss = v && v.met === false, at = P.runs[k].rowAt[r.id]
-          return `<li class="${miss ? 'miss' : 'met'}"><p class="t3-d-rh">${mark(v)}<b>Run ${esc(run.label)}</b><span>${word(v)}</span></p>
+          return `<li class="${miss ? 'miss' : 'met'}"><p class="t3-d-rh">${mark(v)}<b>Run ${esc(run.label)}</b>${who(run)}<span>${word(v)}</span></p>
             <p class="t3-d-why">${esc((v && v.reason) || (miss ? 'No reason recorded.' : ''))}</p>
             ${miss && at != null ? `<button type="button" class="t3-chip write" data-act="goto-mark" data-run="${k}" data-out="${at}" data-row="${esc(r.id)}">See the line in Run ${esc(run.label)}’s work ${SVG.next}</button>` : ''}</li>`
         }).join('')}</ul>
@@ -608,8 +615,11 @@
     $('.t3-back').disabled = S.ch === 0
     $('.t3-next span').textContent = !last ? `Next: ${CH[S.ch + 1].name}` : more ? `Next task: ${D.tasks[(S.t + 1) % D.tasks.length].title}` : 'Back to the start'
     $('.t3-where-n').textContent = `Chapter ${S.ch + 1} of ${CH.length}`
-    const runs = (t.runs || []).map((r) => r.label).join(' and ')
-    $('.t3-fine').textContent = t.runsEarlier ? `Runs ${runs} come from an earlier version of this task (${t.version}). Which models ran them is held until results are published.` : `Which models ran Runs ${runs} is held until results are published.`
+    const runs = (t.runs || []).map((r) => r.label).join(' and '), one = oneModel(t)
+    $('.t3-fine').textContent = t.runsEarlier
+      ? `Runs ${runs} ${one ? `are two tries by ${t.runs[0].model} on` : 'come from'} an earlier version of this task (${t.version}).`
+      : `Runs ${runs} were graded on ${t.version} of this task${one ? `; both are ${t.runs[0].model}` : ''}.`
+    $('.t3-fine').textContent += ' Checks met is not a pass: the leaderboard counts a task only when every check is met.'
   }
   // The new chapter comes in from the side it lies on (later ones from the right); dir overrides that where paging wraps round.
   let at = 0
@@ -787,6 +797,19 @@
   }
   if ('ResizeObserver' in window) new ResizeObserver(onResize).observe(scene); else window.addEventListener('resize', onResize)
   if (RM.addEventListener) RM.addEventListener('change', () => { play(false); render(false) })
+
+  // The makers' marks: index.html loads logos.js after this file, classic.html not at all; redraw once they are in.
+  if (!window.LOGOS) {
+    const marks = () => { $('.t3-tasks').innerHTML = D.tasks.map(card).join(''); nav(); render(false) }
+    const fetchMarks = () => {
+      if (window.LOGOS) return marks()
+      const el = document.createElement('script')
+      el.src = '/agentco/immersive/logos.js' + (ME.match(/\?v=[^&#]*/) || [''])[0]
+      el.onload = marks
+      document.head.appendChild(el)
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fetchMarks, { once: true }); else fetchMarks()
+  }
 
   S.step = rest()
   nav(); render(false)

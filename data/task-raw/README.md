@@ -2,7 +2,7 @@
 
 The raw input for `#task`. `python3 tools/build-task-runs.py` (no argument) reads this folder and writes `public/assets/data/task-runs.js`. It holds only the fields the builder reads. Model and harness names, run metadata, timestamps, rubric weights and scores were stripped out, and both scripts refuse to write a file that still has them.
 
-Full exports come from AgentEnvHub: the task, its runs' trajectories, env changes, verdicts and instances, pulled with the agentenvhub MCP or CLI. The last full pulls are `~/knowledge-base/temp/12-15-26/task-section/raw/betty-10dlc` and `~/knowledge-base/temp/12-16-26/site-iteration-4/taskdata/raw/closing-diligence-v18` (with its `NOTES.md`); put both in one folder, named as the task folders here, to trim. Rename Upper90, Sivo, Kickstart and Harlem in the long task's copy first (see below), or one context record's find text is missed. To redo this folder from a full export, run `python3 tools/trim-task-raw.py <full-raw-dir> data/task-raw`, then rebuild. The builder also still reads a full export directly: `python3 tools/build-task-runs.py <full-raw-dir>`.
+Full exports come from AgentEnvHub: the task, its runs' trajectories, env changes, verdicts and instances, pulled with the agentenvhub MCP or CLI. The last full pulls are `~/knowledge-base/temp/12-15-26/task-section/raw/betty-10dlc` and `~/knowledge-base/temp/12-21-26/site-iteration-5/taskdata/raw/closing-diligence-v18-neon-gpt63` (with its `NOTES.md`; run A is Gemini 4 Neon's leaderboard run, graded by its v18 regrade, run B a GPT-6.3 Astra run on a copy identical to v18); put both in one folder, named as the task folders here, to trim. Neon's trajectory is in the antigravity format, which the builder does not read: its `run-A.calls.json` is made by `taskdata/scripts/calls_antigravity.py` in that folder's parent. Rename Upper90 (also "upper 90" and "upper-90"), Sivo, Kickstart and Harlem in the long task's copy first (see below), or one context record's find text is missed. To redo this folder from a full export, run `python3 tools/trim-task-raw.py <full-raw-dir> data/task-raw`, then rebuild. The builder also still reads a full export directly: `python3 tools/build-task-runs.py <full-raw-dir>`.
 
 ## Files
 
@@ -32,7 +32,7 @@ closing-diligence/          long-horizon task (S2 2022, v18): 9 milestones, the 
 
 ## Output (assets/data/task-runs.js)
 
-`window.PY9_TASKRUNS = { asOf, tasks: [...] }`. It has no model names, harness names, run dates, numeric scores or rubric weights. People's names in it are pseudonymised: show them as they are. In the long task, the lender, the other lender and the two seed investors were renamed to invented names (Tallwater, Corvane, Lanternfield, Fernhollow) in this folder and the builder (Upper90, Sivo, Kickstart, Harlem: replace each in every case form in the full export before trimming). The builder's RENAME map gives the other tying counterparties (investors, banks, counsel, insurers, customers) invented names on the page only, and refuses to write if a real one survives.
+`window.PY9_TASKRUNS = { asOf, tasks: [...] }`. It has no harness names, run dates, numeric scores or rubric weights. Model names appear only in each run's `model`, `lab` and `modelId`, set from `RUN_MODELS` in the builder (the trimmed raw carries no model; Corey, 2026-12-21). People's names in it are pseudonymised: show them as they are. In the long task, the lender, the other lender and the two seed investors were renamed to invented names (Tallwater, Corvane, Lanternfield, Fernhollow) in this folder and the builder (Upper90, Sivo, Kickstart, Harlem: replace each in every case form, "upper 90" and "upper-90" included, in the full export before trimming). The builder's RENAME map gives the other tying counterparties (investors, banks, counsel, insurers, customers) invented names on the page only, and refuses to write if a real one survives.
 
 ```js
 {
@@ -46,6 +46,7 @@ closing-diligence/          long-horizon task (S2 2022, v18): 9 milestones, the 
   rubric: [{ id, text, milestone }],          // milestone: long task only
   runs: [{
     label, outcome: 'pass' | 'miss', missed: [rowId],
+    model, lab, modelId,                     // leaderboard display name, logos.js key, hub model id
     verdicts: { rowId: { met, reason } },
     turns, nudges: { M1: n },                // long task: turns taken, reminders needed per milestone
     steps: [{ n, turn, milestone, app, action, calls, summary, recordIds }],  // calls: raw app tool calls folded into the step

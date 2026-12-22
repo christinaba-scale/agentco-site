@@ -53,6 +53,17 @@
 .t3-task b { display: block; margin-top: 6px; font-weight: 400; font-size: clamp(18px, 1.9vw, 24px); line-height: 1.2; letter-spacing: -.02em; }
 .t3-task-s { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 8px; font-size: 14px; line-height: 1.35; font-variant-numeric: tabular-nums; color: rgb(var(--fg) / var(--dim)); }
 .t3-task-s i { font-style: normal; color: rgb(var(--fg)); }
+.t3-task-s > span { white-space: nowrap; }
+.t3-task-m { display: block; margin-top: 8px; font-size: 14px; line-height: 1.35; }
+.t3-task-m + .t3-task-s { margin-top: 2px; }
+.t3-task-x { color: rgb(var(--fg) / var(--dim)); }
+/* a run's model: its maker's mark in the ink, never brand colour (immersive/logos.js), then its name */
+.t3-who { display: inline-flex; align-items: center; gap: 5px; vertical-align: -.2em; color: rgb(var(--fg)); white-space: nowrap; }
+.t3-lg { width: 1.05em; height: 1.05em; flex: none; fill: currentColor; }
+.t3-d-rh { flex-wrap: wrap; row-gap: 2px; }
+.t3-d-rh .t3-who { font-size: 14px; }
+.t3-d-runs li.miss .t3-d-rh .t3-who, .t3-d-runs li.miss .t3-d-rh .t3-who span { color: rgb(var(--fg)); font-weight: 400; }
+.t3-task-s i { margin-left: 2px; }
 .t3-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .t3-task-q { display: block; margin-top: 6px; font-size: 14px; line-height: 1.4; color: rgb(var(--fg) / var(--dim)); }
 .t3-task:not([aria-selected="true"]):hover { --dim: 1; background: rgb(var(--fg) / .08); }
@@ -186,6 +197,7 @@
 .t3-runb { padding: 6px 17px; border: 0; border-radius: 500px; background: none; font-size: 14px; line-height: 1.4; letter-spacing: 0; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
 .t3-runb:not([aria-pressed="true"]):hover { background: rgb(var(--fg) / .1); }
 .t3-runb[aria-pressed="true"] { cursor: default; }
+.t3-runb-m .t3-who { color: inherit; }
 .t3-track svg { display: block; width: 100%; height: auto; overflow: visible; }
 .t3-road, .t3-done { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .t3-road { stroke: rgb(var(--fg) / .28); stroke-width: 1.5; }
@@ -392,6 +404,9 @@
   .t3-g-work .t3-scroll, .t3-scroll { max-height: 300px; }
   .t3-evt { grid-template-columns: 50px minmax(0, 1fr); gap: 14px; }
   .t3-sum-c + .t3-sum-c { padding-left: 16px; }
+  .t3-runb { padding: 6px 13px; }
+  .t3-sum-dot { display: none; }
+  .t3-sum-c .t3-lbl .t3-who { display: flex; margin-top: 4px; }
   .t3-foot { margin-top: 24px; }
   .t3-back { padding: 13px 14px; }
   .t3-back span, .t3-where-am { display: none; }
@@ -468,3 +483,5 @@
   .t3-mruns { gap: 12px; }
   .t3-mbar { width: 36px; }
 }
+/* very narrow phones: the run switch keeps each run's mark and drops the model's name */
+@media (max-width: 400px) { .t3-runb-m .t3-who-n { display: none; } }
