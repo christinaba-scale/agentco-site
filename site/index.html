@@ -12,13 +12,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/agentco/assets/cam/floor.css?v=20261221-15">
-<link rel="stylesheet" href="/agentco/assets/css/viz.css?v=20261221-15">
-<link rel="stylesheet" href="/agentco/assets/css/viz-timeline.css?v=20261221-15">
-<link rel="stylesheet" href="/agentco/assets/css/viz-task-v3.css?v=20261221-15">
-<link rel="stylesheet" href="/agentco/immersive/restyle.css?v=20261221-15">
-<link rel="stylesheet" href="/agentco/immersive/site.css?v=20261221-15">
-<link rel="stylesheet" href="/agentco/assets/css/labs-footer.css?v=20261221-15">
+<link rel="stylesheet" href="/agentco/assets/cam/floor.css?v=20261221-16">
+<link rel="stylesheet" href="/agentco/assets/css/viz.css?v=20261221-16">
+<link rel="stylesheet" href="/agentco/assets/css/viz-timeline.css?v=20261221-16">
+<link rel="stylesheet" href="/agentco/assets/css/viz-task-v3.css?v=20261221-16">
+<link rel="stylesheet" href="/agentco/immersive/restyle.css?v=20261221-16">
+<link rel="stylesheet" href="/agentco/immersive/site.css?v=20261221-16">
+<link rel="stylesheet" href="/agentco/assets/css/labs-footer.css?v=20261221-16">
 </head>
 <body>
 <div id="prog"></div>
@@ -46,13 +46,13 @@
     <button class="btn solid" id="filmBtn" aria-haspopup="dialog" aria-controls="film"><svg class="play" viewBox="0 0 12 14" width="11" height="13" aria-hidden="true"><path d="M1 1.2v11.6a.8.8 0 0 0 1.2.7l9.4-5.8a.8.8 0 0 0 0-1.4L2.2.5A.8.8 0 0 0 1 1.2z" fill="currentColor"/></svg><span>Watch the film</span></button>
     <a class="btn" id="tasksBtn" href="#task"><span>View sample tasks</span></a>
    </div>
-   <p class="from">Real enterprise RL from <a href="https://labs.scale.com/"><img src="/agentco/assets/brand/scale-logo-white.svg" width="77" height="15" alt="Scale Labs"></a><span class="sep" aria-hidden="true"></span><a class="built" href="https://www.agentenvframework.com/" target="_blank" rel="noopener noreferrer"><svg class="ae" viewBox="0 0 32 32" width="15" height="15" aria-hidden="true"><path opacity=".5" d="M5,2 H11 A3,3 0 0 1 14,5 V11 A3,3 0 0 1 11,14 H5 A3,3 0 0 1 2,11 V5 A3,3 0 0 1 5,2 Z"/><path d="M21,2 H27 A3,3 0 0 1 30,5 V11 A3,3 0 0 1 27,14 H21 A3,3 0 0 1 18,11 V5 A3,3 0 0 1 21,2 Z"/><path opacity=".5" d="M5,18 H11 A3,3 0 0 1 14,21 V27 A3,3 0 0 1 11,30 H5 A3,3 0 0 1 2,27 V21 A3,3 0 0 1 5,18 Z"/></svg><span>Built on AgentEnv</span><svg class="out" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p>
+   <p class="from">Real enterprise RL from <a href="https://labs.scale.com/"><img src="/agentco/assets/brand/scale-logo-white.svg" width="77" height="15" alt="Scale Labs"></a></p>
   </div>
   <div id="years" class="mono"><span>1910</span><span class="now">Today</span><span>The agentic enterprise</span></div>
   <div id="agent" role="button" tabindex="0" aria-label="Open the results">
    <div id="seed"><span class="ring"></span><i class="tri"></i><span class="lab mono">This agent</span></div>
    <div id="res">
-    <div class="top mono"><b><i class="tri"></i>Enterprise Atlas: Agentic Co.</b><span id="lbMeta"></span></div>
+    <div class="top mono"><b><i class="tri"></i>Enterprise Atlas: Agentic Co.</b><a class="built" href="https://www.agentenvframework.com/" target="_blank" rel="noopener noreferrer"><svg class="ae" viewBox="0 0 32 32" width="15" height="15" aria-hidden="true"><path opacity=".5" d="M5,2 H11 A3,3 0 0 1 14,5 V11 A3,3 0 0 1 11,14 H5 A3,3 0 0 1 2,11 V5 A3,3 0 0 1 5,2 Z"/><path d="M21,2 H27 A3,3 0 0 1 30,5 V11 A3,3 0 0 1 27,14 H21 A3,3 0 0 1 18,11 V5 A3,3 0 0 1 21,2 Z"/><path opacity=".5" d="M5,18 H11 A3,3 0 0 1 14,21 V27 A3,3 0 0 1 11,30 H5 A3,3 0 0 1 2,27 V21 A3,3 0 0 1 5,18 Z"/></svg><span>Built on AgentEnv</span><svg class="out" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
     <h2>Which agent is enterprise-ready?</h2>
     <div id="rows"></div>
     <div class="foot mono"><span class="key"><em><i class="k"></i>Pass@1: whole task right, first try</em><em><i class="k k2"></i>Pass@3: right in any of three tries</em></span><span>One real company, rebuilt from its own records</span></div>
@@ -99,8 +99,6 @@
  </div>
 </section>
 
-<!-- The doc embeds three clips here, not in the repo yet: put five-frozen-moments.mp4, personas.mp4 and tools-connected.mp4 in
-     public/immersive/assets/film/ and swap each .slot for <video src="/agentco/immersive/assets/film/…" muted loop playsinline autoplay>. -->
 <section class="sec cream" id="how">
  <div class="wrap">
   <h2 class="h2" data-r>How It Works</h2>
@@ -111,11 +109,9 @@
      <li><em>Pseudonymize:</em> Once verified clean and coherent, tokens were replaced with realistic pseudonyms across every service and file type, including PDFs and GitHub commit history.</li>
      <li>Explore the full universe here: <a href="/agentco/universe">labs.scale.com/agentco/universe</a></li>
     </ol></div></li>
-   <li data-r><h3><b class="mono">2</b>From Data to World</h3><div><p>We froze Quillfern Systems' workspace at five inflection points – pivots, leadership turnover, and product wind-downs.</p>
-    <div class="slot"><span class="mono">five-frozen-moments.mp4</span><span>Video coming soon</span></div></div></li>
+   <li data-r><h3><b class="mono">2</b>From Data to World</h3><div><p>We froze Quillfern Systems' workspace at five inflection points – pivots, leadership turnover, and product wind-downs.</p></div></li>
    <li data-r><h3><b class="mono">3</b>Task Construction</h3><div><p>Tasks span real cross-functional work and systematically stressed seven enterprise conditions: ambiguity, multi-source conflicts, tool errors, multi-turn handoffs, mid-run requirement changes, access controls, and async tool calls. To ensure that failures reflect agent limitations rather than flaws in task design, every task’s critical path is replayable with sequenced oracle events, is verified solvable with hints, and is calibrated against timed human-expert baselines to measure each model’s safe time horizon.</p></div></li>
-   <li data-r><h3><b class="mono">4</b>Interaction Space</h3><div><p>Inside each timeslice, agents connect through 10 containerized MCP servers exposing <span class="draft">300</span> tools and step into a scoped employee persona - inheriting that role's real permissions, with restricted records off-limits by design.</p>
-    <div class="slots"><div class="slot"><span class="mono">personas.mp4</span><span>Video coming soon</span></div><div class="slot"><span class="mono">tools-connected.mp4</span><span>Video coming soon</span></div></div></div></li>
+   <li data-r><h3><b class="mono">4</b>Interaction Space</h3><div><p>Inside each timeslice, agents connect through 10 containerized MCP servers exposing <span class="draft">300</span> tools and step into a scoped employee persona - inheriting that role's real permissions, with restricted records off-limits by design.</p></div></li>
    <li data-r><h3><b class="mono">5</b>Evaluation</h3><div><p>Agents act directly inside live workspace apps, earning credit only for verified changes in workspace state and trajectory. An LLM judge scores each run against a weighted binary rubric, and a task counts as passed only when every criterion is met. Multi-turn tasks add milestone checkpoints with simulated stakeholder feedback, while a separate safety judge auto-fails any run that triggers one of 14 workplace violations.</p></div></li>
   </ol>
  </div>
@@ -201,20 +197,20 @@
   <div class="lf-links"><a href="https://scale.com/legal/terms" target="_blank" rel="noopener noreferrer">Terms</a><a href="https://scale.com/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy</a></div>
  </div>
 </footer>
-<script src="/agentco/assets/data/leaderboard.js?v=20261221-15"></script>
-<script src="/agentco/assets/data/cost.js?v=20261221-15"></script>
-<script src="/agentco/assets/py9/data.js?v=20261221-15"></script>
-<script src="/agentco/assets/py9/core.js?v=20261221-15"></script>
-<script src="/agentco/assets/py9/app-icons.js?v=20261221-15"></script>
-<script src="/agentco/assets/py9/timeline.js?v=20261221-15"></script>
-<script src="/agentco/immersive/viz-timeline.js?v=20261221-15"></script>
-<script src="/agentco/assets/data/task-runs.js?v=20261221-15"></script>
-<script src="/agentco/assets/js/viz-task-v3.js?v=20261221-15"></script>
-<script src="/agentco/assets/cam/cam.js?v=20261221-15"></script>
-<script src="/agentco/assets/cam/meetings.js?v=20261221-15"></script>
-<script src="/agentco/assets/cam/floor.js?v=20261221-15"></script>
-<script src="/agentco/immersive/logos.js?v=20261221-15"></script>
-<script src="/agentco/immersive/cost.js?v=20261221-15"></script>
-<script src="/agentco/immersive/site.js?v=20261221-15"></script>
+<script src="/agentco/assets/data/leaderboard.js?v=20261221-16"></script>
+<script src="/agentco/assets/data/cost.js?v=20261221-16"></script>
+<script src="/agentco/assets/py9/data.js?v=20261221-16"></script>
+<script src="/agentco/assets/py9/core.js?v=20261221-16"></script>
+<script src="/agentco/assets/py9/app-icons.js?v=20261221-16"></script>
+<script src="/agentco/assets/py9/timeline.js?v=20261221-16"></script>
+<script src="/agentco/immersive/viz-timeline.js?v=20261221-16"></script>
+<script src="/agentco/assets/data/task-runs.js?v=20261221-16"></script>
+<script src="/agentco/assets/js/viz-task-v3.js?v=20261221-16"></script>
+<script src="/agentco/assets/cam/cam.js?v=20261221-16"></script>
+<script src="/agentco/assets/cam/meetings.js?v=20261221-16"></script>
+<script src="/agentco/assets/cam/floor.js?v=20261221-16"></script>
+<script src="/agentco/immersive/logos.js?v=20261221-16"></script>
+<script src="/agentco/immersive/cost.js?v=20261221-16"></script>
+<script src="/agentco/immersive/site.js?v=20261221-16"></script>
 </body>
 </html>
