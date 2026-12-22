@@ -424,3 +424,38 @@ requestAnimationFrame(tick);setTimeout(ambient,1600);
     else if(!e.isIntersecting){cam.seek(OPEN);cam.setPlaying(false)}
   },{threshold:[0,.3]}).observe(el);
 })();
+
+/* Key Findings: stack the cards when they fit, fade a covered card down to its headline strip, and play only the film on show */
+(()=>{
+  const box=document.querySelector('#finds');if(!box)return;
+  const cards=[...box.querySelectorAll('.fc')],calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const films=cards.map(c=>c.querySelector('video')),seen=cards.map(()=>false);
+  let stack=false,H=0,strip=0,vw=0,vh=0,due=false;
+  function fit(){
+    vw=innerWidth;vh=innerHeight;
+    box.classList.remove('stack');box.style.removeProperty('--fh');
+    const need=Math.max(...cards.map(c=>c.offsetHeight));
+    strip=cards[0].querySelector('.fc-ix').offsetHeight;
+    const room=vh-(document.querySelector('#bar').offsetHeight+14+(cards.length-1)*strip)-16;
+    stack=!calm&&need<=room;
+    H=stack?Math.max(need,Math.min(room,620)):Math.max(need,vw>760?460:0);
+    box.style.setProperty('--fh',H+'px');box.classList.toggle('stack',stack);paint();
+  }
+  function paint(){
+    due=false;const tops=cards.map(c=>c.getBoundingClientRect().top);
+    cards.forEach((c,i)=>{
+      // q: 0 while the next card is still below the middle of this one, 1 when only the strip is left
+      const q=stack&&i<cards.length-1?Math.min(1,Math.max(0,1-(tops[i+1]-tops[i]-strip)/(H*.4))):0;
+      c.style.setProperty('--q',q.toFixed(3));
+      const f=films[i];if(calm)return;
+      if(seen[i]&&q<1){if(f.paused){const p=f.play();if(p)p.catch(()=>{})}}else if(!f.paused)f.pause();
+    });
+  }
+  const ask=()=>{if(!due){due=true;requestAnimationFrame(paint)}};
+  const io=new IntersectionObserver(es=>{es.forEach(e=>seen[cards.indexOf(e.target)]=e.isIntersecting);ask()},{rootMargin:'20% 0px'});
+  cards.forEach(c=>io.observe(c));
+  addEventListener('scroll',ask,{passive:true});
+  // a phone's address bar sliding away changes the height a little: that is not a new layout
+  addEventListener('resize',()=>{if(innerWidth!==vw||Math.abs(innerHeight-vh)>120)fit()});
+  fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();

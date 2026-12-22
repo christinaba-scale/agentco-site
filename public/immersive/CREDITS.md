@@ -47,6 +47,18 @@ the five US National Archives tiles with an "Undetermined" use restriction off t
 All clips are cropped, graded and re-encoded at 640×360 without sound. The n and a tiles were graded by script to match (monochrome, slightly warm, a little contrast); their posters are JPEG, not WebP. NASA material is used without any claim of
 NASA endorsement.
 
+## Key Findings cards (`assets/findings`)
+
+Checked on each source page in December 2026. Cropped, graded to match the wall, and re-encoded at 1280×720 without sound.
+
+| Clip | Source | Licence as stated |
+|---|---|---|
+| k1 | Mixkit 42664, professional woman working in an office | Mixkit Stock Video Free License |
+| k2 | *Library Organization* (Coronet, 1951), Prelinger Archives via Wikimedia Commons | Public domain (Prelinger) |
+| k3 | Mixkit 914, open office space (sped up) | Mixkit Stock Video Free License |
+| k4 | Mixkit 4835, office workers' hands typing on their devices | Mixkit Stock Video Free License |
+| k5 | Mixkit 4809, business people at a work meeting | Mixkit Stock Video Free License |
+
 ## Fonts (`assets/fonts`)
 
 Aeonik and Aeonik Mono, CoType Foundry. Commercial typefaces: they need a web licence that covers this use.
