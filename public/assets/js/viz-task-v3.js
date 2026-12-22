@@ -166,7 +166,7 @@
     `<path d="M12.3 16.8v-4.4c0-3.6 2.7-5.6 7.7-5.6s7.7 2 7.7 5.6v4.4c-.5-1.9-1.2-3.1-2.2-3.9h-11c-1 .8-1.7 2-2.2 3.9z"/>`,
     `<path d="M10.8 30V16.4c0-5.8 3.9-9.4 9.2-9.4s9.2 3.6 9.2 9.4V30h-3.2V16.5c-2.2-.3-4.3-1.7-6-4.1-1.7 2.4-3.8 3.8-6 4.1V30z"/>`,
   ]
-  const TINT = [['#DAE5F5', '#598DD2'], ['#EFE5D6', '#C4A47C'], ['#D9E2DD', '#193A29'], ['#E3E3E3', '#8A8A8A']]
+  const TINT = [['#E4E9EE', '#839CB2'], ['#EFE5D6', '#C4A47C'], ['#D9E2DD', '#193A29'], ['#E3E3E3', '#8A8A8A']]
   const CAST = []
   D.tasks.forEach((t) => (t.people || []).forEach((p) => String(p.name).split(' and ').forEach((n) => { if (!CAST.includes(n)) CAST.push(n) })))
   const portrait = (name) => {
