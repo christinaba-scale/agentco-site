@@ -60,7 +60,7 @@ h1 { margin-top: 24px; font: 600 clamp(44px, 7vw, 80px)/1.02 var(--head-font); l
 .group-note { margin-top: 20px; color: var(--soft); font-size: 13px; letter-spacing: 0; }
 
 .roster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; padding: 0; list-style: none; }
-/* names run down each column, so the alphabet reads top to bottom */
+/* names run down each column, so the order reads top to bottom */
 .roster.names { display: block; columns: 3; column-gap: 24px; }
 .roster.names > li { break-inside: avoid; padding-bottom: 12px; }
 .member { display: block; min-width: 0; color: var(--ink); }

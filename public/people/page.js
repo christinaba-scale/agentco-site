@@ -13,12 +13,6 @@
     return node;
   }
 
-  // Last name = the name's final word ("Tu (Alina) Trinh" → Trinh); ties go by the full name.
-  const lastName = name => name.trim().split(/\s+/).pop();
-  const byLastName = (a, b) =>
-    lastName(a.name).localeCompare(lastName(b.name), "en", { sensitivity: "base" }) ||
-    a.name.localeCompare(b.name, "en", { sensitivity: "base" });
-
   function initials(name) {
     const words = name.replace(/\(.*?\)/g, " ").trim().split(/\s+/);
     const first = Array.from(words[0])[0] || "";
@@ -86,7 +80,7 @@
       const title = element("div", "group-heading");
       title.append(heading, element("span", "group-count", String(group.members.length)));
       const roster = element("ul", group.namesOnly ? "roster names" : "roster");
-      [...group.members].sort(byLastName).forEach((member, position) => {
+      group.members.forEach((member, position) => {
         roster.append(group.namesOnly ? memberName(member) : memberCard(member, index > 0 || position > 3));
       });
       section.append(title, roster);

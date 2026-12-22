@@ -1,9 +1,9 @@
-// The people page's roster (/agentco/people), from Minglai's draft (21 Dec 2026). page.js sorts every
-// group by last name (the name's final word), so a new person can go anywhere in their group.
+// The people page's roster (/agentco/people), from Minglai's draft (21 Dec 2026). Each group is in the
+// paper's author order (Corey, 21 Dec 2026); page.js shows them as stored, so keep new names in that order.
 window.PEOPLE_DIRECTORY = {
   "brand": "Enterprise Atlas: Agentic Co.",
   "subtitle": "The team behind the Agentic Co. benchmark.",
-  "note": "Every list is in alphabetical order by last name.",
+  "note": "Listed in paper author order.",
   "groups": [
     {
       "id": "research-leads",
@@ -20,19 +20,19 @@ window.PEOPLE_DIRECTORY = {
       "title": "Product Management and Engineering",
       "members": [
         { "name": "Christina Ba", "photo": "/agentco/people/portraits/christina-ba.png", "link": "https://www.linkedin.com/in/christinaba/" },
-        { "name": "Corey Boornazian", "photo": "/agentco/people/portraits/corey-boornazian.png", "link": "https://www.linkedin.com/in/corey-boornazian-002830159/" },
+        { "name": "Evan Honggo Widjojo", "photo": "/agentco/people/portraits/evan-honggo-widjojo.png", "link": "https://www.linkedin.com/in/evanedreo/" },
         { "name": "Kai Hackney", "photo": "/agentco/people/portraits/kai-hackney.png" },
-        { "name": "Helen Li", "photo": "/agentco/people/portraits/helen-li.jpeg" },
-        { "name": "Evan Honggo Widjojo", "photo": "/agentco/people/portraits/evan-honggo-widjojo.png", "link": "https://www.linkedin.com/in/evanedreo/" }
+        { "name": "Corey Boornazian", "photo": "/agentco/people/portraits/corey-boornazian.png", "link": "https://www.linkedin.com/in/corey-boornazian-002830159/" },
+        { "name": "Helen Li", "photo": "/agentco/people/portraits/helen-li.jpeg" }
       ]
     },
     {
       "id": "senior-advisors",
       "title": "Senior Advisors",
       "members": [
-        { "name": "Mohamed Elfeki", "photo": "/agentco/people/portraits/mohamed-elfeki.jpeg", "link": "https://m-elfeki.github.io/" },
+        { "name": "Daniel Zhang", "photo": "/agentco/people/portraits/daniel-zhang.jpeg", "link": "https://happydzhang.github.io/" },
         { "name": "Yuan (Emily) Xue", "photo": "/agentco/people/portraits/yuan-emily-xue.jpeg", "link": "https://yuanxue.github.io/" },
-        { "name": "Daniel Zhang", "photo": "/agentco/people/portraits/daniel-zhang.jpeg", "link": "https://happydzhang.github.io/" }
+        { "name": "Mohamed Elfeki", "photo": "/agentco/people/portraits/mohamed-elfeki.jpeg", "link": "https://m-elfeki.github.io/" }
       ]
     },
     {
@@ -40,21 +40,21 @@ window.PEOPLE_DIRECTORY = {
       "title": "Contributors",
       "namesOnly": true,
       "members": [
-        { "name": "Edgar Arakelyan", "link": "https://www.linkedin.com/in/edgar-arakelyan/" },
-        { "name": "Mila Avagimova", "link": "https://www.linkedin.com/in/mila-avagimova-b7b7a6276/" },
-        { "name": "Mateusz Cikowski", "link": "https://www.linkedin.com/in/mcikowski/" },
-        { "name": "Rafael Cruz" },
         { "name": "Razvan Dumitru", "link": "https://www.linkedin.com/in/razvan-dumitru-061857158/" },
-        { "name": "Ali Faraj" },
         { "name": "Alec Gutmanstein", "link": "https://www.linkedin.com/in/alecgutmanstein/" },
-        { "name": "Sunjie Hou", "link": "https://www.linkedin.com/in/sunjie-hou-51107065/" },
-        { "name": "Corey Hu", "link": "https://www.coreyhu.com/" },
+        { "name": "Mateusz Cikowski", "link": "https://www.linkedin.com/in/mcikowski/" },
+        { "name": "Edgar Arakelyan", "link": "https://www.linkedin.com/in/edgar-arakelyan/" },
+        { "name": "Rafael Cruz" },
+        { "name": "Mila Avagimova", "link": "https://www.linkedin.com/in/mila-avagimova-b7b7a6276/" },
         { "name": "Lily Ma", "link": "https://www.linkedin.com/in/lily-ma16/" },
-        { "name": "Isaac Ng" },
-        { "name": "Julio Reyna" },
         { "name": "Davy Wang", "link": "https://www.linkedin.com/in/davy-wang/" },
+        { "name": "Julio Reyna" },
+        { "name": "Chen Yang", "link": "https://www.linkedin.com/in/chen-yang321/" },
+        { "name": "Isaac Ng" },
+        { "name": "Ali Faraj" },
         { "name": "Renxiong Wang", "link": "https://www.linkedin.com/in/renxiong-wang-710b6065/" },
-        { "name": "Chen Yang", "link": "https://www.linkedin.com/in/chen-yang321/" }
+        { "name": "Corey Hu", "link": "https://www.coreyhu.com/" },
+        { "name": "Sunjie Hou", "link": "https://www.linkedin.com/in/sunjie-hou-51107065/" }
       ]
     }
   ]
