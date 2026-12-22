@@ -9,6 +9,10 @@
 #bar.lite{border-bottom-color:#EAEAEA;--on:#000;--off:#575757;--panel:#fff;--edge:#DADADA;--wash:#F2F2F2}
 #bar.lite::before{background:rgba(255,255,255,.78)}
 #bar .logo{display:block;flex:none}
+/* a hairline, then the site's own name: it goes to this site's home page, the logo to Scale Labs */
+#bar .name{position:relative;min-width:0;margin-left:-6px;padding:10px 0 10px 19px;overflow:hidden;text-overflow:ellipsis;font:500 15px/1.2 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:-.005em;color:var(--on);text-decoration:none;white-space:nowrap;transition:color .25s}
+#bar .name::before{content:"";position:absolute;left:0;top:50%;width:1px;height:20px;margin-top:-10px;background:currentColor;opacity:.32}
+#bar .name:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 #bar img{display:block;height:17px;transition:filter .16s}
 #bar.lite img{filter:invert(1)}
 #bar :is(ul,li){list-style:none;margin:0;padding:0}
@@ -45,6 +49,9 @@
  #menu li ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;padding-bottom:12px}
  #menu li li a{padding:12px 0;font-size:15px;white-space:normal}#menu li li a:hover{background:none}
 }
-@media (max-width:640px){#bar img{width:20px;height:20px}#bar .now{display:none}}
+/* the date is on the Universe page's opening too, so it can step aside for the name */
+@media (max-width:1000px){#bar span.now{display:none}}
+@media (max-width:640px){#bar{gap:16px}#bar img{width:20px;height:20px}#bar .name{margin-left:-4px;padding-left:13px;font-size:14px}}
+@media (max-width:350px){#bar{gap:12px}#bar .name{font-size:12.5px;padding-left:11px;letter-spacing:-.015em}}
 @media (prefers-reduced-transparency:reduce){#bar::before{background:#0b0b0a}#bar.lite::before{background:#fff}}
 @media (prefers-reduced-motion:reduce){#bar,#bar *,#bar::before,#menu .page::after{transition:none!important}}
