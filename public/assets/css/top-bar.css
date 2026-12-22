@@ -1,0 +1,26 @@
+/* The top bar, the same on all three pages (site/index.html, site/universe/index.html, site/people.html).
+   Left: the logo, then .pages, the links between pages; the page you are on carries aria-current="page" and full ink.
+   Right: .here, this page's own sections; the one in view gets .on and an underline. Below 1080 px only .pages stays.
+   Dark by default for the front page's film hero; .lite is the bar over white. */
+#bar{position:fixed;left:0;right:0;top:0;z-index:50;height:64px;display:flex;align-items:center;gap:clamp(16px,1.9vw,28px);padding:0 max(20px,4vw);background:rgba(11,11,10,.32);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);border-bottom:1px solid rgba(244,242,236,.1);transition:background .4s,border-color .4s;--on:#F4F2EC;--off:rgba(244,242,236,.72);--rule:rgba(244,242,236,.3)}
+#bar.lite{background:rgba(255,255,255,.78);border-bottom-color:#EAEAEA;--on:#000;--off:#575757;--rule:#C7C7C7}
+#bar .logo{display:block;flex:none}
+#bar img{display:block;height:17px;transition:filter .4s}
+#bar.lite img{filter:invert(1)}
+#bar nav{display:flex;align-items:center;gap:clamp(14px,1.8vw,28px)}
+#bar .pages{position:relative;padding-left:clamp(16px,1.9vw,28px)}
+#bar .pages::before{content:"";position:absolute;left:0;top:50%;width:1px;height:20px;margin-top:-10px;background:var(--rule);transition:background .4s}
+#bar .here{margin-left:auto}
+#bar nav :is(a,button){position:relative;display:block;padding:8px 0;font:400 13px/1.3 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;color:var(--off);text-decoration:none;white-space:nowrap;transition:color .25s}
+#bar .pages a{font-size:14px;font-weight:500}
+#bar nav :is(a,button)::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:1px;background:var(--on);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+#bar nav :is(a,button):hover,#bar nav .on,#bar .pages [aria-current]{color:var(--on)}
+#bar nav :is(a,button):not([aria-current]):hover::after,#bar nav .on::after{transform:scaleX(1)}
+@media (max-width:1079px){#bar .here{display:none}}
+@media (max-width:640px){
+ #bar img{width:20px;height:20px}
+ #bar .pages{margin-left:auto;padding-left:0;gap:20px}#bar .pages::before{display:none}
+ #bar .pages a{padding:16px 0}
+}
+@media (prefers-reduced-transparency:reduce){#bar{background:#0b0b0a}#bar.lite{background:#fff}}
+@media (prefers-reduced-motion:reduce){#bar,#bar *,#bar nav :is(a,button)::after{transition:none}}

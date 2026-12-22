@@ -372,7 +372,7 @@ $('#tasksBtn').addEventListener('click',e=>{e.preventDefault();const y=goY.task(
   dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});// the backdrop
   dlg.addEventListener('close',()=>{vid.pause();if(src)vid.currentTime=0;document.documentElement.classList.remove('film-open');btn.focus()});
 }
-const navB=$$('#bar nav button'),prog=$('#prog');
+const navB=$$('#bar .here button'),prog=$('#prog');
 let navY=scrollY;const bar=$('#bar');
 function navTick(){
   bar.classList.toggle('lite',scrollY>=track.offsetTop+track.offsetHeight-64);

@@ -550,7 +550,7 @@
 
   // ---------- nav ----------
   // #matrix isn't in the nav but is watched too, so it clears the underline.
-  const links = $$('.nav ul a'), secs = $$('#numbers, main > section')
+  const links = $$('#bar .here a'), secs = $$('#numbers, main > section')
   const navIO = new IntersectionObserver((es) => {
     es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)) })
   }, { rootMargin: '-45% 0px -50% 0px' })
