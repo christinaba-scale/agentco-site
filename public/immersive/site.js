@@ -423,3 +423,13 @@ requestAnimationFrame(tick);setTimeout(ambient,1600);
     else if(!e.isIntersecting){cam.seek(OPEN);cam.setPlaying(false)}
   },{threshold:[0,.3]}).observe(el);
 })();
+
+/* Sample tasks: on screens where the viewer fills the window (site.css), choosing a task or a chapter brings it into place */
+(()=>{
+  const view=document.querySelector('#task .t3'),big=matchMedia('(min-width:1024px) and (min-height:660px)');if(!view)return;
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  view.addEventListener('click',e=>{
+    if(!big.matches||!e.target.closest('[data-act="task"],[data-act="ch"],[data-act="next"],[data-act="back"]'))return;
+    const off=view.getBoundingClientRect().top-64;if(Math.abs(off)>6)scrollBy({top:off,behavior:calm?'auto':'smooth'});
+  });
+})();
