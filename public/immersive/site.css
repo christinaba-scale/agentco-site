@@ -398,21 +398,17 @@ html.film-open{overflow:hidden}
 
 /* headings in Inter Tight semi-bold, body in Inter (Corey, 21 Dec 2026); the face is already tight, so headings drop their tracking */
 :root{--head-font:'Inter Tight',var(--sans)}
-#head h1,#res h2,#claim h2,.h2,.stats h3,.steps h3,#close h2,#story h3,.tlv .tls-ch h3,#task .t3-task b,#task h3.t3-q{font-family:var(--head-font);letter-spacing:0;font-weight:600}
+#head h1,#res h2,#claim h2,.h2,.fc h3,.fc .fig,.fc-t,.steps h3,#close h2,#story h3,.tlv .tls-ch h3,#task .t3-task b,#task h3.t3-q{font-family:var(--head-font);letter-spacing:0;font-weight:600}
 
 /* the top bar's Findings link shows on wide screens only; phones have no room for a fifth link */
 @media (max-width:760px){#bar nav button[data-go="findings"]{display:none}}
 
 /* Key findings, How it works and What this means: the blog post, shortened (Corey, 21 Dec 2026, copy-2).
    Findings lead with their figure; the steps are <details> rows that open to the longer text */
-.stats,.steps{list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0;border-top:1px solid var(--line)}
-.stats>li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:start;padding:clamp(20px,2vw,28px) 0;border-bottom:1px solid var(--line)}
-.stats .fig{margin:0;font-size:clamp(36px,3.4vw,48px);font-weight:500;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.stats .fig small{display:block;margin-top:8px;font-size:13px;font-weight:400;letter-spacing:0;line-height:1.3;color:var(--soft);white-space:normal}
-.stats h3,.steps h3{margin:0;font-size:clamp(19px,1.6vw,22px);line-height:1.2}
-.stats p:not(.fig),.steps .more p,.steps .more li{font-size:16px;line-height:1.55;color:var(--ink2)}
+.steps{list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0;border-top:1px solid var(--line)}
+.steps h3{margin:0;font-size:clamp(19px,1.6vw,22px);line-height:1.2}
+.steps .more p,.steps .more li{font-size:16px;line-height:1.55;color:var(--ink2)}
 .steps .more :is(p,li){max-width:none}
-.stats div>p{margin:8px 0 0}
 .steps details{border-bottom:1px solid var(--line)}
 .steps summary{list-style:none;display:grid;grid-template-columns:28px 190px minmax(0,1fr) 20px;gap:clamp(12px,2vw,28px);align-items:baseline;padding:18px 0;cursor:pointer}
 .steps summary::-webkit-details-marker{display:none}
@@ -430,8 +426,6 @@ html.film-open{overflow:hidden}
 .steps .more a{color:var(--acc);text-underline-offset:3px;overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){.steps .cue::before,.steps .cue::after{transition:none}}
 @media (max-width:760px){
- .stats>li{grid-template-columns:1fr;gap:10px}
- .stats .fig{display:flex;align-items:baseline;gap:12px}.stats .fig small{margin:0}
  .steps summary{grid-template-columns:28px minmax(0,1fr) 16px;column-gap:12px;row-gap:4px}
  .steps summary h3{grid-column:2}.steps .cue{grid-row:1;grid-column:3}.steps .line{grid-column:2}
  .steps .more{padding-left:40px}
@@ -450,3 +444,29 @@ html.film-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){#res .top a.built{transition:none}}
 #head.gone .from a{pointer-events:none}
 @media (max-width:359px){#res .top{flex-wrap:wrap;row-gap:6px}}
+
+/* Key Findings: large film cards that stack as you scroll (the AgentEnv prize cards). Each card pins one strip lower than
+   the last, so the next slides over it and leaves its number and headline showing. site.js adds .stack when every card
+   fits the screen with the whole stack above it; otherwise, and with reduced motion, the cards are a plain list */
+.finds{--strip:56px;list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+.fc{position:relative;display:flex;flex-direction:column;min-height:var(--fh,0);overflow:hidden;border-radius:20px;background:#0b0b0a;color:#fff;isolation:isolate}
+.fc video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.fc::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.5) 48%,rgba(0,0,0,0) 88%),rgba(0,0,0,.5)}
+.fc::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);pointer-events:none}
+.fc-ix{flex:none;display:flex;align-items:center;gap:18px;height:var(--strip);padding:0 clamp(20px,2.6vw,36px);font-size:15px;color:rgba(255,255,255,.72);font-variant-numeric:tabular-nums}
+.fc-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(16px,1.35vw,19px);color:#fff;opacity:var(--q,0);transform:translateY(calc((1 - var(--q,0))*8px))}
+.fc-in{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:4px clamp(20px,2.6vw,36px) clamp(22px,2.6vw,36px);opacity:calc(1 - var(--q,0))}
+.fc .fig{font-size:clamp(64px,8.4vw,132px);line-height:.9;letter-spacing:-.03em;white-space:nowrap}
+.fc .fig small{display:block;margin-top:14px;font:400 clamp(15px,1.2vw,18px)/1.3 var(--sans);letter-spacing:0;color:rgba(255,255,255,.82);white-space:normal}
+.fc-tx{max-width:700px}
+.fc h3{font-size:clamp(22px,2.1vw,32px);line-height:1.12;text-wrap:balance}
+.fc-tx p{margin-top:10px;font-size:clamp(15px,1.15vw,17px);line-height:1.5;color:rgba(255,255,255,.9)}
+.finds.stack{gap:14vh}
+.finds.stack .fc{position:sticky;top:calc(var(--head) + 14px + var(--i)*var(--strip));margin-bottom:calc((var(--n) - 1 - var(--i))*var(--strip))}
+@media (min-width:900px) and (max-height:820px){.fc .fig{font-size:clamp(56px,6.4vw,92px)}.fc-in{gap:14px}}
+@media (max-width:760px){
+ .finds{--strip:44px}.fc{border-radius:16px}
+ .fc::before{background:rgba(0,0,0,.72)}
+ .fc-ix{gap:10px;font-size:13px}.fc-t{font-size:14px}
+ .fc .fig small{margin-top:8px}
+}

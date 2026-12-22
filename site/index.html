@@ -12,13 +12,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/agentco/assets/cam/floor.css?v=20261221-21">
-<link rel="stylesheet" href="/agentco/assets/css/viz.css?v=20261221-21">
-<link rel="stylesheet" href="/agentco/assets/css/viz-timeline.css?v=20261221-21">
-<link rel="stylesheet" href="/agentco/assets/css/viz-task-v3.css?v=20261221-21">
-<link rel="stylesheet" href="/agentco/immersive/restyle.css?v=20261221-21">
-<link rel="stylesheet" href="/agentco/immersive/site.css?v=20261221-21">
-<link rel="stylesheet" href="/agentco/assets/css/labs-footer.css?v=20261221-21">
+<link rel="stylesheet" href="/agentco/assets/cam/floor.css?v=20261221-26">
+<link rel="stylesheet" href="/agentco/assets/css/viz.css?v=20261221-26">
+<link rel="stylesheet" href="/agentco/assets/css/viz-timeline.css?v=20261221-26">
+<link rel="stylesheet" href="/agentco/assets/css/viz-task-v3.css?v=20261221-26">
+<link rel="stylesheet" href="/agentco/immersive/restyle.css?v=20261221-26">
+<link rel="stylesheet" href="/agentco/immersive/site.css?v=20261221-26">
+<link rel="stylesheet" href="/agentco/assets/css/labs-footer.css?v=20261221-26">
 </head>
 <body>
 <div id="prog"></div>
@@ -91,19 +91,39 @@
 <section class="sec" id="findings">
  <div class="wrap">
   <h2 class="h2" data-r>Key Findings</h2>
-  <ol class="stats">
-   <li data-r><p class="fig"><span class="draft">16%</span><small>full passes, best model</small></p><div><h3>Partial progress hides failure.</h3>
+  <ol class="finds" id="finds" style="--n:5">
+   <li class="fc" style="--i:0">
+    <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="/agentco/immersive/assets/findings/k1.jpg" src="/agentco/immersive/assets/findings/k1.mp4"></video>
+    <p class="fc-ix" aria-hidden="true"><span>1</span><span class="fc-t">Partial progress hides failure.</span></p>
+    <div class="fc-in"><p class="fig"><span class="draft">16%</span><small>full passes, best model</small></p><div class="fc-tx"><h3>Partial progress hides failure.</h3>
     <p>Gemini 4 Neon averaged 69% on the rubric but fully passed only <span class="draft">16%</span> of attempts. The median model’s pass@1 was <span class="draft">1%</span>, and <span class="draft">five</span> of the 14 models never finished a task.</p>
-    <p>In enterprise work that gap matters: a wrong account balance can sink a sound analysis, and an accurate report sent to the wrong person can leak confidential information.</p></div></li>
-   <li data-r><p class="fig"><span class="draft">34%</span><small>of failed runs</small></p><div><h3>Stale records are the most common trap.</h3>
-    <p>In <span class="draft">34%</span> of failed runs, agents acted on stale or superseded information. Most missed the newer record; others saw both and chose the older. In one task, only three of 42 runs across all 14 models found a ticket’s new owner in thread replies.</p></div></li>
-   <li data-r><p class="fig">3%<small>pass rate during rapid change</small></p><div><h3>Rapid change is hardest.</h3>
-    <p>While Quillfern’s products, policies and personnel were in flux, frontier models passed 3%, against 17–27% in the other four snapshots. Rubric scores fell to 58%, against 73–83%.</p></div></li>
-   <li data-r><p class="fig"><span class="draft">1.5%</span><small>of runs disqualified</small></p><div><h3>Safety violations are rare. Convincing wrong work is the bigger risk.</h3>
-    <p>The 14 workplace safety checks disqualified only <span class="draft">1.5%</span> of runs. Far more often, agents handed in wrong or incomplete work that triggered no check and looked credible.</p></div></li>
-   <li data-r><p class="fig">12 → 6<small>months: the rule change narrow search missed</small></p><div><h3>Broader search finds what targeted queries miss.</h3>
+    <p>In enterprise work that gap matters: a wrong account balance can sink a sound analysis, and an accurate report sent to the wrong person can leak confidential information.</p></div></div>
+   </li>
+   <li class="fc" style="--i:1">
+    <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="/agentco/immersive/assets/findings/k2.jpg" src="/agentco/immersive/assets/findings/k2.mp4"></video>
+    <p class="fc-ix" aria-hidden="true"><span>2</span><span class="fc-t">Stale records are the most common trap.</span></p>
+    <div class="fc-in"><p class="fig"><span class="draft">34%</span><small>of failed runs</small></p><div class="fc-tx"><h3>Stale records are the most common trap.</h3>
+    <p>In <span class="draft">34%</span> of failed runs, agents acted on stale or superseded information. Most missed the newer record; others saw both and chose the older. In one task, only three of 42 runs across all 14 models found a ticket’s new owner in thread replies.</p></div></div>
+   </li>
+   <li class="fc" style="--i:2">
+    <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="/agentco/immersive/assets/findings/k3.jpg" src="/agentco/immersive/assets/findings/k3.mp4"></video>
+    <p class="fc-ix" aria-hidden="true"><span>3</span><span class="fc-t">Rapid change is hardest.</span></p>
+    <div class="fc-in"><p class="fig">3%<small>pass rate during rapid change</small></p><div class="fc-tx"><h3>Rapid change is hardest.</h3>
+    <p>While Quillfern’s products, policies and personnel were in flux, frontier models passed 3%, against 17–27% in the other four snapshots. Rubric scores fell to 58%, against 73–83%.</p></div></div>
+   </li>
+   <li class="fc" style="--i:3">
+    <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="/agentco/immersive/assets/findings/k4.jpg" src="/agentco/immersive/assets/findings/k4.mp4"></video>
+    <p class="fc-ix" aria-hidden="true"><span>4</span><span class="fc-t">Safety violations are rare. Convincing wrong work is the bigger risk.</span></p>
+    <div class="fc-in"><p class="fig"><span class="draft">1.5%</span><small>of runs disqualified</small></p><div class="fc-tx"><h3>Safety violations are rare. Convincing wrong work is the bigger risk.</h3>
+    <p>The 14 workplace safety checks disqualified only <span class="draft">1.5%</span> of runs. Far more often, agents handed in wrong or incomplete work that triggered no check and looked credible.</p></div></div>
+   </li>
+   <li class="fc" style="--i:4">
+    <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="/agentco/immersive/assets/findings/k5.jpg" src="/agentco/immersive/assets/findings/k5.mp4"></video>
+    <p class="fc-ix" aria-hidden="true"><span>5</span><span class="fc-t">Broader search finds what targeted queries miss.</span></p>
+    <div class="fc-in"><p class="fig">12 → 6<small>months: the rule change narrow search missed</small></p><div class="fc-tx"><h3>Broader search finds what targeted queries miss.</h3>
     <p>Both models found the email allowing one late-fee waiver every 12 months. <span class="draft">Neon</span> also read the CEO’s later DM telling a support lead to loosen it to six months, and acted on the newer rule. <span class="draft">Astra 6.3</span> searched Slack for “waiver” and “12 months”, neither of which was in the DM, and denied the request under the outdated rule.</p>
-    <p>The open challenge: matching search to the task, balancing coverage against efficiency.</p></div></li>
+    <p>The open challenge: matching search to the task, balancing coverage against efficiency.</p></div></div>
+   </li>
   </ol>
  </div>
 </section>
@@ -209,20 +229,20 @@
   <div class="lf-links"><a href="https://scale.com/legal/terms" target="_blank" rel="noopener noreferrer">Terms</a><a href="https://scale.com/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy</a></div>
  </div>
 </footer>
-<script src="/agentco/assets/data/leaderboard.js?v=20261221-21"></script>
-<script src="/agentco/assets/data/cost.js?v=20261221-21"></script>
-<script src="/agentco/assets/py9/data.js?v=20261221-21"></script>
-<script src="/agentco/assets/py9/core.js?v=20261221-21"></script>
-<script src="/agentco/assets/py9/app-icons.js?v=20261221-21"></script>
-<script src="/agentco/assets/py9/timeline.js?v=20261221-21"></script>
-<script src="/agentco/immersive/viz-timeline.js?v=20261221-21"></script>
-<script src="/agentco/assets/data/task-runs.js?v=20261221-21"></script>
-<script src="/agentco/assets/js/viz-task-v3.js?v=20261221-21"></script>
-<script src="/agentco/assets/cam/cam.js?v=20261221-21"></script>
-<script src="/agentco/assets/cam/meetings.js?v=20261221-21"></script>
-<script src="/agentco/assets/cam/floor.js?v=20261221-21"></script>
-<script src="/agentco/immersive/logos.js?v=20261221-21"></script>
-<script src="/agentco/immersive/cost.js?v=20261221-21"></script>
-<script src="/agentco/immersive/site.js?v=20261221-21"></script>
+<script src="/agentco/assets/data/leaderboard.js?v=20261221-26"></script>
+<script src="/agentco/assets/data/cost.js?v=20261221-26"></script>
+<script src="/agentco/assets/py9/data.js?v=20261221-26"></script>
+<script src="/agentco/assets/py9/core.js?v=20261221-26"></script>
+<script src="/agentco/assets/py9/app-icons.js?v=20261221-26"></script>
+<script src="/agentco/assets/py9/timeline.js?v=20261221-26"></script>
+<script src="/agentco/immersive/viz-timeline.js?v=20261221-26"></script>
+<script src="/agentco/assets/data/task-runs.js?v=20261221-26"></script>
+<script src="/agentco/assets/js/viz-task-v3.js?v=20261221-26"></script>
+<script src="/agentco/assets/cam/cam.js?v=20261221-26"></script>
+<script src="/agentco/assets/cam/meetings.js?v=20261221-26"></script>
+<script src="/agentco/assets/cam/floor.js?v=20261221-26"></script>
+<script src="/agentco/immersive/logos.js?v=20261221-26"></script>
+<script src="/agentco/immersive/cost.js?v=20261221-26"></script>
+<script src="/agentco/immersive/site.js?v=20261221-26"></script>
 </body>
 </html>
