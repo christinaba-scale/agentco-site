@@ -251,7 +251,15 @@ function claimTick(){
 
 /* ---------- the company: 90 months, cut at a moment ---------- */
 // the readout and app logos sit above the chart: the chart moves inside the timeline component, after its sticky head
-{const ts=$('#timeslices'),tr=ts&&ts.querySelector('#tlTracks');if(tr&&ts.querySelector('.tlv-head')){['#cuts','#chartBox','#axis','#legend'].forEach(q=>ts.insertBefore($(q),tr))}}
+{const ts=$('#timeslices'),tr=ts&&ts.querySelector('#tlTracks');if(tr&&ts.querySelector('.tlv-head')){['#cuts','#chartBox','#axis','#legend'].forEach(q=>ts.insertBefore($(q),tr));
+  // the readout sticks only while the chart is on screen
+  const top=document.createElement('div');top.className='tl-top';ts.insertBefore(top,ts.firstChild);
+  while(top.nextSibling&&top.nextSibling.id!=='time-people'&&!(top.nextSibling.querySelector&&top.nextSibling.querySelector('#plist')))top.appendChild(top.nextSibling)}}
+/* people: the busiest six first; the component's own button shows everyone */
+{const list=$('#plist'),more=$('#pMore'),sort=$('#fSort');if(list&&more){
+  const set=()=>{list.classList.toggle('few',!more.hidden&&/^Show all/.test(more.textContent));if(/^Show the first/.test(more.textContent))more.textContent='Show fewer'};
+  new MutationObserver(set).observe(list,{childList:true});if(sort){sort.value='records';sort.dispatchEvent(new Event('change',{bubbles:true}))}set();
+  if(!calm)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();list.classList.add('grow');setTimeout(()=>list.classList.remove('grow'),1600)}},{threshold:.15}).observe(list)}}
 const U={"months":["2018-02","2018-03","2018-04","2018-05","2018-06","2018-07","2018-08","2018-09","2018-10","2018-11","2018-12","2019-01","2019-02","2019-03","2019-04","2019-05","2019-06","2019-07","2019-08","2019-09","2019-10","2019-11","2019-12","2020-01","2020-02","2020-03","2020-04","2020-05","2020-06","2020-07","2020-08","2020-09","2020-10","2020-11","2020-12","2021-01","2021-02","2021-03","2021-04","2021-05","2021-06","2021-07","2021-08","2021-09","2021-10","2021-11","2021-12","2022-01","2022-02","2022-03","2022-04","2022-05","2022-06","2022-07","2022-08","2022-09","2022-10","2022-11","2022-12","2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07"],"series":{"slack":[0,0,13,24,438,186,4,1,3,84,65,81,49,593,230,283,661,1112,712,1294,1802,655,864,1645,1064,2381,3827,2243,5244,12262,13781,8666,9281,10193,8706,9461,10438,7669,5142,5268,5443,4519,3567,3903,2960,4311,3493,4983,4246,6267,6997,9917,8791,11683,11357,10940,12372,12085,15554,19772,16786,13123,10331,12577,9655,9228,5116,3594,3167,4789,5030,6558,7071,6239,2267,1813,1133,973,924,642,762,1001,1067,1761,2351,2908,3256,2483,2984,1495],"gmail":[58,99,17,48,305,290,70,43,109,188,153,108,79,136,140,383,760,535,465,440,1117,454,534,796,976,1145,1240,857,1322,1782,3060,2165,1457,1353,1117,1063,1015,1135,938,905,727,893,995,854,989,964,1065,1598,1768,1874,2060,1737,1640,1795,1731,1614,1557,1610,1892,2791,2365,2092,1386,1243,1244,1901,2889,1752,5524,4287,5132,4147,2659,3328,1838,1464,1585,2456,4475,3076,2821,2784,6245,6292,5468,6486,6401,6400,6881,1675],"github":[0,0,0,0,0,0,0,0,0,0,0,0,32,169,19,0,0,0,0,0,8,0,17,53,116,506,709,727,581,629,532,489,504,541,421,380,356,194,5,0,0,21,158,153,114,95,131,80,82,160,146,389,715,611,707,494,423,521,549,539,556,492,254,869,379,160,165,159,486,747,693,1181,1094,1249,360,240,190,183,71,165,112,12,174,257,1056,1498,1978,1812,1111,1450],"other":[0,0,1,0,14,1079,42,26,45,554,178,98,107,102,127,229,193,168,149,123,196,453,213,335,1292,326,263,215,353,417,499,354,356,297,365,292,230,518,344,253,332,327,290,362,431,370,355,692,1611,1200,731,1052,733,800,771,602,1000,589,841,897,676,818,603,490,855,667,535,366,346,433,437,505,533,324,187,187,162,112,156,154,370,339,200,305,275,370,480,380,273,230]},"slices":[{"k":"s1","cut":"2021-04-18","records":164144,"people":6},{"k":"s2","cut":"2022-05-25","records":256379,"people":9},{"k":"s3","cut":"2023-04-12","records":428125,"people":8},{"k":"s4","cut":"2024-04-07","records":557540,"people":7},{"k":"s5","cut":"2025-07-14","records":664744,"people":8}],"total":667028,"people":46,"apps":11};
 // Brand's category colours in their set order (Evergreen Core, Cloud Slate, Foundry Tan); orange, teal and blue belong to AI developers
 const LAYERS=[['slack','Slack','#193A29'],['gmail','Gmail','#839CB2'],['github','GitHub','#A8927C'],['other','Other apps','#C7C7C7']];
@@ -288,7 +296,7 @@ function drawChart(){
   ctx.restore();
   // everything after the cut does not exist for the agent
   if(cutX<cw-1){
-    ctx.fillStyle='rgba(242,242,242,.86)';ctx.fillRect(cutX,0,cw-cutX,chh);
+    ctx.fillStyle='rgba(242,242,242,.8)';ctx.fillRect(cutX,0,cw-cutX,chh);
     ctx.save();ctx.beginPath();ctx.rect(cutX,PT,cw-cutX,chh-PT);ctx.clip();ctx.strokeStyle='rgba(0,0,0,.1)';ctx.lineWidth=1;ctx.beginPath();
     for(let x=cutX-chh;x<cw;x+=9){ctx.moveTo(x,chh);ctx.lineTo(x+chh,0)}ctx.stroke();ctx.restore();
   }
@@ -302,7 +310,7 @@ function drawChart(){
     let a=0;LAYERS.forEach(l=>{a+=U.series[l[0]][hover];ctx.beginPath();ctx.arc(x,cyv(a),3.5,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#000';ctx.lineWidth=1.5;ctx.stroke()});
   }
 }
-const nRec=$('#nRec'),nMonths=$('#nMonths');
+const rdR=$('#rdR'),nRec=$('#nRec'),nMonths=$('#nMonths');
 const cutBtns=sl.map((s,i)=>{const b=document.createElement('button');b.textContent=s.label;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>goCut(s.pos));$('#cuts').appendChild(b);return b});
 {const ap=$('#tlApps');if(ap&&$('#timeslices').contains($('#cuts')))$('#cuts').appendChild(ap)}
 const story=$('#story');
@@ -314,14 +322,20 @@ function mark(c){
   active=sliceAt(c);cutBtns.forEach((b,k)=>b.setAttribute('aria-pressed',k===active));
   {const i=clamp(Math.floor(c+.02),0,M-1),[y,m]=U.months[i].split('-');box.setAttribute('aria-valuenow',i);box.setAttribute('aria-valuetext',`${MON[+m-1]} ${y}, ${fmt(recAt(c))} records`)}
   let ch=0;sl.forEach((s,i)=>{if(i>0&&c>=sl[i-1].pos+.02)ch=i});
-  if(ch!==chapter){chapter=ch;[...story.children].forEach((x,k)=>x.classList.toggle('on',k===ch));const sb=document.querySelector('#tlSlice button[data-s="s'+(ch+1)+'"]');if(sb&&sb.getAttribute('aria-pressed')!=='true')sb.click()}
+  toChapter(ch);
 }
+// the first play-through: four legs, each easing into its moment and resting there
+function sweepAt(t){const n=sl.length-1,x=t*n,k=Math.min(n-1,Math.floor(x)),f=clamp((x-k-.12)/.6);return lerp(sl[k].pos,sl[k+1].pos,f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2)}
+function toChapter(ch){if(ch===chapter)return;chapter=ch;[...story.children].forEach((x,k)=>x.classList.toggle('on',k===ch));const sb=document.querySelector('#tlSlice button[data-s="s'+(ch+1)+'"]');const was=rdR?+rdR.textContent.replace(/\D/g,''):0;if(sb&&sb.getAttribute('aria-pressed')!=='true')sb.click();
+  if(rdR&&!calm&&was){const to=+rdR.textContent.replace(/\D/g,''),t0=performance.now(),id=++rolls,f=n=>{if(id!==rolls)return;const t=clamp((n-t0)/550);rdR.textContent=fmt(lerp(was,to,out(t)));if(t<1)requestAnimationFrame(f)};rdR.textContent=fmt(was);requestAnimationFrame(f)}}
+let rolls=0;
 function goCut(c,ms=700,late){if(tw&&tw.intro)reveal=1;tw={t0:performance.now(),ms,c0:cut,c1:c,r0:rec,r1:recAt(c),m0:mo,m1:Math.round(c)+1,mk:c};if(!late){active=sliceAt(c);cutBtns.forEach((b,k)=>b.setAttribute('aria-pressed',k===active))}kick()}
 function chartTick(now){
   chartRaf=0;let more=false;
   if(rv){const t=clamp((now-rv.t0)/rv.ms);reveal=out(t);if(t<1)more=true;else rv=null}
   if(drag||Math.abs(dragT-cut)>.01&&!tw&&dragT>=0){cut+=(dragT-cut)*.45;if(Math.abs(dragT-cut)<.01)cut=dragT;rec=recAt(cut);mo=cut+1;mark(cut);more=more||drag||cut!==dragT}
-  if(tw&&tw.intro){const t=clamp((now-tw.t0)/tw.ms),e=io3(t);cut=lerp(0,tw.c1,e);reveal=cut/(M-1);rec=recAt(cut);mo=cut+1;let a=-1;sl.forEach((s,i)=>{if(cut>=s.pos-.02)a=i});if(a!==active){active=a;cutBtns.forEach((b,k)=>b.setAttribute('aria-pressed',k===a))}if(t<1)more=true;else{mark(tw.c1);tw=null;dragT=-1}}
+  if(tw&&tw.intro){const t=clamp((now-tw.t0)/tw.ms);cut=sweepAt(t);rec=recAt(cut);mo=cut+1;let a=-1;sl.forEach((s,i)=>{if(cut>=s.pos-.02)a=i});
+    if(a!==active){active=a;cutBtns.forEach((b,k)=>b.setAttribute('aria-pressed',k===a));if(a>=0)toChapter(a)}if(t<1)more=true;else{mark(tw.c1);tw=null;dragT=-1}}
   else if(tw){const t=clamp((now-tw.t0)/tw.ms),e=io3(t);cut=lerp(tw.c0,tw.c1,e);rec=lerp(tw.r0,tw.r1,e);mo=lerp(tw.m0,tw.m1,e);if(tw.mk!==undefined&&t>=.8){mark(tw.mk);tw.mk=undefined}if(t<1)more=true;else{tw=null;dragT=-1}}
   nRec.textContent=fmt(rec);nMonths.textContent=Math.round(mo);
   drawChart();if(more)kick();
@@ -358,11 +372,9 @@ box.addEventListener('keydown',e=>{const c=tw?tw.c1:cut,k=e.key;let to=null;
   else if(k==='PageUp'){const p=[...sl].reverse().find(s=>s.pos<c-.05);to=p?p.pos:sl[0].pos}else if(k==='PageDown'){const n=sl.find(s=>s.pos>c+.05);to=n?n.pos:sl[4].pos}
   if(to===null)return;e.preventDefault();goCut(clamp(to,0,M-1),300)});
 const countUp=(el,to,ms=1200)=>{const t0=performance.now();const f=n=>{const t=clamp((n-t0)/ms);el.textContent=fmt(out(t)*to);if(t<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-// the chart wipes in, then the cut sweeps from the first moment to now with the count riding on it
-once(box,()=>{chartOn=true;box.classList.add('on');$('#stats').classList.add('on');sizeChart();cut=0;rec=0;mo=0;countUp($('#nPeople'),U.people,1800);countUp($('#nApps'),U.apps,1800);
-  tw={intro:true,t0:performance.now(),ms:1800,c1:sl[4].pos};kick()},.25);
-// the story sits above the chart now, so its first chapter shows before the chart's intro starts
-if(story.children[0])story.children[0].classList.add('on');
+// the whole outline shows from the start; on arrival the cut sweeps through the five moments, the story and readout with it
+mark(sl[0].pos);chartOn=true;reveal=1;cut=sl[0].pos;box.classList.add('on');sizeChart();
+once(box,()=>{if(calm){goCut(sl[4].pos,1);return}tw={intro:true,t0:performance.now(),ms:3900,c1:sl[4].pos};kick()},.4);
 
 const bar0=$('#bar'),setHead=()=>document.documentElement.style.setProperty('--head',bar0.offsetHeight+'px');setHead();
 
