@@ -21,7 +21,7 @@ In page order (Corey, 21 Dec 2026). Seat by seat was taken off the page that day
 | Two tasks | The task viewer, loaded from `../assets/js/viz-task-v3.js` and `../assets/data/task-runs.js` as is |
 | The company | This page's chart of records per month, placed inside the timeline component (`../assets/py9/timeline.js`), which supplies the readout, the app filter and the people rows |
 | One day | The Security Cam, loaded from `../assets/cam/` as is |
-| Close | "What this means for Enterprise AI": "Would you trust this agent?", the blog section's four paragraphs as written (all `draft`: still being edited), then the two buttons |
+| Close | "Would you trust this agent?", the blog section's four paragraphs as written (all `draft`: still being edited), then the two buttons |
 
 ## Look
 
