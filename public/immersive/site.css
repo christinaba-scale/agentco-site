@@ -469,4 +469,5 @@ html.film-open{overflow:hidden}
  .fc::before{background:rgba(0,0,0,.72)}
  .fc-ix{gap:10px;font-size:13px}.fc-t{font-size:14px}
  .fc .fig small{margin-top:8px}
+ .fc-in{gap:10px;padding-top:0;padding-bottom:18px}
 }
