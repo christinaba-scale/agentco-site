@@ -79,15 +79,15 @@
     <div class="views">
      <div class="view" id="lbView" role="tabpanel" aria-labelledby="tabLb">
       <div id="rows"></div>
-      <div class="foot mono"><span class="key"><em><i class="k"></i>Pass@1: whole task right, first try</em><em><i class="k k2"></i>Pass@3: right in any of three tries</em></span><span>One real company, rebuilt from its own records</span></div>
+      <div class="foot mono"><span class="key"><em><i class="k"></i>Pass@1: whole task right, first try</em></span><span>One real company, rebuilt from its own records</span></div>
      </div>
-     <!-- The Cost Frontier tab: what each model's runs cost against how it scores (immersive/cost.js, from assets/data/cost.js).
+     <!-- The Cost Frontier tab: what each model's runs cost (or how many output tokens they take) against how it scores (immersive/cost.js, from assets/data/cost.js).
           On a switch to it, a mark flies from each leaderboard row to its point (site.js). -->
      <div class="view" id="cost" role="tabpanel" aria-labelledby="tabCost" hidden>
       <div class="cbar"><div class="ctl" id="costCtl"></div><span class="draft mono" id="costMeta"></span></div>
       <div class="plot" id="costPlot"></div>
       <p class="note" id="costNote" role="status"></p>
-      <div class="foot mono"><span class="key"><em><i class="kl"></i>Cost frontier: no model scores more for less</em></span><span>Model cost per run, at list prices</span></div>
+      <div class="foot mono"><span class="key"><em><i class="kl"></i><span id="costKey">Cost frontier: no model scores more for less</span></em></span><span id="costBasis">Model cost per run, at list prices</span></div>
       <div class="sr" id="costTable"></div>
      </div>
     </div>
