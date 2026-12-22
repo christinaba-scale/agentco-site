@@ -49,6 +49,23 @@ a{color:inherit}
 #sign p{display:flex;align-items:center;gap:8px;font-size:clamp(14px,1.15vw,17px);line-height:22px;text-shadow:0 1px 8px rgba(0,0,0,.8);opacity:0;animation:fadein 1s 1.25s forwards}
 #sign a{pointer-events:auto;display:flex}#sign.gone a{pointer-events:none}#sign img{width:77px;height:15px}
 @media (max-aspect-ratio:4/5){#sign{bottom:calc(100%/9);padding:60px 20px 16px}#sign p{justify-content:center}}
+/* the audit pill beside the sign-off (Christina, 2026-12-22): the wording, the shield and NeoSigma's white logo are the ones on
+   Cooperation Bench's hero; here it is a quiet outlined pill in the hero's ink, on the sign-off's own line and to its right.
+   It scales with the screen as the sign-off does (its type is about four fifths of the sign-off's, 11 px to 13.6 px), and
+   every measure inside it is in em so the whole pill scales together. .sg ends short of the scroll cue in the middle of the
+   screen, so where the two don't fit side by side (under about 1270 px wide, and on phones) the pill wraps to its own line
+   just above the sign-off; where the hero then has no room for it between the buttons and the sign-off it is not shown.
+   "Read the audit" and its link are off for now (Christina): the pill is not a link. */
+#sign .sg{display:flex;flex-wrap:wrap-reverse;align-items:center;gap:16px clamp(14px,calc(1.6vw - 8px),24px);max-width:calc(50% - 22px)}
+#sign .audit{display:flex;flex:none;align-items:center;gap:.5em;margin:-5px 0;padding:.36em .8em .36em .6em;border:1px solid rgba(255,255,255,.3);border-radius:500px;background:rgba(11,11,10,.44);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:rgba(255,255,255,.9);font:400 clamp(11px,.86vw,13.6px)/1.3 var(--sans);white-space:nowrap;opacity:0;animation:fadein 1s 1.25s forwards}
+#sign .audit svg{flex:none;width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#sign .audit img{flex:none;width:auto;height:1.05em}
+@media (max-aspect-ratio:4/5){#sign .sg{max-width:none;justify-content:center}}
+@media (max-width:480px){#sign .sg{row-gap:14px}}
+@media (max-width:380px){#sign .audit{font-size:10.5px}}
+@media (max-width:345px){#sign .audit{font-size:9.5px}}
+@media (max-aspect-ratio:4/5) and (max-height:589px),(max-width:1279px) and (max-height:459px),(max-width:345px) and (max-height:639px){#sign .audit{display:none}}
+@media (prefers-reduced-motion:reduce){#sign .audit{animation:none;opacity:1}}
 #head p{font:400 var(--t-sub) var(--sans);color:#fff;opacity:0;animation:fadein 1s .95s forwards}
 @keyframes wordin{to{opacity:1;transform:none;filter:none}}
 @keyframes fadein{to{opacity:1}}
