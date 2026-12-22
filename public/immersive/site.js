@@ -38,7 +38,7 @@ const LBD=window.LEADERBOARD||{rows:[]},LBMS=(LBD.metrics&&LBD.metrics.length?LB
 const score=(r,m)=>((r.scores||{})[m]||[0])[0];
 const MODELS=(LBD.rows||[]).map(r=>[r.model,score(r,LBM),LB2?score(r,LB2):null]).sort((x,y)=>y[1]-x[1]);
 const metricName=m=>m.charAt(0).toUpperCase()+m.slice(1),escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const wall=$('#wall'),agent=$('#agent'),seed=$('#seed'),res=$('#res'),head=$('#head'),veil=$('#veil'),cue=$('#cue'),years=$('#years'),track=$('#track'),stage=$('#stage');
+const wall=$('#wall'),agent=$('#agent'),seed=$('#seed'),res=$('#res'),head=$('#head'),veil=$('#veil'),cue=$('#cue'),sign=$('#sign'),years=$('#years'),track=$('#track'),stage=$('#stage');
 // the board's Cost Frontier tab (cost.js): on a switch to it, a mark flies from each row to its point on the chart
 const cost=$('#cost'),flyEl=$('#fly'),CV=(cost&&flyEl&&window.COSTVIZ)||null;
 if(CV)CV.driven=true;else{const tl=$('#res .tabs');if(tl)tl.hidden=true}
@@ -104,6 +104,7 @@ function draw(p,force){
   head.style.opacity=(1-hf).toFixed(3);head.classList.toggle('gone',hf>.5);head.style.transform=`translateY(calc(-50% - ${(hf*40).toFixed(1)}px))`;
   veil.style.opacity=(1-clamp(p/.3)).toFixed(3);
   cue.style.opacity=(1-clamp(p/.08)).toFixed(3);
+  sign.style.opacity=cue.style.opacity;sign.classList.toggle('gone',p>.04);
   years.style.opacity=clamp((p-.7)/.2).toFixed(3);
   const e=ease(clamp((p-.04)/.76));
   // at rest (e = 0 or 1) on whole pixels, so the leaderboard's text is sharp; in between, smooth sub-pixel motion

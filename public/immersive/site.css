@@ -51,9 +51,12 @@ a{color:inherit}
 #years .now{position:absolute;top:0;padding-left:8px;border-left:1px solid rgba(244,242,236,.45);line-height:1}
 #head .kick{display:inline-flex;align-items:center;gap:12px;margin:0 0 clamp(16px,2.2vw,30px);font-size:clamp(12px,1.05vw,15px);letter-spacing:.16em;color:#F4F2EC;opacity:0;animation:fadein .9s .1s forwards}
 #head .kick .tri{--s:11px}
-/* the sign-off from the benchmark page's hero: "Real enterprise RL from" and the Scale logo, which links to labs.scale.com */
-#head .from{display:inline-flex;align-items:center;gap:8px;margin:clamp(18px,2.6vw,38px) 0 0;font-size:clamp(14px,1.15vw,17px);color:rgba(255,255,255,.82);opacity:0;animation:fadein 1s 1.25s forwards}
-#head .from a{pointer-events:auto;display:flex}#head .from img{width:77px;height:15px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.7))}
+/* the sign-off at the foot of the hero, on the line of the scroll cue: "Real enterprise RL from" and the Scale logo, which
+   links to labs.scale.com. On tall screens it sits just above the agent tile, which fills the last of the nine rows */
+#sign{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:70px max(20px,4vw) 33px;pointer-events:none;background:linear-gradient(to top,rgba(11,11,10,.82),rgba(11,11,10,0));color:rgba(255,255,255,.9)}
+#sign p{display:flex;align-items:center;gap:8px;font-size:clamp(14px,1.15vw,17px);line-height:22px;text-shadow:0 1px 8px rgba(0,0,0,.8);opacity:0;animation:fadein 1s 1.25s forwards}
+#sign a{pointer-events:auto;display:flex}#sign.gone a{pointer-events:none}#sign img{width:77px;height:15px}
+@media (max-aspect-ratio:4/5){#sign{bottom:calc(100%/9);padding:60px 20px 16px}#sign p{justify-content:center}}
 #head p{font-size:clamp(17px,1.7vw,26px);line-height:1.3;color:#fff;opacity:0;animation:fadein 1s .95s forwards}
 @keyframes wordin{to{opacity:1;transform:none;filter:none}}
 @keyframes fadein{to{opacity:1}}
@@ -448,5 +451,5 @@ html.film-open{overflow:hidden}
 #res .top .ae{fill:currentColor;flex:none;width:13px;height:13px}
 #res .top .out{flex:none;width:12px;height:12px;margin-left:-3px}
 @media (prefers-reduced-motion:reduce){#res .top a.built{transition:none}}
-#head.gone .from a{pointer-events:none}
+
 @media (max-width:359px){#res .top{flex-wrap:wrap;row-gap:6px}}
