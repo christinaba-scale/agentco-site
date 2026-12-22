@@ -174,8 +174,8 @@ a{color:inherit}
 #story[hidden]{display:none}
 #stats[hidden]{display:none}
 #story{display:grid;margin:clamp(40px,5vw,70px) 0 clamp(22px,2.2vw,32px);border-top:1px solid var(--line);padding-top:clamp(20px,2.4vw,34px)}
-#story .ch{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,4vw,70px);opacity:0;transform:translateY(-10px);transition:opacity .18s,transform .18s;pointer-events:none}
-#story .ch.on{opacity:1;transform:none;pointer-events:auto;transition:opacity .45s .1s,transform .6s .1s cubic-bezier(.2,.7,.2,1)}
+#story .ch{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,4vw,70px);opacity:0;transform:translateY(-10px);transition:opacity .16s,transform .16s;pointer-events:none}
+#story .ch.on{opacity:1;transform:none;pointer-events:auto;transition:opacity .22s .07s,transform .34s .07s cubic-bezier(.2,.7,.2,1)}
 #story .ch:not(.on){transform:translateY(-10px)}
 #story h3{font:600 var(--t-h3) var(--head-font);margin-top:12px}
 #story p{font:400 var(--t-body) var(--sans)}
@@ -237,7 +237,7 @@ a{color:inherit}
 }
 @media (prefers-reduced-motion:reduce){[data-r]{transition:none;opacity:1;transform:none;filter:none}}
 @media (pointer:coarse){#cuts button{padding:14px 14px}#modes button{padding:13px 16px}}
-#knob i::before{content:"";width:6px;height:11px;border-left:1.5px solid currentColor;border-right:1.5px solid currentColor}
+#knob i{letter-spacing:4px;padding-left:4px;font-size:15px}
 @media (max-width:640px){#axis span:nth-child(2){display:none}}
 .ln.pin .m{box-shadow:inset 0 0 0 5px var(--tint)}
 @media (max-height:560px){#rows{overflow-y:auto;justify-content:flex-start}.r{flex:none}}
@@ -555,3 +555,24 @@ html.film-open{overflow:hidden}
  .hw-c:not(:last-child)::after,.hw-c:nth-child(2)::after{display:block;left:50%;top:calc(100% + 13px);margin-left:-5px;transform:rotate(135deg)}
 }
 @media (prefers-reduced-motion:reduce){.hw *,.hw *::before,.hw *::after{animation:none!important}.hw-more .cue::before,.hw-more .cue::after{transition:none}}
+
+/* The company in step (22 Dec 2026): one state drives the story, the readout, the slice buttons and the chart, and on a laptop they
+   share one screen. .duo is a title with its text beside it on wide screens; .tl-top holds the readout and the chart, so the
+   readout sticks only while the chart is on screen; #plist.few is the people list before "Show all" */
+@media (min-width:1000px){
+ .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start}.duo .lede{margin-top:20px;font:400 var(--t-body) var(--sans);max-width:38em}
+ .duo.co{grid-template-columns:minmax(0,1fr) minmax(0,1.16fr)}
+ .co #story{margin:0;border-top:0;padding-top:12px}#story .ch{display:block}#story .ch>div+div{margin-top:12px}
+ #story h3{margin-top:8px;font-size:clamp(26px,2.4vw,34px);line-height:1.1}#story p{font-size:16px;line-height:1.45}#story .wk{margin-top:12px;font-size:15px}#story .wk span{margin-bottom:2px}
+ #company{padding-top:clamp(88px,10vh,108px)}#timeslices .tl-read{padding:12px 0}
+ #company #chartBox{height:clamp(210px,calc(100svh - 645px),440px)}#timeslices #cuts{margin:12px 0 6px}
+ #axis,#legend{margin-top:8px}
+}
+@media (max-height:760px) and (min-width:1000px){#company .lede,#story p{font-size:15px;line-height:1.4}#story .wk{font-size:14px}}
+@media (max-width:999px){#company{padding-top:88px}}
+#timeslices{margin-top:clamp(14px,1.6vw,22px)}
+#timeslices{--cream:var(--tint)}
+.tl-top{position:relative}@media (max-width:760px){.tl-top :is(.tl-read,.tlv-head){position:static}}
+#plist.few .prow:nth-child(n+7){display:none}@media (max-width:640px){#plist.few .prow:nth-child(n+6){display:none}}
+#plist.grow :is(.ten,.seen){transform-origin:0 50%;animation:ten .9s cubic-bezier(.2,.7,.2,1) both}@keyframes ten{from{transform:scaleX(0)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){#plist.grow :is(.ten,.seen){animation:none}}
