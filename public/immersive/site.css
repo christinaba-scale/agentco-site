@@ -431,6 +431,48 @@ html.film-open{overflow:hidden}
 #head.gone .from a{pointer-events:none}
 @media (max-width:359px){#res .top{flex-wrap:wrap;row-gap:6px}}
 
+/* ---- Leaderboard: full row names and intervals (2026-12-21, from the results sheet) ----
+   A row's name is "Model (Agent) effort": the model in the row's ink, the rest quieter and the first thing cut when
+   there is no room. With intervals (#res.ci) each row has an error bar over its bar and its bounds in a last column. */
+.r .nm .mn{flex:0 1 auto}
+.r .nm .ag{flex:0 100 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:.88em;color:rgba(244,242,236,.6);margin-left:-.22em}
+#res.ag .r{grid-template-columns:2.2em minmax(8.5em,20.5em) 1fr 4.2em}
+#res.ci .r{grid-template-columns:2.2em minmax(8.5em,14.5em) 1fr 4.9em 5.2em}
+#res.ag.ci .r{grid-template-columns:2.2em minmax(8.5em,20.5em) 1fr 4.9em 5.2em}
+#res.two.ci .r{grid-template-columns:2.2em minmax(8.5em,14.5em) 1fr 4.9em 4.9em 5.2em}
+#res.ag.two.ci .r{grid-template-columns:2.2em minmax(8.5em,20.5em) 1fr 4.9em 4.9em 5.2em}
+.r:not(.hd) .ci{font-size:.86em;font-weight:400;letter-spacing:0;color:rgba(244,242,236,.64)}
+/* the error bar: a hairline from lo to hi with a cap at each end, a little taller than the bar. The first layer is the
+   panel's light ink; the second is the panel's ground, clipped to the bar, so the part that crosses the bar still shows */
+#res.ci .r .tr{overflow:visible}
+.r .w{position:absolute;top:50%;height:calc(100% + 6px);min-width:3px;transform:translateY(-50%);opacity:0;pointer-events:none}
+.r .w i{position:absolute;inset:0;border:solid currentColor;border-width:0 1px;background:linear-gradient(currentColor,currentColor) 50% 50%/100% 1px no-repeat}
+.r .w i:first-child{color:#F4F2EC}
+.r .w i:last-child{color:#171715;clip-path:inset(3px calc(100% - var(--at)) 3px 0)}
+#res .foot .kw{display:inline-block;width:1.5em;height:.8em;margin-right:.55em;vertical-align:-.12em;border:solid rgba(244,242,236,.78);border-width:0 1px;background:linear-gradient(rgba(244,242,236,.78),rgba(244,242,236,.78)) 50% 50%/100% 1px no-repeat}
+@media (max-width:640px){
+  /* a phone: all fourteen rows, one line each (model, score, bounds), the bar a thin rule under them; no room for the agent */
+  .r .nm .ag{display:none}
+  #res.ci .r,#res.ag.ci .r{grid-template-columns:1.5em 1fr 3.5em 3.9em;column-gap:6px;line-height:1.1;padding:.12em 0 .42em}
+  /* two metrics and intervals: no room for a third number, so the bounds go and the error bar stays */
+  #res.two.ci .r,#res.ag.two.ci .r{grid-template-columns:1.9em 1fr 4em 4em}
+  #res.two.ci .r .ci{display:none}
+  #res.ci .r:not(.hd) .v{font-size:1.08em}
+  #res.ci .r:not(.hd) .ci{font-size:.8em}
+  /* the rule starts after the maker's mark, so the error bar's caps underline the name and never touch the mark */
+  #res.ci .r .tr{position:absolute;grid-column:2/-1;grid-row:auto;left:1.75em;right:0;bottom:.12em;height:3px}
+  #res.ci #rows .r:nth-child(n+10){display:grid}
+  #res.ci #rows{overflow-y:auto}
+  #res.ci .r.hd{padding:0 0 .35em}
+  .r .w{height:calc(100% + 4px)}
+  .r .w i:last-child{clip-path:inset(2px calc(100% - var(--at)) 2px 0)}
+}
+@media (max-width:350px){
+  /* the narrowest phones: the bounds go so the names fit; the error bar stays */
+  #res.ci .r .ci{display:none}
+  #res.ci .r,#res.ag.ci .r{grid-template-columns:1.5em 1fr 3.5em}
+}
+
 /* How It Works: four pictures of one real task (assets/data/task-runs.js, betty-10dlc), left to right: records with the names
    replaced, the request and what makes such tasks hard, the agent moving through the company's apps, the checks on its work.
    The finished pictures are what is in the page. site.js adds .arm, then .go to each card in turn, and the pictures play once;
