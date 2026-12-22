@@ -28,8 +28,8 @@ const TILES=[
   ['s01','1910'],['s03','1932'],['s07','1951'],['s13','1986'],['s16','2002'],
   ['s19','2019'],['s20','2020'],['s21','2020'],['s22','2020'],['s23','2020'],
   ['s24','2022'],['n01','Today'],['n02','Today'],['n03','Today'],['n04','Today'],
-  ['a10','Agent',1],['a16','Agent',1],['a12','Agent',1],['a17','Agent',1],['a11','Agent',1],
-  ['a15','Agent',1],['a18','Agent',1],['a01','Agent',1],['a05','Agent',1]];
+  ['a10','Today',1],['a16','Today',1],['a12','Today',1],['a17','Today',1],['a11','Today',1],
+  ['a15','Today',1],['a18','Today',1],['a01','Today',1],['a05','Today',1]];
 const N=TILES.length, FIRST_AGENT=TILES.findIndex(t=>t[2]);
 const poster=id=>`/agentco/immersive/assets/posters/${id}.${id[0]==='s'?'webp':'jpg'}`;
 // rows come from the repo's assets/data/leaderboard.js: its first metric ranks the rows and is the solid bar,
