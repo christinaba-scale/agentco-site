@@ -1,80 +1,89 @@
-/* Cost per run against score, for the front page's second hero panel ("And how much would it cost?", immersive/cost.js).
+/* Cost and output tokens per run against score, for the front page's second hero panel ("And how much would it
+   cost?", immersive/cost.js).
 
-   DRAFT. Copied on 20 Dec 2026 from the team's "Commercial Bench: cost vs score (draft)" chart, as given there:
-   counted leaderboard runs as of 18 Dec 2026 (the first 3 completed runs per task and model). That chart calls
-   every number provisional: its ST scope covered 31 tasks per model at the time, and its SLH scope has 1 to 15
-   runs per model. Replace this file once the results owner locks the numbers, then set `draft` to false.
+   DRAFT until the results owner confirms. Copied on 21 Dec 2026 from the team's "Commercial Bench: cost vs score"
+   chart, as given there: its saved snapshot of the board it calls locked at 2:30 PM ET on 21 Dec 2026 (pulled
+   21:07 UTC). It replaced the 18 Dec draft (31 ST tasks per model), which is in git history.
+   The chart's own notes on these numbers:
+     - pass and score count three slots for every task and model; a slot still unfilled at the lock counts as not
+       passing. runs, cost and tokens cover only the counted runs that completed, so runs can be below 150 (ST) or 15 (SLH).
+     - SLH is thin and uneven (2 to 15 completed runs per model) and no model passes an SLH task, so SLH means are
+       not comparable across models; "all" mixes ST and SLH runs in different proportions per model.
+     - its pass rates are a little off the leaderboard sheet's on the page (leaderboard.js) for some models.
+   Set `draft` to false once the results owner confirms the numbers.
 
    Per model and scope:
-     runs, tasks   counted runs, and the tasks they cover
-     pass          pass rate: the share of runs that scored 1
+     runs, tasks   counted runs that completed, and the tasks they cover
+     pass          pass rate: the share of run slots that scored 1
      score         mean score, 0 to 1
      mean, median  the model's own cost per run in USD, at list prices (an estimate, not an invoice);
                    judge, user-simulator and sandbox costs are left out. null: the model has no list price.
+     outK          the model's own output tokens per run, mean, in thousands, summed over every attempt in the run;
+                   judge and user-simulator tokens are left out. The chart gives no median for tokens.
    A model with no entry for a scope has no counted runs there.
 
    `scopes` is [key, button label] in button order; `scope` is the one shown first.
    `lb` is the model's name on the leaderboard (leaderboard.js) where the two sources spell it differently. */
 window.COST = {
-  asOf: "18 Dec 2026",
+  asOf: "21 Dec 2026",
   draft: true,
   scope: "all",
   scopes: [["ST", "ST"], ["SLH", "SLH"], ["all", "All"]],
   models: [
     { name: "Gemini 4 Neon",
-      ST:  { runs: 92,  tasks: 31, pass: 0.25,   score: 0.7341, mean: 6.943,   median: 5.844 },
-      SLH: { runs: 15,  tasks: 5,  pass: 0,      score: 0.6153, mean: 61.23,   median: 52.765 },
-      all: { runs: 107, tasks: 36, pass: 0.215,  score: 0.7174, mean: 14.553,  median: 6.57 } },
-    { name: "Fable 5.2",
-      ST:  { runs: 93,  tasks: 31, pass: 0.172,  score: 0.6831, mean: 23.023,  median: 17.625 },
-      SLH: { runs: 3,   tasks: 1,  pass: 0,      score: 0.497,  mean: 183.329, median: 197.23 },
-      all: { runs: 96,  tasks: 32, pass: 0.1667, score: 0.6773, mean: 28.033,  median: 17.914 } },
+      ST:  { runs: 149, tasks: 50, pass: 0.1733, score: 0.7025, mean: 6.804,   median: 5.594,   outK: 159.3 },
+      SLH: { runs: 12,  tasks: 4,  pass: 0,      score: 0.6544, mean: 81.797,  median: 75.254,  outK: 1904.9 },
+      all: { runs: 161, tasks: 54, pass: 0.1576, score: 0.6982, mean: 12.394,  median: 5.85,    outK: 289.5 } },
+    { name: "Fable 5.2", lb: "Claude Fable 5.2",
+      ST:  { runs: 150, tasks: 50, pass: 0.14,   score: 0.6679, mean: 27.653,  median: 18.018,  outK: 146 },
+      SLH: { runs: 2,   tasks: 1,  pass: 0,      score: 0.2808, mean: 176.378, median: 176.378, outK: 1510.1 },
+      all: { runs: 152, tasks: 51, pass: 0.1273, score: 0.6327, mean: 29.61,   median: 18.163,  outK: 163.9 } },
     { name: "Gemini 4 Carbon",
-      ST:  { runs: 93,  tasks: 31, pass: 0.129,  score: 0.6758, mean: 13.479,  median: 10.32 },
-      all: { runs: 93,  tasks: 31, pass: 0.129,  score: 0.6758, mean: 13.479,  median: 10.32 } },
-    { name: "GPT-6.2 Astra",
-      ST:  { runs: 93,  tasks: 31, pass: 0.1183, score: 0.636,  mean: 3.665,   median: 3.599 },
-      SLH: { runs: 12,  tasks: 4,  pass: 0,      score: 0.727,  mean: 123.703, median: 123.052 },
-      all: { runs: 105, tasks: 35, pass: 0.1048, score: 0.6464, mean: 17.384,  median: 3.79 } },
-    { name: "GPT-6.3 Astra",
-      ST:  { runs: 93,  tasks: 31, pass: 0.0753, score: 0.6152, mean: 6.641,   median: 6.058 },
-      SLH: { runs: 7,   tasks: 3,  pass: 0,      score: 0.6073, mean: 124.464, median: 129.831 },
-      all: { runs: 100, tasks: 34, pass: 0.07,   score: 0.6146, mean: 14.888,  median: 6.344 } },
-    { name: "Opus 5.5",
-      ST:  { runs: 93,  tasks: 31, pass: 0.0215, score: 0.5281, mean: 9.12,    median: 8.407 },
-      SLH: { runs: 7,   tasks: 3,  pass: 0,      score: 0.5699, mean: 185.75,  median: 243.486 },
-      all: { runs: 100, tasks: 34, pass: 0.02,   score: 0.5311, mean: 21.484,  median: 8.782 } },
+      ST:  { runs: 150, tasks: 50, pass: 0.1267, score: 0.6941, mean: 13.194,  median: 10.598,  outK: 206.4 },
+      all: { runs: 150, tasks: 50, pass: 0.1152, score: 0.6374, mean: 13.194,  median: 10.598,  outK: 206.4 } },
+    { name: "GPT-6.2 Astra", lb: "GPT 6.2 Astra",
+      ST:  { runs: 150, tasks: 50, pass: 0.06,   score: 0.6294, mean: 3.746,   median: 3.628,   outK: 26 },
+      SLH: { runs: 15,  tasks: 5,  pass: 0,      score: 0.7295, mean: 112.833, median: 116.531, outK: 828.8 },
+      all: { runs: 165, tasks: 55, pass: 0.0545, score: 0.6385, mean: 13.663,  median: 3.783,   outK: 99 } },
+    { name: "GPT-6.3 Astra", lb: "GPT 6.3 Astra",
+      ST:  { runs: 150, tasks: 50, pass: 0.1133, score: 0.6831, mean: 4.188,   median: 3.986,   outK: 21.4 },
+      SLH: { runs: 12,  tasks: 4,  pass: 0,      score: 0.6565, mean: 157.022, median: 168.466, outK: 788.9 },
+      all: { runs: 162, tasks: 54, pass: 0.103,  score: 0.6807, mean: 15.509,  median: 4.148,   outK: 78.2 } },
+    { name: "Opus 5.5", lb: "Claude Opus 5.5",
+      ST:  { runs: 150, tasks: 50, pass: 0.0067, score: 0.5426, mean: 9.264,   median: 8.707,   outK: 67.7 },
+      SLH: { runs: 6,   tasks: 3,  pass: 0,      score: 0.2704, mean: 201.609, median: 251.972, outK: 1750.9 },
+      all: { runs: 156, tasks: 53, pass: 0.0061, score: 0.5179, mean: 16.662,  median: 8.835,   outK: 132.4 } },
     { name: "Kimi K3.1 Pro",
-      ST:  { runs: 93,  tasks: 31, pass: 0.0323, score: 0.5282, mean: 9.891,   median: 6.465 },
-      SLH: { runs: 3,   tasks: 2,  pass: 0,      score: 0.4073, mean: 73.973,  median: 74.046 },
-      all: { runs: 96,  tasks: 33, pass: 0.0312, score: 0.5244, mean: 11.894,  median: 6.779 } },
+      ST:  { runs: 150, tasks: 50, pass: 0.0333, score: 0.52,   mean: 9.809,   median: 6.585,   outK: 138.8 },
+      SLH: { runs: 2,   tasks: 1,  pass: 0,      score: 0.261,  mean: 145.863, median: 145.863, outK: 2687.7 },
+      all: { runs: 152, tasks: 51, pass: 0.0303, score: 0.4965, mean: 11.599,  median: 6.685,   outK: 172.3 } },
     { name: "Ergo 1.0",
-      ST:  { runs: 92,  tasks: 31, pass: 0.0109, score: 0.4283, mean: 2.832,   median: 1.735 },
-      SLH: { runs: 1,   tasks: 1,  pass: 0,      score: 0.206,  mean: 15.24,   median: 15.24 },
-      all: { runs: 93,  tasks: 32, pass: 0.0108, score: 0.4259, mean: 2.965,   median: 1.777 } },
+      ST:  { runs: 150, tasks: 50, pass: 0.0133, score: 0.4425, mean: 2.933,   median: 1.742,   outK: 133.1 },
+      SLH: { runs: 3,   tasks: 1,  pass: 0,      score: 0.0828, mean: 21.934,  median: 16.072,  outK: 1044 },
+      all: { runs: 153, tasks: 51, pass: 0.0121, score: 0.4098, mean: 3.305,   median: 1.777,   outK: 151 } },
     { name: "Grok 4.7",
-      ST:  { runs: 93,  tasks: 31, pass: 0.0108, score: 0.4768, mean: 4.414,   median: 3.622 },
-      SLH: { runs: 15,  tasks: 5,  pass: 0,      score: 0.5619, mean: 87.928,  median: 100.555 },
-      all: { runs: 108, tasks: 36, pass: 0.0093, score: 0.4886, mean: 16.013,  median: 4.118 } },
+      ST:  { runs: 150, tasks: 50, pass: 0,      score: 0.4754, mean: 4.368,   median: 3.775,   outK: 47.2 },
+      SLH: { runs: 13,  tasks: 5,  pass: 0,      score: 0.4912, mean: 99.451,  median: 104.069, outK: 867.8 },
+      all: { runs: 163, tasks: 55, pass: 0,      score: 0.4768, mean: 11.951,  median: 3.941,   outK: 112.6 } },
     { name: "GLM 5.3",
-      ST:  { runs: 93,  tasks: 31, pass: 0,      score: 0.4209, mean: 6.019,   median: 4.974 },
-      SLH: { runs: 14,  tasks: 5,  pass: 0,      score: 0.5274, mean: 44.09,   median: 42.141 },
-      all: { runs: 107, tasks: 36, pass: 0,      score: 0.4348, mean: 11,      median: 5.497 } },
+      ST:  { runs: 150, tasks: 50, pass: 0,      score: 0.4221, mean: 7.152,   median: 5.636,   outK: 127.3 },
+      SLH: { runs: 14,  tasks: 5,  pass: 0,      score: 0.5014, mean: 47.533,  median: 47.403,  outK: 784.1 },
+      all: { runs: 164, tasks: 55, pass: 0,      score: 0.4293, mean: 10.599,  median: 6.268,   outK: 183.3 } },
     { name: "Qwen4 Max",
-      ST:  { runs: 93,  tasks: 31, pass: 0,      score: 0.4591, mean: 2.575,   median: 1.972 },
-      SLH: { runs: 3,   tasks: 3,  pass: 0,      score: 0.536,  mean: 23.485,  median: 31.704 },
-      all: { runs: 96,  tasks: 34, pass: 0,      score: 0.4615, mean: 3.228,   median: 2.012 } },
+      ST:  { runs: 150, tasks: 50, pass: 0.0067, score: 0.4432, mean: 2.564,   median: 1.991,   outK: 69.5 },
+      SLH: { runs: 5,   tasks: 3,  pass: 0,      score: 0.226,  mean: 25.595,  median: 27.989,  outK: 975.8 },
+      all: { runs: 155, tasks: 53, pass: 0.0061, score: 0.4235, mean: 3.307,   median: 2.03,    outK: 98.8 } },
     { name: "Inkling 2 Small",
-      ST:  { runs: 93,  tasks: 31, pass: 0,      score: 0.4524, mean: 0.682,   median: 0.574 },
-      SLH: { runs: 15,  tasks: 5,  pass: 0,      score: 0.4762, mean: 9.381,   median: 8.39 },
-      all: { runs: 108, tasks: 36, pass: 0,      score: 0.4557, mean: 1.89,    median: 0.636 } },
-    { name: "Beam",
-      ST:  { runs: 93,  tasks: 31, pass: 0,      score: 0.3211, mean: null,    median: null },
-      SLH: { runs: 15,  tasks: 5,  pass: 0,      score: 0.1577, mean: null,    median: null },
-      all: { runs: 108, tasks: 36, pass: 0,      score: 0.2984, mean: null,    median: null } },
+      ST:  { runs: 150, tasks: 50, pass: 0,      score: 0.4395, mean: 0.662,   median: 0.56,    outK: 28.9 },
+      SLH: { runs: 15,  tasks: 5,  pass: 0,      score: 0.457,  mean: 9.083,   median: 8.39,    outK: 458.3 },
+      all: { runs: 165, tasks: 55, pass: 0,      score: 0.4411, mean: 1.427,   median: 0.605,   outK: 67.9 } },
+    { name: "Beam", lb: "Beam 1.0",
+      ST:  { runs: 150, tasks: 50, pass: 0,      score: 0.3407, mean: null,    median: null,    outK: 26 },
+      SLH: { runs: 15,  tasks: 5,  pass: 0,      score: 0.1603, mean: null,    median: null,    outK: 94.9 },
+      all: { runs: 165, tasks: 55, pass: 0,      score: 0.3243, mean: null,    median: null,    outK: 32.2 } },
     { name: "Nemotron 3.5 Super", lb: "Nemotron 3.5 Super VL",
-      ST:  { runs: 93,  tasks: 31, pass: 0,      score: 0.2199, mean: null,    median: null },
-      SLH: { runs: 15,  tasks: 5,  pass: 0,      score: 0.0905, mean: null,    median: null },
-      all: { runs: 108, tasks: 36, pass: 0,      score: 0.2019, mean: null,    median: null } }
+      ST:  { runs: 150, tasks: 50, pass: 0,      score: 0.2406, mean: null,    median: null,    outK: 36.7 },
+      SLH: { runs: 15,  tasks: 5,  pass: 0,      score: 0.0797, mean: null,    median: null,    outK: 113 },
+      all: { runs: 165, tasks: 55, pass: 0,      score: 0.226,  mean: null,    median: null,    outK: 43.7 } }
   ]
 };
