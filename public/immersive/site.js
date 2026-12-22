@@ -372,7 +372,9 @@ $('#tasksBtn').addEventListener('click',e=>{e.preventDefault();const y=goY.task(
   dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});// the backdrop
   dlg.addEventListener('close',()=>{vid.pause();if(src)vid.currentTime=0;document.documentElement.classList.remove('film-open');btn.focus()});
 }
-const navB=$$('#bar .here button'),prog=$('#prog');
+// a menu link from another page arrives as /agentco#findings: go there once everything above it has its height
+{const k=location.hash.slice(1);if(goY[k])addEventListener('load',()=>setTimeout(()=>scrollTo(0,goY[k]()),60))}
+const navB=$$('#menu [data-go]'),prog=$('#prog');
 let navY=scrollY;const bar=$('#bar');
 function navTick(){
   bar.classList.toggle('lite',scrollY>=track.offsetTop+track.offsetHeight-64);

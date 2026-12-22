@@ -446,18 +446,33 @@ body.lock { overflow: hidden; }
 <body>
 <header id="bar" class="lite">
  <a class="logo" href="https://labs.scale.com/"><picture><source media="(max-width:640px)" srcset="/agentco/assets/brand/scale-labs-mark-white.svg"><img src="/agentco/immersive/assets/brand/scale_labs_white.png" alt="Scale Labs"></picture></a>
- <nav class="pages" aria-label="Pages">
-  <a href="/agentco">Benchmark</a>
-  <a href="/agentco/universe" aria-current="page">Universe</a>
-  <a href="/agentco/people">People</a>
- </nav>
- <nav class="here" aria-label="On this page">
-  <a href="#numbers">Numbers</a>
-  <a href="#world">World</a>
-  <a href="#trail">Trail</a>
-  <a href="#network">Network</a>
-  <a href="#inside">Inside</a>
-  <span class="now" title="The universe's current date: every record after it is cut"><i></i>Now · 14 Jul 2025</span>
+ <span class="now" title="The universe's current date: every record after it is cut"><i></i>Now · 14 Jul 2025</span>
+ <button class="open" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+ <nav id="menu" aria-label="Site">
+  <ul>
+   <li><a class="page" href="/agentco">Benchmark<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <ul>
+     <li><a href="/agentco#results">Leaderboard</a></li>
+     <li><a href="/agentco#findings">Key Findings</a></li>
+     <li><a href="/agentco#task">Two tasks</a></li>
+     <li><a href="/agentco#company">The company</a></li>
+     <li><a href="/agentco#day">One day</a></li>
+    </ul></li>
+   <li><a class="page" href="/agentco/universe" aria-current="page">Universe<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <ul>
+     <li><a href="/agentco/universe#numbers">Numbers</a></li>
+     <li><a href="/agentco/universe#world">World</a></li>
+     <li><a href="/agentco/universe#trail">Trail</a></li>
+     <li><a href="/agentco/universe#network">Network</a></li>
+     <li><a href="/agentco/universe#inside">Inside</a></li>
+    </ul></li>
+   <li><a class="page" href="/agentco/people">People<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <ul>
+     <li><a href="/agentco/people#core-contributors">Core Contributors</a></li>
+     <li><a href="/agentco/people#contributors">Contributors</a></li>
+     <li><a href="/agentco/people#senior-advisors">Senior Advisors</a></li>
+    </ul></li>
+  </ul>
  </nav>
 </header>
 
@@ -624,5 +639,6 @@ body.lock { overflow: hidden; }
 <script src="/agentco/universe/ridgeline.js?v=20261221-25"></script>
 <script src="/agentco/universe/trail.js?v=20261221-25"></script>
 <script src="/agentco/universe/app.js?v=20261221-25"></script>
+<script src="/agentco/assets/js/top-bar.js?v=20261221-25"></script>
 </body>
 </html>
