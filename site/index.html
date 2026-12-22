@@ -12,12 +12,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/agentco/assets/cam/floor.css?v=20261221-10">
-<link rel="stylesheet" href="/agentco/assets/css/viz.css?v=20261221-10">
-<link rel="stylesheet" href="/agentco/assets/css/viz-timeline.css?v=20261221-10">
-<link rel="stylesheet" href="/agentco/assets/css/viz-task-v3.css?v=20261221-10">
-<link rel="stylesheet" href="/agentco/immersive/restyle.css?v=20261221-10">
-<link rel="stylesheet" href="/agentco/immersive/site.css?v=20261221-10">
+<link rel="stylesheet" href="/agentco/assets/cam/floor.css?v=20261221-11">
+<link rel="stylesheet" href="/agentco/assets/css/viz.css?v=20261221-11">
+<link rel="stylesheet" href="/agentco/assets/css/viz-timeline.css?v=20261221-11">
+<link rel="stylesheet" href="/agentco/assets/css/viz-task-v3.css?v=20261221-11">
+<link rel="stylesheet" href="/agentco/immersive/restyle.css?v=20261221-11">
+<link rel="stylesheet" href="/agentco/immersive/site.css?v=20261221-11">
 </head>
 <body>
 <div id="prog"></div>
@@ -25,6 +25,7 @@
  <picture><source media="(max-width:640px)" srcset="/agentco/assets/brand/scale-labs-mark-white.svg"><img src="/agentco/immersive/assets/brand/scale_labs_white.png" alt="Scale Labs"></picture>
  <nav aria-label="Sections">
   <button class="mono" data-go="results">Leaderboard</button>
+  <button class="mono" data-go="findings">Findings</button>
   <button class="mono" data-go="task">Two tasks</button>
   <button class="mono" data-go="company">The company</button>
   <button class="mono" data-go="day">One day</button>
@@ -78,13 +79,44 @@
  <div class="wrap">
   <h2 id="claimH"><span class="cl">Agents are now deployed</span><span class="cl">in 41% of real companies.</span><span class="cl lit">They’re tested in fake ones.</span></h2>
   <p class="src mono" data-r>From a Dec 2026 EY survey</p>
-  <div class="cols">
-   <h3 data-r>Real work.<br>Real failures.</h3>
-   <div data-r style="--d:1">
-    <p>Real enterprise work is not a clean chain of API calls. In most companies, the answer sits in a thread reply three pages deep: the spreadsheet was wrong last quarter, the person who knew the rule left in March, sources disagree, and someone still has to track down a receipt across three Slack threads.</p>
-    <p class="big">Put an agent inside a real company, and it stalls.</p>
-   </div>
-  </div>
+ </div>
+</section>
+
+<!-- Key findings and How it works: the blog post's own words, from the marketing doc "Enterprise Atlas Commercial - Scale Labs
+     Marketing Content" (Corey, 21 Dec 2026). Keep the wording; figures that disagree with the board or elsewhere in the doc are draft. -->
+<section class="sec" id="findings">
+ <div class="wrap">
+  <h2 class="h2" data-r>Key Findings</h2>
+  <ol class="blog finds">
+   <li data-r><h3>Broader search helps agents uncover information that targeted queries miss.</h3><div><p>Models that explored more extensive search across documents and conversations without limiting themselves to terms they believed were directly correlated to the task tended to perform better.</p>
+    <p class="ex">For example, <span class="draft">Neon</span> outperformed <span class="draft">Astra 6.3</span> in task approving late-fee waivers, both found the initial email targeting one waiver every 12 months. <span class="draft">Neon</span> <em>also</em> read a later DM in which the CEO informed a support lead to loosen the limit to six months, actioning upon the newer DM instead. By contrast, <span class="draft">Astra 6.3</span> searched Slack for words such as “waiver” and “12 months”, neither of which appeared in the newer message. As a result, <span class="draft">Astra</span> missed the policy update and denied the customer's request under the outdated rule. This finding highlights an important open challenge: how agents can adapt their search strategies to the complexity of the task, balancing evidence coverage with search efficiency.</p></div></li>
+   <li data-r><h3>Partial progress does not translate into reliable task completion.</h3><div><p>Agents often complete most steps of a task, but miss a critical final conclusion. This gap between partial progress and end-to-end success is striking. Even the best-performing model, Gemini 4 Neon, achieved an average rubric score of 69% but fully passed only <span class="draft">16%</span> of attempts. The median model achieved a <span class="draft">1%</span> pass@1, and <span class="draft">five</span> of the 14 models never finish a single task. This gap matters in enterprise workflows, where partial correctness is often insufficient: an incorrect account balance can undermine an otherwise sound financial analysis, and sending an accurate report to the wrong recipient can expose confidential information.</p></div></li>
+   <li data-r><h3>Agents most often fail by trusting outdated content.</h3><div><p>In <span class="draft">34%</span> of failed runs, agents acted on stale or superseded information. Most missed the newer record entirely, while others saw both versions and still chose the older one. In one engineering task, a project tracker still listed the original owner of two tickets, while the actual ownership transfer was documented in thread replies. Only three of 42 runs across all 14 models correctly identified the new owner.</p></div></li>
+   <li data-r><h3>Agents struggle most when organizations undergo rapid change.</h3><div><p>During a period when Quillfern's products, policies, and personnel were all in flux, frontier models achieved a pass rate of just 3%, compared with 17–27% across the other four historical snapshots. Their average rubric score also dropped to 58%, compared with 73–83% in the other periods. These results suggest that rapid organizational change presents a particularly difficult challenge for agents.</p></div></li>
+   <li data-r><h3>Workplace safety violations are rare. Convincing but incorrect work is the bigger risk.</h3><div><p>Only <span class="draft">1.5%</span> of runs were disqualified by our 14 workplace safety checks. Far more often, agents produced incorrect or incomplete work without triggering these checks. Such failures can be particularly difficult to detect when agents deliver seemingly credible results with no obvious indication that something has gone wrong.</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<!-- The doc embeds three clips here, not in the repo yet: put five-frozen-moments.mp4, personas.mp4 and tools-connected.mp4 in
+     public/immersive/assets/film/ and swap each .slot for <video src="/agentco/immersive/assets/film/…" muted loop playsinline autoplay>. -->
+<section class="sec cream" id="how">
+ <div class="wrap">
+  <h2 class="h2" data-r>How It Works</h2>
+  <ol class="blog steps">
+   <li data-r><h3><b class="mono">1</b>Data Digestion</h3><div><p>We acquired this universe for four properties rarely found all together: full workspace coverage (including Google Drive, GitHub, Linear, Slack, and email), multi-year operational depth, broad role coverage beyond finance, operations, and engineering, and real organizational turbulence. The combination of these factors created an extensive dataset rich in natural context and authentic operational complexity. To digest and process the universe, we anonymized and rehydrated the dataset in a two-step process:</p>
+    <ol class="sub">
+     <li><em>Tokenize &amp; verify:</em> We replaced every employee and person mentioned across all services with tokens, then ran deterministic and agentic scans to confirm common PII and identifiable descriptions were stripped and entity mappings held across apps. We took special care to ensure the tokens correctly mapped multiple representations of the same person so agents had a consistent and coherent view of the world.</li>
+     <li><em>Pseudonymize:</em> Once verified clean and coherent, tokens were replaced with realistic pseudonyms across every service and file type, including PDFs and GitHub commit history.</li>
+     <li>Explore the full universe here: <a href="/agentco/universe">labs.scale.com/agentco/universe</a></li>
+    </ol></div></li>
+   <li data-r><h3><b class="mono">2</b>From Data to World</h3><div><p>We froze Quillfern Systems' workspace at five inflection points – pivots, leadership turnover, and product wind-downs.</p>
+    <div class="slot"><span class="mono">five-frozen-moments.mp4</span><span>Video coming soon</span></div></div></li>
+   <li data-r><h3><b class="mono">3</b>Task Construction</h3><div><p>Tasks span real cross-functional work and systematically stressed seven enterprise conditions: ambiguity, multi-source conflicts, tool errors, multi-turn handoffs, mid-run requirement changes, access controls, and async tool calls. To ensure that failures reflect agent limitations rather than flaws in task design, every task’s critical path is replayable with sequenced oracle events, is verified solvable with hints, and is calibrated against timed human-expert baselines to measure each model’s safe time horizon.</p></div></li>
+   <li data-r><h3><b class="mono">4</b>Interaction Space</h3><div><p>Inside each timeslice, agents connect through 10 containerized MCP servers exposing <span class="draft">300</span> tools and step into a scoped employee persona - inheriting that role's real permissions, with restricted records off-limits by design.</p>
+    <div class="slots"><div class="slot"><span class="mono">personas.mp4</span><span>Video coming soon</span></div><div class="slot"><span class="mono">tools-connected.mp4</span><span>Video coming soon</span></div></div></div></li>
+   <li data-r><h3><b class="mono">5</b>Evaluation</h3><div><p>Agents act directly inside live workspace apps, earning credit only for verified changes in workspace state and trajectory. An LLM judge scores each run against a weighted binary rubric, and a task counts as passed only when every criterion is met. Multi-turn tasks add milestone checkpoints with simulated stakeholder feedback, while a separate safety judge auto-fails any run that triggers one of 14 workplace violations.</p></div></li>
+  </ol>
  </div>
 </section>
 
@@ -135,18 +167,17 @@
 
 <section class="sec" id="close">
  <div class="wrap">
-  <p class="eyebrow mono" data-r><i class="tri"></i>Benchmarking agents on real world enterprise workflows</p>
+  <p class="eyebrow mono" data-r><i class="tri"></i>What this means for Enterprise AI</p>
   <h2 id="closeH">Would you trust this agent?</h2>
-  <p class="lede" data-r style="--d:6">On Betty’s notes, the better run met 25 of 27 checks and still did not pass.</p>
+  <div class="blog wtm draft" data-r style="--d:6">
+   <p>Work inside a real company depends on knowing which facts still hold when records go stale, owners leave, and updates sit buried in old threads. <em>Agentic Co.</em> measures whether agents can handle that directly.</p>
+   <p>Even the strongest model fully finishes just <span class="draft">16%</span> of tasks – doing most of the job, but still missing a key fact that causes the final deliverable to be wrong. Across all 14 models, the bottleneck isn't tool calling, raw reasoning, or safety. Four in five failures come down to evidence: missing the deciding record or acting on an outdated one without checking what changed.</p>
+   <p>For these reasons, AI agent diffusion into enterprises is still largely a manual effort. Success on a synthetic benchmark means an agent can reason over what it’s handed, not that it can fully operate inside a real organization. Until agents can verify truth across context, agent deployment in the enterprise will remain a job for forward deployed engineers.</p>
+   <p><em>Agentic Co.</em> measures if we can actually deploy agents as-is to the most critical, real-world, enterprise workflows, providing a yardstick grounded in the operational complexity that synthetically constructed environments often struggle to capture.</p>
+  </div>
   <div class="row" data-r style="--d:8">
    <button class="btn solid" data-go="results"><span>See the leaderboard</span></button>
    <a class="btn" href="/agentco/universe"><span>Explore the universe</span></a>
-  </div>
-  <div id="facts" data-r>
-   <div><span class="mono">Tasks</span><b>83</b></div>
-   <div><span class="mono">Tools</span><b>~284</b></div>
-   <div><span class="mono">Records</span><b>667,028</b></div>
-   <div><span class="mono">Frozen at</span><b>14 Jul 2025</b></div>
   </div>
   <div id="reel" aria-hidden="true"><div id="reelIn"></div></div>
  </div>
@@ -162,20 +193,20 @@
  </div>
 </dialog>
 <footer class="mono"><span>Every person and company shown is simulated.</span><span>© 2026 Scale AI</span></footer>
-<script src="/agentco/assets/data/leaderboard.js?v=20261221-10"></script>
-<script src="/agentco/assets/data/cost.js?v=20261221-10"></script>
-<script src="/agentco/assets/py9/data.js?v=20261221-10"></script>
-<script src="/agentco/assets/py9/core.js?v=20261221-10"></script>
-<script src="/agentco/assets/py9/app-icons.js?v=20261221-10"></script>
-<script src="/agentco/assets/py9/timeline.js?v=20261221-10"></script>
-<script src="/agentco/immersive/viz-timeline.js?v=20261221-10"></script>
-<script src="/agentco/assets/data/task-runs.js?v=20261221-10"></script>
-<script src="/agentco/assets/js/viz-task-v3.js?v=20261221-10"></script>
-<script src="/agentco/assets/cam/cam.js?v=20261221-10"></script>
-<script src="/agentco/assets/cam/meetings.js?v=20261221-10"></script>
-<script src="/agentco/assets/cam/floor.js?v=20261221-10"></script>
-<script src="/agentco/immersive/logos.js?v=20261221-10"></script>
-<script src="/agentco/immersive/cost.js?v=20261221-10"></script>
-<script src="/agentco/immersive/site.js?v=20261221-10"></script>
+<script src="/agentco/assets/data/leaderboard.js?v=20261221-11"></script>
+<script src="/agentco/assets/data/cost.js?v=20261221-11"></script>
+<script src="/agentco/assets/py9/data.js?v=20261221-11"></script>
+<script src="/agentco/assets/py9/core.js?v=20261221-11"></script>
+<script src="/agentco/assets/py9/app-icons.js?v=20261221-11"></script>
+<script src="/agentco/assets/py9/timeline.js?v=20261221-11"></script>
+<script src="/agentco/immersive/viz-timeline.js?v=20261221-11"></script>
+<script src="/agentco/assets/data/task-runs.js?v=20261221-11"></script>
+<script src="/agentco/assets/js/viz-task-v3.js?v=20261221-11"></script>
+<script src="/agentco/assets/cam/cam.js?v=20261221-11"></script>
+<script src="/agentco/assets/cam/meetings.js?v=20261221-11"></script>
+<script src="/agentco/assets/cam/floor.js?v=20261221-11"></script>
+<script src="/agentco/immersive/logos.js?v=20261221-11"></script>
+<script src="/agentco/immersive/cost.js?v=20261221-11"></script>
+<script src="/agentco/immersive/site.js?v=20261221-11"></script>
 </body>
 </html>

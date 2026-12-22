@@ -15,9 +15,12 @@ In page order (Corey, 21 Dec 2026). Seat by seat was taken off the page that day
 | Leaderboard | Reads `../assets/data/leaderboard.js`: 14 models, refreshed 21 Dec 2026; each row's `lab` picks its maker's mark from `logos.js`. Ranked by the first metric (pass@1, the solid bar); the second (pass@3) is the faint bar behind it and the last column; `scale` (100: a full-width bar is 100%) sets the end of the track. While `rows` is empty it shows "Results publish at launch." |
 | Cost | `cost.js`, data in `../assets/data/cost.js` (draft, 18 Dec 2026). The second panel of the hero: as the reader scrolls on, the leaderboard slides up and "And how much would it cost?" rises under it; each row's mark flies to its point. Cost per run (log scale) against pass rate or mean score, toggles for scope, y axis and mean or median cost, and the cost frontier. |
 | Claim | "Agents are now deployed in 41% of real companies. They’re tested in fake ones.", its words lit by scroll | `site.js` |
+| Key findings | The blog post's five Key Findings, in its own words (marketing doc, 21 Dec 2026): each lead in a side column, its paragraph beside it. Figures that disagree with the board or elsewhere in the doc are wrapped in `draft` | `site.css` (`.blog`) |
+| How it works | The blog post's five steps as written, with three placeholder slots for its clips (`five-frozen-moments.mp4`, `personas.mp4`, `tools-connected.mp4`: put them in `assets/film/` and swap each `.slot` for a `<video>`) | `site.css` (`.blog`) |
 | Two tasks | The task viewer, loaded from `../assets/js/viz-task-v3.js` and `../assets/data/task-runs.js` as is |
 | The company | This page's chart of records per month, placed inside the timeline component (`../assets/py9/timeline.js`), which supplies the readout, the app filter and the people rows |
 | One day | The Security Cam, loaded from `../assets/cam/` as is |
+| Close | "What this means for Enterprise AI": "Would you trust this agent?", the blog section's four paragraphs as written (all `draft`: still being edited), then the two buttons |
 
 ## Look
 

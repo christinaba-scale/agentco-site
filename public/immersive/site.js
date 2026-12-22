@@ -336,8 +336,8 @@ reelIn.innerHTML=reelHTML;
 let reelX=0,reelHalf=0,lastY=scrollY,vel=0;
 
 /* ---------- nav and the one frame loop ---------- */
-const goY={results:()=>track.offsetTop+dist,day:()=>$('#day').offsetTop-70,company:()=>$('#company').offsetTop,task:()=>$('#task').offsetTop};
-$$('[data-go]').forEach(b=>b.addEventListener('click',()=>glideY(goY[b.dataset.go]())));
+const goY={results:()=>track.offsetTop+dist,findings:()=>$('#findings').offsetTop,day:()=>$('#day').offsetTop-70,company:()=>$('#company').offsetTop,task:()=>$('#task').offsetTop};
+$$('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const y=goY[b.dataset.go]();if(calm)scrollTo(0,y);else glideY(y)}));
 
 /* hero calls to action: sample tasks glides to #task (a plain #task link without JS); the film opens in a dialog */
 $('#tasksBtn').addEventListener('click',e=>{e.preventDefault();const y=goY.task();if(calm)scrollTo(0,y);else glideY(y)});
@@ -357,7 +357,7 @@ let navY=scrollY;const bar=$('#bar');
 function navTick(){
   bar.classList.toggle('lite',scrollY>=track.offsetTop+track.offsetHeight-64);
   const y=scrollY+innerHeight*.4,top=q=>$(q).offsetTop;
-  const on=y>=top('#close')?'':y>=top('#day')?'day':y>=top('#company')?'company':y>=top('#task')?'task':y>=top('#claim')?'':target>.6?'results':'';
+  const on=y>=top('#close')?'':y>=top('#day')?'day':y>=top('#company')?'company':y>=top('#task')?'task':y>=top('#findings')?'findings':y>=top('#claim')?'':target>.6?'results':'';
   navB.forEach(b=>b.classList.toggle('on',b.dataset.go===on));
   prog.style.transform=`scaleX(${clamp(scrollY/(document.documentElement.scrollHeight-innerHeight)).toFixed(4)})`;
 }

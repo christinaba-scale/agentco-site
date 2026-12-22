@@ -122,11 +122,6 @@ a{color:inherit}
 #claim h2 .cl{display:block}
 #claim h2 .w{display:inline-block;opacity:var(--o,.14);transition:opacity .12s linear}
 #claim .lit .w{color:var(--acc)}
-#claim .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);margin-top:clamp(50px,8vw,120px);padding-top:clamp(22px,3vw,40px);border-top:1px solid var(--line)}
-#claim .cols h3{font-size:clamp(24px,2.6vw,40px);line-height:1.05}
-#claim .cols .big{font-size:clamp(24px,2.6vw,40px);line-height:1.1;color:var(--ink);margin-top:.8em}
-#claim .cols p{font-size:clamp(16px,1.35vw,20px);line-height:1.45;color:var(--ink2)}
-#claim .cols p+p{margin-top:1em}
 #claim .src{margin-top:26px;color:var(--soft)}
 
 /* company */
@@ -399,4 +394,28 @@ html.film-open{overflow:hidden}
 
 /* headings in Inter Tight semi-bold, body in Inter (Corey, 21 Dec 2026); the face is already tight, so headings drop their tracking */
 :root{--head-font:'Inter Tight',var(--sans)}
-#head h1,#res h2,#cost h2,#claim h2,#claim .cols h3,#claim .cols .big,.h2,#close h2,#story h3,.tlv .tls-ch h3,#task .t3-task b,#task h3.t3-q{font-family:var(--head-font);letter-spacing:0;font-weight:600}
+#head h1,#res h2,#cost h2,#claim h2,.h2,.blog h3,#close h2,#story h3,.tlv .tls-ch h3,#task .t3-task b,#task h3.t3-q{font-family:var(--head-font);letter-spacing:0;font-weight:600}
+
+/* the top bar's Findings link shows on wide screens only; phones have no room for a fifth link */
+@media (max-width:640px){#bar nav button[data-go="findings"]{display:none}}
+
+/* Key findings, How it works and What this means: the blog post's own text (Corey, 21 Dec 2026). Each item is its lead
+   (Inter Tight) in a side column and the blog's paragraphs at body measure; one column on phones */
+.blog{list-style:none;margin:clamp(40px,5vw,72px) 0 0;padding:0}
+.blog>li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,64px);padding:clamp(26px,3vw,40px) 0;border-top:1px solid var(--line)}
+.blog>li:last-child{border-bottom:1px solid var(--line)}
+.blog h3{font-size:clamp(22px,2vw,30px);line-height:1.15;max-width:18em}
+.blog p,.blog .sub li{font-size:clamp(16px,1.3vw,19px);line-height:1.55;color:var(--ink2);max-width:40em}
+.blog p+p,.blog p+.sub,.blog p+.slot,.blog p+.slots{margin-top:1em}
+.blog .ex{padding-left:20px;border-left:2px solid var(--line)}
+.blog .sub{margin:0;padding-left:1.4em;max-width:40em}
+.blog .sub li+li{margin-top:.7em}
+.blog .sub a{color:var(--acc);text-underline-offset:3px;overflow-wrap:anywhere}
+#how .steps h3{display:flex;gap:14px;align-items:baseline}
+#how .steps h3 b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;flex:none;position:relative;top:-3px}
+.blog .slot{aspect-ratio:16/9;max-width:40em;border:1px dashed var(--line);background:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;color:var(--soft);font-size:14px}
+.blog .slot .mono{color:var(--ink)}
+.blog .slots{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:40em}
+.blog.wtm{margin-top:clamp(28px,3vw,44px);max-width:44em}
+.blog.wtm p{font-size:clamp(17px,1.4vw,20px)}
+@media (max-width:760px){.blog>li{grid-template-columns:1fr;gap:14px}.blog .slots{grid-template-columns:1fr}}
