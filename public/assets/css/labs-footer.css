@@ -1,0 +1,21 @@
+/* The Scale Labs site footer, matched to labs.scale.com (read 21 Dec 2026): a newsletter row, then copyright with Terms and
+   Privacy. Loaded by the front page and the universe viewer, which carry the same markup; scoped to .labs-foot. */
+.labs-foot{width:100%;background:#fff;border-top:1px solid #D9D9D9;color:#111;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:24px;letter-spacing:0;text-align:left}
+.labs-foot *{box-sizing:border-box;margin:0}
+.labs-foot .lf-row{max-width:1400px;margin:0 auto;padding:24px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:16px}
+.labs-foot .lf-news{padding-top:32px;padding-bottom:32px;border-bottom:1px solid #E5E5E5}
+.labs-foot a{color:inherit;text-decoration:none}
+.labs-foot .lf-pitch,.labs-foot .lf-sub{display:block}
+.labs-foot .lf-title{display:block;font-size:14px;line-height:21px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px;text-underline-offset:2px}
+.labs-foot .lf-pitch:hover .lf-title{text-decoration:underline}
+.labs-foot .lf-sub,.labs-foot .lf-legal,.labs-foot .lf-links a{font-size:12px;line-height:18px;color:#525252}
+.labs-foot .lf-btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:8px 16px;border:1px solid #111;border-radius:0;font-size:12px;line-height:18px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;flex:none;transition:background-color .15s,color .15s}
+.labs-foot .lf-btn:hover{background:#111;color:#fff}
+.labs-foot .lf-base{align-items:center}
+.labs-foot .lf-legal a{transition:color .15s}
+.labs-foot .lf-legal a:hover{color:#111;text-decoration:underline;text-underline-offset:2px}
+.labs-foot .lf-links{display:flex;align-items:center;gap:16px}
+.labs-foot .lf-links a:hover{color:#111}
+@media (min-width:640px){.labs-foot .lf-row{flex-direction:row;align-items:center}}
+@media (min-width:1024px){.labs-foot .lf-row{padding-left:40px;padding-right:40px}}
+@media (prefers-reduced-motion:reduce){.labs-foot *{transition:none}}
