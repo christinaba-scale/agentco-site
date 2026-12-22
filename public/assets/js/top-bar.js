@@ -21,7 +21,8 @@
     li.addEventListener('focusout', (e) => { if (!li.contains(e.relatedTarget) && !li.matches(':hover')) li.classList.remove('shut') })
   })
   menu.addEventListener('click', (e) => {
-    const a = e.target.closest('li li a'); if (!a) return
+    // a section link, or a tab that opens another site (Data): close the panel behind it
+    const a = e.target.closest('li li a, a.page[target]'); if (!a) return
     shut(a.closest('#menu > ul > li')); if (e.detail) a.blur(); panel(false)
   })
   document.addEventListener('keydown', (e) => {

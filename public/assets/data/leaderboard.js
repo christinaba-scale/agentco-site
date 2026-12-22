@@ -7,6 +7,10 @@
    What moved from the sheet: Gemini 4 Neon 16.4 to 22.4 (its 50 single-turn tasks were rerun at xhigh effort, so its
    label is xhigh here; its 5 long tasks are still the earlier runs), Claude Fable 5.2 13.3 to 12.7, GPT 6.3 Astra 10.9
    to 10.3 and Kimi K3.1 Pro 2.4 to 3.0. The order did not change.
+   Later on 22 Dec (Christina, from the team's final results table): Gemini 4 Neon 22.4 to 23.6 (39 of 165 runs,
+   after its last xhigh reruns landed; unfilled runs count as failed). The table gives no interval; Christina gave
+   Neon's the same day: 15.2 to 32.7 (it replaces 13.3 to 32.1, which went with 22.4). The other 13 rows are the
+   same in that table.
    Rows that scored 0 carry a 0 to 0 interval at the source; they are copied as given.
    The board may still move (reruns, regrades), so re-read it before launch, together with cost.js: the two match.
    Never put placeholder or guessed models or scores here: this file ships as is.
@@ -32,7 +36,7 @@ window.LEADERBOARD = {
   scale: 100,
   interval: "95% confidence interval",
   rows: [
-    { model: "Gemini 4 Neon",         agent: "Antigravity CLI", effort: "xhigh", lab: "google",         scores: { "pass@1": [22.4, 13.3, 32.1] } },
+    { model: "Gemini 4 Neon",         agent: "Antigravity CLI", effort: "xhigh", lab: "google",         scores: { "pass@1": [23.6, 15.2, 32.7] } },
     { model: "Claude Fable 5.2",      agent: "Claude Code",     effort: "max", lab: "anthropic",        scores: { "pass@1": [12.7, 6.1, 21.2] } },
     { model: "Gemini 4 Carbon",       agent: "Antigravity CLI", effort: "max", lab: "google",           scores: { "pass@1": [11.5, 5.5, 18.2] } },
     { model: "GPT 6.3 Astra",         agent: "Codex",           effort: "max", lab: "openai",           scores: { "pass@1": [10.3, 4.2, 17] } },

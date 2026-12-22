@@ -10,6 +10,9 @@
      - SLH is thin and uneven (2 to 15 completed runs per model) and no model passes an SLH task, so SLH means are
        not comparable across models; "all" mixes ST and SLH runs in different proportions per model.
      - its pass rates match the leaderboard's (leaderboard.js) for every model.
+   Later on 22 Dec (Christina, the team's final results table): Gemini 4 Neon's pass rate is 39 passes, 0.26 of its
+   150 ST slots and 0.2364 of all 165, to match leaderboard.js. Its score, cost and tokens here are still the chart's
+   from before those last reruns (the table gives ST only: rubric 76.8%, $10.98 per run): re-copy them with the chart.
    Set `draft` to false once the results owner confirms the numbers.
 
    Per model and scope:
@@ -31,9 +34,9 @@ window.COST = {
   scopes: [["ST", "ST"], ["SLH", "SLH"], ["all", "All"]],
   models: [
     { name: "Gemini 4 Neon",
-      ST:  { runs: 150, tasks: 50, pass: 0.2467, score: 0.7396, mean: 10.476,  median: 8.439,   outK: 260.7 },
+      ST:  { runs: 150, tasks: 50, pass: 0.26,   score: 0.7396, mean: 10.476,  median: 8.439,   outK: 260.7 },
       SLH: { runs: 12,  tasks: 4,  pass: 0,      score: 0.6544, mean: 81.797,  median: 75.254,  outK: 1904.9 },
-      all: { runs: 165, tasks: 55, pass: 0.2242, score: 0.7319, mean: 15.997,  median: 8.698,   outK: 388 } },
+      all: { runs: 165, tasks: 55, pass: 0.2364, score: 0.7319, mean: 15.997,  median: 8.698,   outK: 388 } },
     { name: "Fable 5.2", lb: "Claude Fable 5.2",
       ST:  { runs: 150, tasks: 50, pass: 0.14,   score: 0.6679, mean: 27.653,  median: 18.018,  outK: 146 },
       SLH: { runs: 2,   tasks: 1,  pass: 0,      score: 0.2808, mean: 176.378, median: 176.378, outK: 1510.1 },

@@ -12,14 +12,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Inter+Tight:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/agentco/assets/cam/floor.css?v=20261222-69">
-<link rel="stylesheet" href="/agentco/assets/css/viz.css?v=20261222-69">
-<link rel="stylesheet" href="/agentco/assets/css/viz-timeline.css?v=20261222-69">
-<link rel="stylesheet" href="/agentco/assets/css/viz-task-v3.css?v=20261222-69">
-<link rel="stylesheet" href="/agentco/immersive/restyle.css?v=20261222-69">
-<link rel="stylesheet" href="/agentco/immersive/site.css?v=20261222-69">
-<link rel="stylesheet" href="/agentco/assets/css/top-bar.css?v=20261222-69">
-<link rel="stylesheet" href="/agentco/assets/css/labs-footer.css?v=20261222-69">
+<link rel="stylesheet" href="/agentco/assets/cam/floor.css?v=20261222-70">
+<link rel="stylesheet" href="/agentco/assets/css/viz.css?v=20261222-70">
+<link rel="stylesheet" href="/agentco/assets/css/viz-timeline.css?v=20261222-70">
+<link rel="stylesheet" href="/agentco/assets/css/viz-task-v3.css?v=20261222-70">
+<link rel="stylesheet" href="/agentco/immersive/restyle.css?v=20261222-70">
+<link rel="stylesheet" href="/agentco/immersive/site.css?v=20261222-70">
+<link rel="stylesheet" href="/agentco/assets/css/top-bar.css?v=20261222-70">
+<link rel="stylesheet" href="/agentco/assets/css/labs-footer.css?v=20261222-70">
 </head>
 <body>
 <div id="prog"></div>
@@ -45,6 +45,10 @@
      <li><a href="/agentco/universe#people">People</a></li>
      <li><a href="/agentco/universe#inside">Breakdown</a></li>
     </ul></li>
+   <li><a class="page" href="https://huggingface.co/datasets/ScaleAI/enterprise-atlas-agentic-co" target="_blank" rel="noopener">Data<svg class="out" viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M2.5 7.5l5-5M3.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+   <!-- Paper and Blog have no address yet (Christina, 2026-12-22). To turn one on: give its <a> an href (plus target="_blank" rel="noopener" if it leaves this site) and delete aria-disabled and the <small>. -->
+   <li><a class="page" aria-disabled="true">Paper<small>Coming soon</small></a></li>
+   <li><a class="page" aria-disabled="true">Blog<small>Coming soon</small></a></li>
    <li><a class="page" href="/agentco/people">People</a></li>
   </ul>
  </nav>
@@ -114,8 +118,8 @@
    <li class="fc" style="--i:0">
     <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="/agentco/immersive/assets/findings/k1.jpg" src="/agentco/immersive/assets/findings/k1.mp4"></video>
     <p class="fc-ix" aria-hidden="true"><span>1</span><span class="fc-t">Partial progress hides failure.</span></p>
-    <div class="fc-in"><p class="fig"><span class="draft">22%</span><small>full passes, best model</small></p><div class="fc-tx"><h3>Partial progress hides failure.</h3>
-    <p>Gemini 4 Neon averaged <span class="draft">73%</span> on the rubric but fully passed only <span class="draft">22%</span> of attempts. The median model’s pass@1 was <span class="draft">1%</span>, and <span class="draft">five</span> of the 14 models never finished a task.</p>
+    <div class="fc-in"><p class="fig"><span class="draft">23.6%</span><small>full passes, best model</small></p><div class="fc-tx"><h3>Partial progress hides failure.</h3>
+    <p>Gemini 4 Neon averaged <span class="draft">73%</span> on the rubric but fully passed only <span class="draft">23.6%</span> of attempts. The median model’s pass@1 was <span class="draft">1%</span>, and <span class="draft">five</span> of the 14 models never finished a task.</p>
     <p>In enterprise work that gap matters: a wrong account balance can sink a sound analysis, and an accurate report sent to the wrong person can leak confidential information.</p></div></div>
    </li>
    <li class="fc" style="--i:1">
@@ -258,7 +262,7 @@
   <h2 id="closeH">Would you trust this agent?</h2>
   <div class="blog wtm draft" data-r data-quick>
    <p>Real work depends on knowing which facts still hold when records go stale, owners leave and updates sit buried in old threads. <em>Agentic Co.</em> measures exactly that.</p>
-   <p>The strongest model finishes just <span class="draft">22%</span> of tasks. It does most of the job, then misses the one fact that makes the deliverable wrong. Across all 14 models, the bottleneck isn’t tool calling, reasoning or safety. Four in five failures come down to evidence: a missed deciding record, or an outdated one used without checking what changed.</p>
+   <p>The strongest model finishes just <span class="draft">23.6%</span> of tasks. It does most of the job, then misses the one fact that makes the deliverable wrong. Across all 14 models, the bottleneck isn’t tool calling, reasoning or safety. Four in five failures come down to evidence: a missed deciding record, or an outdated one used without checking what changed.</p>
    <p>Until agents can verify what’s true, enterprise deployment stays a job for forward deployed engineers.</p>
   </div>
   <div class="row" data-r style="--d:8">
@@ -286,21 +290,21 @@
   <div class="lf-links"><a href="https://scale.com/legal/terms" target="_blank" rel="noopener noreferrer">Terms</a><a href="https://scale.com/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy</a></div>
  </div>
 </footer>
-<script src="/agentco/assets/data/leaderboard.js?v=20261222-69"></script>
-<script src="/agentco/assets/data/cost.js?v=20261222-69"></script>
-<script src="/agentco/assets/py9/data.js?v=20261222-69"></script>
-<script src="/agentco/assets/py9/core.js?v=20261222-69"></script>
-<script src="/agentco/assets/py9/app-icons.js?v=20261222-69"></script>
-<script src="/agentco/assets/py9/timeline.js?v=20261222-69"></script>
-<script src="/agentco/immersive/viz-timeline.js?v=20261222-69"></script>
-<script src="/agentco/assets/data/task-runs.js?v=20261222-69"></script>
-<script src="/agentco/assets/js/viz-task-v3.js?v=20261222-69"></script>
-<script src="/agentco/assets/cam/cam.js?v=20261222-69"></script>
-<script src="/agentco/assets/cam/meetings.js?v=20261222-69"></script>
-<script src="/agentco/assets/cam/floor.js?v=20261222-69"></script>
-<script src="/agentco/immersive/logos.js?v=20261222-69"></script>
-<script src="/agentco/immersive/cost.js?v=20261222-69"></script>
-<script src="/agentco/immersive/site.js?v=20261222-69"></script>
-<script src="/agentco/assets/js/top-bar.js?v=20261222-69"></script>
+<script src="/agentco/assets/data/leaderboard.js?v=20261222-70"></script>
+<script src="/agentco/assets/data/cost.js?v=20261222-70"></script>
+<script src="/agentco/assets/py9/data.js?v=20261222-70"></script>
+<script src="/agentco/assets/py9/core.js?v=20261222-70"></script>
+<script src="/agentco/assets/py9/app-icons.js?v=20261222-70"></script>
+<script src="/agentco/assets/py9/timeline.js?v=20261222-70"></script>
+<script src="/agentco/immersive/viz-timeline.js?v=20261222-70"></script>
+<script src="/agentco/assets/data/task-runs.js?v=20261222-70"></script>
+<script src="/agentco/assets/js/viz-task-v3.js?v=20261222-70"></script>
+<script src="/agentco/assets/cam/cam.js?v=20261222-70"></script>
+<script src="/agentco/assets/cam/meetings.js?v=20261222-70"></script>
+<script src="/agentco/assets/cam/floor.js?v=20261222-70"></script>
+<script src="/agentco/immersive/logos.js?v=20261222-70"></script>
+<script src="/agentco/immersive/cost.js?v=20261222-70"></script>
+<script src="/agentco/immersive/site.js?v=20261222-70"></script>
+<script src="/agentco/assets/js/top-bar.js?v=20261222-70"></script>
 </body>
 </html>
