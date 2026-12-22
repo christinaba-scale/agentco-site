@@ -398,7 +398,7 @@ html.film-open{overflow:hidden}
 
 /* headings in Inter Tight semi-bold, body in Inter (Corey, 21 Dec 2026); the face is already tight, so headings drop their tracking */
 :root{--head-font:'Inter Tight',var(--sans)}
-#head h1,#res h2,#claim h2,.h2,.stats h3,.hw h3,.hw-t,.hw-pick b,.hw-v,.hw-more h3,#close h2,#story h3,.tlv .tls-ch h3,#task .t3-task b,#task h3.t3-q{font-family:var(--head-font);letter-spacing:0;font-weight:600}
+#head h1,#res h2,#claim h2,.h2,.stats h3,.hw h3,.hw-more h3,#close h2,#story h3,.tlv .tls-ch h3,#task .t3-task b,#task h3.t3-q{font-family:var(--head-font);letter-spacing:0;font-weight:600}
 
 /* the top bar's Findings link shows on wide screens only; phones have no room for a fifth link */
 @media (max-width:760px){#bar nav button[data-go="findings"]{display:none}}
@@ -431,41 +431,63 @@ html.film-open{overflow:hidden}
 #head.gone .from a{pointer-events:none}
 @media (max-width:359px){#res .top{flex-wrap:wrap;row-gap:6px}}
 
-/* How It Works: one black bar runs down four lines of one real task (assets/data/task-runs.js, betty-10dlc). It hides a real
-   name, underlines the request, marks the figure the agent wrote, then breaks into the run's 27 checks. Each stop leaves its
-   piece behind (.hw-b), so the finished picture is what is in the page; site.js plays the bar's trip once. Picking the other
-   figure shows the other run */
-.hw{position:relative;list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0;border-bottom:1px solid var(--line);--miss:#B4492A}
-.hw>li{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(16px,2.8vw,40px);align-items:center;min-height:clamp(120px,10.6vw,156px);padding:18px 0;border-top:1px solid var(--line)}
-.hw h3{font-size:22px;line-height:1.2}
-.hw-s p{margin-top:6px;font:400 var(--t-body,16px/1.45) var(--sans);color:var(--ink2)}
-.hw-r{min-width:0}
-.hw-t{display:flex;align-items:center;font-size:clamp(36px,7.2vw,104px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap;transition:opacity .35s}
-.hw-b{display:block;background:#000}
-#hwName .hw-b{flex:none;width:.42em;height:.74em;margin:.06em 0 0 .2em}
-#hwAsk span{position:relative}#hwAsk .hw-b{position:absolute;left:.4em;right:.4em;bottom:-.13em;height:.085em}
-.hw-pick{position:relative;display:flex;gap:clamp(8px,1.4vw,20px);margin-left:calc(-1*clamp(12px,1.6vw,22px))}
-.hw-pick button{position:relative;display:flex;align-items:center;gap:clamp(8px,1vw,16px);padding:clamp(4px,.6vw,8px) clamp(12px,1.6vw,22px);color:var(--ink);text-align:left;transition:color .3s,opacity .35s}
-.hw-pick b{font-size:clamp(36px,7.2vw,104px);line-height:1.1;letter-spacing:-.02em}
-.hw-pick span{font-size:clamp(13px,1.25vw,18px);line-height:1.3;color:var(--soft);transition:color .3s}
-.hw-pick button[aria-pressed="true"],.hw-pick button[aria-pressed="true"] span{color:#fff}
-.hw-pick button[aria-pressed="false"]{box-shadow:inset 0 0 0 1px var(--line)}.hw-pick button[aria-pressed="false"]:hover{box-shadow:inset 0 0 0 2px var(--ink)}
-.hw-pick .hw-b{position:absolute;left:0;top:0;width:100px;height:100px;background:var(--acc);transform-origin:0 0}
-.hw-m{display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:clamp(3px,.6vw,8px);height:clamp(44px,4.6vw,66px);align-items:end}
-.hw-m i{height:100%;background:#000;transition:height .35s cubic-bezier(.2,.7,.2,1),background-color .25s;transition-delay:var(--d,0ms)}
-.hw-m i.x{height:calc(100%/2.4);background:var(--miss)}
-.hw-v{margin-top:14px;font-size:clamp(18px,1.7vw,24px);line-height:1.2;transition:opacity .35s}
-.hw-v b{font-weight:inherit;color:var(--miss)}
-/* the travelling bar, and what waits for it */
-#hwBar{position:absolute;left:0;top:0;width:100px;height:100px;background:#000;transform-origin:0 0;pointer-events:none;z-index:2}
-.hw.wait :is(.hw-b,.hw-m){visibility:hidden}.hw.wait .hw-v{opacity:0}
-.hw.wait #hwAsk,.hw.wait .hw-pick button{opacity:.16}
-.hw.wait .hw-pick button{color:var(--ink)}.hw.wait .hw-pick button span{color:var(--soft)}.hw.wait .hw-pick button{box-shadow:none}
-.hw.s1 #hwName .hw-b,.hw.s2 #hwAsk .hw-b,.hw.s3 .hw-pick .hw-b,.hw.s4 .hw-m{visibility:visible}
-.hw.wait.g2 #hwAsk,.hw.wait.g3 :is(#hwPick,.hw-pick) button{opacity:1}
-.hw.s3 .hw-pick button[aria-pressed="true"],.hw.s3 .hw-pick button[aria-pressed="true"] span{color:#fff}.hw.s3 .hw-pick button[aria-pressed="false"]{box-shadow:inset 0 0 0 1px var(--line)}
-.hw.s4 .hw-v{opacity:1;transition-delay:.45s}
-.hw-more{border-bottom:1px solid var(--line)}
+/* How It Works: four pictures of one real task (assets/data/task-runs.js, betty-10dlc), left to right: records with the names
+   replaced, the request and what makes such tasks hard, the agent moving through the company's apps, the checks on its work.
+   The finished pictures are what is in the page. site.js adds .arm, then .go to each card in turn, and the pictures play once;
+   pointing at a card plays it again */
+.hw{list-style:none;margin:clamp(32px,4vw,56px) 0 clamp(36px,4vw,56px);padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;--miss:#B4492A}
+.hw :is(ul,ol){list-style:none;margin:0;padding:0}
+.hw-c{position:relative}
+.hw-c:not(:last-child)::after{content:"";position:absolute;left:calc(100% + 13px);top:173px;width:9px;height:9px;border:solid var(--ink);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.hw-p{height:356px;padding:18px;border-radius:14px;background:#fff;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;font-size:14px;line-height:1.35}
+.hw h3{display:flex;align-items:baseline;gap:10px;margin-top:20px;font-size:22px;line-height:1.2}
+.hw h3 b{font:500 14px/1 var(--sans);color:var(--soft);font-variant-numeric:tabular-nums}
+.hw-c>p{margin-top:8px;font:400 var(--t-body,16px/1.45) var(--sans);color:var(--ink2)}
+.hw .ic{display:grid;place-items:center;flex:none}.hw .ic :is(img,svg){display:block;width:100%;height:100%}
+.hw .pt{flex:none;width:24px;height:24px;border-radius:50%;overflow:hidden}.hw .pt svg{display:block;width:100%;height:100%;fill:#111}
+/* 1: three records; a black bar covers each name, then slides off the made-up one */
+.hw-rec li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--line2)}.hw-rec li:first-child{padding-top:0}
+.hw-rec .ic{width:20px;height:20px;margin-top:2px}
+.hw-rec .who{position:relative;display:flex;align-items:center;gap:8px;width:max-content;max-width:100%}.hw-rec .who b{font-weight:500}
+.hw-rec .who::after{content:"";position:absolute;inset:-1px -4px;background:#000;transform:scaleX(0);transform-origin:100% 50%}
+.hw-rec .tx{grid-column:2;color:var(--soft)}
+.hw-cut{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:12px;color:var(--soft);text-align:left}
+.hw-cut li{padding-top:8px;border-top:6px solid var(--line)}.hw-cut li:first-child{border-color:var(--acc);color:var(--ink)}
+/* 2: the request, and the stresses */
+.hw-ask{display:flex;gap:10px;align-items:flex-end}.hw-ask .pt{width:32px;height:32px}
+.hw-ask p{padding:13px 15px;border-radius:14px 14px 14px 3px;background:var(--acc);color:#fff;font-size:15px;line-height:1.42}
+.hw-tag{display:flex;flex-wrap:wrap;gap:6px}.hw-tag li{padding:5px 10px;border-radius:20px;background:var(--tint);font-size:12.5px;line-height:1.3}
+/* 3: the apps, the agent's cursor, and what is off-limits */
+.hw-app{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hw-app .ic{height:76px;border-radius:10px;background:var(--tint);box-shadow:inset 0 0 0 0 var(--acc)}.hw-app .ic :is(img,svg){width:28px;height:28px}
+.hw-cur{position:absolute;left:calc(83.3% - 2px);top:calc(16.6% + 8px);width:28px;height:28px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+.hw-app .ic:nth-child(-n+3){box-shadow:inset 0 0 0 2px var(--acc)}.hw-app .ic:nth-child(5){box-shadow:inset 0 0 0 2px var(--acc)}
+.hw-lock{display:flex;align-items:center;gap:8px;padding:11px 14px;border-radius:10px;border:1px dashed #9a9a9a;color:var(--soft)}.hw-lock svg{width:16px;height:16px}
+/* 4: the checks */
+.hw-chk li{position:relative;padding:12px 0 12px 28px;border-bottom:1px solid var(--line2)}.hw-chk li:first-child{padding-top:2px}
+.hw-chk li::before{content:"";position:absolute;left:4px;top:50%;width:6px;height:11px;margin-top:-8px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(42deg)}.hw-chk li:first-child::before{margin-top:-13px}
+.hw-chk li.x{display:flex;justify-content:space-between;gap:8px;color:var(--miss)}.hw-chk li b{font-weight:500}.hw-chk li.x::before{left:1px;width:13px;height:13px;margin-top:-7px;border:0;background:var(--miss);transform:none}
+.hw-res{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hw-res b{padding:8px 16px;border-radius:20px;background:var(--miss);color:#fff;font-weight:500;font-size:15px}
+/* before a card's turn */
+.hw.arm .hw-c:not(.go) .who::after{transform:none}
+.hw.arm .hw-c:not(.go) :is(.hw-ask,.hw-tag li,.hw-res b),.hw.arm .hw-c:not(.go) .hw-chk li::before{opacity:0}
+.hw.arm .hw-c:not(.go) .hw-app .ic{box-shadow:inset 0 0 0 0 var(--acc)}
+.hw.arm .hw-c:not(.go) .hw-chk li{color:var(--ink)}.hw.arm .hw-c:not(.go) .hw-chk b{opacity:0}
+.go .hw-rec .who::after{animation:hw-off .6s cubic-bezier(.65,0,.2,1) both}.go .hw-rec li:nth-child(1) .who::after{animation-delay:.25s}.go .hw-rec li:nth-child(2) .who::after{animation-delay:.45s}.go .hw-rec li:nth-child(3) .who::after{animation-delay:.65s}
+@keyframes hw-off{from{transform:none}to{transform:scaleX(0)}}
+.go .hw-ask{animation:hw-up .5s cubic-bezier(.2,.7,.2,1) both}.go .hw-tag li{animation:hw-up .35s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.5s + var(--k,0)*70ms)}
+@keyframes hw-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.go .hw-cur{animation:hw-cur 1.7s cubic-bezier(.5,0,.2,1) both}
+@keyframes hw-cur{0%,8%{left:calc(16.6% - 2px);top:calc(16.6% + 8px)}30%,38%{left:calc(50% - 2px);top:calc(16.6% + 8px)}60%,68%{left:calc(50% - 2px);top:calc(50% + 8px)}92%,100%{left:calc(83.3% - 2px);top:calc(16.6% + 8px)}}
+.go .hw-app .ic:is(:nth-child(-n+3),:nth-child(5)){animation:hw-hit .25s both}.go .hw-app .ic:nth-child(1){animation-delay:.1s}.go .hw-app .ic:nth-child(2){animation-delay:.5s}.go .hw-app .ic:nth-child(5){animation-delay:1s}.go .hw-app .ic:nth-child(3){animation-delay:1.5s}
+@keyframes hw-hit{from{box-shadow:inset 0 0 0 0 var(--acc)}to{box-shadow:inset 0 0 0 2px var(--acc)}}
+.go .hw-chk li::before{animation:hw-in .2s both;animation-delay:calc(.2s + var(--k,0)*.26s)}.go .hw-chk li.x{animation:hw-red .2s both;animation-delay:calc(.2s + var(--k,0)*.26s)}
+.go .hw-chk b{animation:hw-in .2s both;animation-delay:calc(.2s + var(--k,0)*.26s)}
+@keyframes hw-in{from{opacity:0}to{opacity:1}}@keyframes hw-red{from{color:var(--ink)}to{color:var(--miss)}}
+.go .hw-res b{animation:hw-pop .35s cubic-bezier(.2,1.3,.4,1) 1.6s both}
+@keyframes hw-pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+.hw-more{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .hw-more summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:20px 0;font-size:16px;cursor:pointer}
 .hw-more summary::-webkit-details-marker{display:none}
 .hw-more summary:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
@@ -478,10 +500,10 @@ html.film-open{overflow:hidden}
 .hw-g :is(p,li){font:400 var(--t-body,16px/1.55) var(--sans);color:var(--ink2)}
 .hw-g p+p,.hw-g p+ul,.hw-g ul+p{margin-top:12px}.hw-g ul{margin:0;padding-left:1.2em}.hw-g li+li{margin-top:6px}.hw-g b{font-weight:600}
 .hw-g a{color:var(--acc);text-underline-offset:3px;overflow-wrap:anywhere}
-@media (max-width:860px){
- .hw>li{grid-template-columns:minmax(0,1fr);gap:16px;padding:22px 0 26px}
- .hw-pick button{flex-direction:column;align-items:flex-start;gap:0;padding-block:8px 10px}
- .hw h3{font-size:19px}.hw-t,.hw-pick b{font-size:clamp(36px,10.6vw,84px)}
- .hw-g{grid-template-columns:minmax(0,1fr)}
+@media (max-width:1100px){.hw{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 40px}.hw-c:nth-child(2)::after{display:none}}
+@media (max-width:640px){
+ .hw{grid-template-columns:minmax(0,1fr);gap:44px}.hw-g{grid-template-columns:minmax(0,1fr)}
+ .hw-p{height:auto;min-height:300px;gap:22px}
+ .hw-c:not(:last-child)::after,.hw-c:nth-child(2)::after{display:block;left:50%;top:calc(100% + 13px);margin-left:-5px;transform:rotate(135deg)}
 }
-@media (prefers-reduced-motion:reduce){.hw *,.hw-more .cue::before,.hw-more .cue::after{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.hw *,.hw *::before,.hw *::after{animation:none!important}.hw-more .cue::before,.hw-more .cue::after{transition:none}}

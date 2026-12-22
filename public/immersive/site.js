@@ -410,43 +410,17 @@ requestAnimationFrame(tick);setTimeout(ambient,1600);
   },{threshold:[0,.3]}).observe(el);
 })();
 
-/* How It Works: the bar's one trip down the four lines, then the choice between the two runs. Which checks each run missed and
-   how many it met are read from assets/data/task-runs.js */
+/* How It Works: put the app logos in, then play each picture once as it comes into view, one after the other when several
+   are on screen together. Pointing at a card plays it again */
 (()=>{
-  const box=document.querySelector('#hw'),data=window.PY9_TASKRUNS;if(!box||!data)return;
-  const task=data.tasks.find(t=>t.id==='betty-10dlc');if(!task)return;
-  const q=s=>box.querySelector(s),marks=q('#hwMarks'),pick=q('#hwPick'),hi=pick.querySelector('.hw-b'),ver=q('#hwVerdict span'),btns=[...pick.querySelectorAll('button')];
-  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,EASE='cubic-bezier(.2,.7,.2,1)',ids=task.rubric.map(r=>r.id);
-  // the two checks about the fee cap turn first: that is the figure being picked
-  const CAP=['r12','r25'],missed=run=>new Set(task.runs.find(r=>r.label===run).missed);
-  marks.innerHTML=ids.map(()=>'<i></i>').join('');const bars=[...marks.children];
-  let run='A',playing=null;
-  const spot=(el,b=box.getBoundingClientRect())=>{const r=el.getBoundingClientRect();return {x:r.left-b.left,y:r.top-b.top,w:r.width,h:r.height}};
-  const tf=r=>`translate(${r.x.toFixed(1)}px,${r.y.toFixed(1)}px) scale(${(r.w/100).toFixed(4)},${(r.h/100).toFixed(4)})`;
-  const btn=()=>btns.find(b=>b.dataset.run===run),place=ms=>{const t=tf(spot(btn(),pick.getBoundingClientRect()));if(ms&&!calm)hi.animate([{transform:hi.style.transform},{transform:t}],{duration:ms,easing:EASE});hi.style.transform=t};
-  function grade(slow){const m=missed(run);bars.forEach((b,i)=>{b.style.setProperty('--d',slow&&!CAP.includes(ids[i])?'260ms':'0ms');b.classList.toggle('x',m.has(ids[i]))});ver.textContent=`Run ${run} met ${ids.length-m.size} of ${ids.length} checks.`}
-  function choose(r){if(playing)playing();if(r===run)return;run=r;btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.run===r)));place(350);grade(true)}
-  btns.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.run)));
-  place();grade();
-  addEventListener('resize',()=>{if(playing)playing();place()});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>place());
-  if(calm||!box.animate)return;
-  box.classList.add('wait');
-  const bar=document.createElement('i');bar.id='hwBar';bar.setAttribute('aria-hidden','true');box.appendChild(bar);
-  const cover=()=>{const n=spot(q('#hwName span'));return {x:n.x-4,y:n.y+n.h*.06,w:n.w+8,h:n.h}};
-  const rest=()=>{if(!playing)bar.style.transform=tf(cover())};rest();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(rest);addEventListener('resize',rest);
-  async function play(){
-    let live=true;const end=()=>{live=false;playing=null;bar.remove();removeEventListener('resize',rest);box.classList.remove('wait','s1','s2','s3','s4','g2','g3')};playing=end;
-    const on=(...c)=>live&&box.classList.add(...c),nap=ms=>new Promise(r=>setTimeout(r,ms));let at=cover();
-    const go=async(to,ms,color,from)=>{if(!live)return;const f=[{transform:tf(at)},{transform:tf(to)}];if(color){f[0].background=from||'#000';f[1].background=color}const a=bar.animate(f,{duration:ms,easing:EASE,fill:'forwards'});at=to;await a.finished.catch(()=>{})};
-    await nap(300);
-    await go(spot(q('#hwName .hw-b')),620);on('s1');await nap(160);
-    on('g2');await go(spot(q('#hwAsk .hw-b')),520);on('s2');await nap(200);
-    on('g3');await go(spot(btn()),520,'#193A29');on('s3');await nap(260);
-    bars.forEach(b=>b.classList.remove('x'));await go(spot(marks),560,'#000','#193A29');
-    if(!live)return;on('s4');bar.remove();
-    bars.forEach((b,i)=>b.animate([{transform:'scaleX(1.5)'},{transform:'none'}],{duration:420,easing:EASE,delay:Math.abs(i-13)*8,fill:'backwards'}));
-    await nap(380);if(!live)return;grade();await nap(700);if(live)end();
-  }
-  const see=new IntersectionObserver(es=>{if(es[0].isIntersecting){see.disconnect();play()}},{threshold:innerWidth>860?.55:.3});see.observe(box);
+  const box=document.querySelector('#hw');if(!box)return;
+  const ICONS=(window.PY9C&&window.PY9C.ICONS)||{};box.querySelectorAll('[data-app]').forEach(i=>{i.innerHTML=ICONS[i.dataset.app]||''});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!window.IntersectionObserver)return;
+  const cards=[...box.querySelectorAll('.hw-c')],TAKE=[1150,1050,1650,0],wait=[];let busy=false;
+  box.querySelectorAll('.hw-tag,.hw-chk').forEach(l=>[...l.children].forEach((x,k)=>x.style.setProperty('--k',k)));
+  box.classList.add('arm');
+  const next=()=>{const c=wait.shift();if(!c){busy=false;return}busy=true;c.classList.add('go');setTimeout(next,TAKE[cards.indexOf(c)])};
+  const see=new IntersectionObserver(es=>{es.filter(e=>e.isIntersecting).forEach(e=>{see.unobserve(e.target);wait.push(e.target)});wait.sort((a,b)=>cards.indexOf(a)-cards.indexOf(b));if(!busy)next()},{threshold:.55});
+  cards.forEach(c=>{see.observe(c);
+    c.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||busy||!c.classList.contains('go'))return;c.classList.remove('go');void c.offsetWidth;c.classList.add('go')})});
 })();
