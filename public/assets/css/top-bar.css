@@ -9,11 +9,12 @@
 #bar.lite{border-bottom-color:#EAEAEA;--on:#000;--off:#575757;--panel:#fff;--edge:#DADADA;--wash:#F2F2F2}
 #bar.lite::before{background:rgba(255,255,255,.78)}
 #bar .logo{display:block;flex:none}
-#bar img{display:block;height:17px;transition:filter .16s}
+#bar img{display:block;height:17px;transition:filter .4s}
 #bar.lite img{filter:invert(1)}
 #bar :is(ul,li){list-style:none;margin:0;padding:0}
 #bar :is(nav a,.open){font:500 14px/1.3 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;color:var(--off);text-decoration:none;white-space:nowrap;transition:color .25s}
 #menu{margin-left:auto}
+#bar img{transition-duration:.16s}
 #menu>ul{display:flex;gap:clamp(20px,2.4vw,36px)}
 #menu>ul>li{position:relative}
 #menu .page{position:relative;display:flex;align-items:center;gap:7px;height:63px}
