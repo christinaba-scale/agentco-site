@@ -107,6 +107,8 @@ a{color:inherit}
 .lede{font:400 var(--t-sub) var(--sans);max-width:34em;margin-top:clamp(18px,2vw,28px);color:var(--ink2)}
 [data-r]{opacity:0;transform:translateY(22px);filter:blur(3px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .5s;transition-delay:calc(var(--d,0)*90ms)}
 [data-r].in{opacity:1;transform:none;filter:none}
+/* data-quick: no delay, over in --dur, from the first pixel in view (site.js) */
+@media (prefers-reduced-motion:no-preference){[data-r][data-quick]{transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease),filter var(--dur);transition-delay:0s}}
 
 /* claim */
 #claim{padding-top:clamp(90px,14vh,150px);padding-bottom:clamp(56px,8vh,88px)}
@@ -150,8 +152,9 @@ a{color:inherit}
 
 #cuts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
 #cuts .mono.l{color:var(--soft);margin-right:8px}
-#cuts button{font-family:var(--sans);font-size:13px;letter-spacing:0;padding:8px 13px;border:1px solid var(--line);border-radius:20px;transition:background .3s,color .3s,border-color .3s,transform .3s cubic-bezier(.2,.7,.2,1)}
-#cuts button:hover{border-color:var(--ink);transform:translateY(-1px)}
+#cuts button{font-family:var(--sans);font-size:13px;letter-spacing:0;padding:8px 13px;border:1px solid var(--line);border-radius:20px;transition:background .3s,color .3s,border-color .3s}
+/* no lift: a transform would trap each button's tooltip under the sticky head above (Corey, 2026-12-22) */
+#cuts button:hover{border-color:var(--ink)}
 #cuts button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
 #chartBox{position:relative;height:clamp(230px,33vh,380px);cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #chart{position:absolute;inset:0;width:100%;height:100%}

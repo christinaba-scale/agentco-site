@@ -237,7 +237,8 @@ function ambient(){
 
 /* ---------- reveal on enter ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px',threshold:.08});
-$$('[data-r]').forEach(el=>io.observe(el));
+const ioQuick=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ioQuick.unobserve(e.target)}}));
+$$('[data-r]').forEach(el=>(el.hasAttribute('data-quick')?ioQuick:io).observe(el));
 const once=(el,fn,th=.35)=>{const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();fn()}},{threshold:th});o.observe(el)};
 
 /* ---------- claim: the words light as the page moves ---------- */
@@ -452,9 +453,10 @@ requestAnimationFrame(tick);setTimeout(ambient,1600);
 /* Security Cam: the page drives playback (its own autoplay never stops): play when 30% is in view; once fully out, pause and go back to where the day opens */
 (()=>{
   const el=document.querySelector('.cz-cam');if(!el||!window.CamFloor)return;
-  const cam=window.CamFloor.mount(el,{autoplay:false,start:11.4*3600,deskHeight:186,rush:23.6*3600,rushEase:1.4*3600,rushDay:7});
+  // 9:00 to midnight in about 31 s: a day-in-40-s pace that eases over 8 h into the 75 s pace by 23:36
+  const cam=window.CamFloor.mount(el,{autoplay:false,start:9*3600,deskHeight:186,rush:23.6*3600,rushEase:8*3600,rushDay:40});
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const OPEN=11.4*3600;
+  const OPEN=9*3600;
   new IntersectionObserver(([e])=>{
     if(e.intersectionRatio>=.3){if(!cam.S.playing)cam.setPlaying(true)}
     else if(!e.isIntersecting){cam.seek(OPEN);cam.setPlaying(false)}

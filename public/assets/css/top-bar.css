@@ -55,3 +55,6 @@
 @media (max-width:350px){#bar{gap:12px}#bar .name{font-size:12.5px;padding-left:11px;letter-spacing:-.015em}}
 @media (prefers-reduced-transparency:reduce){#bar::before{background:#0b0b0a}#bar.lite::before{background:#fff}}
 @media (prefers-reduced-motion:reduce){#bar,#bar *,#bar::before,#menu .page::after{transition:none!important}}
+/* a page with no menu (People): its underline runs the full word, and on phones it keeps the room a menu would have taken */
+#menu .page:not(:has(svg))::after{right:0}
+@media (max-width:760px),(hover:none){#menu .page:only-child{padding-bottom:16px}}
