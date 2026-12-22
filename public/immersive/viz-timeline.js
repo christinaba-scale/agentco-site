@@ -10,7 +10,7 @@
   // slate tints on cream; grey60 also paints the Total bars, so it sits at 72% (3.6:1 on cream). The palette now only
   // colours the readout's By app bar: slate, a slate tint, #task's teal, and one tint shared by the small apps
   const TEAL = '#1F7069', OTHER = '#C7C7C7'
-  const palette = { slack: '#E27553', gmail: '#65C2B9', github: '#598DD2' }
+  const palette = { slack: '#193A29', gmail: '#839CB2', github: '#A8927C' }
   D.apps.forEach((a) => { if (!palette[a.name]) palette[a.name] = OTHER })
   const theme = {
     ink: SLATE, ink80: tint(0.9), inkSoft: tint(0.72), grey60: tint(0.72), grey80: tint(0.3), line: tint(0.14),
