@@ -12,14 +12,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Inter+Tight:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/agentco/assets/cam/floor.css?v=20261221-44">
-<link rel="stylesheet" href="/agentco/assets/css/viz.css?v=20261221-44">
-<link rel="stylesheet" href="/agentco/assets/css/viz-timeline.css?v=20261221-44">
-<link rel="stylesheet" href="/agentco/assets/css/viz-task-v3.css?v=20261221-44">
-<link rel="stylesheet" href="/agentco/immersive/restyle.css?v=20261221-44">
-<link rel="stylesheet" href="/agentco/immersive/site.css?v=20261221-44">
-<link rel="stylesheet" href="/agentco/assets/css/top-bar.css?v=20261221-44">
-<link rel="stylesheet" href="/agentco/assets/css/labs-footer.css?v=20261221-44">
+<link rel="stylesheet" href="/agentco/assets/cam/floor.css?v=20261221-45">
+<link rel="stylesheet" href="/agentco/assets/css/viz.css?v=20261221-45">
+<link rel="stylesheet" href="/agentco/assets/css/viz-timeline.css?v=20261221-45">
+<link rel="stylesheet" href="/agentco/assets/css/viz-task-v3.css?v=20261221-45">
+<link rel="stylesheet" href="/agentco/immersive/restyle.css?v=20261221-45">
+<link rel="stylesheet" href="/agentco/immersive/site.css?v=20261221-45">
+<link rel="stylesheet" href="/agentco/assets/css/top-bar.css?v=20261221-45">
+<link rel="stylesheet" href="/agentco/assets/css/labs-footer.css?v=20261221-45">
 </head>
 <body>
 <div id="prog"></div>
@@ -32,9 +32,9 @@
     <ul>
      <li><a href="/agentco#results" data-go="results">Leaderboard</a></li>
      <li><a href="/agentco#findings" data-go="findings">Key Findings</a></li>
-     <li><a href="/agentco#task" data-go="task">Two tasks</a></li>
      <li><a href="/agentco#company" data-go="company">The company</a></li>
      <li><a href="/agentco#day" data-go="day">One day</a></li>
+     <li><a href="/agentco#task" data-go="task">Two tasks</a></li>
     </ul></li>
    <li><a class="page" href="/agentco/universe">Universe<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <ul>
@@ -192,15 +192,7 @@
  </div>
 </section>
 
-<section class="sec task-v3" id="task">
- <div class="wrap">
-  <h2 class="h2" data-r>Real requests against the company’s records</h2>
-  <p class="lede" data-r style="--d:1"><span class="draft">One is a single request; the other runs a whole afternoon, about sixty turns in nine milestones.</span> Each task is told in five chapters: what was asked, where the answer hid, what the agent did, what it handed in and how it was graded.</p>
- </div>
- <div id="t3Mount"></div>
-</section>
-
-<section class="sec cream" id="company">
+<section class="sec" id="company">
  <div class="wrap">
   <div class="duo co"><div><h2 class="h2" data-r>The company</h2>
   <p class="lede" data-r style="--d:1">A real company’s workspace across 90 months, with consistent fake identities throughout. It began with tradespeople, became a charge-card company, shut down in April 2024 and was rebuilt as an AI co-pilot for finance teams. We drop the agent into five pivotal timeslices. It has all the access, visibility, records and tools of an actual employee at that time.</p></div><div id="story" aria-live="polite"></div></div>
@@ -231,6 +223,34 @@
   </figure>
   <p class="camnote mono">Names and companies are pseudonymised</p>
  </div>
+</section>
+
+<!-- Why the first task is hard, and why most of it right is still a fail (Betty's notes refresh, assets/data/task-runs.js): four of the things she was told in March had changed by
+     the day she asks. Old and new are the records in the References chapter; found and missed are the two runs' verdicts on them
+     (rubric r10-r13). The points behind are the 164,144 records at S1. site.js plays it once -->
+<section class="night" id="changed">
+ <canvas id="chC" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div class="ch-ask"><span class="pt"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#E4E9EE"/><path d="M5 41c0-8.5 6.4-12.8 15-12.8S35 32.5 35 41z" fill="#839CB2"/><path d="M17.2 23h5.6v5.6q-2.8 2.4-5.6 0z" fill="#fff"/><ellipse cx="20" cy="17.2" rx="7.3" ry="8" fill="#fff"/><path d="M11.2 25V16.2c0-5.6 3.7-9.1 8.8-9.1s8.8 3.5 8.8 9.1V25h-2.6v-8.2c-1.6-1-2.8-2.5-3.4-4.2-2 2.1-5.5 3.5-9 3.7V25z"/></svg></span><div><b>Betty R. Hamilton, about her March notes on texting fees</b><p>can you update it so every line in it is right as of now</p></div></div>
+  <div class="ch-top"><h2 class="h2">Four facts have changed. <span>The AI agent must catch all four.</span></h2>
+   <p class="ch-n"><b>164,144</b>messages, emails and files to search</p></div>
+  <ol class="ch-t">
+   <li class="ch-l" aria-hidden="true"><span></span><span>Before</span><span>Now</span><span>GPT-6.2 Astra</span><span>Same model, again</span></li>
+   <li class="an" style="--k:0"><h3>Business profile</h3><p class="old"><s>Not working yet</s><small><i class="ic" data-app="gdocs"></i>2 Mar</small></p><p class="new"><b>Approved</b><small><i class="ic" data-app="slack"></i>25 Mar</small></p><div class="rs"><p class="hit r1"><i aria-hidden="true"></i>Found</p><p class="miss r2"><i aria-hidden="true"></i>Missed</p></div></li>
+   <li class="an" style="--k:1"><h3>Budget for fees</h3><p class="old"><s>$50 a month</s><small><i class="ic" data-app="slack"></i>9 Mar</small></p><p class="new"><b>$20 a month</b><small><i class="ic" data-app="slack"></i>18 Mar</small></p><div class="rs"><p class="hit r1"><i aria-hidden="true"></i>Found</p><p class="miss r2"><i aria-hidden="true"></i>Missed</p></div></li>
+   <li class="an" style="--k:2"><h3>What the texts are for</h3><p class="old"><s>Mixed</s><small><i class="ic" data-app="slack"></i>10 Mar</small></p><p class="new"><b>Account notifications</b><small><i class="ic" data-app="notion"></i>2 Apr</small></p><div class="rs"><p class="hit r1"><i aria-hidden="true"></i>Found</p><p class="miss r2"><i aria-hidden="true"></i>Missed</p></div></li>
+   <li class="an" style="--k:3"><h3>Registered industry</h3><p class="old"><s>Technology</s><small><i class="ic" data-app="slack"></i>12 Mar</small></p><p class="new"><b>Professional Services</b><small><i class="ic" data-app="gmail"></i>8 Apr</small></p><div class="rs"><p class="miss r1"><i aria-hidden="true"></i>Missed</p><p class="miss r2"><i aria-hidden="true"></i>Missed</p></div></li>
+   <li class="ch-r"><span></span><span></span><span></span><p class="r1"><em>GPT-6.2 Astra</em>3 of 4<b>Fail</b></p><p class="r2"><em>Same model, again</em>0 of 4<b>Fail</b></p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="sec task-v3" id="task">
+ <div class="wrap">
+  <h2 class="h2" data-r>Real requests against the company’s records</h2>
+  <p class="lede" data-r style="--d:1"><span class="draft">One is a single request; the other runs a whole afternoon, about sixty turns in nine milestones.</span> Each task is told in five chapters: what was asked, where the answer hid, what the agent did, what it handed in and how it was graded.</p>
+ </div>
+ <div id="t3Mount"></div>
 </section>
 
 <section class="sec" id="close">
@@ -266,21 +286,21 @@
   <div class="lf-links"><a href="https://scale.com/legal/terms" target="_blank" rel="noopener noreferrer">Terms</a><a href="https://scale.com/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy</a></div>
  </div>
 </footer>
-<script src="/agentco/assets/data/leaderboard.js?v=20261221-44"></script>
-<script src="/agentco/assets/data/cost.js?v=20261221-44"></script>
-<script src="/agentco/assets/py9/data.js?v=20261221-44"></script>
-<script src="/agentco/assets/py9/core.js?v=20261221-44"></script>
-<script src="/agentco/assets/py9/app-icons.js?v=20261221-44"></script>
-<script src="/agentco/assets/py9/timeline.js?v=20261221-44"></script>
-<script src="/agentco/immersive/viz-timeline.js?v=20261221-44"></script>
-<script src="/agentco/assets/data/task-runs.js?v=20261221-44"></script>
-<script src="/agentco/assets/js/viz-task-v3.js?v=20261221-44"></script>
-<script src="/agentco/assets/cam/cam.js?v=20261221-44"></script>
-<script src="/agentco/assets/cam/meetings.js?v=20261221-44"></script>
-<script src="/agentco/assets/cam/floor.js?v=20261221-44"></script>
-<script src="/agentco/immersive/logos.js?v=20261221-44"></script>
-<script src="/agentco/immersive/cost.js?v=20261221-44"></script>
-<script src="/agentco/immersive/site.js?v=20261221-44"></script>
-<script src="/agentco/assets/js/top-bar.js?v=20261221-44"></script>
+<script src="/agentco/assets/data/leaderboard.js?v=20261221-45"></script>
+<script src="/agentco/assets/data/cost.js?v=20261221-45"></script>
+<script src="/agentco/assets/py9/data.js?v=20261221-45"></script>
+<script src="/agentco/assets/py9/core.js?v=20261221-45"></script>
+<script src="/agentco/assets/py9/app-icons.js?v=20261221-45"></script>
+<script src="/agentco/assets/py9/timeline.js?v=20261221-45"></script>
+<script src="/agentco/immersive/viz-timeline.js?v=20261221-45"></script>
+<script src="/agentco/assets/data/task-runs.js?v=20261221-45"></script>
+<script src="/agentco/assets/js/viz-task-v3.js?v=20261221-45"></script>
+<script src="/agentco/assets/cam/cam.js?v=20261221-45"></script>
+<script src="/agentco/assets/cam/meetings.js?v=20261221-45"></script>
+<script src="/agentco/assets/cam/floor.js?v=20261221-45"></script>
+<script src="/agentco/immersive/logos.js?v=20261221-45"></script>
+<script src="/agentco/immersive/cost.js?v=20261221-45"></script>
+<script src="/agentco/immersive/site.js?v=20261221-45"></script>
+<script src="/agentco/assets/js/top-bar.js?v=20261221-45"></script>
 </body>
 </html>

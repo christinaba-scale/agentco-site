@@ -292,7 +292,7 @@ function drawChart(){
   ctx.restore();
   // everything after the cut does not exist for the agent
   if(cutX<cw-1){
-    ctx.fillStyle='rgba(242,242,242,.8)';ctx.fillRect(cutX,0,cw-cutX,chh);
+    ctx.fillStyle='rgba(255,255,255,.8)';ctx.fillRect(cutX,0,cw-cutX,chh);
     ctx.save();ctx.beginPath();ctx.rect(cutX,PT,cw-cutX,chh-PT);ctx.clip();ctx.strokeStyle='rgba(0,0,0,.1)';ctx.lineWidth=1;ctx.beginPath();
     for(let x=cutX-chh;x<cw;x+=9){ctx.moveTo(x,chh);ctx.lineTo(x+chh,0)}ctx.stroke();ctx.restore();
   }
@@ -403,9 +403,9 @@ $('#tasksBtn').addEventListener('click',e=>{e.preventDefault();const y=goY.task(
 const navB=$$('#menu [data-go]'),prog=$('#prog');
 let navY=scrollY;const bar=$('#bar');
 function navTick(){
-  {const m=scrollY+32,d=$('#day');bar.classList.toggle('lite',scrollY>=track.offsetTop+track.offsetHeight-64&&!(m>=d.offsetTop&&m<d.offsetTop+d.offsetHeight))}
+  {const m=scrollY+32,d=$('#day'),e=$('#changed');bar.classList.toggle('lite',scrollY>=track.offsetTop+track.offsetHeight-64&&!(m>=d.offsetTop&&m<e.offsetTop+e.offsetHeight))}
   const y=scrollY+innerHeight*.4,top=q=>$(q).offsetTop;
-  const on=y>=top('#close')?'':y>=top('#day')?'day':y>=top('#company')?'company':y>=top('#task')?'task':y>=top('#findings')?'findings':y>=top('#claim')?'':target>.6?'results':'';
+  const on=y>=top('#close')?'':y>=top('#changed')?'task':y>=top('#day')?'day':y>=top('#company')?'company':y>=top('#how')?'':y>=top('#findings')?'findings':y>=top('#claim')?'':target>.6?'results':'';
   navB.forEach(b=>b.classList.toggle('on',b.dataset.go===on));
   prog.style.transform=`scaleX(${clamp(scrollY/(document.documentElement.scrollHeight-innerHeight)).toFixed(4)})`;
 }
@@ -486,4 +486,21 @@ requestAnimationFrame(tick);setTimeout(ambient,1600);
   const see=new IntersectionObserver(es=>{es.filter(e=>e.isIntersecting).forEach(e=>{see.unobserve(e.target);wait.push(e.target)});wait.sort((a,b)=>cards.indexOf(a)-cards.indexOf(b));if(!busy)next()},{threshold:.55});
   cards.forEach(c=>{see.observe(c);
     c.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||busy||!c.classList.contains('go'))return;c.classList.remove('go');void c.offsetWidth;c.classList.add('go')})});
+})();
+
+/* Four facts have changed: the records as points, then what was true before, what is true now, and what each try found.
+   It plays once; the finished table is what is in the page */
+(()=>{
+  const box=document.querySelector('#changed'),cv=document.querySelector('#chC');if(!box||!cv)return;
+  const ICONS=(window.PY9C&&window.PY9C.ICONS)||{};box.querySelectorAll('[data-app]').forEach(i=>{i.innerHTML=ICONS[i.dataset.app]||''});
+  const N=164144,g=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // a small seeded generator, so the field is the same every time
+  let s=7;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};
+  const X=new Float32Array(N),Y=new Float32Array(N),C=new Uint8Array(N);for(let i=0;i<N;i++){X[i]=rnd();Y[i]=rnd();const c=rnd();C[i]=c<.726?0:c<.894?1:c<.937?2:3}
+  const INK=[[214,212,205],[131,156,178],[168,146,124],[120,120,116]].map(c=>(255<<24)|(c[2]<<16)|(c[1]<<8)|c[0]);
+  let w=0,h=0;
+  const draw=()=>{w=cv.width=box.clientWidth;h=cv.height=box.clientHeight;const im=g.createImageData(w,h),px=new Uint32Array(im.data.buffer);for(let i=0;i<N;i++)px[((Y[i]*(h-1))|0)*w+((X[i]*(w-1))|0)]=INK[C[i]];g.putImageData(im,0,0)};
+  draw();addEventListener('resize',()=>{if(box.clientWidth!==w||Math.abs(box.clientHeight-h)>120)draw()});
+  if(calm||!window.IntersectionObserver)return;
+  box.classList.add('arm');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();box.classList.add('go')}},{threshold:innerWidth<760?.25:.5}).observe(box);
 })();
