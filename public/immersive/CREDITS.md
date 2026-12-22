@@ -67,10 +67,6 @@ Aeonik and Aeonik Mono, CoType Foundry. Commercial typefaces: they need a web li
 
 Scale Labs logo, Scale AI.
 
-NeoSigma logo (`neosigma-white.svg`), NeoSigma: the white file as served on Scale's Cooperation Bench space (its
-`media/partners/` folder), unedited, for the audit pill at the foot of the hero. It is NeoSigma's trademark, shown only to
-name the auditor.
-
 ## Model makers' marks (`logos.js`)
 
 One mark per model on the leaderboard and the cost chart, drawn in the panel's ink only (never in brand colour).
