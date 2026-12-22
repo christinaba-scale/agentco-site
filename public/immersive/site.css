@@ -1,5 +1,5 @@
 /* Scale Labs brand (17 Dec 2026): white ground, black ink, the brand greys, Evergreen as the one accent; the hero keeps its dark film look */
-:root{--ink:#000;--bg:#fff;--ink2:#212121;--soft:#575757;--line:#C7C7C7;--line2:#EAEAEA;--tint:#F2F2F2;--acc:#193A29;--acc-hover:#10261B;--cream:#fff;--dark:#000;--sand:#C4A47C;--hero:#0b0b0a;--sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--m:max(20px,4vw)}
+:root{--ink:#000;--bg:#fff;--ink2:#212121;--soft:#575757;--line:#C7C7C7;--line2:#EAEAEA;--tint:#F2F2F2;--acc:#193A29;--acc-hover:#10261B;--cloud-slate:#839CB2;--cream:#fff;--dark:#000;--sand:#C4A47C;--hero:#0b0b0a;--sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--m:max(20px,4vw)}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font-family:var(--sans);font-weight:400;font-synthesis:none;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -121,7 +121,10 @@ a{color:inherit}
 @media (min-width:900px){#claim h2 .cl{white-space:nowrap}}
 #claim h2 .cl{display:block}
 #claim h2 .w{display:inline-block;opacity:var(--o,.14);transition:opacity .12s linear}
-#claim .lit .w{color:var(--acc)}
+/* the claim's last line is the brand's Cloud Slate, the slate blue, in italic (Christina, 22 Dec 2026; it was upright Evergreen).
+   The italic is Inter Tight's own 600 italic, loaded in index.html's Google Fonts link: the page turns off faux italics */
+#claim .lit{font-style:italic}
+#claim .lit .w{color:var(--cloud-slate)}
 #claim .src{margin-top:26px;color:var(--soft)}
 
 /* company */
