@@ -672,7 +672,8 @@
     if (had && !root.contains(document.activeElement)) scene.focus({ preventScroll: true })
   }
   function pick (i) { S.t = i; S.run = 0; S.rec = null; S.step = rest(); S.out = 0; S.row = null; S.turn = 0; S.only = false; S.ms = 0; S.tab = 0 }
-  function task (i, from) { pick(i); go(0, from) }
+  // Switching task keeps the chapter, so the two can be compared chapter by chapter (Corey, 2026-12-22).
+  function task (i, from) { pick(i); go(S.ch, from) }
   // A deep link opens its task and chapter: #task/betty/hunt (a task id or the start of one; chapter ask, catch, hunt, hand-in or
   // verdict). Plain #task is left to the browser.
   function open () {
