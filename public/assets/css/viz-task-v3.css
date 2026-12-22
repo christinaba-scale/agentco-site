@@ -174,9 +174,10 @@
 
 /* 2 · references: record cards in a plain grid, oldest first (each carries its date) */
 .t3-board { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
-.t3-pinned { --dim: .9; position: relative; display: grid; align-content: start; gap: 6px; min-height: 124px; padding: 13px 12px 12px; border: 1px solid rgb(247 244 235 / .3); background: rgb(var(--fg) / .05); text-align: left; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.t3-pinned { --dim: .9; position: relative; display: grid; align-content: start; gap: 6px; min-height: 124px; padding: 13px 12px 12px; border: 1px solid transparent; background: rgb(var(--fg) / .05); text-align: left; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
 .t3-pinned:not([aria-pressed="true"]):hover { --dim: 1; background: rgb(var(--fg) / .13); }
-.t3-pinned[aria-pressed="true"] { z-index: 2; border-color: var(--cream); }
+/* only the open record is outlined: the rest are a plain tint */
+.t3-pinned[aria-pressed="true"] { z-index: 2; border-color: rgb(var(--fg)); }
 .t3-pinned-h { display: flex; align-items: center; gap: 6px; font-size: 12.5px; line-height: 1.2; letter-spacing: 0; color: rgb(var(--fg) / var(--dim)); }
 .t3-pinned-t { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 13.5px; font-weight: 500; line-height: 1.25; }
 .t3-pinned-x { display: none; font-size: 12.5px; line-height: 1.35; letter-spacing: 0; color: rgb(var(--fg) / var(--dim)); }
@@ -461,17 +462,23 @@
 .t3-tbl th, .t3-tbl td { min-width: 110px; max-width: 240px; padding: 6px 12px 6px 0; border-bottom: 1px solid rgb(var(--fg) / .16); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
 .t3-tbl th { position: sticky; top: 0; background: var(--cream); font-weight: 500; }
 .t3-sheet .t3-fine { margin-top: 10px; font-size: 13px; }
+.t3-sidecue { display: none; }
 .t3-mgrps { display: block; }
 .t3-mgrp { border-bottom: 1px solid rgb(var(--fg) / .28); }
-.t3-mh { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; width: 100%; padding: 12px 8px 12px 0; border: 0; background: none; text-align: left; transition: background-color var(--dur) var(--ease); }
+.t3-mh { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 16px; width: 100%; padding: 12px 8px 12px 0; border: 0; background: none; text-align: left; transition: background-color var(--dur) var(--ease); }
 .t3-mh:hover { background: rgb(var(--fg) / .06); }
 .t3-mgrp.open .t3-mh { cursor: default; background: none; }
-.t3-mt { display: inline-flex; align-items: baseline; gap: 10px; min-width: 0; font-size: 15px; line-height: 1.3; }
+.t3-mt { display: flex; align-items: baseline; gap: 10px; min-width: 0; font-size: 15px; line-height: 1.3; }
+/* the title keeps its own column and one line (full title on hover and in the button's label); the bars keep theirs */
+.t3-mt-n { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.t3-mgrp.open .t3-mt-n { white-space: normal; }
 .t3-mt .t3-dn { min-width: 22px; font-size: 13px; }
-.t3-mruns { display: inline-flex; gap: 18px; margin-left: auto; }
+.t3-mruns { display: inline-flex; gap: 16px; }
 .t3-mrun { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; line-height: 1; letter-spacing: 0; font-variant-numeric: tabular-nums; color: rgb(var(--fg) / var(--dim)); }
-.t3-mrun b { font-weight: 500; color: rgb(var(--fg)); }
-.t3-mbar { position: relative; width: 52px; height: 6px; background: rgb(var(--fg) / .18); }
+.t3-mrun b { min-width: .8em; font-weight: 500; color: rgb(var(--fg)); }
+/* fixed width, so a narrower "7 / 15" doesn't shift its bars out of line with the rows above */
+.t3-mnum { min-width: 7.2ch; white-space: nowrap; }
+.t3-mbar { position: relative; width: 44px; height: 6px; background: rgb(var(--fg) / .18); }
 .t3-mbar::before { content: ''; position: absolute; inset: 0 auto 0 0; width: calc(var(--p) * 100%); background: rgb(var(--fg) / .85); }
 .t3-mgrp .t3-drow { padding: 2px 0 14px; }
 @media (max-width: 1023px) {
@@ -480,8 +487,20 @@
 @media (max-width: 767px) {
   .t3-lines { max-height: 280px; }
   .t3-lines li { grid-template-columns: 38px minmax(0, 1fr); }
-  .t3-mruns { gap: 12px; }
-  .t3-mbar { width: 36px; }
+  /* phones: every milestone row is two lines, title then the bars, lined up under the title */
+  .t3-mh { grid-template-columns: minmax(0, 1fr); }
+  .t3-mruns { gap: 16px; padding-left: 32px; }
+  .t3-mbar { width: 40px; }
 }
 /* very narrow phones: the run switch keeps each run's mark and drops the model's name */
-@media (max-width: 400px) { .t3-runb-m .t3-who-n { display: none; } }
+@media (max-width: 400px) {
+  .t3-runb-m .t3-who-n { display: none; }
+  .t3-mruns { gap: 12px; }
+  .t3-mbar { width: 28px; }
+}
+/* phones: tighter sheet cells, and a line saying the table scrolls sideways */
+@media (max-width: 767px) {
+  .t3-tbl { font-size: 12.5px; }
+  .t3-tbl th, .t3-tbl td { min-width: 92px; max-width: 170px; padding: 6px 10px 6px 0; }
+  .t3-sidecue { display: inline; }
+}

@@ -441,7 +441,7 @@
       ${tabs.length > 1 ? `<div class="t3-tabs" role="group" aria-label="Tabs">${tabs.map((x, i) => `<button type="button" data-act="tab" data-i="${i}" aria-pressed="${x === tb}">${esc(x.title)}</button>`).join('')}${o.tabsMore ? `<span>+${o.tabsMore} more</span>` : ''}</div>` : ''}
       <div class="t3-scroll t3-tblw" tabindex="0" role="region" aria-label="${esc(tb.title || 'Sheet')}"><table class="t3-tbl"><thead><tr>${Array.from({ length: w }, (_, i) => td(head[i] == null ? '' : head[i], 'th')).join('')}</tr></thead>
         <tbody>${body.map((r) => `<tr>${Array.from({ length: w }, (_, i) => td(r[i] == null ? '' : r[i], 'td')).join('')}</tr>`).join('')}</tbody></table></div>
-      <p class="t3-fine">${tb.more ? `The first ${tb.rows.length} rows of ${tb.rows.length + tb.more}. ` : ''}Long cells are cut short.</p>
+      <p class="t3-fine">${tb.more ? `The first ${tb.rows.length} rows of ${tb.rows.length + tb.more}. ` : ''}Long cells are cut short.${w > 2 ? `<span class="t3-sidecue"> Swipe sideways for all ${w} columns.</span>` : ''}</p>
     </div>`
   }
   function marked (text, marks) {
@@ -494,7 +494,7 @@
       <div class="t3-col">
         <h3 class="t3-h a" style="--i:0">How it was graded.</h3>
         <p class="t3-lead a" style="--i:1">${long(t) ? `A grader read each run against ${P.rows.length} checks, grouped by milestone. Open a milestone to see its checks: a tick is met, a square is missed.` : `A grader read each run against ${count(P.rows.length, 'check')}. Every column is one check: a tick is met, a square is missed.`}</p>
-        <div class="t3-sum${long(t) ? ' t3-sum-long' : ''}" role="group" aria-label="Result by run">${runs.map((run, k) => `<p class="t3-sum-c a" style="--i:${2 + k}"><span class="t3-lbl">Run ${esc(run.label)}${run.model ? `<span class="t3-sum-dot"> · </span>${who(run)}` : ''}</span><b>${P.runs[k].missed.length ? SVG.miss : SVG.met}${stampText(t, k)}</b></p>`).join('')}</div>
+        <div class="t3-sum${long(t) ? ' t3-sum-long' : ''}" role="group" aria-label="Result by run">${runs.map((run, k) => `<p class="t3-sum-c a" style="--i:${2 + k}"><span class="t3-lbl">Run ${esc(run.label)}${run.model ? `<span class="t3-sum-dot"> · </span>${who(run)}` : ''}</span><b>${!P.runs[k].missed.length ? SVG.met : long(t) ? '' : SVG.miss}${stampText(t, k)}</b></p>`).join('')}</div>
         <div class="t3-doms${S.only ? ' only' : ''}${long(t) ? ' t3-mgrps' : ''}" role="group" aria-label="Rubric checks">
           ${long(t) ? P.groups.map((g) => mgrp(t, g, keyTile, dom)).join('') : P.groups.map((g) => `<div class="t3-dgrp"><h4 class="t3-lbl">${esc(g)}</h4><div class="t3-drow">${keyTile}${P.rows.map((r, i) => r.group === g ? dom(r, i) : '').join('')}</div></div>`).join('')}
         </div>
@@ -506,9 +506,9 @@
   // A milestone's checks: a header with each run's met / total, opening (one at a time) into the check columns.
   function mgrp (t, g, keyTile, dom) {
     const P = prep(t), open = (P.rows[S.row] || {}).group === g, n = P.runs[0] ? P.runs[0].by[g].n : 0
-    const runs = (t.runs || []).map((run, k) => { const b = P.runs[k].by[g]; return `<span class="t3-mrun"><b>${esc(run.label)}</b><i class="t3-mbar" style="--p:${b.n ? b.met / b.n : 0}" aria-hidden="true"></i><span>${b.met} / ${b.n}</span></span>` }).join('')
+    const runs = (t.runs || []).map((run, k) => { const b = P.runs[k].by[g]; return `<span class="t3-mrun"><b>${esc(run.label)}</b><i class="t3-mbar" style="--p:${b.n ? b.met / b.n : 0}" aria-hidden="true"></i><span class="t3-mnum">${b.met} / ${b.n}</span></span>` }).join('')
     return `<div class="t3-mgrp${open ? ' open' : ''}"><button type="button" class="t3-mh" data-act="mgrp" data-g="${esc(g)}" aria-expanded="${open}" aria-label="${esc(g)}, ${esc(msOf(t, g).title)}: ${(t.runs || []).map((run, k) => `Run ${esc(run.label)} met ${P.runs[k].by[g].met} of ${n}`).join(', ')}. ${open ? 'Open' : 'Show its checks'}">
-        <span class="t3-mt"><span class="t3-dn">${esc(g)}</span>${esc(msOf(t, g).title)}</span><span class="t3-mruns">${runs}</span></button>
+        <span class="t3-mt"><span class="t3-dn">${esc(g)}</span><span class="t3-mt-n" title="${esc(msOf(t, g).title)}">${esc(msOf(t, g).title)}</span></span><span class="t3-mruns">${runs}</span></button>
       ${open ? `<div class="t3-drow">${keyTile}${P.rows.map((r, i) => r.group === g ? dom(r, i) : '').join('')}</div>` : ''}</div>`
   }
   function detail () {
