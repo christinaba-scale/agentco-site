@@ -460,3 +460,18 @@ requestAnimationFrame(tick);setTimeout(ambient,1600);
   addEventListener('resize',()=>{if(innerWidth!==vw||Math.abs(innerHeight-vh)>120)fit()});
   fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 })();
+
+/* How It Works: put the app logos in, then play each picture once as it comes into view, one after the other when several
+   are on screen together. Pointing at a card plays it again */
+(()=>{
+  const box=document.querySelector('#hw');if(!box)return;
+  const ICONS=(window.PY9C&&window.PY9C.ICONS)||{};box.querySelectorAll('[data-app]').forEach(i=>{i.innerHTML=ICONS[i.dataset.app]||''});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!window.IntersectionObserver)return;
+  const cards=[...box.querySelectorAll('.hw-c')],TAKE=[1150,1050,1650,0],wait=[];let busy=false;
+  box.querySelectorAll('.hw-tag,.hw-chk').forEach(l=>[...l.children].forEach((x,k)=>x.style.setProperty('--k',k)));
+  box.classList.add('arm');
+  const next=()=>{const c=wait.shift();if(!c){busy=false;return}busy=true;c.classList.add('go');setTimeout(next,TAKE[cards.indexOf(c)])};
+  const see=new IntersectionObserver(es=>{es.filter(e=>e.isIntersecting).forEach(e=>{see.unobserve(e.target);wait.push(e.target)});wait.sort((a,b)=>cards.indexOf(a)-cards.indexOf(b));if(!busy)next()},{threshold:.55});
+  cards.forEach(c=>{see.observe(c);
+    c.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||busy||!c.classList.contains('go'))return;c.classList.remove('go');void c.offsetWidth;c.classList.add('go')})});
+})();
