@@ -37,11 +37,11 @@
   const app = (a) => NAME[key(a)] || (/^several$/i.test(a) ? 'Several apps' : esc(a))
   const icon = (a) => ICONS[key(a)] ? `<span class="t3-ic" aria-hidden="true">${ICONS[key(a)]}</span>` : '<span class="t3-ic t3-ic-any" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'
   // what makes a task hard, drawn in the text's own ink beside the app logos: a clock turned back, two sources that point
-  // against each other, a far horizon
+  // against each other, a far horizon (the multi-turn tag)
   const TRAIT = {
     'stale data': '<path d="M2.6 8a5.6 5.6 0 1 0 1.9-4.2"/><path d="M4.4 1.2v2.9h2.9"/><path d="M8.2 5v3.3l2.2 1.4"/>',
     'conflicting sources': '<path d="M1.3 5.2h7.2"/><path d="M6 2.7l2.6 2.5L6 7.7"/><path d="M14.7 10.8H7.5"/><path d="M10 8.3l-2.6 2.5 2.6 2.5"/>',
-    'long horizon': '<path d="M1.2 11.8h13.6"/><path d="M4.2 11.8a3.8 3.8 0 0 1 7.6 0"/><path d="M8 3.4v1.8M2.9 5.9l1.2 1.2M13.1 5.9l-1.2 1.2"/>',
+    'multi-turn': '<path d="M1.2 11.8h13.6"/><path d="M4.2 11.8a3.8 3.8 0 0 1 7.6 0"/><path d="M8 3.4v1.8M2.9 5.9l1.2 1.2M13.1 5.9l-1.2 1.2"/>',
   }
   const tagIcon = (g) => { const d = TRAIT[String(g || '').toLowerCase()]; return key(g) ? icon(g) : d ? `<span class="t3-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>` : '' }
   const first = (n) => String(n || '').split(' ')[0]
@@ -49,7 +49,7 @@
   const aside = (ts) => (/\(([^)]+)\)/.exec(ts || '') || [])[1] || ''
   const count = (n, w) => `${NUM[n] || n} ${w}${n === 1 ? '' : 's'}`
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1)
-  const kind = (t) => t.milestones ? 'Long-horizon' : t.type === 'multi' ? 'Multi-turn' : 'Single-turn'
+  const kind = (t) => t.milestones || t.type === 'multi' ? 'Multi-turn' : 'Single-turn'
   // A long task is told milestone by milestone: its requests, records, steps, outputs and checks each carry one.
   const long = (t) => !!(t.milestones || []).length
   const msOf = (t, id) => (t.milestones || []).find((m) => m.id === id) || { id, title: id }

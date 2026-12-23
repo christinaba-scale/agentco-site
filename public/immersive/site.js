@@ -39,7 +39,7 @@ const LBD=window.LEADERBOARD||{rows:[]},LBMS=(LBD.metrics&&LBD.metrics.length?LB
 const score=(r,m)=>((r.scores||{})[m]||[0])[0];
 const ciOf=r=>{const s=(r.scores||{})[LBM]||[];return s.length>2&&isFinite(s[1])&&isFinite(s[2])?[+s[1],+s[2]]:null};
 const suffix=r=>[r.agent?`(${r.agent})`:'',r.effort||''].filter(Boolean).join(' '); // "(Agent) effort": the rest of the row's name
-const MODELS=(LBD.rows||[]).map(r=>[r.model,score(r,LBM),LB2?score(r,LB2):null,ciOf(r),suffix(r)]).sort((x,y)=>y[1]-x[1]);
+const MODELS=(LBD.rows||[]).map(r=>[r.model,score(r,LBM),LB2?score(r,LB2):null,ciOf(r),suffix(r),!!r.new]).sort((x,y)=>y[1]-x[1]); // r.new: a "New" pill after the name
 const HASCI=MODELS.some(m=>m[3]),f1=v=>(+v).toFixed(1),u01=x=>Math.min(1,Math.max(0,x));
 const metricName=m=>m.charAt(0).toUpperCase()+m.slice(1),escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const wall=$('#wall'),agent=$('#agent'),seed=$('#seed'),res=$('#res'),head=$('#head'),veil=$('#veil'),cue=$('#cue'),sign=$('#sign'),years=$('#years'),track=$('#track'),stage=$('#stage');
@@ -54,11 +54,11 @@ for(let i=0;i<N;i++){
   wall.appendChild(t);tiles.push({el:t,inner:t.firstChild,id,video:null,a:null,b:null});
 }
 const LG=window.LOGOS||null; // the makers' marks (logos.js)
-const rowEls=MODELS.map(([name,k,k2,ci,ag],i)=>{
+const rowEls=MODELS.map(([name,k,k2,ci,ag,fresh],i)=>{
   const r=document.createElement('div');r.className='r';
   // the error bar spans lo to hi on the track: light, and dark where it crosses the bar (--at: where the bar ends along it)
   const w=ci&&ci[1]>ci[0]?`<i class="w" style="left:${(u01(ci[0]/LBX)*100).toFixed(3)}%;width:${((u01(ci[1]/LBX)-u01(ci[0]/LBX))*100).toFixed(3)}%;--at:${(u01((k-ci[0])/(ci[1]-ci[0]))*100).toFixed(2)}%"><i></i><i></i></i>`:'';
-  r.innerHTML=`<span class="n">${String(i+1).padStart(2,'0')}</span><span class="nm">${LG?LG.svg(name):''}<span class="mn">${escH(name)}</span>${ag?` <span class="ag">${escH(ag)}</span>`:''}</span><span class="tr">${k2!=null?'<i class="b b2"></i>':''}<i class="b b1"></i>${w}</span><span class="v">0.0%</span>${LB2?'<span class="v v2">0.0%</span>':''}${HASCI?`<span class="v ci">${ci?f1(ci[0])+'–'+f1(ci[1]):''}</span>`:''}`;
+  r.innerHTML=`<span class="n">${String(i+1).padStart(2,'0')}</span><span class="nm">${LG?LG.svg(name):''}<span class="mn">${escH(name)}</span>${ag?` <span class="ag">${escH(ag)}</span>`:''}${fresh?'<span class="newb">New</span>':''}</span><span class="tr">${k2!=null?'<i class="b b2"></i>':''}<i class="b b1"></i>${w}</span><span class="v">0.0%</span>${LB2?'<span class="v v2">0.0%</span>':''}${HASCI?`<span class="v ci">${ci?f1(ci[0])+'–'+f1(ci[1]):''}</span>`:''}`;
   $('#rows').appendChild(r);
   return {el:r,bar:r.querySelector('.b1'),bar2:r.querySelector('.b2'),w:r.querySelector('.w'),wo:'',val:r.querySelector('.v'),val2:r.querySelector('.v2'),pct:k,pct2:k2,last:-1,last2:-1};
 });
@@ -67,6 +67,7 @@ else{// column heads: the track's scale in quarters, then the metrics
   if(LB2)res.classList.add('two');
   if(HASCI)res.classList.add('ci');
   if(MODELS.some(m=>m[4]))res.classList.add('ag');
+  if(MODELS.some(m=>m[5]))res.classList.add('fresh'); // a row with a New pill: the name column gets a little more room
   // the key under the board names what the data carries: a second metric, the interval
   const key=$('#res .foot .key');
   if(key&&LB2)key.insertAdjacentHTML('beforeend','<em><i class="k k2"></i>Pass@3: right in any of three tries</em>');

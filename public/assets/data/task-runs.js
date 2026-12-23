@@ -929,7 +929,7 @@ window.PY9_TASKRUNS = {
     "Gmail",
     "Drive",
     "Slack",
-    "Long horizon",
+    "Multi-turn",
     "Conflicting sources"
    ],
    "request": "Corey accepted a lender’s final term sheet and signs tomorrow. Over one afternoon he asks the agent for everything the lender’s team will want at the deep dive: a closing checklist, an entity status doc, a pro forma cap table, a governance list, books and cash, a borrowing-base dry run, a credit policy, unit economics, insurance and a data room index. Fifty-two follow-ups in all, each sent only once the last one is done.",
