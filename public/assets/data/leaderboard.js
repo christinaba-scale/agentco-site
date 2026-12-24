@@ -13,8 +13,7 @@
    is three fields). Gemini 4 Carbon's effort is high and Gemini 4 Neon's xhigh.
    Rows that scored 0 carry a 0 to 0 interval at the source; they are copied as given.
    The board ranks rows by score (ties keep this file's order) and numbers them 1, 2, 3...; this file is in the table's order.
-   cost.js has the 14 earlier models only (the three new ones have no cost data yet, so the cost chart leaves them out);
-   their pass rates there still match these.
+   cost.js has all 17 models (the three new ones since 23 Dec 2026); its pass rates match these.
    The board may still move (reruns, regrades), so re-read it before launch.
    Never put placeholder or guessed models or scores here: this file ships as is.
    With `rows` empty, both pages show "Results publish at launch."

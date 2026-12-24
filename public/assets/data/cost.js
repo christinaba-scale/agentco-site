@@ -4,6 +4,11 @@
    DRAFT until the results owner confirms. Copied on 22 Dec 2026 from the team's "Commercial Bench: cost vs score"
    chart (its saved snapshot and its cost_vs_score.csv, which agree), as given there. Re-copied later the same day:
    against the earlier copy only Gemini 4 Neon moved, and every Neon number below is now the chart's.
+   Re-copied on 23 Dec 2026: the chart added Claude Opus 5.6, Claude Sonnet 5.6 and Muse Wonder 1.0 (follow-up runs);
+   the 14 earlier models are unchanged from the 22 Dec copy. The new models' cost covers only the runs with a cost
+   record: Opus 5.6 2 of 15 SLH runs and 152 of 165 overall, Sonnet 5.6 3 of 15 SLH and 153 of 165, Muse Wonder 1.0
+   149 of 150 ST and 164 of 165. Their pass rates match leaderboard.js (Opus 5.6 0.2061 = 34 of 165, Sonnet 5.6
+   0.0788 = 13 of 165, Muse Wonder 1.0 0); none passes an SLH task.
    The older snapshots are in git history.
    The chart's own notes on these numbers:
      - pass and score count three slots for every task and model; a slot still unfilled at the lock counts as not
@@ -34,7 +39,7 @@
    `scopes` is [key, button label] in button order; `scope` is the one shown first.
    `lb` is the model's name on the leaderboard (leaderboard.js) where the two sources spell it differently. */
 window.COST = {
-  asOf: "22 Dec 2026",
+  asOf: "23 Dec 2026",
   draft: true,
   scope: "all",
   scopes: [["ST", "ST"], ["SLH", "SLH"], ["all", "All"]],
@@ -62,6 +67,14 @@ window.COST = {
       ST:  { runs: 150, tasks: 50, pass: 0.0067, score: 0.5426, mean: 9.264,   median: 8.707,   outK: 67.7 },
       SLH: { runs: 6,   tasks: 3,  pass: 0,      score: 0.2704, mean: 201.609, median: 251.972, outK: 1750.9 },
       all: { runs: 156, tasks: 53, pass: 0.0061, score: 0.5179, mean: 16.662,  median: 8.835,   outK: 132.4 } },
+    { name: "Opus 5.6", lb: "Claude Opus 5.6",
+      ST:  { runs: 150, tasks: 50, pass: 0.2267, score: 0.7173, mean: 14.336,  median: 12.471,  outK: 176.9 },
+      SLH: { runs: 15,  tasks: 5,  pass: 0,      score: 0.0499, mean: 67.503,  median: 67.503,  outK: 166.1 },
+      all: { runs: 165, tasks: 55, pass: 0.2061, score: 0.6567, mean: 15.036,  median: 12.58,   outK: 175.9 } },
+    { name: "Sonnet 5.6", lb: "Claude Sonnet 5.6",
+      ST:  { runs: 150, tasks: 50, pass: 0.0867, score: 0.584,  mean: 6.375,   median: 5.338,   outK: 143.7 },
+      SLH: { runs: 15,  tasks: 5,  pass: 0,      score: 0.0652, mean: 32.502,  median: 35.797,  outK: 203 },
+      all: { runs: 165, tasks: 55, pass: 0.0788, score: 0.5368, mean: 6.888,   median: 5.382,   outK: 149.1 } },
     { name: "Kimi K3.1 Pro",
       ST:  { runs: 150, tasks: 50, pass: 0.0333, score: 0.52,   mean: 9.809,   median: 6.585,   outK: 138.8 },
       SLH: { runs: 2,   tasks: 1,  pass: 0,      score: 0.261,  mean: 145.863, median: 145.863, outK: 2687.7 },
@@ -90,6 +103,10 @@ window.COST = {
       ST:  { runs: 150, tasks: 50, pass: 0,      score: 0.3407, mean: null,    median: null,    outK: 26 },
       SLH: { runs: 15,  tasks: 5,  pass: 0,      score: 0.1603, mean: null,    median: null,    outK: 94.9 },
       all: { runs: 165, tasks: 55, pass: 0,      score: 0.3243, mean: null,    median: null,    outK: 32.2 } },
+    { name: "Muse Wonder 1.0",
+      ST:  { runs: 150, tasks: 50, pass: 0,      score: 0.4253, mean: 17.34,   median: 14.555,  outK: 37.2 },
+      SLH: { runs: 15,  tasks: 5,  pass: 0,      score: 0.1068, mean: 33.75,   median: 36.336,  outK: 93.7 },
+      all: { runs: 165, tasks: 55, pass: 0,      score: 0.3963, mean: 18.841,  median: 15.681,  outK: 42.3 } },
     { name: "Nemotron 3.5 Super", lb: "Nemotron 3.5 Super VL",
       ST:  { runs: 150, tasks: 50, pass: 0,      score: 0.2406, mean: null,    median: null,    outK: 36.7 },
       SLH: { runs: 15,  tasks: 5,  pass: 0,      score: 0.0797, mean: null,    median: null,    outK: 113 },
